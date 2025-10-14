@@ -17,4 +17,18 @@ public class Parser {
             parsers.add(parsingTarget.substring(2, 3));
         }
     }
+
+    public String buildSeparator() {
+        StringBuilder separator = new StringBuilder();
+        separator.append("[");
+        for (String parser : parsers) {
+            separator.append(parser);
+        }
+        separator.append("]");
+        return separator.toString();
+    }
+
+    public List<String> getParsers() {
+        return parsers;
+    }
 }
