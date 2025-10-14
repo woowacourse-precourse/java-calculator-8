@@ -8,7 +8,7 @@ public class StringCalculatorController {
 
     public void run() {
         String userString = InputView.getUserString();
-        int result = new StringCalculator().sum(userString);
+        long result = new StringCalculator().sum(userString);
         OutputView.printResult(result);
     }
 }
