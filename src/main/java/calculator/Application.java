@@ -9,7 +9,7 @@ public class Application {
         try {
             String input = Console.readLine();
             int[] nums = toIntArrayWithEmptyAsZero(divide(input));
-            System.out.println(sum(nums));
+            System.out.printf("결과 : %d", sum(nums));
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
