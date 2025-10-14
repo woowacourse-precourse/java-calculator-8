@@ -2,9 +2,9 @@ package calculator.Valid;
 
 public class DelimiterFormatValid {
 
-    public boolean checkCustomDelimiterFormat(String format) {
+    public boolean checkCustomDelimiterFormat(String delimiterFormat) {
 
-        String testStr = addTestDummeData(format);
+        String testStr = addTestDummeData(delimiterFormat);
         String[] split = testStr.split("\n");
 
         System.out.println(split[0]);
@@ -18,7 +18,6 @@ public class DelimiterFormatValid {
 
         return true;
     }
-
 
     private String addTestDummeData(String format) {
         String testStr = format.concat("1;2;3");
