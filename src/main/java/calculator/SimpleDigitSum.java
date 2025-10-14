@@ -4,14 +4,27 @@ public class SimpleDigitSum implements DigitSum {
 
     @Override
     public int sum(String input) {
-        int sum = 0;
-        for (int i = 0; i < input.length(); i++) {
-            char ch = input.charAt(i);
+        if (input == null || input.isEmpty()) {
+            return 0;
+        }
 
-            if (Character.isDigit(ch)) {
-                sum += Character.getNumericValue(ch);
+        String[] split = input.split("[,:]");
+        int totalSum = 0;
+        for (String numStr : split) {
+            if (numStr.isEmpty()) {
+                continue;
+            }
+
+            try {
+                int num = Integer.parseInt(numStr);
+                if (num < 0) {
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                }
+                totalSum += num;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("유효하지 않은 형식입니다.");
             }
         }
-        return sum;
+        return totalSum;
     }
 }
