@@ -1,13 +1,18 @@
 package calculator.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Numbers {
 
-    private final List<Integer> value;
+    private List<Integer> value;
 
-    public Numbers(List<Integer> value) {
-        this.value = value;
+    public Numbers() {
+        this.value = new ArrayList<>();
+    }
+
+    public void addAll(List<Integer> numbers) {
+        value.addAll(numbers);
     }
 
     public Integer getSumOfNumbers() {
