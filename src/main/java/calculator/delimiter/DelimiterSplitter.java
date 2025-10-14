@@ -3,7 +3,7 @@ package calculator.delimiter;
 import calculator.StringSplitter;
 import java.util.List;
 
-public final class DelimiterSplitter {
+public class DelimiterSplitter {
 
     private final StringSplitter stringSplitter;
 

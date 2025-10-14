@@ -6,7 +6,7 @@ public record Delimiter(
 
     public Delimiter {
         if (value == null || value.isEmpty() || isNumber(value)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("구분자는 숫자가 될 수 없으며, 빈 값일 수 없습니다.");
         }
     }
 

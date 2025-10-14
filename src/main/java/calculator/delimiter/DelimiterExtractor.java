@@ -8,6 +8,7 @@ public class DelimiterExtractor {
         if (!hasDelimiter(text)) {
             return Optional.empty();
         }
+        // "//" "\n" 사이에 있는 커스텀 문자 추출
         final Delimiter delimiter = new Delimiter(text.substring(2, 3));
 
         return Optional.of(delimiter);

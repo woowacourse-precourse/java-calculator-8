@@ -8,7 +8,9 @@ import calculator.delimiter.Delimiters;
 import java.util.List;
 import java.util.Optional;
 
-public final class DelimitedStringCalculator {
+public class DelimitedStringCalculator {
+
+    private static final int CALCULATE_TEXT_BEGIN_INDEX = 5;
 
     private final StringCalculator calculator;
     private final DelimiterExtractor extractor;
@@ -29,7 +31,7 @@ public final class DelimitedStringCalculator {
 
         if (optionalDelimiter.isPresent()) {
             final Delimiter delimiter = optionalDelimiter.get();
-            return calculateByDelimiters(text.substring(5), new Delimiters(delimiter));
+            return calculateByDelimiters(text.substring(CALCULATE_TEXT_BEGIN_INDEX), new Delimiters(delimiter));
         }
 
         return calculateByDelimiters(text, new Delimiters());

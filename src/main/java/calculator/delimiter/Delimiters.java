@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-public final class Delimiters {
+public class Delimiters {
 
     private static final Set<Delimiter> DEFAULT_DELIMITERS = Set.of(
             new Delimiter(","),
