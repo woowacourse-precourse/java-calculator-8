@@ -14,9 +14,9 @@ class DelimiterTest {
         String testData3 = "////n\\n";
 
         // when
-        String customDelimiter = Delimiter.findCustomDelimiter(testData);
-        String customDelimiter2 = Delimiter.findCustomDelimiter(testData2);
-        String customDelimiter3 = Delimiter.findCustomDelimiter(testData3);
+        String customDelimiter = Delimiter.extractCustomDelimiter(testData);
+        String customDelimiter2 = Delimiter.extractCustomDelimiter(testData2);
+        String customDelimiter3 = Delimiter.extractCustomDelimiter(testData3);
 
         // then
         assertThat(customDelimiter).isEqualTo("s");

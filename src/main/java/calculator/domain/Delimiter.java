@@ -3,9 +3,7 @@ package calculator.domain;
 public enum Delimiter {
     COMMA(","), COLON(":"), CUSTOM_DELIMITER_PREFIX("//"), CUSTOM_DELIMITER_SUFFIX("\\n");
     private final String data;
-    private static final int CUSTOM_DELIMITER_PREFIX_SKIP_INDEX = 2;
-    private static final int CUSTOM_DELIMITER_SUFFIX_FIND_INDEX = 2;
-    private static final int SUBSTRING_INDEX = 2;
+    private static final int NON_EXISTS_CUSTOM_DELIMITER = -1;
     Delimiter(String data) {
         this.data = data;
     }
@@ -14,10 +12,10 @@ public enum Delimiter {
         return data;
     }
 
-    public static String findCustomDelimiter(String data) {
+    public static String extractCustomDelimiter(String data) {
         int prefixIndex = getPrefixIndex(data);
         int suffixIndex = getSuffixIndex(data);
-        return data.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX_SKIP_INDEX, suffixIndex);
+        return data.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX.data.length(), suffixIndex);
     }
 
     private static int getPrefixIndex(String data) {
@@ -30,16 +28,19 @@ public enum Delimiter {
 
     public static boolean isExistsCustomDelimiter(String data) {
         int suffixIndex = getSuffixIndex(data);
-        if (suffixIndex == -1) {
+        if (hasNotCustomDelimiter(suffixIndex)) {
             return false;
         }
-        String findSuffix = data.substring(suffixIndex, suffixIndex + CUSTOM_DELIMITER_SUFFIX_FIND_INDEX);
+        String findSuffix = data.substring(suffixIndex, suffixIndex + CUSTOM_DELIMITER_SUFFIX.data.length());
         boolean prefixExists = data.startsWith(CUSTOM_DELIMITER_PREFIX.data);
         boolean suffixExists = findSuffix.equals(CUSTOM_DELIMITER_SUFFIX.data);
         return prefixExists && suffixExists;
     }
-    public static String customDelimiterDeleteToData(String data) {
+    public static String removeCustomDelimiter(String data) {
         int suffixIndex = getSuffixIndex(data);
-        return data.substring(suffixIndex + SUBSTRING_INDEX);
+        return data.substring(suffixIndex + CUSTOM_DELIMITER_SUFFIX.data.length());
+    }
+    private static boolean hasNotCustomDelimiter(int suffixIndex) {
+        return suffixIndex == NON_EXISTS_CUSTOM_DELIMITER;
     }
 }
