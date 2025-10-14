@@ -30,6 +30,9 @@ public enum Delimiter {
 
     public static boolean isExistsCustomDelimiter(String data) {
         int suffixIndex = getSuffixIndex(data);
+        if (suffixIndex == -1) {
+            return false;
+        }
         String findSuffix = data.substring(suffixIndex, suffixIndex + CUSTOM_DELIMITER_SUFFIX_FIND_INDEX);
         boolean prefixExists = data.startsWith(CUSTOM_DELIMITER_PREFIX.data);
         boolean suffixExists = findSuffix.equals(CUSTOM_DELIMITER_SUFFIX.data);
