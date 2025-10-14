@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 class UserInputValidTest {
 
-    private final Valid valid = new UserInputValid();
+    private final DelimiterFormatValid valid = new DelimiterFormatValid();
 
     @Test
     @DisplayName("커스텀 구분자를 지정하는 방식이 비정상이다.")
