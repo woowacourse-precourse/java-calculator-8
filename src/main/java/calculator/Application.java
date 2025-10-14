@@ -11,6 +11,16 @@ public class Application {
         String input = readLine();
 
         List<String> delimiter = new ArrayList<>(List.of(",", ":"));
+        if (input.startsWith("//")) {
+            int newlineIndex = input.indexOf("\\n");
+
+            if (newlineIndex != -1) {
+                String delimiterStr = input.substring(2, newlineIndex);
+                delimiter.add(delimiterStr);
+                input = input.substring(newlineIndex + 2);
+            }
+        }
+
         StringBuilder regexBuilder = new StringBuilder();
         regexBuilder.append("[");
         for (String delim: delimiter) {
