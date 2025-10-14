@@ -1,6 +1,6 @@
 package calculator;
 
-public class SimpleDigitSum implements DigitSum {
+public class StringCalculator implements DigitSum {
 
     @Override
     public int sum(String input) {

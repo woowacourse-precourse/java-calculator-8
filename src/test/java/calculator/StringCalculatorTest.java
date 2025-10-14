@@ -5,12 +5,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-class SimpleDigitSumTest {
+class StringCalculatorTest {
 
     @Test
     void sum() throws Exception {
         //given
-        DigitSum digitSum = new SimpleDigitSum();
+        DigitSum digitSum = new StringCalculator();
 
         //when
         int result = digitSum.sum("1,2:3");
@@ -22,7 +22,7 @@ class SimpleDigitSumTest {
     @Test
     void negativeNumberIncorrect() throws Exception {
         //given
-        DigitSum digitSum = new SimpleDigitSum();
+        DigitSum digitSum = new StringCalculator();
 
         // expect
         assertThatThrownBy(() -> digitSum.sum("-1,2:3"))
@@ -33,7 +33,7 @@ class SimpleDigitSumTest {
     @Test
     void formateIncorrect() throws Exception {
         //given
-        DigitSum digitSum = new SimpleDigitSum();
+        DigitSum digitSum = new StringCalculator();
 
         // expect
         assertThatThrownBy(() -> digitSum.sum("1/2/3"))

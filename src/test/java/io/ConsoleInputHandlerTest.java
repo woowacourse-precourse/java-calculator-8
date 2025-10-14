@@ -1,7 +1,7 @@
 package io;
 
 import calculator.DigitSum;
-import calculator.SimpleDigitSum;
+import calculator.StringCalculator;
 import java.io.ByteArrayInputStream;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,7 @@ class ConsoleInputHandlerTest {
         String input = "1,2,3";
         ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
         System.setIn(inputStream);
-        DigitSum digitSum = new SimpleDigitSum();
+        DigitSum digitSum = new StringCalculator();
         ConsoleInputHandler handler = new ConsoleInputHandler(digitSum);
 
         //when
