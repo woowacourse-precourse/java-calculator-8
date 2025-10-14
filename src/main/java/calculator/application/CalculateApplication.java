@@ -27,7 +27,7 @@ public class CalculateApplication {
 
     private Delimiters makeParsers(String parsingTarget) {
         Delimiters delimiters = new Delimiters();
-        delimiters.addCustomParser(parsingTarget);
+        delimiters.addCustomDelimiter(parsingTarget);
         return delimiters;
     }
 

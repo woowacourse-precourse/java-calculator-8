@@ -25,7 +25,7 @@ public class InputDivider {
     }
 
     private String divideIfCustomParserExist(String origin) {
-        if (delimiters.isHaveCustomerParser()) {
+        if (delimiters.isHaveCustomerDelimiter()) {
             return origin.substring(5);
         }
         return origin;
