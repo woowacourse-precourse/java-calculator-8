@@ -8,6 +8,7 @@ public class Application {
     public static void main(String[] args) {
         String input = Console.readLine();
         int[] nums = toIntArrayWithEmptyAsZero(divide(input));
+        System.out.println(sum(nums));
     }
 
     /**
@@ -29,7 +30,7 @@ public class Application {
     /**
      * 빈 문자열을 0으로 치환하고 String 배열을 int 배열로 변환한다.
      *
-     * @param nums 문자열 토큰 배열
+     * @param nums 문자열 배열
      * @return 정수 배열
      */
     public static int[] toIntArrayWithEmptyAsZero(String[] nums) {
@@ -37,5 +38,14 @@ public class Application {
             if (nums[i].isEmpty()) nums[i] = "0";
         }
         return Arrays.stream(nums).mapToInt(Integer::parseInt).toArray();
+    }
+
+    /**
+     * 배열에 있는 숫자들을 더한다.
+     * @param nums 정수 배열
+     * @return 정수
+     */
+    public static int sum(int[] nums){
+        return Arrays.stream(nums).sum();
     }
 }
