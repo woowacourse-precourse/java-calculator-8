@@ -1,7 +1,7 @@
 # java-calculator-precourse
 ## 요구사항
 ### 기능 요구사항
-- [ ] 입력
+- [X] 입력
 > 하나의 문자열을 입력받음 (camp.nextstep.edu.missionutils.Console의 readLine())
 
 - [ ] 출력 
