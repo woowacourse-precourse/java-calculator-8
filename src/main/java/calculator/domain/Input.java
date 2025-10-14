@@ -4,21 +4,27 @@ import calculator.divider.InputDivider;
 
 public class Input {
 
+    private final String origin;
     private final Delimiters delimiters;
     private final Numbers numbers;
 
-    public Input() {
+    public Input(String origin) {
+        this.origin = origin;
         this.delimiters = new Delimiters();
         this.numbers = new Numbers();
     }
 
-    public void setDelimiters(String origin) {
+    public static Input from(String origin) {
+        return new Input(origin);
+    }
+
+    public void setDelimiters() {
         if (delimiters.isHaveCustomDelimiter(origin)) {
             delimiters.addCustomDelimiter(origin);
         }
     }
 
-    public void setNumbers(String origin) {
+    public void setNumbers() {
         numbers.addAll(InputDivider.separateByParsers(delimiters, origin));
     }
 
