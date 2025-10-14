@@ -7,7 +7,7 @@ public final class DelimiterExtractor
 {
 
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final char CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final char CUSTOM_DELIMITER_SUFFIX = '\n';
 
     public DelimiterExtractor() {}
 
@@ -53,7 +53,7 @@ public final class DelimiterExtractor
         }
 
         // 본문 수식 추출
-        String expression = input.substring(suffixIndex + CUSTOM_DELIMITER_SUFFIX.length());
+        String expression = input.substring(suffixIndex + 1);
         return new DelimiterExtractionResult(Delimiter.withCustom(customDelimiter), expression);
 
 
