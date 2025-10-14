@@ -39,5 +39,6 @@ public class Application {
             answer += Integer.parseInt(number);
         }
 
+        System.out.println("결과 : " + answer);
     }
 }
