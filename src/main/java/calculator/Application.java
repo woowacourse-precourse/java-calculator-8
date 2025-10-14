@@ -1,6 +1,14 @@
 package calculator;
 
+import calculator.calculator.Calculator;
+import calculator.calculator.StringCalculator;
+import calculator.delimiter.DelimiterExtractor;
+import calculator.delimiter.DelimiterSplitter;
+import calculator.view.ApplicationInputReader;
+import calculator.view.ApplicationOutputWriter;
+
 public class Application {
+
     public static void main(String[] args) {
         final ApplicationInputReader inputReader = new ApplicationInputReader();
         final ApplicationOutputWriter outputWriter = new ApplicationOutputWriter();

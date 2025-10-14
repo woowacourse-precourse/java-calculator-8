@@ -1,5 +1,10 @@
 package calculator;
 
+import calculator.calculator.StringCalculator;
+import calculator.delimiter.Delimiter;
+import calculator.delimiter.DelimiterExtractor;
+import calculator.delimiter.DelimiterSplitter;
+import calculator.delimiter.Delimiters;
 import java.util.List;
 import java.util.Optional;
 

@@ -1,5 +1,6 @@
-package calculator;
+package calculator.delimiter;
 
+import calculator.StringSplitter;
 import java.util.List;
 
 public final class DelimiterSplitter {

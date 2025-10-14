@@ -1,4 +1,4 @@
-package calculator;
+package calculator.delimiter;
 
 import java.util.Collections;
 import java.util.HashSet;
