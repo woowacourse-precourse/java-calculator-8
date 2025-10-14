@@ -1,0 +1,90 @@
+package calculator.domain;
+
+import java.util.List;
+
+public class Delimiter {
+
+    private static final String DEFAULT_DELIMITERS = ",|:";
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+
+    private final String value;
+    private final String calculation;
+
+    public Delimiter(final String input) {
+        validateInput(input);
+
+        if (hasCustomDelimiter(input)) {
+            validateCustomDelimiter(input);
+
+            this.value = parseCustomDelimiter(input);
+            this.calculation = parseCustomCalculation(input);
+            return;
+        }
+
+        this.value = DEFAULT_DELIMITERS;
+        this.calculation = input;
+    }
+
+    public List<String> parseNumbers() {
+        if (calculation.isEmpty()) {
+            return List.of();
+        }
+
+        final String[] numbers = calculation.split(value);
+        validateNumbers(numbers);
+
+        return List.of(numbers);
+    }
+
+    private void validateInput(final String input) {
+        if (input == null) {
+            throw new IllegalArgumentException("입력 값이 null 일 수 없습니다.");
+        }
+    }
+
+    private void validateCustomDelimiter(final String input) {
+        final int delimiterStart = CUSTOM_DELIMITER_PREFIX.length();
+        final int delimiterEnd = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        final String customDelimiter = input.substring(delimiterStart, delimiterEnd);
+
+        if (customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자가 빈 값일 수 없습니다.");
+        }
+    }
+
+    private void validateNumbers(final String[] numbers) {
+        for (final String number : numbers) {
+            if (number.isEmpty()) {
+                throw new IllegalArgumentException("구분자가 연속으로 나올 수 없습니다.");
+            }
+        }
+    }
+
+    private boolean hasCustomDelimiter(final String input) {
+        final int delimiterStart = input.indexOf(CUSTOM_DELIMITER_PREFIX);
+        final int delimiterEnd = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+
+        return delimiterStart == 0 && (delimiterStart < delimiterEnd);
+    }
+
+    private String parseCustomDelimiter(final String input) {
+        final String customDelimiter = input.substring(
+                CUSTOM_DELIMITER_PREFIX.length(), input.indexOf(CUSTOM_DELIMITER_SUFFIX)
+        );
+
+        return DEFAULT_DELIMITERS + "|" + customDelimiter;
+    }
+
+    private String parseCustomCalculation(final String input) {
+        return input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + 1);
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public String getCalculation() {
+        return calculation;
+    }
+}
