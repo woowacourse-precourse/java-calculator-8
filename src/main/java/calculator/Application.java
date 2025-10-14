@@ -33,16 +33,19 @@ public class Application {
     }
 
     // 덧셈 기능 함수
-    private static long calculateSum(List<Character> delimiters, String numberPart) {
-        if(numberPart == null || numberPart.isEmpty()) {
-            throw new IllegalArgumentException("numberPart가 비어있습니다.");
+    private static long calculateSum(List<Character> delimiters, String numberString) {
+        if(delimiters == null || delimiters.isEmpty()) {
+            throw new IllegalArgumentException("가능한 구분자가 비어있습니다.");
+        }
+        if(numberString == null || numberString.isEmpty()) {
+            throw new IllegalArgumentException("파싱할 문자열이 비어있습니다.");
         }
 
         long sum = 0L;
         StringBuilder current = new StringBuilder(); //
 
-        for (int i = 0; i < numberPart.length(); i++) {
-            char c = numberPart.charAt(i); // numberPart의 문자를 하나씩 탐색
+        for (int i = 0; i < numberString.length(); i++) {
+            char c = numberString.charAt(i); // numberString의 문자를 하나씩 탐색
             if (delimiters.contains(c)) { // c가 구분자인 경우
                 sum += requirePositiveLong(current); // current의 값을 파싱해 sum에 더함
                 current.setLength(0); // current 초기화
