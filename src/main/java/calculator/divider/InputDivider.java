@@ -14,7 +14,7 @@ public class InputDivider {
     }
 
     private String divideIfCustomParserExist(String origin) {
-        if (parser.getParsers().size() >= 3) {
+        if (parser.isHaveCustomerParser()) {
             return origin.substring(5);
         }
         return origin;

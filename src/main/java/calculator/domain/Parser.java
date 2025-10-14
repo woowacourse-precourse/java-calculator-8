@@ -28,7 +28,7 @@ public class Parser {
         return separator.toString();
     }
 
-    public List<String> getParsers() {
-        return parsers;
+    public boolean isHaveCustomerParser() {
+        return parsers.size() >= 3;
     }
 }
