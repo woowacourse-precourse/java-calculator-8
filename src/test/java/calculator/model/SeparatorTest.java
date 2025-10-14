@@ -27,7 +27,7 @@ public class SeparatorTest
             String input = "//;\\n1;2;3";
 
             boolean result = separator.hasCustomSeparator(input);
-            assertThat(result).isEqualTo(true);
+            assertThat(result).isTrue();
         }
 
         @Test
@@ -37,7 +37,7 @@ public class SeparatorTest
             String input = "1,2:3";
 
             boolean result = separator.hasCustomSeparator(input);
-            assertThat(result).isEqualTo(false);
+            assertThat(result).isFalse();
         }
     }
 

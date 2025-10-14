@@ -1,8 +1,19 @@
 package calculator.view;
 
+import java.util.Objects;
+
 public class Validation
 {
     //입력이 빈 문자열인지 검증
+    public boolean isEmpty(String input)
+    {
+        if(Objects.equals(input, ""))
+        {
+            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage()+ErrorMessage.EMPTY);
+        }
+        return false;
+    }
+
     //구분자 사이에 숫자가 없는 경우
     //입력이 음수인 경우
     //커스텀 구분자가 시작은 했으나 끝을 만들지 않은 경우
