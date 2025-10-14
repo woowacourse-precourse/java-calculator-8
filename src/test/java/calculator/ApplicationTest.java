@@ -20,6 +20,16 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void feature2_success() {
+        assertSimpleTest(
+                () -> {
+                    run("//;\\n1;2;3");
+                    assertThat(output()).isEqualTo(";");
+                }
+        );
+    }
+
+    @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
             run("//;\\n1");
