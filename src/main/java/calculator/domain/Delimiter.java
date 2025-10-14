@@ -1,7 +1,7 @@
 package calculator.domain;
 
 public enum Delimiter {
-    COMMA(","), COLON(":"), CUSTOM_DELIMITER_PREFIX("\\\\"), CUSTOM_DELIMITER_SUFFIX("\\n");
+    COMMA(","), COLON(":"), CUSTOM_DELIMITER_PREFIX("//"), CUSTOM_DELIMITER_SUFFIX("\\n");
     private final String data;
     private static final int CUSTOM_DELIMITER_PREFIX_SKIP_INDEX = 2;
     private static final int CUSTOM_DELIMITER_SUFFIX_FIND_INDEX = 2;
