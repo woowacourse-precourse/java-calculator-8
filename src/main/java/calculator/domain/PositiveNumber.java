@@ -26,4 +26,18 @@ public class PositiveNumber {
     public int getValue() {
         return value;
     }
+
+    @Override
+    public final boolean equals(final Object o) {
+        if (!(o instanceof final PositiveNumber number)) {
+            return false;
+        }
+
+        return value == number.value;
+    }
+
+    @Override
+    public int hashCode() {
+        return value;
+    }
 }
