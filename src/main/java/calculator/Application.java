@@ -20,18 +20,7 @@ public class Application {
      */
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String inputExpression = readInputString();
-    }
-
-    /**
-     * <h3>입력 함수</h3>
-     * 사용자가 입력한 문자열을 입력받는 기능을 담당합니다.
-     *
-     * @return 사용자의 입력 값
-     * @author Jaeik
-     * @since 2025.10.14
-     */
-    private static String readInputString() {
-        return Console.readLine();
+        InputService inputService = new InputService();
+        long[] parsedNumbers = inputService.inputProcess();
     }
 }
