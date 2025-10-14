@@ -29,6 +29,15 @@ public class Parser {
     }
 
     public boolean isHaveCustomerParser() {
-        return parsers.size() >= 3;
+        for (String parser : parsers) {
+            if (isCustomParser(parser)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isCustomParser(String parser) {
+        return !parser.equals(":") && !parser.equals(",");
     }
 }
