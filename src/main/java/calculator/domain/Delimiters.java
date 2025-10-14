@@ -36,7 +36,7 @@ public class Delimiters {
 
     public boolean isHaveCustomDelimiter(String origin) {
         if (origin.indexOf("//") == 0 && origin.indexOf("\\n") != 3) {
-            throw new IllegalArgumentException("커스텀 구분자가 입력되어야 합니다.");
+            throw new IllegalArgumentException("잘못된 커스텀 구분자 입니다.");
         }
         return origin.indexOf("//") == 0 && origin.indexOf("\\n") == 3;
     }
