@@ -13,9 +13,29 @@ public class Numbers {
 
     public List<Integer> numberStringToIntegerList(String numberString) {
 
+        if (numberString.startsWith("//")) {
+            String customDelimiter = extractCustomDelimiter(numberString);
+            delimiters.add(customDelimiter);
+
+            numberString = numberString.substring(numberString.indexOf("\\n") + 2);
+        }
+
         numberList = splitByDelimiter(numberString, delimiters);
 
         return numberList;
+    }
+
+    private String extractCustomDelimiter(String numberString) {
+        List<String> customDelimiterList = new ArrayList<>();
+
+        for (int i = 2; i < numberString.length(); i++) {
+            if (numberString.charAt(i) == '\\' && i + 1 < numberString.length() && numberString.charAt(i + 1) == 'n') {
+                break;
+            }
+            customDelimiterList.add(String.valueOf(numberString.charAt(i)));
+        }
+
+        return String.join("", customDelimiterList);
     }
 
     private List<Integer> splitByDelimiter(String inputString, List<String> delimiters) {
