@@ -30,7 +30,7 @@ public class ValidationTest
 
             assertThatIllegalArgumentException()
                     .isThrownBy(()->validation.isEmpty(input))
-                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.EMPTY);
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.EMPTY.getMessage());
         }
 
         @Test
@@ -60,7 +60,7 @@ public class ValidationTest
 
             assertThatIllegalArgumentException()
                     .isThrownBy(()->validation.withoutNumber(inputs))
-                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.WITHOUTNUMBER);
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.WITHOUTNUMBER.getMessage());
         }
 
         @Test
@@ -74,6 +74,32 @@ public class ValidationTest
             inputs[2] = "3";
 
             boolean result = validation.withoutNumber(inputs);
+            assertThat(result).isFalse();
+        }
+    }
+
+    @Nested
+    @DisplayName("음수 검증")
+    class 음수_검증
+    {
+        @Test
+        @DisplayName("음수의 경우")
+        void 음수의_경우()
+        {
+            int input = -3;
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(()->validation.isNegative(input))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.NEGATIVE.getMessage());
+        }
+
+        @Test
+        @DisplayName("모든 숫자가 존재")
+        void 정상()
+        {
+            int input = 3;
+
+            boolean result = validation.isNegative(input);
             assertThat(result).isFalse();
         }
     }

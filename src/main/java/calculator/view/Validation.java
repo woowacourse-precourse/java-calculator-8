@@ -9,7 +9,7 @@ public class Validation
     {
         if(Objects.equals(input, ""))
         {
-            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage()+ErrorMessage.EMPTY);
+            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage()+ErrorMessage.EMPTY.getMessage());
         }
         return false;
     }
@@ -20,12 +20,19 @@ public class Validation
         for(String input : inputs)
         {
             if(Objects.equals(input, ""))
-                throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() + ErrorMessage.WITHOUTNUMBER);
+                throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() + ErrorMessage.WITHOUTNUMBER.getMessage());
         }
         return false;
     }
-    
+
     //입력이 음수인 경우
+    public boolean isNegative(int input)
+    {
+        if(input<0)
+            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() + ErrorMessage.NEGATIVE.getMessage());
+        return false;
+    }
+
     //커스텀 구분자가 시작은 했으나 끝을 만들지 않은 경우
     //구분자 외의 문자가 있는 경우
 }

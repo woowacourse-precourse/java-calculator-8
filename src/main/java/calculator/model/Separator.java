@@ -53,9 +53,13 @@ public class Separator
     public int sumString(String[] strings)
     {
         int sum = 0;
+        int temp;
+
         for(String string : strings)
         {
-            sum += Integer.parseInt(string);
+            temp = Integer.parseInt(string);
+            validation.isNegative(temp);
+            sum += temp;
         }
         return sum;
     }
