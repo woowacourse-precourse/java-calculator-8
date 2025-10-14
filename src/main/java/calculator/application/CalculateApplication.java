@@ -1,7 +1,7 @@
 package calculator.application;
 
 import calculator.config.AppConfig;
-import calculator.divider.InputDivider;
+import calculator.domain.Input;
 
 public class CalculateApplication {
 
@@ -15,10 +15,10 @@ public class CalculateApplication {
 
     public void run() {
         printer.print("덧셈할 문자열을 입력해 주세요.");
-        String input = reader.read();
-        InputDivider inputDivider = new InputDivider();
-        inputDivider.setDelimiters(input);
-        inputDivider.setNumbers(input);
-        printer.print("결과 : " + inputDivider.getNumbers().getSumOfNumbers());
+        String origin = reader.read();
+        Input input = new Input();
+        input.setDelimiters(origin);
+        input.setNumbers(origin);
+        printer.print("결과 : " + input.getSumOfNumbers());
     }
 }
