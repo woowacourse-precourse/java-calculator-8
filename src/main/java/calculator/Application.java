@@ -12,8 +12,13 @@ public class Application {
     private static final String front_regex = "^//.\\n";
 
     private static int calc_helper2(String custom,String eq){
-            //TODO: add all numbers in the given string with the user defined delimiter
-            return -1;
+        int answer = 0;
+        String delim = custom.charAt(2)+"";
+        String[] values = eq.substring(5,eq.length()-1).split(delim);
+        for(String v: values){
+            answer+=Integer.parseInt(v);
+        }
+        return answer;
     }
 
     private static int calc_helper(String eq){
