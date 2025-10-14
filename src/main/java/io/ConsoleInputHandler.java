@@ -14,8 +14,9 @@ public class ConsoleInputHandler implements InputHandler {
     @Override
     public String getInput() {
         String userInput = SCANNER.nextLine();
+        String replace = userInput.replace("\\n", " \n");
 
-        int sum = digitSum.sum(userInput);
+        int sum = digitSum.sum(replace);
         return String.valueOf(sum);
     }
 }
