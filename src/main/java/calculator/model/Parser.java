@@ -5,8 +5,12 @@ public class Parser {
     private static final String DEFAULT_DELIMITERS = "[,:]";
 
     public int[] parse(String input) {
-        String delimiters = DEFAULT_DELIMITERS;
+        // 빈 문자열("")을 입력받으면 0을 반환
+        if (input.isEmpty()) {
+            return new int[0];
+        }
 
+        String delimiters = DEFAULT_DELIMITERS;
         return extractNumbers(input, delimiters);
     }
 
