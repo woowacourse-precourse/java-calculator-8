@@ -25,10 +25,10 @@ public class Application {
         if (input.startsWith("//")) { // 커스텀 구분자가 있다면
             int newlineIndex = input.indexOf("\n");
             if (newlineIndex == -1) {
-                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다. 예: //;n1;2;3");
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다. 예: //;\n1;2;3");
             }
-            String delimiter = input.substring(2, input.indexOf("\n"));
-            String numbers = input.substring(input.indexOf("\n") + 1);
+            String delimiter = input.substring(2, newlineIndex);
+            String numbers = input.substring(newlineIndex + 1);
             return numbers.split(delimiter);
         }
         // 커스텀 구분자가 없다면 -> 기본 구분자(, 또는 :)로 분리
