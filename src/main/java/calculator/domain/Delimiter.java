@@ -14,4 +14,9 @@ public enum Delimiter {
         return data.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX_SKIP_INDEX, suffixIndex);
     }
 
+    public static boolean isExistsCustomDelimiter(String data) {
+        boolean prefixExists = data.startsWith(CUSTOM_DELIMITER_PREFIX.data);
+        boolean suffixExists = data.endsWith(CUSTOM_DELIMITER_SUFFIX.data);
+        return prefixExists && suffixExists;
+    }
 }
