@@ -1,5 +1,6 @@
 package calculator.utils;
 
+import calculator.exception.CustomException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EmptySource;
@@ -31,11 +32,11 @@ class InputValidatorTest {
     @NullSource
     @EmptySource
     @ValueSource(strings = {" ", "  ","\t","\n"})
-    void 입력값을_비워두면_예외가_발생한다(String input){
+    void 입력값을_비워두면_예외가_발생한다(String input) {
         // when & then
-        assertThatThrownBy(()-> inputValidator.validateInput(input))
+        assertThatThrownBy(() -> inputValidator.validateInput(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("잘못된 입력 형식입니다. 커스텀 구분자는 //...\\n 형태여야 하며, 숫자 구간에는 숫자와 , : 만 허용됩니다.");
+                .hasMessage(CustomException.INVALID_INPUT.getMessage());
     }
 
     @ParameterizedTest
@@ -48,7 +49,7 @@ class InputValidatorTest {
         // when & then
         assertThatThrownBy(()-> inputValidator.validateInput(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("잘못된 입력 형식입니다. 커스텀 구분자는 //...\\n 형태여야 하며, 숫자 구간에는 숫자와 , : 만 허용됩니다.");
+                .hasMessage(CustomException.INVALID_INPUT.getMessage());
     }
 
     @ParameterizedTest
@@ -62,6 +63,6 @@ class InputValidatorTest {
         // when & then
         assertThatThrownBy(()-> inputValidator.validateInput(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("잘못된 입력 형식입니다. 커스텀 구분자는 //...\\n 형태여야 하며, 숫자 구간에는 숫자와 , : 만 허용됩니다.");
+                .hasMessage(CustomException.INVALID_INPUT.getMessage());
     }
 }
