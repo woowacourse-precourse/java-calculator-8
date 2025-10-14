@@ -1,1 +1,8 @@
-# java-calculator-precourse
+# 문자열 덧셈 계산기
+## 프로젝트 개요
+
+
+## 구현 기능 목록
+
+
+
