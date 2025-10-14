@@ -129,4 +129,30 @@ public class ValidationTest
             assertThat(result).isEqualTo(3);
         }
     }
+
+    @Nested
+    @DisplayName("커스텀 구분자가 시작된후 종료 되었는지 여부")
+    class 커스텀_구분자가_시작된후_종료_되었는지_여부
+    {
+        @Test
+        @DisplayName("종료되지 않은 경우")
+        void 종료되지_않은_경우()
+        {
+            int input = -1;
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(()->validation.withoutEnd(input))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.WITHOUTEND.getMessage());
+        }
+
+        @Test
+        @DisplayName("종료된 경우")
+        void 종료된_경우()
+        {
+            int input = 3;
+
+            boolean result = validation.withoutEnd(input);
+            assertThat(result).isFalse();
+        }
+    }
 }

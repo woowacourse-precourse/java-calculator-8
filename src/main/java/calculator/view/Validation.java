@@ -49,5 +49,11 @@ public class Validation
     }
 
     //커스텀 구분자가 시작은 했으나 끝을 만들지 않은 경우
+    public boolean withoutEnd(int input)
+    {
+        if(input == -1)
+            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() + ErrorMessage.WITHOUTEND.getMessage());
 
+        return false;
+    }
 }

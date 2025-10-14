@@ -29,17 +29,14 @@ public class Separator
     public String[] returnCustomSeparator(String input, String separator)
     {
         int endIndex = input.indexOf("\\n");
-        if(endIndex != -1)
-        {
-            separator += "|" + input.substring(2, endIndex);
-            input = input.substring(endIndex + 2);
 
-            return new String[]{input, separator};
-        }
-        else
-        {
-            throw new IllegalArgumentException("[Error]커스텀 구분자가 잘못 되었습니다.");
-        }
+        validation.withoutEnd(endIndex);
+
+        separator += "|" + input.substring(2, endIndex);
+        input = input.substring(endIndex + 2);
+
+        return new String[]{input, separator};
+
 
     }
 
