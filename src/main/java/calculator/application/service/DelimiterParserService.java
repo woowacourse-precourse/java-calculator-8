@@ -7,12 +7,11 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 public class DelimiterParserService implements DelimiterParserUseCase {
-    private final Map<Boolean, Function<String, List<String>>> decision = new HashMap<>();
+    private final Map<Boolean, DelimiterParseDecision> decision = new HashMap<>();
 
     public DelimiterParserService() {
         decision.put(true, this::customDelimiterParse);
