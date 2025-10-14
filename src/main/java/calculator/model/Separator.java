@@ -8,6 +8,8 @@ public class Separator
 
     public int sumInput(String input)
     {
+        validation.isEmpty(input);
+
         String separators = ",|:";
         if(hasCustomSeparator(input))
         {
@@ -43,7 +45,9 @@ public class Separator
 
     public String[] doSeparator(String input, String separator)
     {
-        return input.split(separator);
+        String[] result = input.split(separator);
+        validation.withoutNumber(result);
+        return result;
     }
 
     public int sumString(String[] strings)

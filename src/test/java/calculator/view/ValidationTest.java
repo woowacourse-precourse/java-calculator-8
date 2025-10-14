@@ -43,4 +43,39 @@ public class ValidationTest
             assertThat(result).isFalse();
         }
     }
+
+    @Nested
+    @DisplayName("구분자 사이에 숫자가 없는 경우")
+    class 구분자_사이에_숫자가_없는_경우
+    {
+        @Test
+        @DisplayName("빈 문자열의 경우")
+        void 빈_문자열의_경우()
+        {
+            String[] inputs = new String[3];
+
+            inputs[0] = "";
+            inputs[1] = "2";
+            inputs[2] = "3";
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(()->validation.withoutNumber(inputs))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.WITHOUTNUMBER);
+        }
+
+        @Test
+        @DisplayName("모든 숫자가 존재")
+        void 모든_숫자가_존재()
+        {
+            String[] inputs = new String[3];
+
+            inputs[0] = "1";
+            inputs[1] = "2";
+            inputs[2] = "3";
+
+            boolean result = validation.withoutNumber(inputs);
+            assertThat(result).isFalse();
+        }
+    }
+
 }
