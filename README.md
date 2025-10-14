@@ -22,3 +22,8 @@
 //;\n1;2;3
 결과 : 6
 ```
+
+### 사용하는 라이브러리
+| 기능       | 세부 설명|
+|----------|--|
+| 입력 라이브러리 |-camp.nextstep.edu.missionutils에서 제공하는 Console API를 사용하여 구현해야 한다<br>-사용자가 입력하는 값은 camp.nextstep.edu.missionutils.Console의 readLine()을 활용한다.
