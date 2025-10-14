@@ -11,6 +11,14 @@ public class Application {
         String input = Console.readLine();
         System.out.println(input);
         List<String> splitedInput = splitString(input);
+        int sum = sum(splitedInput);
+        System.out.println("결과 : " + sum);
+    }
+
+    private static int sum(List<String> splitedInput) {
+        return splitedInput.stream()
+                .mapToInt(Integer::parseInt)
+                .sum();
     }
 
     private static List<String> splitString(String input) {
