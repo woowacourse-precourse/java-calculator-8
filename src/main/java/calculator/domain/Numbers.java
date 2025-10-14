@@ -15,7 +15,7 @@ public class Numbers {
         value.addAll(numbers);
     }
 
-    public Integer getSumOfNumbers() {
+    public Integer getSum() {
         Integer result = 0;
         for (Integer number : value) {
             result += number;
