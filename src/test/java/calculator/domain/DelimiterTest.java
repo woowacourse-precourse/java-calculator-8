@@ -25,7 +25,7 @@ class DelimiterTest {
     @Test
     void 커스텀_구분자_객체_생성() {
         // given
-        final String input = "//;\n1;2;3";
+        final String input = "//;\\n1;2;3";
 
         // when
         final Delimiter delimiter = new Delimiter(input);
@@ -35,7 +35,7 @@ class DelimiterTest {
         assertThat(delimiter.getCalculation()).isEqualTo("1;2;3");
     }
 
-    @ValueSource(strings = {"1,2,3", "1:2:3", "1,2:3", "//;\n1;2;3", "//;\n1,2;3", "//;\n1:2;3", "//;\n1,2:3"})
+    @ValueSource(strings = {"1,2,3", "1:2:3", "1,2:3", "//;\\n1;2;3", "//;\\n1,2;3", "//;\\n1:2;3", "//;\\n1,2:3"})
     @ParameterizedTest(name = "입력: {0}")
     void 입력_값에서_계산_대상_분리(final String input) {
         // given
@@ -63,7 +63,7 @@ class DelimiterTest {
     @Test
     void 예외_커스텀_구분자가_빈_값일_경우() {
         // given
-        final String input = "//\n1;2;3";
+        final String input = "//\\n1;2;3";
 
         // when & then
         assertThatThrownBy(() -> new Delimiter(input))
@@ -71,7 +71,7 @@ class DelimiterTest {
                 .hasMessage("커스텀 구분자가 빈 값일 수 없습니다.");
     }
 
-    @ValueSource(strings = {"1,,2,3", "1::2:3", "//;\n1;;2;3", "//;\n1,,2;3", "//;\n1::2;3"})
+    @ValueSource(strings = {"1,,2,3", "1::2:3", "//;\\n1;;2;3", "//;\\n1,,2;3", "//;\\n1::2;3"})
     @ParameterizedTest(name = "입력: {0}")
     void 예외_구분자가_연속으로_나올_경우(final String input) {
         // given

@@ -6,7 +6,7 @@ public class Delimiter {
 
     private static final String DEFAULT_DELIMITERS = ",|:";
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     private final String value;
     private final String calculation;
@@ -77,7 +77,7 @@ public class Delimiter {
     }
 
     private String parseCustomCalculation(final String input) {
-        return input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + 1);
+        return input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + 2);
     }
 
     public String getValue() {
