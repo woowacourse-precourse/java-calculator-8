@@ -34,5 +34,8 @@ public class Application {
                 throw new IllegalArgumentException();
             }
         }
+
+        // 4. 출력
+        System.out.println("결과 : " + sum);
     }
 }
