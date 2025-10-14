@@ -26,8 +26,16 @@ public class InputDivider {
         String separator = parser.buildSeparator();
         List<String> resultAfterSeparate = Arrays.stream(parsingTarget.split(separator)).toList();
         for (String eachResult : resultAfterSeparate) {
-            result.add(Integer.parseInt(eachResult));
+            result.add(getNumber(eachResult));
         }
         return result;
+    }
+
+    private Integer getNumber(String numberToSwitch) {
+        int number = Integer.parseInt(numberToSwitch);
+        if (number < 0) {
+            throw new IllegalArgumentException("음수가 입력될 수 없습니다.");
+        }
+        return number;
     }
 }
