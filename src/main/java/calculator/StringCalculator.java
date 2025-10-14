@@ -2,7 +2,7 @@ package calculator;
 
 import java.util.List;
 
-public final class StringCalculator {
+public class StringCalculator {
 
     private final Calculator calculator;
 
@@ -10,9 +10,16 @@ public final class StringCalculator {
         this.calculator = calculator;
     }
 
-    public long calculateSum(final String text) {
-        final List<Integer> numbers = List.of();
+    public long calculateSum(final List<String> rawNumbers) {
+        try {
+            final List<Integer> numbers = rawNumbers.stream()
+                    .mapToInt(Integer::parseInt)
+                    .boxed()
+                    .toList();
 
-        return calculator.calculateSum(numbers);
+            return calculator.calculateSum(numbers);
+        } catch (final NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
     }
 }
