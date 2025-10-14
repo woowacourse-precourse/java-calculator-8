@@ -24,9 +24,9 @@ class NumberFormatValidTest {
         Set<Delimiter> delimiters = new HashSet<>();
         delimiters.add(new CustomDelimiter("="));
         delimiters.add(new CustomDelimiter("-"));
-
         String testStr = "0=5-2";
 
+        // when - then
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> numberFormatValid.noCustomDelimiterCheck(delimiters, testStr))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -40,9 +40,9 @@ class NumberFormatValidTest {
         Set<Delimiter> delimiters = new HashSet<>();
         delimiters.add(new CustomDelimiter("#"));
         delimiters.add(new CustomDelimiter("&"));
-
         String testStr = "0=5-2";
 
+        // when - then
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> numberFormatValid.noCustomDelimiterCheck(delimiters, testStr))
                 .isInstanceOf(IllegalArgumentException.class);
     }
