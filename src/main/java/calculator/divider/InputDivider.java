@@ -1,22 +1,22 @@
 package calculator.divider;
 
-import calculator.domain.Parser;
+import calculator.domain.Delimiters;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class InputDivider {
 
-    private final Parser parser;
+    private final Delimiters delimiters;
 
-    public InputDivider(Parser parser) {
-        this.parser = parser;
+    public InputDivider(Delimiters delimiters) {
+        this.delimiters = delimiters;
     }
 
     public List<Integer> separateByParsers(String origin) {
         String parsingTarget = divideIfCustomParserExist(origin);
         List<Integer> result = new ArrayList<>();
-        String separator = parser.buildSeparator();
+        String separator = delimiters.buildSeparator();
         List<String> resultAfterSeparate = Arrays.stream(parsingTarget.split(separator)).toList();
         for (String eachResult : resultAfterSeparate) {
             result.add(getNumber(eachResult));
@@ -25,7 +25,7 @@ public class InputDivider {
     }
 
     private String divideIfCustomParserExist(String origin) {
-        if (parser.isHaveCustomerParser()) {
+        if (delimiters.isHaveCustomerParser()) {
             return origin.substring(5);
         }
         return origin;

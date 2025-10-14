@@ -3,24 +3,24 @@ package calculator.domain;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Parser {
+public class Delimiters {
 
-    private List<String> parsers;
+    private List<String> value;
 
-    public Parser() {
-        this.parsers = new ArrayList<>(List.of(":", ","));
+    public Delimiters() {
+        this.value = new ArrayList<>(List.of(":", ","));
     }
 
     public void addCustomParser(String parsingTarget) {
         if (isHaveCustomParser(parsingTarget)) {
-            parsers.add(parsingTarget.substring(2, 3));
+            value.add(parsingTarget.substring(2, 3));
         }
     }
 
     public String buildSeparator() {
         StringBuilder separator = new StringBuilder();
         separator.append("[");
-        for (String parser : parsers) {
+        for (String parser : value) {
             separator.append(parser);
         }
         separator.append("]");
@@ -28,7 +28,7 @@ public class Parser {
     }
 
     public boolean isHaveCustomerParser() {
-        for (String parser : parsers) {
+        for (String parser : value) {
             if (isCustomParser(parser)) {
                 return true;
             }
