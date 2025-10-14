@@ -17,9 +17,15 @@ public class Application {
     }
 
     private static int calc_helper(String eq){
-            //TODO: add all numbers in the given string with default delimiters
-            return -1;
+        int answer = 0;
+        String[] values = eq.split("[,:]");
+        for(String v: values){
+            answer+=Integer.parseInt(v);
+        }
+
+        return answer;
     }
+
 
     private static int calculation(String inline){
         if(inline.isEmpty()) return 0; // 그냥 split 한 셈 치고 처리..
