@@ -20,8 +20,19 @@ public class Application {
             numbersString = input.substring(matcher.end());
         }
         separator += "]";
-
         String[] numbers = numbersString.split(separator);
 
+        // 3. 연산
+        int sum = 0;
+        for (String number : numbers) {
+            if (number.isEmpty()) {
+                continue;
+            }
+            try {
+                sum += Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
+            }
+        }
     }
 }
