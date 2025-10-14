@@ -8,6 +8,10 @@ public enum Delimiter {
         this.data = data;
     }
 
+    public String getData() {
+        return data;
+    }
+
     public static String findCustomDelimiter(String data) {
         int prefixIndex = data.indexOf(CUSTOM_DELIMITER_PREFIX.data);
         int suffixIndex = data.lastIndexOf(CUSTOM_DELIMITER_SUFFIX.data);
