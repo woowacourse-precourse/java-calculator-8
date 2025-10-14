@@ -2,7 +2,7 @@
 
 ## 기능 구현 목록
 
-- [ ] **입출력 처리 (Console API)**
+- [x] **입출력 처리 (Console API)**
     - `camp.nextstep.edu.missionutils.Console.readLine()`을 사용하여 사용자 입력을 받는다.
     - 프롬프트: `덧셈할 문자열을 입력해 주세요.`
     - 출력 형식: `결과 : <합계>`
