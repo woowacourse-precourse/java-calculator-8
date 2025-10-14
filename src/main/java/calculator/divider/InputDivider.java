@@ -32,10 +32,16 @@ public class InputDivider {
     }
 
     private Integer getNumber(String numberToSwitch) {
-        int number = Integer.parseInt(numberToSwitch);
+        int number;
+        try {
+            number = Integer.parseInt(numberToSwitch);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("잘못된 입력값 입니다.");
+        }
         if (number < 0) {
             throw new IllegalArgumentException("음수가 입력될 수 없습니다.");
         }
+
         return number;
     }
 }
