@@ -2,7 +2,7 @@ package Model;
 
 import com.sun.nio.sctp.IllegalUnbindException;
 
-public class calculator {
+public class Calculator {
     public static int add(String input) {
         if (input == null || input.isEmpty()) {
             return 0;
