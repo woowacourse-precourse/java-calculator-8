@@ -4,7 +4,7 @@
 - [X] 입력
 > 하나의 문자열을 입력받음 (camp.nextstep.edu.missionutils.Console의 readLine())
 
-- [ ] 출력 
+- [X] 출력 
 > "덧셈할 문자열을 입력해 주세요." 문자열 출력
 
 > 결과를 출력함 (결과 : " ")
