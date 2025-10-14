@@ -33,6 +33,21 @@ public class Validation
         return false;
     }
 
-    //커스텀 구분자가 시작은 했으나 끝을 만들지 않은 경우
     //구분자 외의 문자가 있는 경우
+    public int isString(String input)
+    {
+        int temp;
+        try
+        {
+            temp = Integer.parseInt(input);
+        }
+        catch (NumberFormatException e)
+        {
+            throw new IllegalArgumentException(ErrorMessage.ERROR.getMessage() + ErrorMessage.STRING.getMessage());
+        }
+        return temp;
+    }
+
+    //커스텀 구분자가 시작은 했으나 끝을 만들지 않은 경우
+
 }

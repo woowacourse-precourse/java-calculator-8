@@ -57,7 +57,7 @@ public class Separator
 
         for(String string : strings)
         {
-            temp = Integer.parseInt(string);
+            temp = validation.isString(string);
             validation.isNegative(temp);
             sum += temp;
         }

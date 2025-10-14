@@ -104,4 +104,29 @@ public class ValidationTest
         }
     }
 
+    @Nested
+    @DisplayName("숫자 혹은 문자 검증")
+    class 숫자_혹은_문자_검증
+    {
+        @Test
+        @DisplayName("문자의 경우")
+        void 문자의_경우()
+        {
+            String input = "A";
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(()->validation.isString(input))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage()+ErrorMessage.STRING.getMessage());
+        }
+
+        @Test
+        @DisplayName("숫자의 경우")
+        void 숫자의_경우()
+        {
+            String input = "3";
+
+            int result = validation.isString(input);
+            assertThat(result).isEqualTo(3);
+        }
+    }
 }
