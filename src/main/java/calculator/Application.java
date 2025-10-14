@@ -30,5 +30,14 @@ public class Application {
 
         String regex = regexBuilder.toString();
         String[] numbers = input.split(regex);
+
+        int answer = 0;
+        for (String number: numbers) {
+            if (number.isEmpty()) {
+                continue;
+            }
+            answer += Integer.parseInt(number);
+        }
+
     }
 }
