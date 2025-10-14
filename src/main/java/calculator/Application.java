@@ -1,16 +1,19 @@
 package calculator;
 
-import static camp.nextstep.edu.missionutils.Console.readLine;
 
+import calculator.view.InputView;
+import calculator.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Application {
-    public static void main(String[] args) {
-        try {
-            System.out.println("덧셈할 문자열을 입력해 주세요.");
-            String input = readLine();
 
+    public static void main(String[] args) {
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+
+        try {
+            String input = inputView.getUserInput();
             List<String> delimiter = new ArrayList<>(List.of(",", ":"));
             if (input.startsWith("//")) {
                 int newlineIndex = input.indexOf("\\n");
@@ -43,10 +46,19 @@ public class Application {
                 }
                 answer += n;
             }
-
-            System.out.println("결과 : " + answer);
+            outputView.printOutput(answer);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException();
         }
+
     }
+
+    private static int sumNumbers(int[] numbers) {
+        int sum = 0;
+        for (int number : numbers) {
+            sum += number;
+        }
+        return sum;
+    }
+
 }
