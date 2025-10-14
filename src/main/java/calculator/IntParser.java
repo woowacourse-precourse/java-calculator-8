@@ -8,7 +8,14 @@ public class IntParser {
             return 0;
         }
 
-        // todo
-        return 1;
+        // 쉼표(,)와 콜론(:)을 구분자로 분리
+        String[] numbers = input.split("[,:]");
+
+        int sum = 0;
+        for(String number : numbers){
+            sum += Integer.parseInt(number.trim());
+        }
+
+        return sum;
     }
 }
