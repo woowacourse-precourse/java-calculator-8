@@ -13,8 +13,8 @@ public class Delimiters {
         this.customDelimiters = new ArrayList<>();
     }
 
-    public void addCustomDelimiter(String parsingTarget) {
-        customDelimiters.add(parsingTarget.substring(2, 3));
+    public void addCustomDelimiter(String customDelimiter) {
+        customDelimiters.add(customDelimiter);
     }
 
     public String buildSeparator() {

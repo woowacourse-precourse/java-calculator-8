@@ -20,7 +20,7 @@ public class Input {
 
     public void setDelimiters() {
         if (delimiters.isHaveCustomDelimiter(origin)) {
-            delimiters.addCustomDelimiter(origin);
+            delimiters.addCustomDelimiter(origin.substring(2, 3));
         }
     }
 
