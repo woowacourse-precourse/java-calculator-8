@@ -1,26 +1,28 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 public final class Delimiters {
 
-    private static final List<Delimiter> DEFAULT_DELIMITERS = List.of(
+    private static final Set<Delimiter> DEFAULT_DELIMITERS = Set.of(
             new Delimiter(","),
             new Delimiter(":")
     );
 
-    private final List<Delimiter> delimiters = new ArrayList<>();
+    private final Set<Delimiter> delimiters = new HashSet<>();
 
     public Delimiters() {
         delimiters.addAll(DEFAULT_DELIMITERS);
     }
 
-    public void register(final Delimiter delimiter) {
-        delimiters.add(delimiter);
+    public Delimiters(final Delimiter delimiter) {
+        this();
+        this.delimiters.add(delimiter);
     }
 
-    public List<Delimiter> getDelimiters() {
-        return delimiters;
+    public Set<Delimiter> getDelimiters() {
+        return Collections.unmodifiableSet(delimiters);
     }
 }
