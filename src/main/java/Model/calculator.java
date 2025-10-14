@@ -1,5 +1,7 @@
 package Model;
 
+import com.sun.nio.sctp.IllegalUnbindException;
+
 public class calculator {
     public static int add(String input) {
         if (input == null || input.isEmpty()) {
@@ -13,6 +15,8 @@ public class calculator {
             if (delimiterIndex != -1) {
                 delimiter = input.substring(2, delimiterIndex);
                 input = input.substring(delimiterIndex + 2);
+            } else {
+                throw new IllegalUnbindException("잘못된 입력입니다.");
             }
         }
     }
