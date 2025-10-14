@@ -1,8 +1,8 @@
 package calculator.bootstrap;
 
-import calculator.application.inbound.CalculateUseCase;
-import calculator.application.inbound.DelimiterParserUseCase;
-import calculator.application.inbound.NumericDataMapperUseCase;
+import calculator.application.port.inbound.CalculateUseCase;
+import calculator.application.port.inbound.DelimiterParserUseCase;
+import calculator.application.port.inbound.NumericDataMapperUseCase;
 import calculator.application.service.CalculatorService;
 import calculator.application.service.DelimiterParserService;
 import calculator.application.service.NumericDataMapperService;

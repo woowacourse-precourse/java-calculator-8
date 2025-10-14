@@ -1,4 +1,4 @@
-package calculator.application.inbound;
+package calculator.application.port.inbound;
 
 import java.util.List;
 

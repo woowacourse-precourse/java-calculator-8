@@ -1,6 +1,6 @@
 package calculator.application.service;
 
-import calculator.application.inbound.CalculateUseCase;
+import calculator.application.port.inbound.CalculateUseCase;
 
 import java.util.List;
 

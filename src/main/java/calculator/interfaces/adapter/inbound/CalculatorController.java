@@ -1,8 +1,8 @@
 package calculator.interfaces.adapter.inbound;
 
-import calculator.application.inbound.CalculateUseCase;
-import calculator.application.inbound.DelimiterParserUseCase;
-import calculator.application.inbound.NumericDataMapperUseCase;
+import calculator.application.port.inbound.CalculateUseCase;
+import calculator.application.port.inbound.DelimiterParserUseCase;
+import calculator.application.port.inbound.NumericDataMapperUseCase;
 import calculator.interfaces.adapter.outbound.CalculatorView;
 
 import java.util.List;

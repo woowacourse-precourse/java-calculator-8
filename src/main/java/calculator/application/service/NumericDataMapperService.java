@@ -1,6 +1,6 @@
 package calculator.application.service;
 
-import calculator.application.inbound.NumericDataMapperUseCase;
+import calculator.application.port.inbound.NumericDataMapperUseCase;
 import calculator.interfaces.adapter.outbound.ErrorMessages;
 
 import java.util.List;

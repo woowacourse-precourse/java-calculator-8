@@ -1,6 +1,6 @@
 package calculator.application.service;
 
-import calculator.application.inbound.DelimiterParserUseCase;
+import calculator.application.port.inbound.DelimiterParserUseCase;
 import calculator.domain.Delimiter;
 
 import java.util.Arrays;
