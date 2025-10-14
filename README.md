@@ -4,4 +4,4 @@
 - [ ] 커스텀 구분자 지정 가능("//<구분자>\n" 형식, 한 글자)
 - [ ] 잘못된 입력(숫자 이외, 음수·0, 공백 등 비정상 형식) 시 IllegalArgumentException 발생
 - [ ] 입출력: Console.readLine()으로 입력 받고 "결과 : <합>" 출력
-- [ ] 예외 발생 시 프로그램 종료 (System.exit() 사용 금지)
+- [ ] IllegalArgumentException 발생 후 애플리케이션 종료
