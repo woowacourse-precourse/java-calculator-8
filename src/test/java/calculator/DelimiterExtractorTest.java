@@ -1,8 +1,10 @@
-package calculator.delimiter;
+package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
+import calculator.delimiter.Delimiter;
+import calculator.delimiter.DelimiterExtractor;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
