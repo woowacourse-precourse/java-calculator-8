@@ -15,8 +15,21 @@ public final class InputClass {
      * @return 수식 문자열
      */
     public static String readExpressionInput(){
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        String first = Console.readLine();
 
-        return Console.readLine();
+        if (first == null) {
+            return "";
+        }
+        if (first.startsWith("//") && !first.contains("\\n") && first.indexOf('\n') == -1) {
+            // 선언 줄만 들어온 경우: 본문 줄을 한 번 더 읽어 합친다.
+            String second = Console.readLine();
+            if (second == null) {
+                second = "";
+            }
+            return first + "\n" + second;
+        }
+        return first;
     }
 
 }

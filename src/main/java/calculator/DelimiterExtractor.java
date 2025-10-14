@@ -7,7 +7,8 @@ public final class DelimiterExtractor
 {
 
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final char CUSTOM_DELIMITER_SUFFIX = '\n';
+    private static final char NEWLINE_CHAR = '\n';
+    private static final String NEWLINE_ESCAPED = "\\n";
 
     public DelimiterExtractor() {}
 
@@ -35,25 +36,28 @@ public final class DelimiterExtractor
         }
 
         // Custom Delimiter 선언 있을 경우, 파싱 진행
-        int suffixIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        int idxCharNewline = input.indexOf(NEWLINE_CHAR);
+        int idxEscapedNewline = input.indexOf(NEWLINE_ESCAPED);
 
         // CUSTOM DELIMITER_SUFFIX 가 없는 경우
-        if (suffixIndex == -1)
-        {
-            // Custom Delimiter 선언이 잘못된 경우, \n 없이 선언한 경우
-            throw new IllegalArgumentException("잘못된 구분자 선언입니다. ");
+        int sepIdx = idxCharNewline;
+        int sepLen = 1;
+        if (idxEscapedNewline != -1 && (sepIdx == -1 || idxEscapedNewline < sepIdx)) {
+            sepIdx = idxEscapedNewline;
+            sepLen = NEWLINE_ESCAPED.length();
+        }
+        if (sepIdx == -1) {
+            throw new IllegalArgumentException("잘못된 구분자 선언입니다.");
         }
 
         // Custom Delimiter 추출
-        String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), suffixIndex);
-        if (customDelimiter.isEmpty())
-        {
-            // Custom Delimiter 가 빈 문자열인 경우
-            throw new IllegalArgumentException("잘못된 구분자 선언입니다. ");
+        String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), sepIdx);
+        if (customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("잘못된 구분자 선언입니다.");
         }
 
         // 본문 수식 추출
-        String expression = input.substring(suffixIndex + 1);
+        String expression = input.substring(sepIdx + sepLen);
         return new DelimiterExtractionResult(Delimiter.withCustom(customDelimiter), expression);
 
 
