@@ -13,13 +13,6 @@ public class InputDivider {
         this.parser = parser;
     }
 
-    private String divideIfCustomParserExist(String origin) {
-        if (parser.isHaveCustomerParser()) {
-            return origin.substring(5);
-        }
-        return origin;
-    }
-
     public List<Integer> separateByParsers(String origin) {
         String parsingTarget = divideIfCustomParserExist(origin);
         List<Integer> result = new ArrayList<>();
@@ -29,6 +22,13 @@ public class InputDivider {
             result.add(getNumber(eachResult));
         }
         return result;
+    }
+
+    private String divideIfCustomParserExist(String origin) {
+        if (parser.isHaveCustomerParser()) {
+            return origin.substring(5);
+        }
+        return origin;
     }
 
     private Integer getNumber(String numberToSwitch) {
@@ -41,7 +41,6 @@ public class InputDivider {
         if (number < 0) {
             throw new IllegalArgumentException("음수가 입력될 수 없습니다.");
         }
-
         return number;
     }
 }
