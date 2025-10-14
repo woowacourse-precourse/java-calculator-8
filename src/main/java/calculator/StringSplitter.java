@@ -9,7 +9,7 @@ public class StringSplitter {
 
 
 
-    public String findAll(){
+    public String findDelimiter(){
         if(findStart() == -1){
             return null;
         }
