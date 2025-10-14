@@ -15,7 +15,7 @@ class CalculatorTest {
         final Calculator calculator = new Calculator();
 
         // when
-        final int result = calculator.sum(input);
+        final double result = calculator.sum(input);
 
         // then
         assertThat(result).isEqualTo(6);
@@ -28,10 +28,10 @@ class CalculatorTest {
         final Calculator calculator = new Calculator();
 
         // when
-        final int result = calculator.sum(input);
+        final double result = calculator.sum(input);
 
         // then
-        assertThat(result).isEqualTo(0);
+        assertThat(result).isZero();
     }
 
     @ValueSource(strings = {"1,2,a", "//;\\n1;2;*"})

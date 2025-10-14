@@ -10,7 +10,7 @@ public class Application {
 
         final String calculatorInput = InputView.readCalculator();
         final Calculator calculator = new Calculator();
-        final int result = calculator.sum(calculatorInput);
+        final double result = calculator.sum(calculatorInput);
 
         OutputView.printCalculationResult(result);
     }

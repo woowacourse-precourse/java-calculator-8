@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Calculator {
 
-    public int sum(final String input) {
+    public double sum(final String input) {
         if (input.isBlank()) {
             return 0;
         }

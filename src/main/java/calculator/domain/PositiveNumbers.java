@@ -10,9 +10,9 @@ public class PositiveNumbers {
         this.value = createNumbers(input);
     }
 
-    public int sum() {
+    public double sum() {
         return value.stream()
-                .mapToInt(PositiveNumber::getValue)
+                .mapToDouble(PositiveNumber::getValue)
                 .sum();
     }
 

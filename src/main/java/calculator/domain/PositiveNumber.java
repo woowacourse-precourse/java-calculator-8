@@ -4,15 +4,15 @@ public class PositiveNumber {
 
     private static final int MINIMUM_VALUE = 0;
 
-    private final int value;
+    private final double value;
 
     public PositiveNumber(final String input) {
         this.value = parseAndValidate(input);
     }
 
-    private int parseAndValidate(final String input) {
+    private double parseAndValidate(final String input) {
         try {
-            final int number = Integer.parseInt(input);
+            final double number = Double.parseDouble(input);
 
             if (number <= MINIMUM_VALUE) {
                 throw new IllegalArgumentException("숫자는 양수만 가능합니다: " + input);
@@ -23,7 +23,7 @@ public class PositiveNumber {
         }
     }
 
-    public int getValue() {
+    public double getValue() {
         return value;
     }
 
@@ -33,11 +33,11 @@ public class PositiveNumber {
             return false;
         }
 
-        return value == number.value;
+        return Double.compare(value, number.value) == 0;
     }
 
     @Override
     public int hashCode() {
-        return value;
+        return Double.hashCode(value);
     }
 }

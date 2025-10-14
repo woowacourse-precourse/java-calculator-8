@@ -30,7 +30,7 @@ class PositiveNumberTest {
                 .hasMessageContaining("숫자는 양수만 가능합니다");
     }
 
-    @ValueSource(strings = {"1.1", "a", ""})
+    @ValueSource(strings = {"*", "a", ""})
     @ParameterizedTest(name = "입력: {0}")
     void 예외_숫자_형식이_아닐_경우(final String input) {
         // when & then
