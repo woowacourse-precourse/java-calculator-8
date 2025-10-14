@@ -8,10 +8,10 @@ import java.util.stream.Collectors;
 
 public class Numbers {
 
-    private List<Integer> numberList;
+    private NumberList numberList;
     private List<String> delimiters = new ArrayList<>(List.of(",", ":"));
 
-    public List<Integer> numberStringToIntegerList(String numberString) {
+    public NumberList numberStringToIntegerList(String numberString) {
 
         if (numberString.startsWith("//")) {
             String customDelimiter = extractCustomDelimiter(numberString);
@@ -38,12 +38,12 @@ public class Numbers {
         return String.join("", customDelimiterList);
     }
 
-    private List<Integer> splitByDelimiter(String inputString, List<String> delimiters) {
+    private NumberList splitByDelimiter(String inputString, List<String> delimiters) {
         String delimiterRegex = delimiters.stream()
             .map(Pattern::quote)
             .collect(Collectors.joining("|"));
 
-        return Arrays.stream(inputString.split(delimiterRegex))
+        return (NumberList) Arrays.stream(inputString.split(delimiterRegex))
             .filter(s -> !s.isEmpty())
             .map(Integer::parseInt)
             .collect(Collectors.toList());

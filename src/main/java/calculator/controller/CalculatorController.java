@@ -1,10 +1,10 @@
 package calculator.controller;
 
 import calculator.model.CalculateResult;
+import calculator.model.NumberList;
 import calculator.model.Numbers;
 import calculator.view.InputView;
 import calculator.view.OutputView;
-import java.util.List;
 
 public class CalculatorController {
 
@@ -14,7 +14,7 @@ public class CalculatorController {
         OutputView.printString(inputString);
 
         Numbers numbers = new Numbers();
-        List<Integer> numberList = numbers.numberStringToIntegerList(inputString);
+        NumberList numberList = numbers.numberStringToIntegerList(inputString);
 
         int result = CalculateResult.calculateResult(numberList);
 
