@@ -11,7 +11,7 @@ public class Application {
         String input = Console.readLine();
 
         // 2. 입력값 처리
-        String regexPattern = "^//([^\\d])\n";
+        String regexPattern = "^//(\\D)\\\\n";
         String separator = "[,:";
 
         Matcher matcher = Pattern.compile(regexPattern).matcher(input);
