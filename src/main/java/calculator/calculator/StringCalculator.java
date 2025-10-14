@@ -11,15 +11,18 @@ public class StringCalculator {
     }
 
     public long calculateSum(final List<String> rawNumbers) {
-        try {
-            final List<Integer> numbers = rawNumbers.stream()
-                    .mapToInt(Integer::parseInt)
-                    .boxed()
-                    .toList();
+        validateIsNumber(rawNumbers);
+        final List<Integer> numbers = rawNumbers.stream()
+                .mapToInt(Integer::parseInt)
+                .boxed()
+                .toList();
 
-            return calculator.calculateSum(numbers);
-        } catch (final NumberFormatException e) {
-            throw new IllegalArgumentException();
+        return calculator.calculateSum(numbers);
+    }
+
+    private void validateIsNumber(final List<String> rawNumbers) {
+        if (rawNumbers.stream().anyMatch(s -> !s.matches("\\d+"))) {
+            throw new IllegalArgumentException("숫자 형식이 아닌 문자열이 포함되어 있습니다.");
         }
     }
 }
