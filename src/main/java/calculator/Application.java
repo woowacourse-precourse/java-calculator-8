@@ -13,10 +13,12 @@ public class Application {
 
     private static int calc_helper2(String custom,String eq){
             //TODO: add all numbers in the given string with the user defined delimiter
+            return -1;
     }
 
     private static int calc_helper(String eq){
             //TODO: add all numbers in the given string with default delimiters
+            return -1;
     }
 
     private static int calculation(String inline){
