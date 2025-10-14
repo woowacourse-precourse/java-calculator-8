@@ -3,8 +3,6 @@ package calculator;
 
 import calculator.view.InputView;
 import calculator.view.OutputView;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Application {
 
@@ -12,24 +10,16 @@ public class Application {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
         StringParser stringParser = new StringParser();
+        Calculator calculator = new Calculator();
 
         try {
             String input = inputView.getUserInput();
             int[] numbers = stringParser.extractNumbers(input);
-            int sum = sumNumbers(numbers);
+            int sum = calculator.sumNumbers(numbers);
             outputView.printOutput(sum);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException();
         }
 
     }
-
-    private static int sumNumbers(int[] numbers) {
-        int sum = 0;
-        for (int number : numbers) {
-            sum += number;
-        }
-        return sum;
-    }
-
 }
