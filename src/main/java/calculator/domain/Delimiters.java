@@ -14,9 +14,7 @@ public class Delimiters {
     }
 
     public void addCustomDelimiter(String parsingTarget) {
-        if (isHaveCustomDelimiter(parsingTarget)) {
-            customDelimiters.add(parsingTarget.substring(2, 3));
-        }
+        customDelimiters.add(parsingTarget.substring(2, 3));
     }
 
     public String buildSeparator() {
@@ -36,7 +34,7 @@ public class Delimiters {
         return !customDelimiters.isEmpty();
     }
 
-    private boolean isHaveCustomDelimiter(String origin) {
+    public boolean isHaveCustomDelimiter(String origin) {
         if (origin.indexOf("//") == 0 && origin.indexOf("\\n") != 3) {
             throw new IllegalArgumentException("커스텀 구분자가 입력되어야 합니다.");
         }
