@@ -1,6 +1,5 @@
 package calculator.domain;
 
-import calculator.validator.InputValidator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +12,7 @@ public class Parser {
     }
 
     public void addCustomParser(String parsingTarget) {
-        if (InputValidator.isHaveCustomParser(parsingTarget)) {
+        if (isHaveCustomParser(parsingTarget)) {
             parsers.add(parsingTarget.substring(2, 3));
         }
     }
@@ -35,6 +34,13 @@ public class Parser {
             }
         }
         return false;
+    }
+
+    private boolean isHaveCustomParser(String origin) {
+        if (origin.indexOf("//") == 0 && origin.indexOf("\\n") != 3) {
+            throw new IllegalArgumentException("커스텀 구분자가 입력되어야 합니다.");
+        }
+        return origin.indexOf("//") == 0 && origin.indexOf("\\n") == 3;
     }
 
     private boolean isCustomParser(String parser) {
