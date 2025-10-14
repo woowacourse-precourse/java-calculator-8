@@ -1,7 +1,11 @@
 package calculator.model;
 
+import calculator.view.*;
+
 public class Separator
 {
+    Validation validation = new Validation();
+
     public int sumInput(String input)
     {
         String separators = ",|:";
