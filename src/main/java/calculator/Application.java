@@ -16,7 +16,9 @@ public class Application {
             if(num<0){ // 음수인 경우 예외처리
                 throw new IllegalArgumentException();
             }
+            sum += num;
         }
+        System.out.println("결과 : " + sum);
     }
     public static void main(String[] args) {
         // 문자열 읽기
