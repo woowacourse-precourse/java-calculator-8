@@ -1,11 +1,16 @@
 package calculator;
 import camp.nextstep.edu.missionutils.Console;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         String basicDelimiterRegex = "[,:]";
+        String customDelimiterRegex = "^//(.+)\\\\n";
+        Pattern pattern = Pattern.compile(customDelimiterRegex);
+        Matcher matcher = pattern.matcher(input);
 
         String[] numbers;   // 구분자를 통해 나눠진 숫자 저장할 배열
 
@@ -22,6 +27,11 @@ public class Application {
             // 결과 확인용
             for (String num : numbers) {
                 System.out.println(num);
+            }
+        } else {    // 커스텀 구분자
+            if (matcher.find()) {
+                String customDelimiter = matcher.group(1); // 커스텀 구분자 추출
+                System.out.println(customDelimiter);
             }
         }
     }
