@@ -14,8 +14,13 @@ public class CalculatorController {
     public void run() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
-
         String[] parsed = parse(input);
+
+        if (parsed.length == 0) {
+            System.out.println("결과: " + 0);
+            return;
+        }
+
         List<Integer> numbers = getNumbers(parsed);
         int answer = numbers.stream().mapToInt(Integer::intValue).sum();
         System.out.println("결과: " + answer);
@@ -38,21 +43,25 @@ public class CalculatorController {
     }
 
     public String[] parse(String input) {
-        if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()){
+        if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()) {
             return customParser(input);
         }
         if (DEFAULT_DELIMITER_PATTERN.matcher(input).matches()) {
             return defaultParser(input);
+        }
+        if (input.isBlank()) {
+            return new String[0];
         }
         throw new IllegalArgumentException("[ERROR] 입력 형식에 맞지 않습니다.");
     }
 
 
     private String[] customParser(String input) {
+
         return null;
     }
 
     private String[] defaultParser(String input) {
-        return null;
+        return input.split("[,:]");
     }
 }
