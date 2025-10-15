@@ -4,6 +4,7 @@ package calculator;
 import calculator.io.Input;
 import calculator.io.Output;
 import calculator.service.StringCalculator;
+import calculator.view.ResultFormatter;
 
 public class AppRunner {
     private final Input in;
@@ -25,6 +26,6 @@ public class AppRunner {
         out.println(prompt);
         String line = in.readLine();
         int sum = calculator.add(line);
-        out.println("결과 : " + sum);
+        out.println(ResultFormatter.format(sum));
     }
 }
