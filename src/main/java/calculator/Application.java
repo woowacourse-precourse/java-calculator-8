@@ -37,14 +37,20 @@ public class Application {
         return inputList;
     }
 
-    public static void main(String[] args) {
+    public static int calculate(List<Integer> inputList) {
+        int sum = 0;
+        for (Integer i : inputList) {
+            sum += i;
+        }
+        return sum;
+    }
 
+    public static void main(String[] args) {
         int resultNum = INITIAL_VALUE;
 
         System.out.println(INPUT_INFORMATION);
         List<Integer> inputList = parseInput();
-//        calculate(inputList);
+        resultNum = calculate(inputList);
 //        System.out.print(OUTPUT_INFORMATION + resultNum);
-
     }
 }
