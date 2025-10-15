@@ -12,16 +12,25 @@ public class Application {
         String input = Console.readLine();
         System.out.println(input);
 
-        //각 위치를 잘라내자.
-        int slashNIndex = input.indexOf("\\n") + 2;
-        String customeDelimeterInfoString = input.substring(0, slashNIndex);
-        customeDelimeterInfoString = customeDelimeterInfoString.replace("\\n", "");
-        customeDelimeterInfoString = customeDelimeterInfoString.replace("//", "");
-        System.out.println(customeDelimeterInfoString);
+        String numbersAndDelimeters = input;
 
-        String numbersAndDelimeters = input.substring(slashNIndex);
-        Arrays.stream(numbersAndDelimeters.split("[,:" + customeDelimeterInfoString + "]"))
-                .forEach(Application::isNumber);
+        //각 위치를 잘라내자.
+        int slashNIndex = input.indexOf("\\n");
+        if (slashNIndex != -1) {
+            slashNIndex += 2;
+            String customeDelimeterInfoString = input.substring(0, slashNIndex);
+            customeDelimeterInfoString = customeDelimeterInfoString.replace("\\n", "");
+            customeDelimeterInfoString = customeDelimeterInfoString.replace("//", "");
+            System.out.println(customeDelimeterInfoString);
+
+            numbersAndDelimeters = numbersAndDelimeters.substring(slashNIndex);
+
+            Arrays.stream(numbersAndDelimeters.split("[,:" + customeDelimeterInfoString + "]"))
+                    .forEach(Application::isNumber);
+        } else {
+            Arrays.stream(numbersAndDelimeters.split("[,:]"))
+                    .forEach(Application::isNumber);
+        }
 
         System.out.println("결과 : " + sum);
     }
