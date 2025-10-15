@@ -2,11 +2,12 @@ package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import calculator.mycalculator.MyIntegerCalculator;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class MyCalculatorTest {
+class MyIntegerCalculatorTest {
 
 
   @Test
@@ -14,7 +15,7 @@ class MyCalculatorTest {
   void sumTest() {
     List<Integer> testList = List.of(1, 2, 3, 4, 5);
 
-    MyCalculator myCalculator = new MyCalculator();
+    MyIntegerCalculator myCalculator = new MyIntegerCalculator();
     assertThat(myCalculator.sum(testList)).isEqualTo(15);
   }
 }
