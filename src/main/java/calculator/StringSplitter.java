@@ -4,14 +4,8 @@ import java.util.regex.Pattern;
 
 public class StringSplitter {
 
-  private String text;
-  
-  public StringSplitter(String text) {
-    this.text = text;
-  }
-
-  public String[] stringSplitter() {
-    String delimiter = findDelimiter();
+  public String[] stringSplitter(String text) {
+    String delimiter = findDelimiter(text);
     String[] splitString;
     //null 이면 사용자 커스텀 구분자가 없는 것
     if (delimiter == null) {
@@ -26,21 +20,21 @@ public class StringSplitter {
     return splitString;
   }
 
-  public String findDelimiter() {
-    if (findStart() == -1) {
+  public String findDelimiter(String text) {
+    if (findStart(text) == -1) {
       return null;
     }
-    if (findEnd() == -1) {
+    if (findEnd(text) == -1) {
       return null;
     }
-    return text.substring(findStart() + 2, findEnd());
+    return text.substring(findStart(text) + 2, findEnd(text));
   }
 
-  public int findStart() {
+  public int findStart(String text) {
     return text.indexOf("//");
   }
 
-  public int findEnd() {
+  public int findEnd(String text) {
     return text.indexOf("\\n");
   }
 }

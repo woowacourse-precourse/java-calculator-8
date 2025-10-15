@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 
 class MyValidationTest {
 
-  static MyValidation validation;
-  static String[] tureStringArray, falseNegativeStringArray, falseInvalidInputStringArray;
+  MyValidation validation;
+  String[] tureStringArray, falseNegativeStringArray, falseInvalidInputStringArray;
 
   @BeforeEach
   void init() {
@@ -24,8 +24,8 @@ class MyValidationTest {
   @Test
   @DisplayName("음수거나, 숫자가 아니면 IllegalArgumentException 예외를 내보낸다. ture 테스트")
   void validationAndReturnTrue() {
-    List<Integer> integersList = validation.validationAndReturn(tureStringArray);
-    assertThat(integersList).containsExactly(1, 2, 3, 4);
+    List<Long> integersList = validation.validationAndReturn(tureStringArray);
+    assertThat(integersList).containsExactly(1L, 2L, 3L, 4L);
   }
 
   @Test

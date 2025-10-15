@@ -5,11 +5,11 @@ import java.util.List;
 
 public class MyValidation {
 
-  public List<Integer> validationAndReturn(String[] splitter) {
-    List<Integer> list = new ArrayList<>();
+  public List<Long> validationAndReturn(String[] splitter) {
+    List<Long> list = new ArrayList<>();
     try {
       for (String s : splitter) {
-        int num = Integer.parseInt(s);
+        long num = Long.parseLong(s);
         if (num < 0) {
           throw new IllegalArgumentException("음수는 불가능합니다.");
         }
