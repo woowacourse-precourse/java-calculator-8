@@ -18,6 +18,6 @@ class PositiveNumberAddCalculatorTest {
         List<Long> parameters = Arrays.stream(arrays.split(" "))
                 .map(Long::parseLong)
                 .toList();
-        Assertions.assertThatThrownBy(()->new PositiveNumberAddCalculator(parameters)).isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatThrownBy(()->new PositiveNumberAddCalculator().sum(parameters)).isInstanceOf(IllegalArgumentException.class);
     }
 }

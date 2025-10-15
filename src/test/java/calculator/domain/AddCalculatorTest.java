@@ -21,7 +21,7 @@ class AddCalculatorTest {
                 .map(Long::parseLong)
                 .toList();
 
-        long result = new AddCalculator(parameters).sum();
+        long result = new AddCalculator().sum(parameters);
         Assertions.assertThat(result).isEqualTo(expect);
     }
 }
