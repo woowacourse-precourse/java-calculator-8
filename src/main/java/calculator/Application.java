@@ -5,31 +5,60 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
+
         // TODO: 프로그램 구현
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
+        try {
+            String input = Console.readLine();
+            System.out.println("결과 : " + Cal(input));
+        } catch (IllegalArgumentException e) {
+            System.out.println("실패");
+        }
+
+
+
         //인풋을 통해 문자열들을 가져와서 하나하나씩 검사해봐 반복문으로 그다음 숫자인것만 뽑아내
-        System.out.println("결과 : " + Cal(input));
+
+
     }
 
     public static int Cal(String input) {
-        int result = 0;
+        if (input == null || input.isEmpty()) {
+            throw new IllegalArgumentException();
 
-        if (input.contains(",") || input.contains(":")) {
-            String[] numbers = input.split(",|:");
-            for (String numStr : numbers) {
-                result += Integer.parseInt(numStr);
-            }
-        } else {
-            for (int i = 0; i < input.length(); i++) {
-                char ch = input.charAt(i);
-                if (Character.isDigit(ch)) {
-                    result += Character.getNumericValue(ch);
-                }
-            }
         }
+            int result = 0;
+            input = input.replace("\\n", "\n");
 
-        return result;
+            if (input.contains(",") || input.contains(":")) {
+                String[] numbers = input.split(",|:");
+                for (String numStr : numbers) {
+                    result += Integer.parseInt(numStr);
+                }
+
+            } else if (input.contains("//") && input.contains("\n")) {
+                int start = input.indexOf("//") + 2;
+                int end = input.indexOf("\n");
+                String delimiter = input.substring(start, end);
+                String numbers = input.substring(end + 1);
+
+                String[] customs = numbers.split(delimiter);
+                for (String cus : customs) {
+                    result += Integer.parseInt(cus);
+                }
+            } else {
+                for (int i = 0; i < input.length(); i++) {
+                    char ch = input.charAt(i);
+                    if (Character.isDigit(ch)) {
+                        result += Character.getNumericValue(ch);
+                    }
+                }
+
+
+            }
+
+            return result;
+
     }
 
 
