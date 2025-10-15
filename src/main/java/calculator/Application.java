@@ -49,7 +49,15 @@ public class Application {
         
         for (String number : numberArray) {
             if (!number.isEmpty()) {
-                sum += Integer.parseInt(number);
+                try {
+                    int num = Integer.parseInt(number);
+                    if (num < 0) {
+                        throw new IllegalArgumentException("음수는 허용되지 않습니다: " + num);
+                    }
+                    sum += num;
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("유효하지 않은 숫자입니다: " + number);
+                }
             }
         }
         
