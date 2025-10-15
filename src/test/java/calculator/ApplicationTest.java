@@ -41,6 +41,14 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 예외_테스트2_문자가_숫자_대신_존재() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\\n1,2,a"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
