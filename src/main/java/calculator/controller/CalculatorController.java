@@ -1,21 +1,24 @@
 package calculator.controller;
 
+import calculator.dto.Delimiters;
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class CalculatorController {
 
     private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\\\n.*");
     private final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
-    private final Set<String> DELIMITERS =  new HashSet<>(Arrays.asList(",", ":"));
 
     public void run() {
+        Delimiters delimiters = new Delimiters(new HashSet<>(Arrays.asList(",", ":")));
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
-        String[] parsed = parse(input);
+        String[] parsed = parse(delimiters, input);
 
         if (parsed.length == 0) {
             System.out.println("결과: " + 0);
@@ -37,18 +40,18 @@ public class CalculatorController {
                 }
                 numbers.add(number);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("[ERROR] 숫자가 아닌 문자가 입력되었습니다.");
+                throw new IllegalArgumentException("[ERROR] 숫자가 아닌 문자가 입력되었습니다 = " + string);
             }
         }
         return numbers;
     }
 
-    public String[] parse(String input) {
+    public String[] parse(Delimiters delimiters, String input) {
         if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()) {
-            return customParser(input);
+            return customParser(delimiters, input);
         }
         if (DEFAULT_DELIMITER_PATTERN.matcher(input).matches()) {
-            return defaultParser(input);
+            return defaultParser(delimiters, input);
         }
         if (input.isBlank()) {
             return new String[0];
@@ -57,20 +60,16 @@ public class CalculatorController {
     }
 
 
-    private String[] customParser(String rawInput) {
+    private String[] customParser(Delimiters delimiters, String rawInput) {
         String[] split = rawInput.replaceFirst("//", "")
                 .split("\\\\n");
-        String[] delimiters = split[0].split("");
-        DELIMITERS.addAll(Arrays.asList(delimiters));
+        delimiters.addDelimiter(split[0]);
         String input = split[1];
-        return input.split(getDelimiter());
+        return input.split(delimiters.getDelimiterToRegex());
     }
 
-    private String[] defaultParser(String input) {
-        return input.split("[,:]");
+    private String[] defaultParser(Delimiters delimiters, String input) {
+        return input.split(delimiters.getDelimiterToRegex());
     }
 
-    private String getDelimiter() {
-        return "[" + String.join("", DELIMITERS) + "]";
-    }
 }
