@@ -3,6 +3,7 @@ package calculator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class Application {
@@ -28,7 +29,17 @@ public class Application {
                     .collect(Collectors.toList());
 
         } else {
-            // 커스텀 구분자 처리 로직 (이 부분도 개선 가능)
+            int newlineIndex = str.indexOf("\n");
+            String customDelimiter = str.substring(2, newlineIndex);
+            String numbersPart = str.substring(newlineIndex + 1);
+
+            String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
+
+            nums = Arrays.stream(tokens)
+                    .filter(token -> !token.trim().isEmpty())
+                    .map(String::trim)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toList());
         }
 
         System.out.println("결과 : " + sum);
