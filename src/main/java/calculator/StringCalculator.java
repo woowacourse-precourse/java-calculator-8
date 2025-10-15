@@ -1,12 +1,17 @@
 package calculator;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import calculator.parser.DelimiterParser;
+import calculator.parser.NumberParser;
 
 public class StringCalculator {
 
-    private static final String DEFAULT_DELIMITER = "[,:]";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
+    private final DelimiterParser delimiterParser;
+    private final NumberParser numberParser;
+
+    public StringCalculator() {
+        this.delimiterParser = new DelimiterParser();
+        this.numberParser = new NumberParser();
+    }
 
     public int add(String input) {
         if (input == null || input.isEmpty()) {
@@ -15,24 +20,16 @@ public class StringCalculator {
 
         input = input.replace("\\n", "\n");
 
-        String delimiter = DEFAULT_DELIMITER;
-        String numberString = input;
+        DelimiterParser.ParseResult parseResult = delimiterParser.parse(input);
+        String[] numbers = parseResult.numberString().split(parseResult.delimiter(), -1);
 
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
-        if (matcher.find()) {
-            delimiter = Pattern.quote(matcher.group(1));
-            numberString = matcher.group(2);
-        }
-
-        String[] numbers = numberString.split(delimiter, -1);
         return sum(numbers);
     }
 
     private int sum(String[] numbers) {
         int result = 0;
         for (String number : numbers) {
-            int num = parseNumber(number.trim());
-            validatePositive(num);
+            int num = numberParser.parse(number.trim());
             try {
                 result = Math.addExact(result, num);
             } catch (ArithmeticException e) {
@@ -40,19 +37,5 @@ public class StringCalculator {
             }
         }
         return result;
-    }
-
-    private int parseNumber(String number) {
-        try {
-            return Integer.parseInt(number);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + number);
-        }
-    }
-
-    private void validatePositive(int number) {
-        if (number <= 0) {
-            throw new IllegalArgumentException("음수 또는 0은 입력할 수 없습니다: " + number);
-        }
     }
 }
