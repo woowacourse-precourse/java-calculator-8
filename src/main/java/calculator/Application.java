@@ -13,8 +13,6 @@ public class Application {
     public static final String SEPARATOR_AFTER_CUSTOM = "\\n";
     public static final String SEPARATOR_AFTER_CUSTOM_FOR_REGEX = "\\\\n";
 
-    public static String CUSTOM_SEPARATOR;
-
     public static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
     public static final String OUTPUT_INFORMATION = "결과 : ";
 
@@ -33,8 +31,8 @@ public class Application {
         return input.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
     }
 
-    public static String getRegexString() {
-        return REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + CUSTOM_SEPARATOR;
+    public static String getRegexString(String customSeparator) {
+        return REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + customSeparator;
     }
 
     public static List<Integer> getInputList(String input, String regex) {
@@ -45,14 +43,15 @@ public class Application {
     public static List<Integer> parseInput() {
         String inputString = Console.readLine();
         List<Integer> inputList;
+        String customSeparator = "";
         String regex;
 
         if (isContainCustomSeparator(inputString)) {
-            CUSTOM_SEPARATOR = getCustomSeparator(inputString);
+            customSeparator = getCustomSeparator(inputString);
             inputString = getInputStringWithoutCustomSeparator(inputString);
         }
 
-        regex = getRegexString();
+        regex = getRegexString(customSeparator);
         inputList = getInputList(inputString, regex);
         return inputList;
     }
@@ -66,7 +65,6 @@ public class Application {
     public static int calculate(List<Integer> inputList) {
         int sum = 0;
         for (Integer i : inputList) {
-            validateNum(i);
             sum += i;
         }
         return sum;
