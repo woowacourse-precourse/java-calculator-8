@@ -13,7 +13,7 @@ public class StringServiceTest {
     @Test
     void 문자열_숫자_추출_테스트() {
         String input1 = "1,2:3";
-        String input2 = "//;\n1;2:3";
+        String input2 = "//;\\n1;2:3";
 
         Assertions.assertEquals(stringService.getNumbersFromString(input1), List.of(1, 2, 3));
         Assertions.assertEquals(stringService.getNumbersFromString(input2), List.of(1, 2, 3));
@@ -21,7 +21,7 @@ public class StringServiceTest {
 
     @Test
     void 문자열_숫자_변환_에러() {
-        String input = "//;\n1;2;3a";
+        String input = "//;\\n1;2;3a";
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> stringService.getNumbersFromString(input));
     }
