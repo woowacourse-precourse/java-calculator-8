@@ -5,5 +5,5 @@
 - [x] 쉼표(,) 구분자 기준으로 숫자 더하기
 - [x] 콜론(:) 구분자 기준으로 숫자 더하기
 - [x] 커스텀 구분자 지정하여 각 숫자의 합 반환
-- [ ] 음수 입력 시 IllegalArgumentException 예외 발생 후 종료
-- [ ] 숫자 이외의 값 입력 시 IllegalArgumentException 예외 발생 후 종료
+- [x] 음수 입력 시 IllegalArgumentException 예외 발생 후 종료
+- [x] 숫자 이외의 값 입력 시 IllegalArgumentException 예외 발생 후 종료

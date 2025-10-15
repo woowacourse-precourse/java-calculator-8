@@ -8,11 +8,7 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-        try {
-            long result = StringCalculator.splitAndSum(input);
-            System.out.println("결과: " + result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        long result = StringCalculator.splitAndSum(input);
+        System.out.println("결과 : " + result);
     }
 }

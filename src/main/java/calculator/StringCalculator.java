@@ -21,7 +21,6 @@ public class StringCalculator {
 
         if (matcher.find()) {
             String customDelimiter = matcher.group(1);
-            System.out.println("커스텀:" + customDelimiter);
 
             return matcher.group(2).split(customDelimiter);
         }
@@ -31,7 +30,23 @@ public class StringCalculator {
 
     private static long sum(String[] numbers) {
         return Arrays.stream(numbers)
-                .mapToLong(Long::parseLong)
+                .mapToLong(StringCalculator::toPositiveLong)
                 .sum();
+    }
+
+    private static long toPositiveLong(String numberStr) {
+        long number;
+
+        try {
+            number = Long.parseLong(numberStr);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자 형식이 올바르지 않습니다.");
+        }
+
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
+
+        return number;
     }
 }
