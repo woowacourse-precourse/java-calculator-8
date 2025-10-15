@@ -49,6 +49,9 @@ public class Application {
         
         for (String number : numberArray) {
             if (!number.isEmpty()) {
+                if (number.contains(" ")) {
+                    throw new IllegalArgumentException("공백은 허용되지 않습니다: " + number);
+                }
                 try {
                     int num = Integer.parseInt(number);
                     if (num < 0) {
