@@ -32,7 +32,7 @@ calculator/
 
 #### 숫자 파싱
 - String을 파싱하여 순회하며 양수검증을 하고 long배열로 변환합니다.
-- 파싱시 예외가 발생할시 IllegalArgumentException로 변환하여 예외를 발생시킨다.
+- 파싱에서 예외가 발생할시 IllegalArgumentException로 변환하여 예외를 발생시킨다.
 - 계산함수에 long배열을 전달한다.
 
 ### 계산
