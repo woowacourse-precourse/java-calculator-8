@@ -8,7 +8,9 @@ public class Application {
         try {
             String input = readLine();
 
-            System.out.println(input);
+            Calculator calculator = new Calculator();
+
+            System.out.println(calculator.getSum(input));
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
