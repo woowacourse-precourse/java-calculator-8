@@ -1,12 +1,10 @@
 package calculator.Valid;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class UserInputValidTest {
+class DelimiterFormatValidTest {
 
     private final DelimiterFormatValid valid = new DelimiterFormatValid();
 
