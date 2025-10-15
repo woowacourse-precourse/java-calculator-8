@@ -28,7 +28,12 @@ public class CalculatorService {
         List<Integer> numbers = new ArrayList<>();
 
         for (String str : splitNumbers) {
-            int number = Integer.parseInt(str);
+            int number;
+            try {
+                number = Integer.parseInt(str);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자만 입력할 수 있습니다.");
+            }
             if (number < 0) {
                 throw new IllegalArgumentException("음수는 허용되지 않습니다.");
             }
