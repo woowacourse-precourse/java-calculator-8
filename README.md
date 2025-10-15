@@ -9,7 +9,7 @@ calculator/
 ├── Input                             # 구분자와 입력값을 관리하는 불변 도메인 클래스입니다.
 ├── InputService                      # 입력의 프로세스를 진행하는 서비스 클래스입니다.
 ├── Numbers                           # 숫자 배열과 BigDecimal 여부를 필드로 가지며 검증 및 파싱을 담당하는 불변 도메인 클래스입니다.
-├── Calculate                         # 계산을 담당하는 클래스입니다.
+├── CalculateService                  # 계산을 담당하는 클래스입니다.
 ├── Output                            # 출력을 담당하는 클래스입니다.
 ├── ExceptionGenerator                # 예외를 중앙에서 발생시키는 클래스입니다.
 ```
@@ -41,11 +41,11 @@ calculator/
 ### 계산
 - number 배열을 입력받아 덧셈을 시작합니다.
 - BigDecimal이 전달되었으면 BigDecimal로 계산을 실행한다.
-- BigDecimal이 전달되지 않았으면 double로 계산을 실행하며 15자리가 넘으면 BigDecimal로 변환하여 계산을 실행한다.
+- BigDecimal이 전달되지 않았으면 double로 계산을 실행하며 15자리가 넘으면 BigDecimal로 다시 계산을 실행한다.
 - 계산 결과를 반환한다.
 
 ### 출력
-- 결과가 BigDecimal일 지수 표기법을 활용하여 출력한다.
+- 결과가 BigDecimal일 경우 지수 표기법을 활용하여 출력한다.
 - 결과가 double일 경우 기본 숫자 표기로 출력한다.
 
 ### 예외발생기

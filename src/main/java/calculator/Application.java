@@ -1,5 +1,4 @@
 package calculator;
-import camp.nextstep.edu.missionutils.Console;
 
 /**
  * <h2>문자열 덧셈 계산기</h2>
@@ -22,5 +21,7 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         InputService inputService = new InputService();
         Numbers numbers = inputService.inputProcess();
+        CalculateService calculateService = new CalculateService();
+        Number number = calculateService.processCalculate(numbers);
     }
 }
