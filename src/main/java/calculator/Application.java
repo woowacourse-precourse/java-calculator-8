@@ -19,6 +19,24 @@ public class Application {
         if (input == null || input.isEmpty()) {
             return 0;
         }
-        return 0;
+
+        String[] numbers = input.split("[,:]");
+        return sumNumbers(numbers);
+    }
+
+    private static int sumNumbers(String[] numbers) {
+        int sum = 0;
+        for (String number : numbers) {
+            sum += parseNumber(number);
+        }
+        return sum;
+    }
+
+    private static int parseNumber(String number) {
+        int num = Integer.parseInt(number);
+        if (num < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
+        return num;
     }
 }
