@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 public class StringSplitter {
 
   private String text;
-
+  
   public StringSplitter(String text) {
     this.text = text;
   }
