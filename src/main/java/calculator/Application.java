@@ -20,7 +20,18 @@ public class Application {
             return 0;
         }
 
-        String[] numbers = input.split("[,:]");
+        String delimiter = "[,:]";
+        String numbersString = input;
+
+        // 커스텀 구분자 처리
+        if (input.startsWith("//")) {
+            int delimiterEndIndex = input.indexOf("\n");
+            String customDelimiter = input.substring(2, delimiterEndIndex);
+            delimiter = "[,:" + java.util.regex.Pattern.quote(customDelimiter) + "]";
+            numbersString = input.substring(delimiterEndIndex + 1);
+        }
+
+        String[] numbers = numbersString.split(delimiter);
         return sumNumbers(numbers);
     }
 
