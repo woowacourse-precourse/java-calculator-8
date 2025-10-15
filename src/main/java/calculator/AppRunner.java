@@ -3,16 +3,19 @@ package calculator;
 
 import calculator.io.Input;
 import calculator.io.Output;
+import calculator.service.StringCalculator;
 
 public class AppRunner {
     private final Input in;
     private final Output out;
     private final String prompt;
+    private final StringCalculator calculator;
 
-    public AppRunner(Input in, Output out, String prompt) {
+    public AppRunner(Input in, Output out, StringCalculator calculator, String prompt) {
         this.in = in;
         this.out = out;
         this.prompt = prompt;
+        this.calculator = calculator;
     }
 
     /**
@@ -21,6 +24,7 @@ public class AppRunner {
     public void run() {
         out.println(prompt);
         String line = in.readLine();
-        out.println("결과 : " + line);
+        int sum = calculator.add(line);
+        out.println("결과 : " + sum);
     }
 }
