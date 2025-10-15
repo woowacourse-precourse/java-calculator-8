@@ -20,6 +20,6 @@ public class CalculatorController {
 
     public String printEnterOperands() {
         consoleOutput.printEnterOperands();
-        return "";
+        return consoleInput.readOperands();
     }
 }
