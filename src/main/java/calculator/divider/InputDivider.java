@@ -1,7 +1,6 @@
 package calculator.divider;
 
 import calculator.domain.Delimiters;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -9,13 +8,10 @@ public class InputDivider {
 
     public static List<Integer> separateByParsers(Delimiters delimiters, String origin) {
         String parsingTarget = divideIfCustomParserExist(delimiters, origin);
-        List<Integer> result = new ArrayList<>();
         String separator = delimiters.buildSeparator();
-        List<String> resultAfterSeparate = Arrays.stream(parsingTarget.split(separator)).toList();
-        for (String eachResult : resultAfterSeparate) {
-            result.add(extractNumber(eachResult));
-        }
-        return result;
+        return Arrays.stream(parsingTarget.split(separator))
+                .map(InputDivider::extractNumber)
+                .toList();
     }
 
     private static String divideIfCustomParserExist(Delimiters delimiters, String origin) {
