@@ -38,10 +38,16 @@ class DelimiterParserTest {
     }
 
     @Test
-    @DisplayName("토큰은 트리밍하지 않는다 (트리밍은 C2 단계에서 처리)")
+    @DisplayName("빈/공백이 중간에 섞여 있는 입력은 빈 리스트를 포함하여 반환")
+    void split_mixed_emptyOrBlank_returnsMixedEmptyList() {
+        assertEquals(List.of("", "1", "2", "", "3", ""), parser.split(" ,1,2: :3, "));
+    }
+
+    @Test
+    @DisplayName("토큰의 공백을 티리밍한 리스트 반환")
     void split_preservesWhitespaces() {
         List<String> tokens = parser.split(" 1 ,  2 : 3 ");
         // 구분자만 제거되고 공백은 유지되어야 한다
-        assertEquals(List.of(" 1 ", "  2 ", " 3 "), tokens);
+        assertEquals(List.of("1", "2", "3"), tokens);
     }
 }
