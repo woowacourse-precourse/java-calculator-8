@@ -30,10 +30,24 @@ public class Application {
             return 0;
         }
         
-        String[] numbers = input.split("[,:]");
+        String delimiter = "[,:]";
+        String numbers = input;
+        
+        if (input.startsWith("//")) {
+            int delimiterEnd = input.indexOf("\\n");
+            if (delimiterEnd == -1) {
+                delimiterEnd = input.indexOf("\n");
+            }
+            String customDelimiter = input.substring(2, delimiterEnd);
+            delimiter = "[,:" + customDelimiter + "]";
+            int numbersStart = delimiterEnd + (input.charAt(delimiterEnd) == '\\' ? 2 : 1);
+            numbers = input.substring(numbersStart);
+        }
+        
+        String[] numberArray = numbers.split(delimiter);
         int sum = 0;
         
-        for (String number : numbers) {
+        for (String number : numberArray) {
             if (!number.isEmpty()) {
                 sum += Integer.parseInt(number);
             }
