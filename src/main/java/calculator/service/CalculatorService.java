@@ -42,4 +42,11 @@ public class CalculatorService {
         return numbers;
     }
 
+    public int calculateSum(List<Integer> numbers) {
+        int sum = 0;
+        for (Integer number : numbers) {
+            sum += number;
+        }
+        return sum;
+    }
 }
