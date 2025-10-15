@@ -13,20 +13,27 @@ public class CalculatorController {
 
     private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\\\n.*");
     private final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
+    private final Delimiters delimiters;
+
+    public CalculatorController() {
+        this.delimiters = new Delimiters(new HashSet<>(Arrays.asList(",", ":")));
+    }
 
     public void run() {
-        Delimiters delimiters = new Delimiters(new HashSet<>(Arrays.asList(",", ":")));
+        // TODO. InputView로 책임 분리
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
+
+        // TODO. 다형성을 활용한 분기처리
         String[] parsed = parse(delimiters, input);
 
-        if (parsed.length == 0) {
-            System.out.println("결과: " + 0);
-            return;
-        }
-
+        // TODO. Wrapper 객체로 책임 분리
         List<Integer> numbers = getNumbers(parsed);
+
+        // TODO. SumOperator 객체로 책임 분리
         int answer = numbers.stream().mapToInt(Integer::intValue).sum();
+
+        // TODO. OutputView로 책임 분리
         System.out.println("결과: " + answer);
     }
 
