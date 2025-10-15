@@ -20,9 +20,13 @@ public class StringService {
             input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + CUSTOM_DELIMITER_SUFFIX.length() + 1);
         }
 
-        return Arrays
-                .stream(input.split(delimiter))
-                .map(Integer::parseInt)
-                .toList();
+        try {
+            return Arrays
+                    .stream(input.split(delimiter))
+                    .map(Integer::parseInt)
+                    .toList();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
     }
 }
