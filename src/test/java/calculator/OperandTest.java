@@ -1,13 +1,13 @@
 package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
 class OperandTest {
-    private static final String MAX_VALUE = String.valueOf(Long.MAX_VALUE);
-    private static final String OUT_OF_RANGE_VALUE = "9223372036854775808";
+    private static final String BIG_VALUE = "1" + "0".repeat(100);
 
     @Test
     void 입력이_빈_문자열인_경우_0으로_취급한다() {
@@ -25,16 +25,14 @@ class OperandTest {
     }
 
     @Test
-    void 범위를_초과하는_값이_입력되면_예외가_발생해야_한다() {
-        assertThatThrownBy(() -> new Operand(OUT_OF_RANGE_VALUE)).isInstanceOf(IllegalArgumentException.class);
+    void 큰_값이_입력되어도_오버플로우가_발생하지_않는다() {
+        assertThatNoException().isThrownBy(() -> new Operand(BIG_VALUE));
     }
 
     @Test
-    void add_덧셈_결과_오버플로우_발생시_예외가_발생해야_한다() {
-        Operand operand = new Operand(MAX_VALUE);
-        Operand target = new Operand("1");
-
-        assertThatThrownBy(() -> operand.add(target)).isInstanceOf(IllegalArgumentException.class);
-
+    void add_오버플로우가_발생하지_않는다() {
+        Operand operand = new Operand(BIG_VALUE);
+        operand = operand.add(operand);
+        assertThat(operand).isEqualTo(new Operand("2" + "0".repeat(100)));
     }
 }

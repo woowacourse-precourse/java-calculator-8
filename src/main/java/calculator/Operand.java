@@ -1,61 +1,50 @@
 package calculator;
 
+import java.math.BigInteger;
 import java.util.Objects;
 
 public class Operand {
-    private final Long value;
+    private final BigInteger number;
 
     public Operand() {
-        this.value = 0L;
+        this.number = BigInteger.ZERO;
     }
 
-    private Operand(Long value) {
-        this.value = value;
+    public Operand(BigInteger number) {
+        this.number = number;
     }
 
     public Operand(String stringValue) {
         String trimmed = stringValue.trim();
-        validateNumbers(trimmed);
-        this.value = parseOrDefault(trimmed);
+        validateNumeric(trimmed);
+        this.number = parseOrZero(stringValue);
     }
 
-    private Long parseOrDefault(String value) {
-        if (checkIsBlank(value)) {
-            return 0L;
+    public Operand add(Operand target) {
+        return new Operand(number.add(target.number));
+    }
+
+    public BigInteger value() {
+        return number;
+    }
+
+    private BigInteger parseOrZero(String string) {
+        if (isBlank(string)) {
+            return BigInteger.ZERO;
         }
-        return parseToLong(value);
+        return new BigInteger(string);
     }
 
-    private boolean checkIsBlank(String value) {
+    private boolean isBlank(String value) {
         return value == null || value.isBlank();
     }
 
-    private Long parseToLong(String value) {
-        try {
-            return Long.parseLong(value);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자 범위는 0 ~ 9,223,372,036,854,775,807 이내여야 합니다.");
-        }
-    }
-
-    private void validateNumbers(String value) {
+    private void validateNumeric(String value) {
         if (!value.chars().allMatch(Character::isDigit)) {
             throw new IllegalArgumentException("구분자가 아닌 문자는 사용할 수 없습니다.");
         }
     }
 
-    public Operand add(Operand value) {
-        try {
-            long l = Math.addExact(this.value, value.getValue());
-            return new Operand(l);
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("계산 결과는 9,223,372,036,854,775,807 이내여야 합니다.");
-        }
-    }
-
-    public Long getValue() {
-        return value;
-    }
 
     @Override
     public boolean equals(Object o) {
@@ -66,11 +55,11 @@ public class Operand {
             return false;
         }
         Operand operand = (Operand) o;
-        return Objects.equals(value, operand.value);
+        return Objects.equals(number, operand.number);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Objects.hash(number);
     }
 }

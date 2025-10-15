@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.math.BigInteger;
 
 public class Application {
     public static void main(String[] args) {
@@ -13,7 +14,7 @@ public class Application {
         Operands operands = new Operands(tokens);
 
         Operand operand = operands.addAll();
-        Long value = operand.getValue();
+        BigInteger value = operand.value();
         System.out.println("결과 : " + value);
     }
 }
