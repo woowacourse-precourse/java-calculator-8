@@ -69,28 +69,31 @@ public class StringCalculator {
                 .toList();
     }
 
-    private String getDelim(Set<Character> separators) {
-        StringBuilder sb = new StringBuilder();
-        for (Character separator : separators) {
-            sb.append(separator);
-        }
-        return sb.toString();
-    }
-
-    private List<Integer> convertToInteger(List<String> strings) {
-        List<Integer> ans = new ArrayList<>();
-        try {
-            for (String string : strings) {
-                int number = Integer.parseInt(string);
-                if (number < 0) throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
-                ans.add(number);
+    /**
+     * 문자열 리스트를 정수 리스트로 변환합니다.
+     *
+     * @param tokens 숫자 문자열 리스트
+     * @return 변환된 정수 리스트
+     * @throws IllegalArgumentException 음수 또는 숫자 형식 오류 발생 시
+     */
+    private List<Integer> parseNumbers(List<String> tokens) {
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            if (token == null || token.isEmpty()) {
+                continue;
             }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("문자열 숫자 변환에 실패했습니다.", e);
+            try {
+                int value = Integer.parseInt(token);
+                if (value < 0) {
+                    throw new IllegalArgumentException("[Input] 음수는 입력할 수 없습니다: " + token);
+                }
+                numbers.add(value);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("[Parsing] 숫자 형식 오류: " + token, e);
+            }
         }
-        return ans;
+        return numbers;
     }
-}
 
     /**
      * 문자열 파싱 결과를 표현하는 불변 데이터 객체.
