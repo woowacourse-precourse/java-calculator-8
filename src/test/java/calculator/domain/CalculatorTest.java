@@ -21,6 +21,19 @@ class CalculatorTest {
         assertThat(result).isEqualTo(6);
     }
 
+    @ValueSource(strings = {"1, 2, 3", "//;\\n1; 2; 3"})
+    @ParameterizedTest(name = "입력: {0}")
+    void 공백이_포함된_계산기_덧셈_확인(final String input) {
+        // given
+        final Calculator calculator = new Calculator();
+
+        // when
+        final double result = calculator.sum(input);
+
+        // then
+        assertThat(result).isEqualTo(6);
+    }
+
     @ValueSource(strings = {"", "//;\\n"})
     @ParameterizedTest(name = "입력: {0}")
     void 빈_문자열을_입력할_경우_0_반환(final String input) {
