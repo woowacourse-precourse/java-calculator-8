@@ -31,7 +31,10 @@ public class NumberService {
                 pivot = i + 1;
             }
         }
-        numbers.add(Integer.parseInt(sentence.substring(pivot)));
+        try {
+            numbers.add(Integer.parseInt(sentence.substring(pivot)));
+        } catch (IllegalArgumentException ignored) {
+        }
 
         // 모든 숫자가 양수인지 검증
         numberValidation.isAllPositive(numbers);
