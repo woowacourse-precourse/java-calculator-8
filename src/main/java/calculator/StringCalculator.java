@@ -13,7 +13,6 @@ public class StringCalculator {
             return 0;
         }
 
-        // \\n을 실제 개행 문자로 변환
         input = input.replace("\\n", "\n");
 
         String delimiter = DEFAULT_DELIMITER;
