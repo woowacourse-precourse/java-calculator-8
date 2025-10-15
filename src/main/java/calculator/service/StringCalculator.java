@@ -1,5 +1,7 @@
 package calculator.service;
 
+import calculator.number.NumberConverter;
+import calculator.number.SumCalculator;
 import calculator.parser.DelimiterParser;
 import java.util.List;
 
@@ -14,13 +16,7 @@ public class StringCalculator {
         }
 
         List<String> tokens = parser.splitAllowMixing(input);
-        int sum = 0;
-        for (String token : tokens) {
-            if (token.isEmpty()) {
-                continue;
-            }
-            sum += Integer.parseInt(token.trim());
-        }
-        return sum;
+
+        return SumCalculator.sum(NumberConverter.toIntList(tokens));
     }
 }
