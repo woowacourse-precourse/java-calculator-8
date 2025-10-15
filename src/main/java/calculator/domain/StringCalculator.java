@@ -28,22 +28,28 @@ public class StringCalculator {
         return numbers.stream().mapToLong(i -> i).sum();
     }
 
-    private Optional<Character> getCustomSeparator(String userString) {
-        if (!userString.startsWith(CUSTOM_SEPARATOR_START)) {
-            return Optional.empty();
-        }
-        if (!userString.contains(CUSTOM_SEPARATOR_END)) {
-            throw new IllegalArgumentException("커스텀 구분자를 인식할 수 없습니다.");
+    /**
+     * 커스텀 구분자가 선언되어 있는지 검사하고, 존재할 경우 이를 추출합니다.
+     *
+     * @param userInput 사용자 입력 문자열
+     * @return 남은 본문 문자열과 커스텀 구분자(Optional)
+     * @throws IllegalArgumentException 커스텀 구분자 선언 형식이 잘못된 경우
+     */
+    private ParsedSeparator extractSeparators(String userInput) {
+        if (!userInput.startsWith(CUSTOM_SEPARATOR_START)) {
+            return new ParsedSeparator(userInput, Optional.empty());
         }
 
-        String customSeparator = userString.substring(
-                CUSTOM_SEPARATOR_START.length(), userString.indexOf(CUSTOM_SEPARATOR_END));
-
-        if (customSeparator.isEmpty()) return Optional.empty();
-        if (customSeparator.length() > 1) {
-            throw new IllegalArgumentException("커스텀 구분자의 길이는 1이어야 합니다.");
+        int endIndex = userInput.indexOf(CUSTOM_SEPARATOR_END);
+        if (endIndex == -1) {
+            throw new IllegalArgumentException("[Separator] 커스텀 구분자를 인식할 수 없습니다.");
         }
-        return Optional.of(customSeparator.charAt(0));
+
+        String customSeparator = userInput.substring(CUSTOM_SEPARATOR_START.length(), endIndex);
+        String remaining = userInput.substring(endIndex + CUSTOM_SEPARATOR_END.length());
+
+        return new ParsedSeparator(remaining,
+                customSeparator.isEmpty() ? Optional.empty() : Optional.of(customSeparator));
     }
 
     private List<String> separateUserString(String userString, Set<Character> separators) {
@@ -76,5 +82,15 @@ public class StringCalculator {
             throw new IllegalArgumentException("문자열 숫자 변환에 실패했습니다.", e);
         }
         return ans;
+    }
+}
+
+    /**
+     * 문자열 파싱 결과를 표현하는 불변 데이터 객체.
+     *
+     * @param remaining       구분자 추출 후 남은 문자열
+     * @param customSeparator 커스텀 구분자 (없으면 Optional.empty)
+     */
+    private record ParsedSeparator(String remaining, Optional<String> customSeparator) {
     }
 }
