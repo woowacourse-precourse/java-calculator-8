@@ -66,6 +66,12 @@ public class Application {
                     if (num < 0) {
                         throw new IllegalArgumentException("음수는 허용되지 않습니다: " + num);
                     }
+                    if (num == 0) {
+                        throw new IllegalArgumentException("0은 허용되지 않습니다. 양수만 입력해주세요.");
+                    }
+                    if (sum > Integer.MAX_VALUE - num) {
+                        throw new IllegalArgumentException("계산 결과가 너무 큽니다. 오버플로우가 발생했습니다.");
+                    }
                     sum += num;
                 } catch (NumberFormatException e) {
                     throw new IllegalArgumentException("유효하지 않은 숫자입니다: " + number);
