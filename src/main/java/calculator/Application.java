@@ -12,6 +12,11 @@ public class Application {
 
         //저장된 배열의 각 원소값들 정수형 형변환 및 누적합으로 결과 구하기
         for (int i = 0; i < arr.length; i++) {
+
+            //공백인 경우 0 할당
+            if(arr[i].isEmpty()){
+                arr[i] = "0";
+            }
             sum += Integer.parseInt(arr[i]);
         }
 
