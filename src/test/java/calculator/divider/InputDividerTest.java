@@ -45,4 +45,16 @@ class InputDividerTest {
         // then
         assertThat(result).isEqualTo(List.of(1, 2, 3));
     }
+
+    @Test
+    void 소수가_입력되었을_경우_예외가_발생한다() {
+        // given
+        Delimiters delimiters = new Delimiters();
+        String origin = "1,2.5:3";
+
+        // when, then
+        assertThatThrownBy(() -> InputDivider.separateByParsers(delimiters, origin))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("잘못된 입력값 입니다.");
+    }
 }
