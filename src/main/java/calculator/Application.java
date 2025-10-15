@@ -28,8 +28,16 @@ public class Application {
             delimiter = ",|:";
         }
         String[] numbers = numberString.split(delimiter);
+
+        int result = 0;
+        for (String s : numbers) {
+            int number = Integer.parseInt(s);
+            result += number;
+        }
         System.out.println("구분자: " + delimiter);
         System.out.println("숫자 부분: " + numberString);
         System.out.println("숫자들: " + Arrays.toString(numbers));
+
+        System.out.println("결과 : " + result);
     }
 }
