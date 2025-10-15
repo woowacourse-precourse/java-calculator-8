@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Delimiter {
 
-    private static final String DEFAULT_DELIMITERS = ",|:";
+    private static final String DEFAULT_DELIMITERS = ",:";
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
@@ -22,7 +22,7 @@ public class Delimiter {
             return;
         }
 
-        this.value = DEFAULT_DELIMITERS;
+        this.value = getDelimiterPattern(DEFAULT_DELIMITERS);
         this.calculation = input;
     }
 
@@ -73,7 +73,7 @@ public class Delimiter {
                 CUSTOM_DELIMITER_PREFIX.length(), input.indexOf(CUSTOM_DELIMITER_SUFFIX)
         );
 
-        return DEFAULT_DELIMITERS + "|" + customDelimiter;
+        return getDelimiterPattern(DEFAULT_DELIMITERS + customDelimiter);
     }
 
     private String parseCustomCalculation(final String input) {
@@ -86,5 +86,9 @@ public class Delimiter {
 
     public String getCalculation() {
         return calculation;
+    }
+
+    private String getDelimiterPattern(final String delimiter) {
+        return String.format("[%s]", delimiter);
     }
 }
