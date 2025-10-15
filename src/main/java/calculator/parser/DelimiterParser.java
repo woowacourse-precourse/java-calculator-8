@@ -14,9 +14,6 @@ public class DelimiterParser {
      * 기본 구분자(, :)로만 분리
      */
     public List<String> split(String input) {
-        if (input == null || input.trim().isEmpty()) {
-            return Collections.emptyList();
-        }
         return splitByDelims(input, DEFAULT_DELIMS);
     }
 
@@ -24,10 +21,6 @@ public class DelimiterParser {
      * 커스텀 헤더가 있으면 기본+커스텀 혼용 허용으로 분리, 없으면 기본만
      */
     public List<String> splitAllowMixing(String input) {
-        if (input == null || input.trim().isEmpty()) {
-            return Collections.emptyList();
-        }
-
         if (!input.startsWith("//")) {
             return split(input); // 헤더 없음: 기본 구분자만
         }
@@ -62,6 +55,10 @@ public class DelimiterParser {
      * 지정 구분자 집합으로 직접 파싱 (정규식 미사용, 공백/빈 토큰 보존)
      */
     private List<String> splitByDelims(String input, Set<Character> delims) {
+        if (input == null || input.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+
         List<String> tokens = new ArrayList<>();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < input.length(); i++) {
