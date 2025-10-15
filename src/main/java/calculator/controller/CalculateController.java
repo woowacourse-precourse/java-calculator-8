@@ -23,7 +23,7 @@ public class CalculateController {
         Number number = new Number();
         Separator separator = new Separator();
 
-        String string = separator.saveCustomSeparator(input);
+        String string = separator.replaceCustomSeparator(input);
         List<String> strLIst = Arrays.asList(string.split(""));
 
         calculate(strLIst, number, separator);

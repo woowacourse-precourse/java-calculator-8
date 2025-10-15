@@ -14,19 +14,19 @@ public class Separator {
 
     public Separator(){
         cnt = 0;
-        separatorList = new ArrayList<>();
+        separatorList = new ArrayList<>(List.of(",", ":"));
     }
 
-    public boolean isSeparatorExist(String str){
-        return separatorList.contains(str);
+    public void isSeparatorExist(String str){
+        if(!separatorList.contains(str)){
+            throw new IllegalArgumentException();
+        }
     }
 
-    public String saveCustomSeparator(String str){
+    public String replaceCustomSeparator(String str){
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(str);
         while (matcher.find()){
-            String customS = matcher.group(1);
-            separatorList.add(customS);
-            str = str.replace(matcher.group(0), customS);
+            str = str.replace(matcher.group(0), ",");
         }
         return str ;
     }
