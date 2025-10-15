@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 public class StringCalculator {
 
-    private static int sum = 0;
+    private int sum = 0;
 
     public int calculate(String input) {
         int slashNIndex = input.indexOf("\\n");
@@ -30,7 +30,6 @@ public class StringCalculator {
 
     private void isNumber(String s) {
         try {
-
             int pureNumber = Integer.parseInt(s);
             if (pureNumber < 0) {
                 throw new IllegalArgumentException();
