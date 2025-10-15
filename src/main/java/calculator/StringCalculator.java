@@ -22,9 +22,7 @@ public class StringCalculator {
 
         String delimiterRegExp = getDelimiterRegExp(delimiter);
 
-        int sum = addNumbersIfNumbersAreValid(input, slashNIndex, delimiterRegExp);
-
-        return sum;
+        return addNumbersIfNumbersAreValid(input, slashNIndex, delimiterRegExp);
     }
 
     private int addNumbersIfNumbersAreValid(String input, int slashNIndex, String delimiterRegExp) {
@@ -32,7 +30,7 @@ public class StringCalculator {
         String numbersAndDelimiters = input.substring(slashNIndex);
         List<String> list = Arrays.stream(numbersAndDelimiters.split(delimiterRegExp)).toList();
         for (String s : list) {
-            int i = validateAndReturnNumber(s);
+            int i = new Validator().validateAndReturnNumber(s);
             sum += i;
         }
 
@@ -56,22 +54,6 @@ public class StringCalculator {
         delimiterRegExp.append("]");
 
         return delimiterRegExp.toString();
-    }
-
-    private int validateAndReturnNumber(String s) {
-        try {
-            return validateNumber(s);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException();
-        }
-    }
-
-    private int validateNumber(String s) {
-        int pureNumber = Integer.parseInt(s);
-        if (pureNumber < 0) {
-            throw new IllegalArgumentException();
-        }
-        return pureNumber;
     }
 
 }
