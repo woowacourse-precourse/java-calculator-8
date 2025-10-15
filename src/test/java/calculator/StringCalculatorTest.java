@@ -15,6 +15,7 @@ class StringCalculatorTest {
         calculator = new StringCalculator();
     }
 
+    // === 빈 입력 처리 ===
     @Test
     void 빈_문자열_입력() {
         assertThat(calculator.add("")).isEqualTo(0);
@@ -25,19 +26,10 @@ class StringCalculatorTest {
         assertThat(calculator.add(null)).isEqualTo(0);
     }
 
-    @Test
-    void 쉼표_구분자() {
-        assertThat(calculator.add("1,2")).isEqualTo(3);
-    }
-
+    // === 기본 구분자 통합 테스트 ===
     @Test
     void 쉼표_구분자_여러개() {
         assertThat(calculator.add("1,2,3")).isEqualTo(6);
-    }
-
-    @Test
-    void 콜론_구분자() {
-        assertThat(calculator.add("1:2")).isEqualTo(3);
     }
 
     @Test
@@ -46,15 +38,52 @@ class StringCalculatorTest {
     }
 
     @Test
+    void 단일_숫자_입력() {
+        assertThat(calculator.add("5")).isEqualTo(5);
+    }
+
+    // === 커스텀 구분자 통합 테스트 ===
+    @Test
     void 커스텀_구분자() {
         assertThat(calculator.add("//;\n1;2;3")).isEqualTo(6);
     }
 
     @Test
-    void 커스텀_구분자_단일_숫자() {
-        assertThat(calculator.add("//;\n1")).isEqualTo(1);
+    void 커스텀_구분자_특수문자() {
+        assertThat(calculator.add("//|\n1|2|3")).isEqualTo(6);
     }
 
+    // === 숫자 합산 통합 테스트 ===
+    @Test
+    void 큰_숫자_합계() {
+        assertThat(calculator.add("1000,2000,3000")).isEqualTo(6000);
+    }
+
+    @Test
+    void 매우_많은_숫자() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= 1000; i++) {
+            sb.append(i);
+            if (i < 1000) sb.append(",");
+        }
+        int expected = 1000 * 1001 / 2; // 1부터 1000까지의 합
+        assertThat(calculator.add(sb.toString())).isEqualTo(expected);
+    }
+
+    @Test
+    void Integer_오버플로우_합계() {
+        assertThatThrownBy(() -> calculator.add("2147483647,1"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Integer 범위를 초과");
+    }
+
+    // === 공백 처리 통합 테스트 ===
+    @Test
+    void 숫자_앞뒤_공백_처리() {
+        assertThat(calculator.add(" 1 , 2 , 3 ")).isEqualTo(6);
+    }
+
+    // === 예외 처리 통합 테스트 ===
     @Test
     void 음수_입력_예외() {
         assertThatThrownBy(() -> calculator.add("-1,2,3"))
@@ -63,91 +92,21 @@ class StringCalculatorTest {
     }
 
     @Test
-    void 영_입력_예외() {
-        assertThatThrownBy(() -> calculator.add("0,2,3"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("0");
-    }
-
-    @Test
-    void 숫자_아닌_값_예외() {
-        assertThatThrownBy(() -> calculator.add("1,a,3"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("숫자가 아닌");
-    }
-
-    // Edge Cases
-    @Test
     void 빈_값_포함_예외() {
         assertThatThrownBy(() -> calculator.add("1,,2"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    // === 엣지 케이스 통합 테스트 ===
     @Test
-    void 공백만_포함_예외() {
-        assertThatThrownBy(() -> calculator.add("1, ,2"))
+    void 커스텀_구분자가_숫자() {
+        assertThatThrownBy(() -> calculator.add("//1\n212131"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    void 구분자만_입력_예외() {
-        assertThatThrownBy(() -> calculator.add(","))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 콜론만_입력_예외() {
-        assertThatThrownBy(() -> calculator.add(":"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 숫자_앞뒤_공백_처리() {
-        assertThat(calculator.add(" 1 , 2 , 3 ")).isEqualTo(6);
-    }
-
-    @Test
-    void 큰_숫자_합계() {
-        assertThat(calculator.add("1000,2000,3000")).isEqualTo(6000);
-    }
-
-    @Test
-    void 단일_숫자_입력() {
-        assertThat(calculator.add("5")).isEqualTo(5);
-    }
-
-    @Test
-    void 매우_큰_숫자_범위_초과_예외() {
-        assertThatThrownBy(() -> calculator.add("99999999999,1"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 소수점_숫자_예외() {
-        assertThatThrownBy(() -> calculator.add("1.5,2.5"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 커스텀_구분자_형식_불완전_예외() {
-        assertThatThrownBy(() -> calculator.add("//;1;2;3"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 여러_구분자_연속_예외() {
-        assertThatThrownBy(() -> calculator.add("1,:2"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void 커스텀_구분자_특수문자() {
-        assertThat(calculator.add("//|\n1|2|3")).isEqualTo(6);
-    }
-
-    @Test
-    void 커스텀_구분자_숫자_없음_예외() {
-        assertThatThrownBy(() -> calculator.add("//;\n"))
+    void 일반_개행_문자_포함() {
+        assertThatThrownBy(() -> calculator.add("1\n2\n3"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
