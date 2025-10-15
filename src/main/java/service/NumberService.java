@@ -1,9 +1,12 @@
 package service;
 
+import Validation.NumberValidation;
 import java.util.ArrayList;
 import java.util.List;
 
 public class NumberService {
+    private final NumberValidation numberValidation = new NumberValidation();
+
     public List<Integer> getNumbers(String sentence, List<Character> separators) {
         List<Integer> numbers = new ArrayList<>();
         int pivot = 0;
@@ -24,6 +27,8 @@ public class NumberService {
             }
         }
         numbers.add(Integer.parseInt(sentence.substring(pivot)));
+
+        numberValidation.isAllPositive(numbers);
         return numbers;
     }
 
