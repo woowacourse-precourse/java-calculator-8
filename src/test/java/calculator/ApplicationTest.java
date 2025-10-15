@@ -33,6 +33,31 @@ class ApplicationTest extends NsTest {
         );
     }
 
+
+    @Test
+    void feature2_fali_case1() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("///;\\n1;2;3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void feature2_fali_case2() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\\\n1;2;3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void feature2_fali_case3() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("/15613/;\\\n1;2;3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
