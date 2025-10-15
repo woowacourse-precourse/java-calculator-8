@@ -8,8 +8,9 @@ public class Parser {
     private static final String REGEX_ESCAPE_TARGET_PATTERN = "([\\^\\[\\]\\-\\\\])";
     private static final String REGEX_REPLACEMENT = "\\\\$1";
 
+    // 입력 문자열을 파싱하여 정수 배열로 반환
     public int[] parse(String input) {
-        // 빈 문자열("")을 입력받으면 빈 배열을 반환
+        // 빈 문자열("")을 입력받은 경우, 빈 배열을 반환
         if (input.isEmpty()) {
             return new int[0];
         }
@@ -32,11 +33,13 @@ public class Parser {
     // 입력의 //{커스텀 구분자}\n 부분에서 커스텀 구분자를 추출
     private String[] extractCustomDelimiter(String input) {
         int delimiterEndIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        // 커스텀 구분자 지정 방식이 잘못된 경우
         if (delimiterEndIndex == -1) {
             throw new IllegalArgumentException("커스텀 구분자는 '//'와 '\\n' 사이에 지정해야 합니다.");
         }
 
         String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterEndIndex);
+        // 문자열을 커스텀 구분자로 지정한 경우
         if (customDelimiter.length() != 1) {
             throw new IllegalArgumentException("커스텀 구분자는 1개의 문자만 가능합니다.");
         }
@@ -58,9 +61,26 @@ public class Parser {
         int[] numbers = new int[parts.length];
 
         for (int i = 0; i < parts.length; i++) {
-            numbers[i] = Integer.parseInt(parts[i]);
+            numbers[i] = parseNumber(parts[i]);
         }
 
         return numbers;
+    }
+
+    // 문자열을 정수로 변환
+    private int parseNumber(String part) {
+        try {
+            int number = Integer.parseInt(part);
+
+            // 양수를 입력하지 않은 경우
+            if (number <= 0) {
+                throw new IllegalArgumentException("양수만 입력 가능합니다.");
+            }
+
+            return number;
+        } catch (NumberFormatException e) {
+            // 정수 이외의 값이 포함된 경우 (
+            throw new IllegalArgumentException("정수 이외의 값이 포함되었습니다.");
+        }
     }
 }
