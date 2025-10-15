@@ -19,6 +19,7 @@ public class Application {
     public static final String OUTPUT_INFORMATION = "결과 : ";
 
     public static final String EXCEPTION_WRONG_INPUT_MESSAGE = "잘못된 값을 입력하였습니다.";
+    private static final String EXCEPTION_MINUS_NUM_MESSAGE = "음수 값이 포함되어 있습니다.";
 
     public static boolean isContainCustomSeparator(String input) {
         return input.contains(SEPARATOR_BEFORE_CUSTOM) && input.contains(SEPARATOR_AFTER_CUSTOM);
@@ -40,9 +41,16 @@ public class Application {
         return inputList;
     }
 
+    public static void validateNum(Integer i) {
+        if (i < 0) {
+            throw new IllegalArgumentException(EXCEPTION_MINUS_NUM_MESSAGE);
+        }
+    }
+
     public static int calculate(List<Integer> inputList) {
         int sum = 0;
         for (Integer i : inputList) {
+            validateNum(i);
             sum += i;
         }
         return sum;
