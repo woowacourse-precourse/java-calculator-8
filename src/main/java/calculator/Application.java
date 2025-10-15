@@ -1,5 +1,6 @@
 package calculator;
 
+import calculator.util.Splitter;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
@@ -9,11 +10,11 @@ public class Application {
         OutputView outputView = new OutputView();
         Splitter splitter = new Splitter();
         String s = inputView.inputValue();
-        String[] arr = splitter.splitWithSeparator(s);
+        int[] numbers = splitter.separate(s);
         int sum = 0;
 
-        for (int i = 0; i < arr.length; i++) {
-            sum += Integer.parseInt(arr[i]);
+        for (int i = 0; i < numbers.length; i++) {
+            sum += numbers[i];
         }
 
         outputView.printResult(sum);
