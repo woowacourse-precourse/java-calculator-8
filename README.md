@@ -101,3 +101,18 @@
 > 원칙: **한 커밋은 최소 한 기능 목록 항목만 포함**. 복수 항목 포함 시 커밋 메시지에 항목 코드를 병기(A1, B2 등).
 
 ---
+
+## 디렉터리 스케치
+
+src
+├─ main/java/calculator
+│ ├─ Application.java
+│ ├─ StringCalculator.java
+│ ├─ DelimiterParser.java
+│ ├─ NumberValidator.java
+│ └─ ConsoleView.java
+└─ test/java/calculator
+├─ StringCalculatorTest.java
+├─ DelimiterParserTest.java
+└─ NumberValidatorTest.java
+
