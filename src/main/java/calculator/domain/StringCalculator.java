@@ -1,31 +1,62 @@
 package calculator.domain;
 
-import java.util.*;
+import static calculator.domain.constant.SeparatorRule.CUSTOM_SEPARATOR_END;
+import static calculator.domain.constant.SeparatorRule.CUSTOM_SEPARATOR_START;
+import static calculator.domain.constant.SeparatorRule.DEFAULT_SEPARATORS;
 
-import static calculator.domain.constant.SeparatorRule.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Pattern;
 
+/**
+ * 문자열 기반 덧셈 계산을 수행하는 도메인 클래스.
+ * <p>
+ * 입력 문자열에서 숫자와 구분자를 파싱하여 합계를 계산합니다.
+ * <p>
+ * 기본 구분자는 쉼표(,)와 콜론(:)이며, {@code //커스텀구분자\n} 형식으로 커스텀 구분자를 지정할 수 있습니다.
+ * </p>
+ *
+ * <p>예시:</p>
+ * <pre>
+ * "1,2,3"       → 6
+ * "//;\n1;2;3"  → 6
+ * </pre>
+ *
+ * <p>예외 상황:</p>
+ * <ul>
+ *   <li>커스텀 구분자 선언 형식이 잘못된 경우 {@link IllegalArgumentException}</li>
+ *   <li>음수가 포함된 경우 {@link IllegalArgumentException}</li>
+ *   <li>숫자 형식이 잘못된 경우 {@link IllegalArgumentException}</li>
+ * </ul>
+ */
 public class StringCalculator {
 
     /**
-     * 문자열 덧셈을 수행하는 메서드
+     * 문자열 덧셈을 수행합니다.
      *
-     * @param userString 사용자 입력 문자열
-     * @return 덧셈 결과
+     * @param userInput 사용자 입력 문자열
+     * @return 모든 숫자의 합. 입력이 null이거나 비어 있으면 0을 반환
+     * @throws IllegalArgumentException 커스텀 구분자 형식 오류, 음수 포함, 숫자 형식 오류 발생 시
      */
-    public long sum(String userString) {
-        Set<Character> separators = new HashSet<>(defaultSeparators);
-
-        Optional<Character> customSeparator = getCustomSeparator(userString);
-        if (customSeparator.isPresent()) {
-            separators.add(customSeparator.get());
-            userString = userString.substring(
-                    CUSTOM_SEPARATOR_START.length() + CUSTOM_SEPARATOR_END.length() + 1);
+    public long calculateSum(String userInput) {
+        if (userInput == null || userInput.isBlank()) {
+            return 0L;
         }
 
-        List<String> strings = separateUserString(userString, separators);
-        List<Integer> numbers = convertToInteger(strings);
+        Set<String> separators = new HashSet<>(DEFAULT_SEPARATORS);
+        ParsedSeparator result = extractSeparators(userInput);
+        result.customSeparator().ifPresent(separators::add);
 
-        return numbers.stream().mapToLong(i -> i).sum();
+        List<String> tokens = splitBySeparators(result.remaining(), separators);
+        List<Integer> numbers = parseNumbers(tokens);
+
+        return numbers.stream()
+                .mapToLong(Integer::longValue)
+                .sum();
     }
 
     /**
