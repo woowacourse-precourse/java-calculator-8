@@ -55,4 +55,14 @@ public class Calculator {
         return numStack;
     }
 
+    public int calculate(){
+        while(!numStack.isEmpty()){
+            int num = numStack.pop();
+            if(num != DELIMITER_MARKER){
+                sum += num;
+            }
+        }
+        return sum;
+    }
+
 }
