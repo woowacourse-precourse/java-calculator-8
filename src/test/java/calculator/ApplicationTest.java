@@ -21,10 +21,14 @@ class ApplicationTest extends NsTest {
 
     @Test
     void feature2_success() {
+
+        String input = "//;\\n1;2;3";
+
         assertSimpleTest(
                 () -> {
-                    run("//;\\n1;2;3");
-                    assertThat(output()).isEqualTo(";");
+                    run(input);
+                    String customeDelimeter = output().split("\n")[2];
+                    assertThat(customeDelimeter).isEqualTo(";");
                 }
         );
     }
