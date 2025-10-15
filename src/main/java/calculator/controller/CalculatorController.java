@@ -2,14 +2,15 @@ package calculator.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class CalculatorController {
 
-    private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\n.*");
+    private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\\\n.*");
     private final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
+    private final Set<String> DELIMITERS =  new HashSet<>(Arrays.asList(",", ":"));
 
     public void run() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -56,12 +57,20 @@ public class CalculatorController {
     }
 
 
-    private String[] customParser(String input) {
-
-        return null;
+    private String[] customParser(String rawInput) {
+        String[] split = rawInput.replaceFirst("//", "")
+                .split("\\\\n");
+        String[] delimiters = split[0].split("");
+        DELIMITERS.addAll(Arrays.asList(delimiters));
+        String input = split[1];
+        return input.split(getDelimiter());
     }
 
     private String[] defaultParser(String input) {
         return input.split("[,:]");
+    }
+
+    private String getDelimiter() {
+        return "[" + String.join("", DELIMITERS) + "]";
     }
 }
