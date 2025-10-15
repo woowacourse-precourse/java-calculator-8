@@ -1,24 +1,17 @@
 package calculator;
 
-import calculator.view.InputView;
-import calculator.view.OutputView;
 
 public class StringAdditionCalculator {
 
-    public void run() {
-        InputView inputView = new InputView();
-        OutputView outputView = new OutputView();
-        StringParser stringParser = new StringParser();
-        Calculator calculator = new Calculator();
+    private final NumberParser numberParser;
+    public StringAdditionCalculator(NumberParser numberParser) {
+        this.numberParser = numberParser;
+    }
 
-        try {
-            String input = inputView.getUserInput();
-            int[] numbers = stringParser.extractNumbers(input);
-            int sum = calculator.sumNumbers(numbers);
-            outputView.printOutput(sum);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException();
-        }
+    public String apply(String input) {
+        Expression expression = Expression.of(input);
+        Numbers numbers = numberParser.parse(expression);
+        return String.valueOf(numbers.sum());
     }
 
 }
