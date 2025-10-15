@@ -1,8 +1,5 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -11,13 +8,14 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 public class Application {
     public static void main(String[] args) {
         //문자열 받기
-        System.out.println("셈할 문자열을 입력해 주세요.");
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         String str=readLine();
         int result= add(stringSplit(str));
-        System.out.println("결과: "+result+" ");
+        System.out.println("결과 : "+result);
     }
 
     public static String[] stringSplit(String string){
+        //예외 처리
 
         if (string.contains("\\n")) {
             string = string.replace("\\n", "\n");
@@ -36,7 +34,17 @@ public class Application {
     public static int add(String[] list){
         int sum = 0;
         for  (String str : list) {
-            sum += Integer.parseInt(str);
+            int n;
+            try {
+                n = Integer.parseInt(str);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값: " + str);
+            }
+
+            if (n < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + n);
+            }
+            sum += n;
         }
         return sum;
     }
