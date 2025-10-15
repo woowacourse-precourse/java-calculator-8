@@ -37,8 +37,12 @@ public class Application {
 
     private static void isNumber(String s) {
         try {
-            Integer.parseInt(s);
-            sum += Integer.parseInt(s);
+
+            int pureNumber = Integer.parseInt(s);
+            if (pureNumber < 0) {
+                throw new IllegalArgumentException();
+            }
+            sum += pureNumber;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException();
         }
