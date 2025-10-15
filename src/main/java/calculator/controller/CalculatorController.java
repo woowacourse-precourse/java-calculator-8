@@ -4,8 +4,13 @@ import camp.nextstep.edu.missionutils.Console;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class CalculatorController {
+
+    private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\n.*");
+    private final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
+
     public void run() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
@@ -14,7 +19,6 @@ public class CalculatorController {
         List<Integer> numbers = getNumbers(parsed);
         int answer = numbers.stream().mapToInt(Integer::intValue).sum();
         System.out.println("결과: " + answer);
-
     }
 
     public List<Integer> getNumbers(String[] parsed) {
@@ -34,10 +38,11 @@ public class CalculatorController {
     }
 
     public String[] parse(String input) {
-        if (input.startsWith("^[,:0-9].*")) {
-            return defaultParser(input);
-        } else if (input.startsWith("//")) {
+        if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()){
             return customParser(input);
+        }
+        if (DEFAULT_DELIMITER_PATTERN.matcher(input).matches()) {
+            return defaultParser(input);
         }
         throw new IllegalArgumentException("[ERROR] 입력 형식에 맞지 않습니다.");
     }
