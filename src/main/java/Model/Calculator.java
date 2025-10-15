@@ -18,7 +18,7 @@ public class Calculator {
                 delimiter = input.substring(2, delimiterIndex);
                 input = input.substring(delimiterIndex + 2);
             } else {
-                throw new IllegalUnbindException("잘못된 입력입니다.");
+                throw new IllegalArgumentException("잘못된 입력입니다.");
             }
         }
 
@@ -31,7 +31,7 @@ public class Calculator {
         for (String token : tokens) {
             try {
                 int number = Integer.parseInt(token);
-                if (number > 0) {
+                if (number < 0) {
                     throw new IllegalArgumentException("음수는 허용되지 않습니다.");
                 }
                 sum += number;
