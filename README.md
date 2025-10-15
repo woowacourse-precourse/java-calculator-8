@@ -19,7 +19,7 @@ calculator/
 - 커스텀 구분 및 입력값 검증을 실행한다.
 - 검증을 통과하면 파싱을 실행한다.
 - 양수 검증, 숫자 검증, 공백과 빈칸에 대한 처리를 한다.
-- 파싱한 long배열을 반환한다.
+- 파싱한 double배열을 반환한다.
 
 #### 커스텀 구분자 식별
 - 커스텀 형식의 정규식과 일치하는지 판단한다.
@@ -31,19 +31,21 @@ calculator/
 - 빈칸은 예외를 발생시키지 않고 리턴한다.
 
 #### 숫자 파싱
-- String을 파싱하여 순회하며 양수검증을 하고 long배열로 변환합니다.
+- String을 파싱하여 순회하며 숫자검증을 하고 double배열로 변환합니다.
+- String이 15자리가 넘으면 BigDecimal로 변환합니다.
+- double의 최대값보다 큰 숫자가 들어올 경우 IllegalArgumentException 예외를 발생시킨다.
 - 파싱에서 예외가 발생할시 IllegalArgumentException로 변환하여 예외를 발생시킨다.
-- 계산함수에 long배열을 전달한다.
+- double과 BigDecimal을 추상화한 Number클래스를 만들어 number배열을 반환한다.
 
 ### 계산
-- long 배열을 입력받아 덧셈을 시작합니다.
-- 덧셈 과정에서 오버플로우가 발생하는지 감지합니다.
-- 오버플로우가 발생하면 BigDecimal로 형 변환하여 계산을 지속한다.
-- 결과가 1조 이상이면 지수 표기법을 활용하여 String으로 반환한다.
-- 결과가 1조 이하면 long을 String으로 변환하여 반환한다.
+- number 배열을 입력받아 덧셈을 시작합니다.
+- BigDecimal이 전달되었으면 BigDecimal로 계산을 실행한다.
+- BigDecimal이 전달되지 않았으면 double로 계산을 실행하며 15자리가 넘으면 BigDecimal로 변환하여 계산을 실행한다.
+- 계산 결과를 반환한다.
 
 ### 출력
-- 계산에서 전달받은 값을 사용자에게 출력한다.
+- 결과가 BigDecimal일 지수 표기법을 활용하여 출력한다.
+- 결과가 double일 경우 기본 숫자 표기로 출력한다.
 
 ### 예외발생기
 - 모든 예외는 중앙의 ExceptionGenerator 클래스에 넘기고 발생시킨다.
@@ -53,6 +55,7 @@ calculator/
 
 ### 검증의 종류 
 - 구분자 검증
-- 양수 검증 : 0도 양수가 아니다
-- 숫자 크기 검증 : long으로 변환 시 검증된다. NumberFormatException가 발생하면 IllegalArgumentException로 변환하여 발생시킨다.
-- 공백, 빈칸 검증 : long으로 변환 시 검증된다.
+- 양수 검증 : 양수는 0보다 큰 모든 실수로 소수도 포함가능하다
+- 숫자 크기 검증 : double의 최대값보다 큰 숫자가 들어올 경우 IllegalArgumentException 예외를 발생시킨다.
+- 정확도 검증 : String의 길이가 15자리가 넘을 경우 BigDecimal로 변환한다.
+- 공백, 빈칸 검증 : double으로 변환 시 검증된다.
