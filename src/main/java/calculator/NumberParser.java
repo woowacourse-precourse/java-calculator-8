@@ -31,7 +31,6 @@ public class NumberParser {
         } catch (NumberFormatException e) {
             return ExceptionGenerator.throwException("숫자 형식이 맞지 않습니다.");
         }
-
         return numbers;
     }
 
@@ -77,7 +76,7 @@ public class NumberParser {
         }
 
         if (decimal.compareTo(new BigDecimal(Double.MAX_VALUE)) > 0) { // 숫자 크기 검증
-            return ExceptionGenerator.throwException("너무 큰 숫자입니다.");
+            return ExceptionGenerator.throwException("double의 최댓값을 초과하는 숫자는 입력할 수 없습니다.");
         }
 
         return decimal;

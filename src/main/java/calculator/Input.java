@@ -41,12 +41,13 @@ public record Input(String inputString, String separator) {
 
     /**
      * <h3>문자열 검증</h3>
-     * 문자열을 검증합니다.
+     * <p>문자열을 검증합니다.</p>
+     * <p>문자레벨에서 음수를 검증합니다.</p>
      *
      * @author Jaeik
      * @since 2025-10-15
      */
-    public void validateInputPattern() {
+    void validateInputPattern() {
         if (inputString.isEmpty()) { // 빈 칸일 경우 0 반환을 위해 예외를 발생시키지 않음
             return;
         }
@@ -64,7 +65,7 @@ public record Input(String inputString, String separator) {
      * @author Jaeik
      * @since 2025.10.15
      */
-    public String[] parseStringInput() {
+    String[] parseStringInput() {
         try {
             return inputString.split(separator); // 각 구분자를 이용해 split
         } catch (PatternSyntaxException e) {
