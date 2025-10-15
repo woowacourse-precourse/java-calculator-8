@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
 
 public class Application {
     public static void main(String[] args) {
@@ -15,5 +16,17 @@ public class Application {
         customeDelimeterInfoString = customeDelimeterInfoString.replace("//", "");
         System.out.println(customeDelimeterInfoString);
 
+        String numbersAndDelimeters = input.substring(slashNIndex);
+        Arrays.stream(numbersAndDelimeters.split("[,:" + customeDelimeterInfoString + "]"))
+                .forEach(Application::isNumber);
+
+    }
+
+    private static void isNumber(String s) {
+        try {
+            Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
     }
 }
