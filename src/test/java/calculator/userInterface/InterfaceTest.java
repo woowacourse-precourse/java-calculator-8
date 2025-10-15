@@ -12,7 +12,6 @@ class InterfaceTest {
 
     private final InputStream originalSystemIn = System.in;
 
-
     @AfterEach
     void tearDown() {
         System.setIn(originalSystemIn);
@@ -29,7 +28,7 @@ class InterfaceTest {
         );
 
         // when
-        String result = Interface.input();
+        String result = new Interface().input();
 
         // then
         assertThat(result).isEqualTo(testInput);
@@ -38,7 +37,7 @@ class InterfaceTest {
     @Test
     void input_빈_문자열_입력_테스트() {
         // given
-        String testInput = System.lineSeparator();
+        String testInput = "\n";
         System.setIn(
                 new ByteArrayInputStream(
                         testInput.getBytes(StandardCharsets.UTF_8)
@@ -46,7 +45,7 @@ class InterfaceTest {
         );
 
         // when
-        String result = Interface.input();
+        String result = new Interface().input();
 
         // then
         assertThat(result).isEqualTo("0");
