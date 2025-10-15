@@ -8,19 +8,19 @@ public class Separator {
 
     private List<String> separators = new ArrayList<>(List.of(",", ":"));
 
-    public void addCustomSeparator(String numberString) {
-        String customSeparator = extractCustomSeparator(numberString);
+    public void addCustomSeparator(String inputString) {
+        String customSeparator = extractCustomSeparator(inputString);
         separators.add(customSeparator);
     }
 
-    private String extractCustomSeparator(String numberString) {
+    private String extractCustomSeparator(String inputString) {
         List<String> customSeparatorList = new ArrayList<>();
 
-        for (int i = 2; i < numberString.length(); i++) {
-            if (numberString.charAt(i) == '\\' && i + 1 < numberString.length() && numberString.charAt(i + 1) == 'n') {
+        for (int i = 2; i < inputString.length(); i++) {
+            if (inputString.charAt(i) == '\\' && i + 1 < inputString.length() && inputString.charAt(i + 1) == 'n') {
                 break;
             }
-            customSeparatorList.add(String.valueOf(numberString.charAt(i)));
+            customSeparatorList.add(String.valueOf(inputString.charAt(i)));
         }
 
         return String.join("", customSeparatorList);

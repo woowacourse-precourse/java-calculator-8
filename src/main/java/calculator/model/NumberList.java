@@ -5,13 +5,13 @@ import java.util.stream.Stream;
 
 public class NumberList {
 
-    private final List<Integer> numberList;
+    private final List<Integer> numbers;
 
-    public NumberList(List<Integer> numberList) {
-        this.numberList = numberList;
+    public NumberList(List<Integer> numbers) {
+        this.numbers = numbers;
     }
 
     public Stream<Integer> stream() {
-        return numberList.stream();
+        return numbers.stream();
     }
 }
