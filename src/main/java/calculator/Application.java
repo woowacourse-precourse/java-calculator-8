@@ -24,6 +24,9 @@ public class Application {
                         sum += num;
                         num = 0;
                     }
+                    else { // 잘못된 값 입력
+                        throw new IllegalArgumentException();
+                    }
                 }
             } else { // 쉼표 or 콜론 구분자
                 for (char w : words) {
@@ -33,6 +36,9 @@ public class Application {
                     } else if (w == ',' || w == ':') {  // 구분자 기준으로 숫자 분리
                         sum += num;
                         num = 0;
+                    }
+                    else { // 잘못된 값 입력
+                        throw new IllegalArgumentException();
                     }
                 }
             }
