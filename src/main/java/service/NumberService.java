@@ -1,11 +1,13 @@
 package service;
 
 import Validation.NumberValidation;
+import Validation.SentenceValidation;
 import java.util.ArrayList;
 import java.util.List;
 
 public class NumberService {
     private final NumberValidation numberValidation = new NumberValidation();
+    private final SentenceValidation sentenceValidation = new SentenceValidation();
 
     public List<Integer> getNumbers(String sentence, List<Character> separators) {
         List<Integer> numbers = new ArrayList<>();
@@ -19,6 +21,9 @@ public class NumberService {
             }
         }
 
+        // 선언하지 않은 구분자가 있는지 검증
+        sentenceValidation.isAllValidSeparator(sentence.substring(pivot), separators);
+
         // 입력 숫자 추출
         for (int i = pivot; i < sentence.length(); i++) {
             if (separators.contains(sentence.charAt(i))) {
@@ -28,6 +33,7 @@ public class NumberService {
         }
         numbers.add(Integer.parseInt(sentence.substring(pivot)));
 
+        // 모든 숫자가 양수인지 검증
         numberValidation.isAllPositive(numbers);
         return numbers;
     }
