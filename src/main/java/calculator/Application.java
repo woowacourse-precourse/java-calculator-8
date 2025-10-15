@@ -16,11 +16,11 @@ public class Application {
      *
      * @param args 명령줄 인자
      * @author Jaeik
-     * @since 2025.10.14
+     * @since 2025.10.15
      */
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         InputService inputService = new InputService();
-        Number[] parsedNumbers = inputService.inputProcess();
+        Numbers numbers = inputService.inputProcess();
     }
 }

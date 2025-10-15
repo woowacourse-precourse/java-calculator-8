@@ -21,17 +21,16 @@ public class InputService {
      * <h3>입력 프로세스</h3>
      * 입력에 대한 프로세스를 오케스트레이션합니다.
      *
-     * @return Number 배열
+     * @return Numbers 숫자 객체
      * @author Jaeik
      * @since 2025.10.15
      */
-    public Number[] inputProcess() {
+    public Numbers inputProcess() {
         String rowInputString = Console.readLine(); // 입력
         Input input = extractCustomDelimiter(rowInputString); // 커스텀 구분 및 입력도메인 반환
         input.validateInputPattern(); // 문자열 검증
         String[] parsedTokens = input.parseStringInput(); // 문자 파싱
-        NumberParser numberParser = new NumberParser(); // 숫자 파싱 객체 호출
-        return numberParser.parseNumbers(parsedTokens);
+        return Numbers.parse(parsedTokens); // 숫자 파싱 및 검증
     }
 
     /**
