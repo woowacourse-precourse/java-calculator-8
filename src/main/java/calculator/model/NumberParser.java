@@ -7,12 +7,12 @@ import java.util.stream.Collectors;
 
 public class NumberParser {
 
-    public static NumberList parseInputString(String inputString, Delimiter delimiter) {
-        String delimiterRegex = delimiter.stream()
+    public static NumberList parseInputString(String inputString, Separator separators) {
+        String separatorRegex = separators.stream()
             .map(Pattern::quote)
             .collect(Collectors.joining("|"));
 
-        List<Integer> numberList = Arrays.stream(inputString.split(delimiterRegex))
+        List<Integer> numberList = Arrays.stream(inputString.split(separatorRegex))
             .filter(s -> !s.isEmpty())
             .map(Integer::parseInt)
             .collect(Collectors.toList());
