@@ -1,20 +1,23 @@
 package calculator;
 
+import static calculator.constants.OutputViewMessage.ADD_INFO_GUIDANCE;
+import static calculator.constants.OutputViewMessage.RESULT_INFO_GUIDANCE;
+
 import camp.nextstep.edu.missionutils.Console;
 import java.math.BigInteger;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        System.out.println(ADD_INFO_GUIDANCE.getMessage());
         String input = Console.readLine();
 
         Parser parser = new Parser();
         String[] tokens = parser.parse(input);
-        Operands operands = new Operands(tokens);
 
-        Operand operand = operands.addAll();
+        Calculator calculator = new Calculator(tokens);
+        Operand operand = calculator.addAll();
+
         BigInteger value = operand.value();
-        System.out.println("결과 : " + value);
+        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + value.toString());
     }
 }

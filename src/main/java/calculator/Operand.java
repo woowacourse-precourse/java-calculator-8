@@ -1,5 +1,7 @@
 package calculator;
 
+import static calculator.constants.ExceptionMessage.INVALID_INPUT_FORMAT;
+
 import java.math.BigInteger;
 import java.util.Objects;
 
@@ -41,7 +43,7 @@ public class Operand {
 
     private void validateNumeric(String value) {
         if (!value.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException("구분자가 아닌 문자는 사용할 수 없습니다.");
+            throw new IllegalArgumentException(INVALID_INPUT_FORMAT.getMessage());
         }
     }
 

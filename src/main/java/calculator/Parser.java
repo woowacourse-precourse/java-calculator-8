@@ -1,19 +1,23 @@
 package calculator;
 
+import static calculator.constants.ExceptionMessage.CUSTOM_DELIMITER_CANNOT_BE_NUMBER;
+
 public class Parser {
     private static final String CHECK_CUSTOM_DELIMITER_REGEX = "^//.\\\\n.*";
     private static final String DELIMITER_REGEX_PREFIX = "[,|:|";
     private static final String DELIMITER_REGEX_SUFFIX = "]";
+    private static final Integer CUSTOM_DELIMITER_INDEX = 2;
+    private static final Integer CUSTOM_DELIMITER_END_INDEX = 5;
 
     public String[] parse(String input) {
         String DELIMITER_REGEX = DELIMITER_REGEX_PREFIX + DELIMITER_REGEX_SUFFIX;
 
         if (checkIsCustomDelimiter(input)) {
-            char customDelimiter = input.charAt(2);
+            char customDelimiter = input.charAt(CUSTOM_DELIMITER_INDEX);
 
             validateIsNotNumber(customDelimiter);
 
-            input = input.substring(5);
+            input = input.substring(CUSTOM_DELIMITER_END_INDEX);
             DELIMITER_REGEX = combineCustomRegex(customDelimiter);
             return input.split(DELIMITER_REGEX);
         }
@@ -27,7 +31,7 @@ public class Parser {
 
     private void validateIsNotNumber(char customDelimiter) {
         if (Character.isDigit(customDelimiter)) {
-            throw new IllegalArgumentException("숫자는 커스텀 구분자가 될 수 없습니다.");
+            throw new IllegalArgumentException(CUSTOM_DELIMITER_CANNOT_BE_NUMBER.getMessage());
         }
     }
 
