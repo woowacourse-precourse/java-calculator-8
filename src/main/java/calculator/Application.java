@@ -5,12 +5,18 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
+        String basicDelimiterRegex = "[,:]";
+
+        String[] numbers;   // 구분자를 통해 나눠진 숫자 저장할 배열
 
         // 기본 구분자인지 확인 (문자열 앞부분이 //로 시작하지 않는다면 기본 구분자)
-        if (!input.startsWith("//")){
-            System.out.println(input);
+        if (!input.startsWith("//")) {
+            // 문자열을 콤마 또는 콜론으로 구분하기 위해 split() 메서드 안에 정규 표현식 넣기
+            numbers = input.split(basicDelimiterRegex);
+            // 결과 확인용
+            for (String num : numbers) {
+                System.out.println(num);
+            }
         }
-
-        System.out.println(input);
     }
 }
