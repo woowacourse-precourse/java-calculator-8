@@ -29,19 +29,14 @@ public class InputParser {
         String numberNow = "";
         for (int i = 0; i < expressions.length(); i++) {
             char characterNow = expressions.charAt(i);
+            CharacterType characterType = inputChecker.getCharacterType(String.valueOf(characterNow));
 
-            if (inputChecker.isSingleNumber(String.valueOf(characterNow)) || characterNow == '.') {
+            if (characterType.equals(CharacterType.NUMBER)) {
                 numberNow = numberNow.concat(String.valueOf(characterNow));
-                continue;
-            }
-
-            if (inputChecker.isSeparator(String.valueOf(characterNow)) && !numberNow.isEmpty()) {
+            } else if (characterType.equals(CharacterType.SEPARATOR) && !numberNow.isEmpty()) {
                 numbers.add(numberNow);
                 numberNow = "";
-                continue;
             }
-
-            throw new IllegalArgumentException("올바른 입력 형식이 아닙니다.");
         }
 
         numbers.add(numberNow);

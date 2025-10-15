@@ -75,4 +75,16 @@ public class InputChecker {
 
         throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
     }
+
+    public CharacterType getCharacterType(String s) {
+        if (isSingleNumber(s) || s.equals(".")) {
+            return CharacterType.NUMBER;
+        }
+
+        if (isSeparator(s)) {
+            return CharacterType.SEPARATOR;
+        }
+
+        throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
+    }
 }
