@@ -16,7 +16,7 @@ class ConsoleInputTest {
     }
 
     @Test
-    void readLine_readsOneLineFromStdIn_withoutTrimming() {
+    void 입력_테스트() {
         String input = "   1,2:3   \n";
         System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
 

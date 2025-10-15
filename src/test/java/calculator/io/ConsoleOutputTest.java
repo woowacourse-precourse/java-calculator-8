@@ -26,7 +26,7 @@ class ConsoleOutputTest {
     }
 
     @Test
-    void println_printsPromptToStdout() {
+    void 출력_테스트() {
         Output view = new ConsoleOutput();
         String prompt = "덧셈할 문자열을 입력해 주세요.";
 
