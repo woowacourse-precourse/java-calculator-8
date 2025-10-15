@@ -8,7 +8,7 @@ import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 
 class ApplicationTest extends NsTest {
-    
+
     @Test
     void feature2_success() {
 
@@ -52,6 +52,14 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             run("1");
             assertThat(output()).contains("결과 : 1");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_미사용_빈값() {
+        assertSimpleTest(() -> {
+            run("\n");
+            assertThat(output()).contains("결과 : 0");
         });
     }
 
