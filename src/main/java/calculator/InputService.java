@@ -2,6 +2,7 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.math.BigDecimal;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -20,16 +21,16 @@ public class InputService {
      * <h3>입력 프로세스</h3>
      * 입력에 대한 프로세스를 오케스트레이션합니다.
      *
-     * @return String 배열
+     * @return Number 배열
      * @author Jaeik
      * @since 2025.10.14
      */
-    public long[] inputProcess() {
+    public Number[] inputProcess() {
         String rowInputString = Console.readLine(); // 입력
         Input input = extractCustomDelimiter(rowInputString); // 커스텀 구분 및 입력도메인 반환
         input.validateInputPattern(); // 문자열 검증
-        String[] parsedTokens = input.parseStringInput(); // 파싱
-        return convertLong(parsedTokens);
+        String[] parsedTokens = input.parseStringInput(); // 문자 파싱
+        return parseNumbers(parsedTokens);
     }
 
     /**
@@ -50,17 +51,94 @@ public class InputService {
         }
     }
 
+    /**
+     * <h3>숫자 파싱</h3>
+     * <p>문자열 배열을 Number 배열로 변환합니다.</p>
+     *
+     * @param parsedTokens 문자열 배열
+     * @return Number 파싱된 숫자 배열
+     * @author Jaeik
+     * @since 2025.10.15
+     */
+    private Number[] parseNumbers(String[] parsedTokens) {
+        Number[] numbers = new Number[parsedTokens.length];
 
-    private long[] convertLong(String[] parsedTokens) {
         try {
-            for (String parsedToken : parsedTokens) {
-                long value = Long.parseLong(parsedToken);
-                if (value == 0) {
-                    return ExceptionGenerator.throwException("0을 입력할 수 없습니다.");
-                }
+            int index = 0;
+            for (String parsedToken : parsedTokens) { // 파싱
+                numbers[index++] = parseAndValidateSingleToken(parsedToken); // 검증
             }
         } catch (NumberFormatException e) {
             return ExceptionGenerator.throwException("숫자 형식이 맞지 않습니다.");
         }
+
+        return numbers;
+    }
+
+    /**
+     * <h3>숫자 검증</h3>
+     * <p>공백, 정밀도, 검증을 수행합니다.</p>
+     * <p>15자리 이상은 BigDecimal, 미만은 double로 변환합니다.</p>
+     *
+     *
+     * @param parsedToken 파싱된 문자열
+     * @return Number 숫자 객체
+     * @author Jaeik
+     * @since 2025.10.15
+     */
+    private Number parseAndValidateSingleToken(String parsedToken) {
+        String trimmedToken = parsedToken.trim(); // 공백 제거
+
+        if (trimmedToken.isEmpty()) { // 공백 검증
+            return  0.0;
+        }
+
+        if (trimmedToken.length() >= 15) {  // 정밀도 검증 15자리 이상이면 BigDecimal 사용
+            return validateAndConvertBigDecimal(trimmedToken);
+        } else {
+            return validateAndConvertDouble(trimmedToken);
+        }
+    }
+
+    /**
+     * <h3>BigDecimal 검증</h3>
+     * BigDecimal의 경우 양수 검증과 숫자 크기 검증을 시행합니다.
+     *
+     * @param trimmedToken 공백이 제거된 문자열
+     * @return BigDecimal 객체
+     * @author Jaeik
+     * @since 2025-10-15
+     */
+    private BigDecimal validateAndConvertBigDecimal(String trimmedToken) {
+        BigDecimal decimal = new BigDecimal(trimmedToken);
+
+        if (decimal.compareTo(BigDecimal.ZERO) <= 0) { // 양수 검증
+            return ExceptionGenerator.throwException("양수만 입력할 수 있습니다.");
+        }
+
+        if (decimal.compareTo(new BigDecimal(Double.MAX_VALUE)) > 0) { // 숫자 크기 검증
+            return ExceptionGenerator.throwException("너무 큰 숫자입니다.");
+        }
+
+        return decimal;
+    }
+
+    /**
+     * <h3>double 검증</h3>
+     * double의 경우 숫자 크기 검증을 시행합니다.
+     *
+     * @param trimmedToken 공백이 제거된 문자열
+     * @return double 숫자
+     * @author Jaeik
+     * @since 2025-10-15
+     */
+    private double validateAndConvertDouble(String trimmedToken) {
+        double value = Double.parseDouble(trimmedToken);
+
+        if (value <= 0) { // 숫자크기 검증
+            return ExceptionGenerator.throwException("양수만 입력할 수 있습니다.");
+        }
+
+        return value;
     }
 }

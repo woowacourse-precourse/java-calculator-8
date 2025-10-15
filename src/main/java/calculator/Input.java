@@ -13,10 +13,28 @@ import java.util.regex.PatternSyntaxException;
  */
 public record Input(String inputString, String separator) {
 
+    /**
+     * <h3>기본 정적 팩토리 메서드</h3>
+     * 기본 구분자를 쓰는 경우의 입력 객체를 반환합니다.
+     *
+     * @param inputString 입력값
+     * @return Input 입력객체
+     * @author Jaeik
+     * @since 2025.10.15
+     */
     public static Input createDefaultInput(String inputString) {
         return new Input(inputString, "[,:]");
     }
 
+    /**
+     * <h3>커스텀 정적 팩토리 메서드</h3>
+     * 커스텀 구분자를 쓰는 경우의 입력 객체를 반환합니다.
+     *
+     * @param inputString 입력값
+     * @return Input 입력객체
+     * @author Jaeik
+     * @since 2025.10.15
+     */
     public static Input createCustomInput(String inputString, String separator) {
         return new Input(inputString, separator);
     }
@@ -33,7 +51,7 @@ public record Input(String inputString, String separator) {
             return;
         }
 
-        if (inputString.matches("^[0-9" + separator + "\\s]+$")) { // 각 구분자에 따른 입력값 검증
+        if (!inputString.matches("^[0-9." + separator + "\\s]+$")) { // 각 구분자에 따른 입력값 검증
             ExceptionGenerator.throwException("입력이 잘못 되었습니다");
         }
     }
@@ -42,7 +60,6 @@ public record Input(String inputString, String separator) {
      * <h3>문자 파싱</h3>
      * 구분자로 입력값을 분해합니다.
      *
-     * @param input 입력 객체
      * @return 구분자로 파싱한 String 배열
      * @author Jaeik
      * @since 2025.10.15

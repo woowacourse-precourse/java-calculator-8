@@ -6,8 +6,8 @@
 ```
 calculator/
 ├── Application                       # 애플리케이션 실행점입니다.
-├── Input                             # 구분자와 입력값을 관리하는 도메인 클래스입니다.
-├── InputService                      # 입력의 검증 및 파싱을 진행하는 서비스 클래스입니다.
+├── Input                             # 구분자와 입력값을 관리하는 불변 도메인 클래스입니다.
+├── InputService                      # 입력의 프로세스를 진행하는 서비스 클래스입니다.
 ├── Calculate                         # 계산을 담당하는 클래스입니다.
 ├── Output                            # 출력을 담당하는 클래스입니다.
 ├── ExceptionGenerator                # 예외를 중앙에서 발생시키는 클래스입니다.
@@ -30,12 +30,12 @@ calculator/
 - 검증 실패 시 ExceptionGenerator에서 IllegalArgumentException 예외를 발생시킨다.
 - 빈칸은 예외를 발생시키지 않고 리턴한다.
 
-#### 숫자 파싱
-- String을 파싱하여 순회하며 숫자검증을 하고 double배열로 변환합니다.
+#### 숫자 검증 및 파싱
+- String을 파싱하여 순회하며 양수검증과 정밀도 검증을 실시합니다.
 - String이 15자리가 넘으면 BigDecimal로 변환합니다.
 - double의 최대값보다 큰 숫자가 들어올 경우 IllegalArgumentException 예외를 발생시킨다.
 - 파싱에서 예외가 발생할시 IllegalArgumentException로 변환하여 예외를 발생시킨다.
-- double과 BigDecimal을 추상화한 Number클래스를 만들어 number배열을 반환한다.
+- double과 BigDecimal을 추상화한 Number클래스를 활용해 number배열을 반환한다.
 
 ### 계산
 - number 배열을 입력받아 덧셈을 시작합니다.
@@ -57,5 +57,5 @@ calculator/
 - 구분자 검증
 - 양수 검증 : 양수는 0보다 큰 모든 실수로 소수도 포함가능하다
 - 숫자 크기 검증 : double의 최대값보다 큰 숫자가 들어올 경우 IllegalArgumentException 예외를 발생시킨다.
-- 정확도 검증 : String의 길이가 15자리가 넘을 경우 BigDecimal로 변환한다.
+- 정밀도 검증 : String의 길이가 15자리가 넘을 경우 BigDecimal로 변환한다.
 - 공백, 빈칸 검증 : double으로 변환 시 검증된다.
