@@ -12,13 +12,10 @@ public class StringService {
     public List<Integer> getNumbersFromString(String input) {
         String delimiter = DEFAULT_DELIMITER;
 
-        int prefixIndex = input.indexOf(CUSTOM_DELIMITER_PREFIX);
-        int suffixIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
-        if (prefixIndex != -1 && suffixIndex != -1) {
-            String customDelimiter = input.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX.length(), suffixIndex);
-            if (customDelimiter.length() > 1) throw new IllegalArgumentException();
+        String customDelimiter = getCustomDelimiter(input);
+        if (customDelimiter.length() == 1) {
             delimiter += "|" + customDelimiter;
-            input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + CUSTOM_DELIMITER_SUFFIX.length() + 1);
+            input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + customDelimiter.length() + 1);
         }
 
         try {
@@ -32,5 +29,16 @@ public class StringService {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException();
         }
+    }
+
+    private String getCustomDelimiter(String input) {
+        int prefixIndex = input.indexOf(CUSTOM_DELIMITER_PREFIX);
+        int suffixIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        if (prefixIndex == -1 && suffixIndex == -1) return "";
+        else if (prefixIndex == -1 || suffixIndex == -1) throw new IllegalArgumentException();
+
+        String customDelimiter = input.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX.length(), suffixIndex);
+        if (customDelimiter.length() > 1) throw new IllegalArgumentException();
+        return customDelimiter;
     }
 }
