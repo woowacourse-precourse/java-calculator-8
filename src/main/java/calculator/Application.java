@@ -51,6 +51,6 @@ public class Application {
         System.out.println(INPUT_INFORMATION);
         List<Integer> inputList = parseInput();
         resultNum = calculate(inputList);
-//        System.out.print(OUTPUT_INFORMATION + resultNum);
+        System.out.print(OUTPUT_INFORMATION + resultNum);
     }
 }
