@@ -18,7 +18,7 @@ public class InputChecker {
         this.separators = new ArrayList<>(List.of(',', ':'));
     }
 
-    public void completeSeparateRegexp() {
+    public void makeSeparatorRegexp() {
         String result = "[";
 
         for (Character separator : separators) {
@@ -64,8 +64,12 @@ public class InputChecker {
         return Pattern.matches(REGEXP_SINGLE_NUM, s);
     }
 
+    public Boolean isValidNumber(String s) {
+        return Pattern.matches(REGEXP_NUMBERS, s);
+    }
+
     public void checkValidNumber(String s) {
-        if (Pattern.matches(REGEXP_NUMBERS, s)) {
+        if (isValidNumber(s)) {
             return;
         }
 

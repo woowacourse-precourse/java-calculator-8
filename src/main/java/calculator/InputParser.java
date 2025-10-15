@@ -12,9 +12,9 @@ public class InputParser {
     }
 
     public ArrayList<BigDecimal> getNumbers(String s) {
-        ArrayList<BigDecimal> numbers = new ArrayList<>();
-        ArrayList<String> numbersWithString = extractNumbersWithStringFormat(s);
+        ArrayList<String> numbersWithString = getNumbersWithStringFormat(s);
 
+        ArrayList<BigDecimal> numbers = new ArrayList<>();
         for (String number : numbersWithString) {
             inputChecker.checkValidNumber(number);
             numbers.add(new BigDecimal(number));
@@ -22,12 +22,11 @@ public class InputParser {
         return numbers;
     }
 
-    public ArrayList<String> extractNumbersWithStringFormat(String s) {
+    public ArrayList<String> getNumbersWithStringFormat(String s) {
+        String expressions = getExpressions(s);
 
-        String expressions = extractExpressions(s);
         ArrayList<String> numbers = new ArrayList<>();
         String numberNow = "";
-
         for (int i = 0; i < expressions.length(); i++) {
             char characterNow = expressions.charAt(i);
 
@@ -49,22 +48,17 @@ public class InputParser {
         return numbers;
     }
 
-    public String extractExpressions(String s) {
-        int expressionStartIndex = 0;
+    public String getExpressions(String s) {
+        int expressionIndex = 0;
 
-        for (int i = 0; i < s.length(); i++) {
-            if (s.charAt(i) == '/' && i + 4 < s.length()) {
-                String str = s.substring(i, i + 5);
-
-                if (inputChecker.isCustomSeparator(str)) {
-                    inputChecker.addSeparator(s.charAt(i + 2));
-                    expressionStartIndex = i + 5;
-                }
+        for (int i = 0; i + 4 < s.length(); i++) {
+            if (s.charAt(i) == '/' && inputChecker.isCustomSeparator(s.substring(i, i + 5))) {
+                inputChecker.addSeparator(s.charAt(i + 2));
+                expressionIndex = i + 5;
             }
         }
 
-        inputChecker.completeSeparateRegexp();
-
-        return s.substring(expressionStartIndex);
+        inputChecker.makeSeparatorRegexp();
+        return s.substring(expressionIndex);
     }
 }
