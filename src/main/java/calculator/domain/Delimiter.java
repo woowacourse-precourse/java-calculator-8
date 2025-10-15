@@ -25,22 +25,18 @@ public enum Delimiter {
        return data.lastIndexOf(CUSTOM_DELIMITER_SUFFIX.data);
     }
 
-
     public static boolean isExistsCustomDelimiter(String data) {
         int suffixIndex = getSuffixIndex(data);
-        if (hasNotCustomDelimiter(suffixIndex)) {
+        if (hasNotCustomDelimiterSuffix(suffixIndex)) {
             return false;
         }
-        String findSuffix = data.substring(suffixIndex, suffixIndex + CUSTOM_DELIMITER_SUFFIX.data.length());
-        boolean prefixExists = data.startsWith(CUSTOM_DELIMITER_PREFIX.data);
-        boolean suffixExists = findSuffix.equals(CUSTOM_DELIMITER_SUFFIX.data);
-        return prefixExists && suffixExists;
+        return data.startsWith(CUSTOM_DELIMITER_PREFIX.data);
     }
-    public static String removeCustomDelimiter(String data) {
+    public static String removeHeaderFromData(String data) {
         int suffixIndex = getSuffixIndex(data);
         return data.substring(suffixIndex + CUSTOM_DELIMITER_SUFFIX.data.length());
     }
-    private static boolean hasNotCustomDelimiter(int suffixIndex) {
+    private static boolean hasNotCustomDelimiterSuffix(int suffixIndex) {
         return suffixIndex == NON_EXISTS_CUSTOM_DELIMITER;
     }
 }
