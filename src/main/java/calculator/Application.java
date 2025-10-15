@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 public class Application {
 
     public static final String REST_SEPARATOR = ",";
-    public static final String RCOLON_SEPARATOR = ";";
+    public static final String RCOLON_SEPARATOR = ":";
     public static final String SEPARATOR_BEFORE_CUSTOM = "//";
     public static final String SEPARATOR_AFTER_CUSTOM = "\\n";
     public static final String SEPARATOR_AFTER_CUSTOM_FOR_REGEX = "\\\\n";
