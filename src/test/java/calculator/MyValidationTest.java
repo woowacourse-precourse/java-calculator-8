@@ -39,6 +39,6 @@ class MyValidationTest {
   @DisplayName("숫자가 아닌 잘못된 입력일 때 false 테스트")
   void validationAndReturnInvalidInputFalse() {
     assertThrows(IllegalArgumentException.class,
-        () -> validation.validationAndReturn(falseNegativeStringArray));
+        () -> validation.validationAndReturn(falseInvalidInputStringArray));
   }
 }

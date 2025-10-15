@@ -33,6 +33,6 @@ class StringSplitterTest {
     assertThat(find).containsExactly("1", "2", "3");
 
     String[] find2 = custom.stringSplitter();
-    assertThat(find).containsExactly("1", "2", "3");
+    assertThat(find2).containsExactly("1", "2", "3");
   }
 }
