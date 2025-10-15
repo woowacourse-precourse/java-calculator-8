@@ -12,7 +12,7 @@ public class Application {
         Pattern pattern = Pattern.compile(customDelimiterRegex);
         Matcher matcher = pattern.matcher(input);
 
-        String[] numbers;   // 구분자를 통해 나눠진 숫자 저장할 배열
+        String[] numbers = new String[0];   // 구분자를 통해 나눠진 숫자 저장할 배열
 
         // 문자열이 ""일 경우 sum = 0
         if (input.isEmpty()){
@@ -31,8 +31,18 @@ public class Application {
         } else {    // 커스텀 구분자
             if (matcher.find()) {
                 String customDelimiter = matcher.group(1); // 커스텀 구분자 추출
-                System.out.println(customDelimiter);
+                input = input.substring(matcher.end()); // 커스텀 구분자 추출 부분 제외한 문자열
+                numbers = input.split(Pattern.quote(customDelimiter));  // 특수문자도 안전하게 처리
+            } else{
+                throw new IllegalArgumentException("잘못된 형식입니다. //와 '\n 사이에 알맞은 커스텀 구분자를"
+                    + "입력하세요");
             }
         }
+        int result = 0;
+        // 결과 확인용
+        for (String num : numbers) {
+            result += Integer.parseInt(num);    // 문자열을 숫자로 변환
+        }
+        System.out.println(result);
     }
 }
