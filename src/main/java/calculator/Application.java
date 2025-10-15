@@ -18,15 +18,18 @@ public class Application {
     public static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
     public static final String OUTPUT_INFORMATION = "결과 : ";
 
-    public static final String EXCEPTION_MESSAGE = "잘못된 값을 입력하였습니다.";
-    public static final String EXCEPTION_MESSAGE2 = "커스텀 구분자 추출 오류";
+    public static final String EXCEPTION_WRONG_INPUT_MESSAGE = "잘못된 값을 입력하였습니다.";
+
+    public static boolean isContainCustomSeparator(String input) {
+        return input.contains(SEPARATOR_BEFORE_CUSTOM) && input.contains(SEPARATOR_AFTER_CUSTOM);
+    }
 
     public static List<Integer> parseInput() {
         String inputString = Console.readLine();
         List<Integer> inputList;
         String regexString;
 
-        if (inputString.contains(SEPARATOR_BEFORE_CUSTOM) && inputString.contains(SEPARATOR_AFTER_CUSTOM)) {
+        if (isContainCustomSeparator(inputString)) {
             CUSTOM_SEPARATOR = inputString.split(SEPARATOR_BEFORE_CUSTOM)[1].split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[0];
             inputString = inputString.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
         }
