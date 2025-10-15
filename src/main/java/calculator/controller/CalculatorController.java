@@ -11,9 +11,6 @@ public class CalculatorController {
         // 입력 받기
         String inputString = InputView.inputString();
 
-        // 입력 문자열 출력
-        OutputView.printString(inputString);
-
         // 입력 문자열 -> 정수 리스트로 변환
         InputProcessor inputProcessor = new InputProcessor();
         NumberList parsedInput = inputProcessor.numberStringToIntegerList(inputString);
