@@ -15,6 +15,21 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         
-        System.out.println("결과 : 0");
+        int result = calculate(input);
+        System.out.println("결과 : " + result);
+    }
+    
+    /**
+     * 입력된 문자열을 계산하여 결과를 반환한다.
+     * 
+     * @param input 계산할 문자열
+     * @return 계산 결과
+     */
+    private static int calculate(String input) {
+        if (input == null || input.isEmpty()) {
+            return 0;
+        }
+        
+        return 0;
     }
 }
