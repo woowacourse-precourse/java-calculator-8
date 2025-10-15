@@ -26,9 +26,31 @@ public class Application {
             }
         }
 
+        validateInput(input);
+
         List<String> splitedInput = splitString(input);
         int sum = sum(splitedInput);
         System.out.println("결과 : " + sum);
+    }
+
+    private static void validateInput(String input) {
+        for (char c : input.toCharArray()) {
+            boolean isDigit = Character.isDigit(c);
+            if (isDigit) {
+                // 모든 값이 양수인지 판단
+                int v = Integer.parseInt(String.valueOf(c));
+                if (v <= 0) throw new IllegalArgumentException();
+            }
+            else {
+                // 구분자가 아닌 값 존재 판단
+                boolean containsSpliter = spliterList.contains(String.valueOf(c));
+                if (!containsSpliter) throw new IllegalArgumentException();
+            }
+        }
+
+
+
+
     }
 
     private static String checkCustomSpliter(String input) {
