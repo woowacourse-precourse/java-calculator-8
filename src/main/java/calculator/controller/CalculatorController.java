@@ -20,7 +20,7 @@ public class CalculatorController {
         // TODO 계산기 기능 구현
         int result = 0;
 
-        // TODO 결과 출력
-
+        // 결과 출력
+        outputView.printResultMessage(result);
     }
 }
