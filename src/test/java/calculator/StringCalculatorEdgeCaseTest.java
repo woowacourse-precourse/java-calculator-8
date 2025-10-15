@@ -23,10 +23,9 @@ class StringCalculatorEdgeCaseTest {
 
     @Test
     void Integer_오버플로우_합계() {
-        String input = "2147483647,1";
-
-        int result = calculator.add(input);
-        System.out.println("Overflow result: " + result);
+        assertThatThrownBy(() -> calculator.add("2147483647,1"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Integer 범위를 초과");
     }
 
     @Test

@@ -33,7 +33,11 @@ public class StringCalculator {
         for (String number : numbers) {
             int num = parseNumber(number.trim());
             validatePositive(num);
-            result += num;
+            try {
+                result = Math.addExact(result, num);
+            } catch (ArithmeticException e) {
+                throw new IllegalArgumentException("합계가 Integer 범위를 초과했습니다");
+            }
         }
         return result;
     }
