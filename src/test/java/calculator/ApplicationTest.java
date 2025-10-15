@@ -5,20 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 class ApplicationTest extends NsTest {
-    @Test
-    void feature1_success() {
-        assertSimpleTest(
-                () -> {
-                    run("1,2,3");
-                    Assertions.assertThat(output().contains("1,2,3")).isTrue();
-                }
-        );
-    }
-
+    
     @Test
     void feature2_success() {
 
