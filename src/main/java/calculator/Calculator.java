@@ -2,19 +2,27 @@ package calculator;
 
 import domain.Sentence;
 import java.util.List;
+import service.MessageService;
+import service.NumberService;
 import service.SentenceService;
 import service.UserService;
 
 public class Calculator {
     private final UserService userService;
     private final SentenceService sentenceService;
+    private final NumberService numberService;
+    private final MessageService messageService;
 
     Calculator() {
         userService = new UserService();
         sentenceService = new SentenceService();
+        numberService = new NumberService();
+        messageService = new MessageService();
     }
 
     public void run() {
+        messageService.printStartMessage();
+
         // 문자열 입력받기
         Sentence sentence = new Sentence(userService.getUserSentence());
 
@@ -23,8 +31,8 @@ public class Calculator {
         sentence.addSeparators(customSeparators);
 
         // 문자열에서 숫자 추출
-        List<Integer> numbers = sentenceService.getNumbers(sentence.getSentence(), sentence.getSeparators());
+        List<Integer> numbers = numberService.getNumbers(sentence.getSentence(), sentence.getSeparators());
 
-        System.out.println(numbers);
+        messageService.printResultMessage(numberService.getSum(numbers));
     }
 }
