@@ -19,4 +19,24 @@ public class StringCalculatorDelimiterTest {
     void commaAndColon() {
         assertEquals(6, new StringCalculator().add("1,2:3"));
     }
+
+    @Test
+    void space() {
+        assertEquals(0, new StringCalculator().add(""));
+    }
+
+    @Test
+    void spaceAndComma() {
+        assertEquals(0, new StringCalculator().add(","));
+    }
+
+    @Test
+    void commaAndColonTrim() {
+        assertEquals(6, new StringCalculator().add(" 1 ,  2 : 3 "));
+    }
+
+    @Test
+    void spaceAndCommaAndColon() {
+        assertEquals(6, new StringCalculator().add(" 1 , , 2 : 3 "));
+    }
 }

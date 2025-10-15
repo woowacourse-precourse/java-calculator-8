@@ -1,16 +1,26 @@
 package calculator.service;
 
+import calculator.parser.DelimiterParser;
+import java.util.List;
+
 public class StringCalculator {
+
+    private final DelimiterParser parser = new DelimiterParser();
+
     public int add(String input) {
 
-        if (input == null || input.isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             return 0;
         }
 
-        if (input.trim().isEmpty()) {
-            return 0;
+        List<String> tokens = parser.split(input);
+        int sum = 0;
+        for (String token : tokens) {
+            if (token.isEmpty()) {
+                continue;
+            }
+            sum += Integer.parseInt(token.trim());
         }
-
-        return 1; // 공백이 아닌 상황에서 체크
+        return sum;
     }
 }
