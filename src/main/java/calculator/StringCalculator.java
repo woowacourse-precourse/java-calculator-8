@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.Arrays;
+
 public class StringCalculator {
 
     public static long splitAndSum(String text) {
@@ -7,7 +9,11 @@ public class StringCalculator {
             return 0;
         }
 
-        throw new IllegalArgumentException(); // TODO: 구현 필요
+        String[] numbers = text.split("[,:]");
+
+        return Arrays.stream(numbers)
+                .mapToInt(Integer::parseInt)
+                .sum();
     }
 
 }
