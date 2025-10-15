@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-public class StringCalculatorDelimiterTest {
+public class DelimiterTest {
     @Test
     void comma() {
         assertEquals(3, new StringCalculator().add("1,2"));
