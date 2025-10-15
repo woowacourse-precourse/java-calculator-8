@@ -1,7 +1,6 @@
 package calculator.model;
 
 public class InputProcessor {
-
     private NumberList numberList;
     private Separator separator = new Separator();
 
@@ -15,5 +14,4 @@ public class InputProcessor {
 
         return numberList;
     }
-
 }

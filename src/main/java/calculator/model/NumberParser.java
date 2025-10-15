@@ -6,7 +6,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class NumberParser {
-
     public static NumberList parseInputString(String inputString, Separator separators) {
         String separatorRegex = separators.stream()
             .map(Pattern::quote)

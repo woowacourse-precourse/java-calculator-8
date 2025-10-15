@@ -1,7 +1,6 @@
 package calculator.view;
 
 public class OutputView {
-
     public static void printString(String inputString){
         System.out.println(inputString);
     }
