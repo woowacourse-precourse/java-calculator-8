@@ -6,18 +6,19 @@ import java.util.regex.Pattern;
 
 public class InputChecker {
 
-    ArrayList<Character> separators;
-    private final String REGEXP_ONLY_NUM = "^[\\d]*$";
+    private final ArrayList<Character> separators;
+
+    private final String REGEXP_SINGLE_NUM = "^[\\d]*$";
     private final String REGEXP_NUMBERS = "^[0-9]+(\\.[0-9]+)?$";
     private final String REGEXP_IMPOSSIBLE_SEPARATOR = "^[.]";
     private final String REGEXP_CUSTOM_SEPARATOR = "^//(.)\\\\n(.*)";
-    String REGEXP_ONLY_SEPARATOR;
+    private String REGEXP_ONLY_SEPARATOR;
 
     public InputChecker() {
         this.separators = new ArrayList<>(List.of(',', ':'));
     }
 
-    public void makeSeparatorChecker() {
+    public void completeSeparateRegexp() {
         String result = "[";
 
         for (Character separator : separators) {
@@ -27,7 +28,6 @@ public class InputChecker {
         result += "]";
 
         REGEXP_ONLY_SEPARATOR = result;
-        System.out.println("separator regexp: " + REGEXP_ONLY_SEPARATOR);
     }
 
     public void printSeparator() {
@@ -35,7 +35,7 @@ public class InputChecker {
     }
 
     public void addSeparator(Character c) {
-        if (isNumber(c.toString())) {
+        if (isSingleNumber(c.toString())) {
             throw new IllegalArgumentException("숫자는 커스텀 구분자로 사용할 수 없습니다.");
         }
 
@@ -43,7 +43,9 @@ public class InputChecker {
             throw new IllegalArgumentException(c + "는 커스텀 구분자로 사용할 수 없습니다.");
         }
 
-        separators.add(c);
+        if (!separators.contains(c)) {
+            separators.add(c);
+        }
     }
 
     public Boolean isSeparator(String s) {
@@ -54,15 +56,19 @@ public class InputChecker {
         return Pattern.matches(REGEXP_CUSTOM_SEPARATOR, s);
     }
 
-    public Boolean isNumber(String s) {
-        return Pattern.matches(REGEXP_ONLY_NUM, s);
-    }
-
     public Boolean isImpossibleSeparator(String s) {
         return Pattern.matches(REGEXP_IMPOSSIBLE_SEPARATOR, s);
     }
 
-    public Boolean isValidNumber(String s) {
-        return Pattern.matches(REGEXP_NUMBERS, s);
+    public Boolean isSingleNumber(String s) {
+        return Pattern.matches(REGEXP_SINGLE_NUM, s);
+    }
+
+    public void checkValidNumber(String s) {
+        if (Pattern.matches(REGEXP_NUMBERS, s)) {
+            return;
+        }
+
+        throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
     }
 }
