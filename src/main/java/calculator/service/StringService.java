@@ -6,7 +6,7 @@ import java.util.List;
 public class StringService {
 
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     private static final String DEFAULT_DELIMITER = ",|:";
 
     public List<Integer> getNumbersFromString(String input) {
@@ -15,7 +15,7 @@ public class StringService {
         String customDelimiter = getCustomDelimiter(input);
         if (customDelimiter.length() == 1) {
             delimiter += "|" + customDelimiter;
-            input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + customDelimiter.length() + 1);
+            input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + CUSTOM_DELIMITER_SUFFIX.length() + 1);
         }
 
         try {
