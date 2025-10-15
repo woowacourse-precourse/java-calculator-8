@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class NumberParser {
+
     public static NumberList parseInputString(String inputString, Separator separators) {
         String separatorRegex = separators.stream() // 구분자로 정규식 문자열 생성
             .map(Pattern::quote)

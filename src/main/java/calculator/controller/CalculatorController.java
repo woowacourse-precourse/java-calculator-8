@@ -7,13 +7,14 @@ import calculator.view.InputView;
 import calculator.view.OutputView;
 
 public class CalculatorController {
+
     public void run() {
         // 입력 받기
         String inputString = InputView.inputString();
 
         // 입력 문자열 -> 정수 리스트로 변환
-        InputProcessor inputProcessor = new InputProcessor();
-        NumberList parsedInput = inputProcessor.numberStringToIntegerList(inputString);
+        InputProcessor inputProcessor = new InputProcessor(inputString);
+        NumberList parsedInput = inputProcessor.getNumberList();
 
         // 정수 리스트의 합 계산
         int result = NumberCalculator.calculateResult(parsedInput);

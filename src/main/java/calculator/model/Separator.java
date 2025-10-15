@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 public class Separator {
+
     private List<String> separators = new ArrayList<>(List.of(",", ":"));
 
     public void addCustomSeparator(String inputString) {
