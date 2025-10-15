@@ -2,6 +2,7 @@ package calculator.service;
 
 
 import calculator.parser.Parser;
+import calculator.parser.ParserConstants;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class SplitService {
     }
 
     public List<String> split(String input) {
-        if (input.startsWith("//")) {
+        if (input.startsWith(ParserConstants.CUSTOM_PREFIX)) {
             return customParser.parse(input);
         }
         return baseParser.parse(input);
