@@ -22,6 +22,9 @@ public class Calculator {
         List<Character> customSeparators = sentenceService.getCustomSeparators(sentence.getSentence());
         sentence.addSeparators(customSeparators);
 
-        System.out.println(sentence.getSeparators());
+        // 문자열에서 숫자 추출
+        List<Integer> numbers = sentenceService.getNumbers(sentence.getSentence(), sentence.getSeparators());
+
+        System.out.println(numbers);
     }
 }
