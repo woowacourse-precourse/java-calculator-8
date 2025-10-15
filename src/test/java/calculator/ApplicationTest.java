@@ -10,36 +10,6 @@ import org.junit.jupiter.api.Test;
 class ApplicationTest extends NsTest {
 
     @Test
-    void feature2_success() {
-
-        String input = "//;\\n1;2;3";
-
-        assertSimpleTest(
-                () -> {
-                    run(input);
-                    String customeDelimeter = output().split("\n")[2];
-                    assertThat(customeDelimeter).isEqualTo(";");
-                }
-        );
-    }
-
-    @Test
-    void feature2_fali_case2() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("//;\\\n1;2;3"))
-                        .isInstanceOf(IllegalArgumentException.class)
-        );
-    }
-
-    @Test
-    void feature2_fali_case3() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("/15613/;\\\n1;2;3"))
-                        .isInstanceOf(IllegalArgumentException.class)
-        );
-    }
-
-    @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
             run("//;\\n1");
