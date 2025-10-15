@@ -15,13 +15,20 @@ public class Application {
     public static int Cal(String input) {
         int result = 0;
 
-        for (int i = 0; i < input.length(); i++) {
-            char ch = input.charAt(i);
-            if (Character.isDigit(ch)) {
-
-                result += Character.getNumericValue(ch);
+        if (input.contains(",") || input.contains(":")) {
+            String[] numbers = input.split(",|:");
+            for (String numStr : numbers) {
+                result += Integer.parseInt(numStr);
+            }
+        } else {
+            for (int i = 0; i < input.length(); i++) {
+                char ch = input.charAt(i);
+                if (Character.isDigit(ch)) {
+                    result += Character.getNumericValue(ch);
+                }
             }
         }
+
         return result;
     }
 
