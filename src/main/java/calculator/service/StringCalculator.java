@@ -13,7 +13,7 @@ public class StringCalculator {
             return 0;
         }
 
-        List<String> tokens = parser.split(input);
+        List<String> tokens = parser.splitAllowMixing(input);
         int sum = 0;
         for (String token : tokens) {
             if (token.isEmpty()) {

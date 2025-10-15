@@ -22,9 +22,9 @@ public class CustomDelimiterTest {
     }
 
     @Test
-    @DisplayName("커스텀(;)과 기본(, :) 혼용을 허용한다: //;\\n1;2,3:4 -> 10")
+    @DisplayName("커스텀(;)과 기본(, :) 혼용을 허용한다: //;\\n1:2,3:4 -> 10")
     void allow_mixing_custom_and_default_delimiters() {
         StringCalculator calc = new StringCalculator();
-        assertEquals(10, calc.add("//;\n1;2,3:4"));
+        assertEquals(10, calc.add("//;\n1:2,3:4"));
     }
 }

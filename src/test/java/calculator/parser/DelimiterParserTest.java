@@ -47,7 +47,6 @@ class DelimiterParserTest {
     @DisplayName("토큰의 공백을 티리밍한 리스트 반환")
     void split_preservesWhitespaces() {
         List<String> tokens = parser.split(" 1 ,  2 : 3 ");
-        // 구분자만 제거되고 공백은 유지되어야 한다
         assertEquals(List.of("1", "2", "3"), tokens);
     }
 }
