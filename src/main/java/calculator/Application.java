@@ -2,17 +2,43 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Application {
+    private static List<String> spliterList = new LinkedList<>();
+
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         System.out.println(input);
+
+        boolean isLongerOrEqualsThan5 = input.length() >= 5;
+        if (isLongerOrEqualsThan5) {
+            String customSpliter = checkCustomSpliter(input);
+
+            boolean existsCustomSpliter = customSpliter != null;
+            if (existsCustomSpliter) {
+                addSpliter(customSpliter);
+                input = input.substring(5);
+            }
+        }
+
         List<String> splitedInput = splitString(input);
         int sum = sum(splitedInput);
         System.out.println("결과 : " + sum);
+    }
+
+    private static String checkCustomSpliter(String input) {
+
+        String customSpliter = input.substring(0, 5);
+
+        if (customSpliter.startsWith("//") && customSpliter.endsWith("\\n")) {
+            return String.valueOf(customSpliter.charAt(2));
+        }
+        return null;
     }
 
     private static int sum(List<String> splitedInput) {
@@ -21,8 +47,23 @@ public class Application {
                 .sum();
     }
 
+    private static void addSpliter(String spliter) {
+        spliterList.add(spliter);
+    }
+
+    private static String getSpliter() {
+        StringBuilder sb = new StringBuilder();
+        for(String spliter: spliterList) {
+            sb.append(spliter);
+        }
+        return sb.toString();
+    }
+
     private static List<String> splitString(String input) {
-        List<String> stringList = List.of(input.split("[,:]"));
+        String spliter = getSpliter();
+        List<String> stringList = List.of(input.split("[,:" + spliter + "]"));
         return stringList;
     }
+
+
 }
