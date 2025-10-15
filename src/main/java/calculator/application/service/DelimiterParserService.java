@@ -24,8 +24,9 @@ public class DelimiterParserService implements DelimiterParserUseCase {
     }
     private List<String> customDelimiterParse(String data) {
         String customDelimiter = findCustomDelimiter(data);
+        Delimiter.characterValidate(customDelimiter);
         String removeCustomDelimiterData = Delimiter.removeHeaderFromData(data);
-        return Pattern.compile(customDelimiter)
+        return Pattern.compile(Pattern.quote(customDelimiter))
                 .splitAsStream(removeCustomDelimiterData)
                 .filter(this::isNotEmpty)
                 .toList();
@@ -41,7 +42,7 @@ public class DelimiterParserService implements DelimiterParserUseCase {
     }
 
     private String findCustomDelimiter(String data) {
-        return Pattern.quote(Delimiter.extractCustomDelimiter(data));
+        return Delimiter.extractCustomDelimiter(data);
     }
     private boolean isNotEmpty(String data) {
         return !data.isEmpty();

@@ -1,5 +1,7 @@
 package calculator.domain;
 
+import calculator.interfaces.adapter.outbound.ErrorMessages;
+
 public enum Delimiter {
     COMMA(","), COLON(":"), CUSTOM_DELIMITER_PREFIX("//"), CUSTOM_DELIMITER_SUFFIX("\\n");
     private final String data;
@@ -35,6 +37,11 @@ public enum Delimiter {
     public static String removeHeaderFromData(String data) {
         int suffixIndex = getSuffixIndex(data);
         return data.substring(suffixIndex + CUSTOM_DELIMITER_SUFFIX.data.length());
+    }
+    public static void characterValidate(String customDelimiter) {
+        if (customDelimiter.length() != 1) {
+            throw new IllegalArgumentException(ErrorMessages.CUSTOM_DELIMITER_CHARACTER_ERROR.getMessage());
+        }
     }
     private static boolean hasNotCustomDelimiterSuffix(int suffixIndex) {
         return suffixIndex == NON_EXISTS_CUSTOM_DELIMITER;

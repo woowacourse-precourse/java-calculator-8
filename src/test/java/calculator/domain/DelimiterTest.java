@@ -1,5 +1,6 @@
 package calculator.domain;
 
+import calculator.interfaces.adapter.outbound.ErrorMessages;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
@@ -21,7 +22,9 @@ class DelimiterTest {
         // then
         assertThat(customDelimiter).isEqualTo("s");
         assertThat(customDelimiter2).isEqualTo(" ");
-        assertThat(customDelimiter3).isEqualTo("//n");
+        assertThatThrownBy(() -> Delimiter.characterValidate(customDelimiter3))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessages.CUSTOM_DELIMITER_CHARACTER_ERROR.getMessage());
     }
 
 
