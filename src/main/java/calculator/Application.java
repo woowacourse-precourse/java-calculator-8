@@ -7,7 +7,6 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
     public static void main(String[] args) {
-        //문자열 받기
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String str=readLine();
         int result= add(stringSplit(str));
@@ -15,8 +14,7 @@ public class Application {
     }
 
     public static String[] stringSplit(String string){
-        //예외 처리
-
+        //입력 정리
         if (string.contains("\\n")) {
             string = string.replace("\\n", "\n");
         }
@@ -35,6 +33,7 @@ public class Application {
         int sum = 0;
         for  (String str : list) {
             int n;
+
             try {
                 n = Integer.parseInt(str);
             } catch (NumberFormatException e) {
