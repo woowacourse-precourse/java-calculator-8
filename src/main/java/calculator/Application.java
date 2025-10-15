@@ -30,6 +30,15 @@ public class Application {
             return 0;
         }
         
-        return 0;
+        String[] numbers = input.split("[,:]");
+        int sum = 0;
+        
+        for (String number : numbers) {
+            if (!number.isEmpty()) {
+                sum += Integer.parseInt(number);
+            }
+        }
+        
+        return sum;
     }
 }
