@@ -2,13 +2,18 @@ package calculator.model;
 
 import calculator.view.*;
 
+import java.util.Objects;
+
 public class Separator
 {
     Validation validation = new Validation();
 
     public int sumInput(String input)
     {
-        validation.isEmpty(input);
+        if(Objects.equals(input, ""))
+        {
+            return 0;
+        }
 
         String separators = ",|:";
         if(hasCustomSeparator(input))
