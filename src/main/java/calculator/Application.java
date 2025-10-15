@@ -14,7 +14,6 @@ public class Application {
     public static final String SEPARATOR_AFTER_CUSTOM_FOR_REGEX = "\\\\n";
 
     public static String CUSTOM_SEPARATOR;
-    public static int INITIAL_VALUE = 0;
 
     public static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
     public static final String OUTPUT_INFORMATION = "결과 : ";
@@ -47,7 +46,7 @@ public class Application {
     }
 
     public static void main(String[] args) {
-        int resultNum = INITIAL_VALUE;
+        int resultNum;
 
         System.out.println(INPUT_INFORMATION);
         List<Integer> inputList = parseInput();
