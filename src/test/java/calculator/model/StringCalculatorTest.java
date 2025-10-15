@@ -11,11 +11,12 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class StringCalculatorTest {
 
-    private ExpressionTokenizer tokenizer;
+    private StringCalculator calculator;
 
     @BeforeEach
     void setUp() {
-        tokenizer = new ExpressionTokenizer();
+        ExpressionTokenizer tokenizer = new ExpressionTokenizer();
+        calculator = new StringCalculator(tokenizer);
     }
 
     @ParameterizedTest
@@ -28,9 +29,7 @@ class StringCalculatorTest {
     })
     @DisplayName("기본 구분자로 구성된 문자열을 제공하면 합을 게산한다")
     void calculateWithDefaultDelimiters(String expression, long expected) {
-        StringCalculator calculator = new StringCalculator(tokenizer, null);
-
-        long result = calculator.calculate(expression);
+        long result = calculator.calculate(expression, null);
 
         assertThat(result).isEqualTo(expected);
     }
@@ -48,9 +47,7 @@ class StringCalculatorTest {
     })
     @DisplayName("커스텀 구분자로 구성된 문자열을 제공하면 합을 게산한다")
     void calculateWithCustomDelimiter(String delimiter, String expression, long expected) {
-        StringCalculator calculator = new StringCalculator(tokenizer, delimiter);
-
-        long result = calculator.calculate(expression);
+        long result = calculator.calculate(expression, delimiter);
 
         assertThat(result).isEqualTo(expected);
     }
@@ -58,9 +55,7 @@ class StringCalculatorTest {
     @Test
     @DisplayName("기본,커스텀 구분자로 구성된 문자열을 제공하면 합을 게산한다")
     void calculateWithCustomAndDefaultDelimiters() {
-        StringCalculator calculator = new StringCalculator(tokenizer, ";");
-
-        long result = calculator.calculate("1;2,3:4");
+        long result = calculator.calculate("1;2,3:4", ";");
 
         assertThat(result).isEqualTo(10);
     }
@@ -68,34 +63,28 @@ class StringCalculatorTest {
     @Test
     @DisplayName("피연산자가 숫자가 아닐 때, 계산한 경우 예외를 던진다")
     void throwExceptionWhenInvalidNumberFormat() {
-        StringCalculator calculator = new StringCalculator(tokenizer, null);
-
-        assertThatThrownBy(() -> calculator.calculate("1,abc,3"))
+        assertThatThrownBy(() -> calculator.calculate("1,abc,3", null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("피연산자에 음수가 포함됐을 때, 계산하면 예외를 던진다")
     void throwExceptionWhenNegativeNumber() {
-        StringCalculator calculator = new StringCalculator(tokenizer, null);
-
-        assertThatThrownBy(() -> calculator.calculate("1,-2,3"))
+        assertThatThrownBy(() -> calculator.calculate("1,-2,3", null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("피연산자에 0이 포함된 경우, 계산하면 예외를 던진다")
     void throwExceptionWhenZero() {
-        StringCalculator calculator = new StringCalculator(tokenizer, null);
-
-        assertThatThrownBy(() -> calculator.calculate("1,0,3"))
+        assertThatThrownBy(() -> calculator.calculate("1,0,3", null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("커스텀 구분자가 두 글자 이상인 경우, 예외를 던진다")
     void throwExceptionWhenCustomDelimiterIsTooLong() {
-        assertThatThrownBy(() -> new StringCalculator(tokenizer, ";;"))
+        assertThatThrownBy(() -> calculator.calculate("1;;2", ";;"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("커스텀 구분자는 단일 문자만 가능합니다");
     }
@@ -103,9 +92,7 @@ class StringCalculatorTest {
     @Test
     @DisplayName("계산 결과가 long의 범위를 벗어나는 경우 예외를 던진다")
     void throwExceptionWhenOverflow() {
-        StringCalculator calculator = new StringCalculator(tokenizer, null);
-
-        assertThatThrownBy(() -> calculator.calculate("9223372036854775807,1"))
+        assertThatThrownBy(() -> calculator.calculate("9223372036854775807,1", null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("숫자가 너무 큽니다");
     }
