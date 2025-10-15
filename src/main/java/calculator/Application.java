@@ -13,7 +13,7 @@ public class Application {
     public static final String SEPARATOR_AFTER_CUSTOM = "\\n";
     public static final String SEPARATOR_AFTER_CUSTOM_FOR_REGEX = "\\\\n";
 
-    public static String CUSTOM_SEPARATOR = "";
+    public static String CUSTOM_SEPARATOR;
     public static int INITIAL_VALUE = 0;
 
     public static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
@@ -29,10 +29,11 @@ public class Application {
 
         if (inputString.contains(SEPARATOR_BEFORE_CUSTOM) && inputString.contains(SEPARATOR_AFTER_CUSTOM)) {
             CUSTOM_SEPARATOR = inputString.split(SEPARATOR_BEFORE_CUSTOM)[1].split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[0];
+            inputString = inputString.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
         }
 
         regexString = REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + CUSTOM_SEPARATOR;
-        inputList = Arrays.stream(inputString.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1].split(regexString))
+        inputList = Arrays.stream(inputString.split(regexString))
                 .map(Integer::parseInt).collect(Collectors.toList());
         return inputList;
     }
