@@ -2,6 +2,8 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
 
@@ -17,7 +19,16 @@ public class Application {
 
     public static String[] splitInputText(){
         String divide = "[,|:]";
-        return inputText().split(divide);
+        String input = inputText();
+        // 커스텀 구분자 적용
+        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
+        if(matcher.find()){
+            String customDivide = matcher.group(1);
+            return matcher.group(2).split(Pattern.quote(customDivide)+"|"+divide);
+        }
+        else{
+            return input.split(divide);
+        }
     }
 
     public static int sum(){
