@@ -33,3 +33,9 @@ out/
 
 ### Mac OS ###
 .DS_Store
+
+### husky ###
+.husky/
+package.json
+package-lock.json
+node_modules/
