@@ -52,14 +52,21 @@ public class StringCalculator {
                 customSeparator.isEmpty() ? Optional.empty() : Optional.of(customSeparator));
     }
 
-    private List<String> separateUserString(String userString, Set<Character> separators) {
-        String delim = getDelim(separators);
-        StringTokenizer st = new StringTokenizer(userString, delim);
-        List<String> strings = new ArrayList<>();
-        while (st.hasMoreTokens()) {
-            strings.add(st.nextToken());
-        }
-        return strings;
+    /**
+     * 지정된 구분자들을 기준으로 입력 문자열을 분리합니다.
+     *
+     * @param userInput  분리 대상 문자열
+     * @param separators 사용할 구분자 집합
+     * @return 분리된 문자열 리스트 (빈 문자열은 제거됨)
+     */
+    private List<String> splitBySeparators(String userInput, Set<String> separators) {
+        String regex = String.join("|", separators.stream()
+                .map(Pattern::quote)
+                .toList());
+
+        return Arrays.stream(userInput.split(regex))
+                .filter(s -> !s.isEmpty())
+                .toList();
     }
 
     private String getDelim(Set<Character> separators) {
