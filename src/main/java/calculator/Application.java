@@ -38,7 +38,16 @@ public class Application {
             if (delimiterEnd == -1) {
                 delimiterEnd = input.indexOf("\n");
             }
+            if (delimiterEnd == -1) {
+                throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다. //구분자\\n 형식으로 입력해주세요.");
+            }
             String customDelimiter = input.substring(2, delimiterEnd);
+            if (customDelimiter.isEmpty()) {
+                throw new IllegalArgumentException("커스텀 구분자가 비어있습니다.");
+            }
+            if (customDelimiter.length() > 1) {
+                throw new IllegalArgumentException("커스텀 구분자는 한 문자만 가능합니다: " + customDelimiter);
+            }
             delimiter = "[,:" + customDelimiter + "]";
             int numbersStart = delimiterEnd + (input.charAt(delimiterEnd) == '\\' ? 2 : 1);
             numbers = input.substring(numbersStart);
