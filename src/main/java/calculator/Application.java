@@ -10,7 +10,7 @@ public class Application {
 
             Calculator calculator = new Calculator();
 
-            System.out.println(calculator.getSum(input));
+            System.out.println("결과: " + calculator.getSum(input));
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
