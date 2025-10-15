@@ -8,10 +8,10 @@ public class Application {
 
     public static void main(String[] args) {
 
-        String input = Interface.input();
+        Interface userInterface = new Interface();
 
+        String input = userInterface.input();
         int calculatedResult = calculator.calculate(input);
-
-        Interface.output(calculatedResult);
+        userInterface.output(calculatedResult);
     }
 }
