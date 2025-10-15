@@ -6,25 +6,26 @@ public class StringCalculator {
 
     private static final String DEFAULT_DELIMITER = ",:";
     private static final String DEFAULT_CUSTOM_DELIMITER = "";
-    private static final String SPLIT_REGEX_PREFIX = "[";
-    private static final String SPLIT_REGEX_SUFFIX = "]";
     private static final int MAX_LENGTH_OF_CUSTOM_DELIMITER = 1;
     private static final long MIN_OPERAND = 1;
 
+    private final ExpressionTokenizer expressionTokenizer;
+
     private String customDelimiters;
 
-    public StringCalculator(String customDelimiters) {
+    public StringCalculator(ExpressionTokenizer expressionTokenizer, String customDelimiters) {
+        this.expressionTokenizer = expressionTokenizer;
         setCustomDelimiters(customDelimiters);
     }
 
     public long calculate(String expression) {
-        String[] operands = expression.split(SPLIT_REGEX_PREFIX + DEFAULT_DELIMITER + customDelimiters + SPLIT_REGEX_SUFFIX);
+        String[] operands = expressionTokenizer.getOperands(expression, DEFAULT_DELIMITER + customDelimiters);
         long[] numbers = parseStringsToLongs(operands);
         validateNumbers(numbers);
 
         try {
             return addAllNumbers(numbers);
-        } catch (ArithmeticException e){
+        } catch (ArithmeticException e) {
             throw new IllegalArgumentException("숫자가 너무 큽니다.", e);
         }
     }
@@ -43,9 +44,13 @@ public class StringCalculator {
     }
 
     private long[] parseStringsToLongs(String[] strings) {
-        return Arrays.stream(strings)
-                .mapToLong(Long::parseLong)
-                .toArray();
+        try {
+            return Arrays.stream(strings)
+                    .mapToLong(Long::parseLong)
+                    .toArray();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자 형식이 올바르지 않습니다.", e);
+        }
     }
 
     private void validateNumbers(long[] numbers) {
