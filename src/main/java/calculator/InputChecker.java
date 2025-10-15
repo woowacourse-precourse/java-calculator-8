@@ -8,6 +8,7 @@ public class InputChecker {
 
     ArrayList<Character> separators;
     private final String REGEXP_ONLY_NUM = "^[\\d]*$";
+    private final String REGEXP_NUMBERS = "^[0-9]+(\\.[0-9]+)?$";
     private final String REGEXP_IMPOSSIBLE_SEPARATOR = "^[.]";
     private final String REGEXP_CUSTOM_SEPARATOR = "^//(.)\\\\n(.*)";
     String REGEXP_ONLY_SEPARATOR;
@@ -59,5 +60,9 @@ public class InputChecker {
 
     public Boolean isImpossibleSeparator(String s) {
         return Pattern.matches(REGEXP_IMPOSSIBLE_SEPARATOR, s);
+    }
+
+    public Boolean isValidNumber(String s) {
+        return Pattern.matches(REGEXP_NUMBERS, s);
     }
 }
