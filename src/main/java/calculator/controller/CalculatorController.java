@@ -1,8 +1,11 @@
 package calculator.controller;
 
 import calculator.dto.Delimiters;
+import calculator.view.InputView;
+import calculator.view.OutputView;
 import camp.nextstep.edu.missionutils.Console;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -20,9 +23,7 @@ public class CalculatorController {
     }
 
     public void run() {
-        // TODO. InputView로 책임 분리
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
+        String input = InputView.input();
 
         // TODO. 다형성을 활용한 분기처리
         String[] parsed = parse(delimiters, input);
@@ -34,7 +35,7 @@ public class CalculatorController {
         int answer = sum(numbers);
 
         // TODO. OutputView로 책임 분리
-        System.out.println("결과: " + answer);
+        OutputView.printResult(answer);
     }
 
     public List<Integer> getNumbers(String[] parsed) {

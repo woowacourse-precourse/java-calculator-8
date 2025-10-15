@@ -33,7 +33,7 @@
 - [x] List<Integer>의 모든 정수들을 합하여 합한 값을 반환한다.
 
 ## Refactoring 
-- [ ] InputView 분리
+- [x] InputView 분리
   - 사용자 입력(Console.readLine()) 책임을 InputView 클래스로 이동
 - [ ] 다형성 활용한 parse() 분기 처리
   - parse() 로직을 인터페이스(Parser) 기반으로 분리
@@ -41,5 +41,5 @@
   - 문자열 → 숫자 변환 로직을 NumberWrapper (또는 StringToIntegerConverter)로 분리
 - [ ] SumOperator 객체로 책임 분리
   - 합계 계산 로직(sum())을 별도 SumOperator 객체로 이동
-- [ ] OutputView 분리
+- [x] OutputView 분리
   - 결과 출력(System.out.println)을 OutputView 클래스로 이동
