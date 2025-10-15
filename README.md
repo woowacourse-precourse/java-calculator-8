@@ -8,6 +8,7 @@ calculator/
 ├── Application                       # 애플리케이션 실행점입니다.
 ├── Input                             # 구분자와 입력값을 관리하는 불변 도메인 클래스입니다.
 ├── InputService                      # 입력의 프로세스를 진행하는 서비스 클래스입니다.
+├── NumberParser                      # 입력의 숫자 검증 부분을 담당하는 클래스입니다.
 ├── Calculate                         # 계산을 담당하는 클래스입니다.
 ├── Output                            # 출력을 담당하는 클래스입니다.
 ├── ExceptionGenerator                # 예외를 중앙에서 발생시키는 클래스입니다.
