@@ -1,6 +1,6 @@
 package calculator;
 
-import camp.nextstep.edu.missionutils.Console;
+import calculator.userInterface.Interface;
 import java.util.Arrays;
 
 public class Application {
@@ -8,9 +8,8 @@ public class Application {
     private static int sum = 0;
 
     public static void main(String[] args) {
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
 
+        String input = Interface.input();
         String numbersAndDelimeters = input;
 
         //각 위치를 잘라내자.
@@ -30,7 +29,7 @@ public class Application {
                     .forEach(Application::isNumber);
         }
 
-        System.out.println("결과 : " + sum);
+        Interface.output(sum);
     }
 
     private static void isNumber(String s) {
