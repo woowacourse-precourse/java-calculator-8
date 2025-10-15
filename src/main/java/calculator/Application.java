@@ -17,7 +17,7 @@ public class Application {
             input = input.replace("\\n", "\n");
             int end = input.indexOf('\n');
             if (end == -1) {
-                throw new IllegalArgumentException("커스텀 구분자 형식에 맞지 않습니다.");
+                throw new IllegalArgumentException("[C3] 커스텀 구분자를 올바르게 입력해주세요. (//와 \\n 사이)");
             }
             delimiter = input.substring(2, end);
             delimiter = Pattern.quote(delimiter);
@@ -32,6 +32,9 @@ public class Application {
         int result = 0;
         for (String s : numbers) {
             int number = Integer.parseInt(s);
+            if (number <= 0) {
+                throw new IllegalArgumentException("[C4] 숫자는 양수만 입력할 수 있습니다.");
+            }
             result += number;
         }
         System.out.println("구분자: " + delimiter);
