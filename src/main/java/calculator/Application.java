@@ -25,19 +25,35 @@ public class Application {
         return input.contains(SEPARATOR_BEFORE_CUSTOM) && input.contains(SEPARATOR_AFTER_CUSTOM);
     }
 
+    public static String getCustomSeparator(String input) {
+        return input.split(SEPARATOR_BEFORE_CUSTOM)[1].split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[0];
+    }
+
+    public static String getInputStringWithoutCustomSeparator(String input) {
+        return input.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
+    }
+
+    public static String getRegexString() {
+        return REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + CUSTOM_SEPARATOR;
+    }
+
+    public static List<Integer> getInputList(String input, String regex) {
+        return Arrays.stream(input.split(regex))
+                .map(Integer::parseInt).collect(Collectors.toList());
+    }
+
     public static List<Integer> parseInput() {
         String inputString = Console.readLine();
         List<Integer> inputList;
-        String regexString;
+        String regex;
 
         if (isContainCustomSeparator(inputString)) {
-            CUSTOM_SEPARATOR = inputString.split(SEPARATOR_BEFORE_CUSTOM)[1].split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[0];
-            inputString = inputString.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
+            CUSTOM_SEPARATOR = getCustomSeparator(inputString);
+            inputString = getInputStringWithoutCustomSeparator(inputString);
         }
 
-        regexString = REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + CUSTOM_SEPARATOR;
-        inputList = Arrays.stream(inputString.split(regexString))
-                .map(Integer::parseInt).collect(Collectors.toList());
+        regex = getRegexString();
+        inputList = getInputList(inputString, regex);
         return inputList;
     }
 
