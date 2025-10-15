@@ -35,7 +35,11 @@ public class Application {
         int sum = 0;
         String[] splitText = splitInputText();
         for(int i = 0; i < splitText.length; i++){
-            sum += Integer.parseInt(splitText[i]);
+            int stringToInt = Integer.parseInt(splitText[i]);
+            sum += stringToInt;
+            if(stringToInt <0){
+                throw new IllegalArgumentException("양수만 입력해주세요.");
+            }
         }
         return sum;
     }
