@@ -19,5 +19,8 @@ public class Application {
         for (Operand op : operands) {
             operand = operand.add(op);
         }
+
+        Long value = operand.getValue();
+        System.out.println("결과 : " + value);
     }
 }

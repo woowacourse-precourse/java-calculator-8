@@ -53,15 +53,7 @@ public class Operand {
         }
     }
 
-
-    @Override
-    public String toString() {
-        return "Operand{" +
-                "value=" + value +
-                '}';
-    }
-
-    private Long getValue() {
+    public Long getValue() {
         return value;
     }
 
