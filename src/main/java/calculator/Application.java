@@ -25,10 +25,15 @@ public class Application {
 
         // 커스텀 구분자 처리
         if (input.startsWith("//")) {
-            int delimiterEndIndex = input.indexOf("\n");
-            String customDelimiter = input.substring(2, delimiterEndIndex);
-            delimiter = "[,:" + java.util.regex.Pattern.quote(customDelimiter) + "]";
-            numbersString = input.substring(delimiterEndIndex + 1);
+
+            String processedInput = input.replace("\\n", "\n");
+
+            int delimiterEndIndex = processedInput.indexOf("\n");
+            if (delimiterEndIndex != -1) {
+                String customDelimiter = processedInput.substring(2, delimiterEndIndex);
+                delimiter = "[,:" + java.util.regex.Pattern.quote(customDelimiter) + "]";
+                numbersString = processedInput.substring(delimiterEndIndex + 1);
+            }
         }
 
         String[] numbers = numbersString.split(delimiter);
