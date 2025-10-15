@@ -1,7 +1,5 @@
 package calculator;
 
-import calculator.userInterface.Interface;
-
 public class Application {
 
     private static final StringCalculator calculator = new StringCalculator();
