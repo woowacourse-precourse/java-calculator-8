@@ -11,8 +11,11 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 public class Application {
     public static void main(String[] args) {
         //문자열 받기
-         String str=readLine();
-         }
+        System.out.println("셈할 문자열을 입력해 주세요.");
+        String str=readLine();
+        int result= add(stringSplit(str));
+        System.out.println("결과: "+result+" ");
+    }
 
     public static String[] stringSplit(String string){
 
@@ -28,5 +31,13 @@ public class Application {
         }
         String std= "[,:]";
         return string.split(std);
+    }
+
+    public static int add(String[] list){
+        int sum = 0;
+        for  (String str : list) {
+            sum += Integer.parseInt(str);
+        }
+        return sum;
     }
 }
