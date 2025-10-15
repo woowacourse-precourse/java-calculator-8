@@ -24,7 +24,7 @@ public class StringCalculator {
             numberString = matcher.group(2);
         }
 
-        String[] numbers = numberString.split(delimiter);
+        String[] numbers = numberString.split(delimiter, -1);
         return sum(numbers);
     }
 
