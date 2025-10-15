@@ -10,14 +10,17 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
 
         String input = Console.readLine();
-        
+
+        if (input.isEmpty()) throw new IllegalArgumentException();
+
         int num = 0;
         int result = 0;
         Set<Character> sep = new HashSet<>(Set.of(',', ':'));
 
         if (input.startsWith("//")) {
             int idx = input.indexOf("\\n");
-            System.out.println(idx);
+
+            if (idx != 3) throw new IllegalArgumentException();
 
             char custom = input.charAt(2);
             sep.clear();
@@ -35,6 +38,8 @@ public class Application {
             } else if (sep.contains(c)) {
                 result += num;
                 num = 0;
+            } else {
+                throw new IllegalArgumentException();
             }
         }
 
