@@ -31,7 +31,7 @@ public class CalculatorController {
         List<Integer> numbers = getNumbers(parsed);
 
         // TODO. SumOperator 객체로 책임 분리
-        int answer = numbers.stream().mapToInt(Integer::intValue).sum();
+        int answer = sum(numbers);
 
         // TODO. OutputView로 책임 분리
         System.out.println("결과: " + answer);
@@ -54,6 +54,9 @@ public class CalculatorController {
     }
 
     public String[] parse(Delimiters delimiters, String input) {
+        if (input == null) {
+            throw new IllegalArgumentException("[ERROR] 입력 값이 null 입니다.");
+        }
         if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()) {
             return customParser(delimiters, input);
         }
@@ -79,4 +82,7 @@ public class CalculatorController {
         return input.split(delimiters.getDelimiterToRegex());
     }
 
+    public int sum(List<Integer> numbers) {
+        return numbers.stream().mapToInt(Integer::intValue).sum();
+    }
 }
