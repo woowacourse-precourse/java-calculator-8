@@ -4,14 +4,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Splitter {
-    public static final String DELIMITER = ",|:";
+    private static final String DELIMITER = ",|:";
     private static final Pattern CUSTOM_DELEMITER_PATTERN = Pattern.compile("//(.)\\\\n(.*)");
+    private static final int CUSTOM_DELIMITER_GROUP_INDEX = 1;
+    private static final int SPLIT_GROUP_INDEX = 2;
 
     public String[] splitWithSeparator(String value) {
         Matcher matcher = CUSTOM_DELEMITER_PATTERN.matcher(value);
         if (matcher.find()) {
-            String customDelimiter = matcher.group(1);
-            return matcher.group(2).split(customDelimiter);
+            String customDelimiter = matcher.group(CUSTOM_DELIMITER_GROUP_INDEX);
+            return matcher.group(SPLIT_GROUP_INDEX).split(customDelimiter);
         }
         return value.split(DELIMITER);
     }
