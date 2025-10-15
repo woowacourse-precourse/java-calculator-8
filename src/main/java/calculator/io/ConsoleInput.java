@@ -4,7 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-public class ConsoleInputView implements InputView {
+public class ConsoleInput implements Input {
 
     @Override
     public String readLine() {

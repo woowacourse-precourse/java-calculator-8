@@ -1,5 +1,5 @@
 package calculator.io;
 
-public interface OutputView {
+public interface Output {
     void println(String text);
 }

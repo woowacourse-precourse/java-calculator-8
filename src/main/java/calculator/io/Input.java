@@ -1,5 +1,5 @@
 package calculator.io;
 
-public interface InputView {
+public interface Input {
     String readLine();
 }

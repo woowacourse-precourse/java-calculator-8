@@ -1,6 +1,6 @@
 package calculator.io;
 
-public class ConsoleOutputView implements OutputView {
+public class ConsoleOutput implements Output {
     @Override
     public void println(String text) {
         System.out.println(text);

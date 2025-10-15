@@ -9,7 +9,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class ConsoleOutputViewTest {
+class ConsoleOutputTest {
 
     private final PrintStream originalOut = System.out;
     private ByteArrayOutputStream out;
@@ -27,7 +27,7 @@ class ConsoleOutputViewTest {
 
     @Test
     void println_printsPromptToStdout() {
-        OutputView view = new ConsoleOutputView();
+        Output view = new ConsoleOutput();
         String prompt = "덧셈할 문자열을 입력해 주세요.";
 
         view.println(prompt);

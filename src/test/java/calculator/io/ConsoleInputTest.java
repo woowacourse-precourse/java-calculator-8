@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-class ConsoleInputViewTest {
+class ConsoleInputTest {
     private final java.io.InputStream originalIn = System.in;
 
     @AfterEach
@@ -20,7 +20,7 @@ class ConsoleInputViewTest {
         String input = "   1,2:3   \n";
         System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
 
-        InputView view = new ConsoleInputView();
+        Input view = new ConsoleInput();
         String line = view.readLine();
 
         assertEquals("   1,2:3   ", line);
