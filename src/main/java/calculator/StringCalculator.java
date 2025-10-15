@@ -29,8 +29,24 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int result = 0;
         for (String number : numbers) {
-            result += Integer.parseInt(number.trim());
+            int num = parseNumber(number.trim());
+            validatePositive(num);
+            result += num;
         }
         return result;
+    }
+
+    private int parseNumber(String number) {
+        try {
+            return Integer.parseInt(number);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + number);
+        }
+    }
+
+    private void validatePositive(int number) {
+        if (number <= 0) {
+            throw new IllegalArgumentException("음수 또는 0은 입력할 수 없습니다: " + number);
+        }
     }
 }
