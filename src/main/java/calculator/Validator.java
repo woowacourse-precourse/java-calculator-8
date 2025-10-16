@@ -1,11 +1,6 @@
 package calculator;
 
-import java.util.List;
-
 public class Validator {
-    public boolean validateInputIsEmpty(String input) {
-        return input == null || input.isEmpty();
-    }
     public int validateAndParseNumber(String textNumber) {
         int number;
 

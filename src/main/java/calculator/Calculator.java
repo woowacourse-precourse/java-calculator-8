@@ -19,10 +19,6 @@ public class Calculator {
     public void run() {
         outputView.printRequestMessage();
         String input = inputView.readInput();
-        if (validator.validateInputIsEmpty(input)) {
-            outputView.printResult(0);
-            return;
-        }
 
         String[] numbers = numberParser.parseNumbers(input);
         long result = sum(numbers);

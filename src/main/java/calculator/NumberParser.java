@@ -12,6 +12,8 @@ public class NumberParser {
         if (matcher.matches()) {
             String customDelimiter = Pattern.quote(matcher.group(1));
             String numbersPart = matcher.group(2);
+
+            // 커스텀 구분자와 기본 구분자를 모두 포함하도록 변경
             String finalDelimiters = DEFAULT_DELIMITERS + "|" + customDelimiter;
             return numbersPart.split(finalDelimiters);
         }
