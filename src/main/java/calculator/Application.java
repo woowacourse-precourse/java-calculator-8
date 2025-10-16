@@ -33,8 +33,18 @@ public class Application {
         char delimiter2 = ':';
         char customDelimiter;
 
+        //잘못된 값 1 : 아무것도 입력하지 않음
+        if(s.isEmpty()){
+            throw new IllegalArgumentException("no value entered");
+        }
+
         //커스텀 구분자를 사용한 경우
         if(s.charAt(0)=='/'){
+
+            //잘못된 값 2 : 커스텀 구분자 양식 오류
+            if(s.charAt(1)!='/' || s.charAt(3)!='\\' || s.charAt(4)!='n'){
+                throw new IllegalArgumentException("customDelimiter not found");
+            }
 
             //커스텀 구분자 추출
             customDelimiter=s.charAt(2);
@@ -56,6 +66,12 @@ public class Application {
 
         //커스텀 구분자를 사용하지 않은 경우
         else{
+
+            //잘못된 값 3 : 양수로 시작하지 않음
+            if(s.charAt(0)<49 ||  s.charAt(0)>57){
+                throw new IllegalArgumentException("delimiter usage error");
+            }
+
             //split 함수 활용을 위한 regex 변수 작성
             String regex= Pattern.quote(String.valueOf(delimiter1))+"|"
                     +Pattern.quote(String.valueOf(delimiter2));
