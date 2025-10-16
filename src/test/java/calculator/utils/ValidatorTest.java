@@ -21,6 +21,13 @@ class ValidatorTest {
         }
 
         @Test
+        @DisplayName("공백일 경우 통과")
+        void validateBlankSuccess() {
+            assertThatCode(() -> Validator.validateInput(""))
+                    .doesNotThrowAnyException();
+        }
+
+        @Test
         @DisplayName("기본 구분자가 없는 경우 예외 발생")
         void validateBaseFormatFail() {
             assertThatThrownBy(() -> Validator.validateInput("123"))
