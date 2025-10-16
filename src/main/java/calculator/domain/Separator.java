@@ -26,8 +26,11 @@ public class Separator {
     public String replaceCustomSeparator(String str){
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(str);
         while (matcher.find()){
-            str = str.replace(matcher.group(0), ",");
+            String customS = matcher.group(1);
+            str = str.replace(matcher.group(0), ",").replace(customS, ",");
         }
         return str ;
     }
+
+
 }

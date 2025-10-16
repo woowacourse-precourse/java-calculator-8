@@ -19,11 +19,11 @@ class SeparatorTest {
     @DisplayName("커스텀 구분자 추출 확인")
     @Test
     void testRegex(){
-        String str1 = "//!\n23//#\n";
+        String str1 = "//;\\n1;2;3";
         String str2 = "//!!\n23//#@\n";
         String result1 = s.replaceCustomSeparator(str1);
         String result2 = s.replaceCustomSeparator(str2);
-        assertThat(result1).isEqualTo(",23,");
+        assertThat(result1).isEqualTo(",1,2,3");
         assertThat(result2).isEqualTo(",23,");
 //        assertThat(s.isSeparatorExist("!")).isEqualTo(true);
 //        assertThat(s.isSeparatorExist("#")).isEqualTo(true);
