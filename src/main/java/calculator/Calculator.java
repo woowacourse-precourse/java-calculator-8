@@ -2,7 +2,7 @@ package calculator;
 
 public class Calculator {
     public Long add(String input) {
-        Long sum = 0L;
+        Sum sum = new Sum(0L);
         //구분자
         String token = "[;,]";
 
