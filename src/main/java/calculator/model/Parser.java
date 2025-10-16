@@ -39,9 +39,15 @@ public class Parser {
         }
 
         String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterEndIndex);
-        // 문자열을 커스텀 구분자로 지정한 경우
+
+        // 1개의 문자가 아닌 경우
         if (customDelimiter.length() != 1) {
             throw new IllegalArgumentException("커스텀 구분자는 1개의 문자만 가능합니다.");
+        }
+
+        // 숫자인 경우
+        if (customDelimiter.matches("\\d")) {
+            throw new IllegalArgumentException("숫자는 커스텀 구분자로 사용 불가합니다.");
         }
 
         String delimiters = escapeSpecialCharacter(customDelimiter);
