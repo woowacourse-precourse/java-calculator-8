@@ -13,9 +13,10 @@ class ParserTest {
         Parser parser = new Parser();
         String input = "// \\n1 2 3,4:5";
 
-        List<Operand> result = parser.parse(input);
-        assertThat(result).containsExactly(new Operand("1"), new Operand("2"), new Operand("3"), new Operand("4"),
-                new Operand("5"));
+        List<NumberValue> result = parser.parse(input);
+        assertThat(result).containsExactly(new NumberValue("1"), new NumberValue("2"), new NumberValue("3"),
+                new NumberValue("4"),
+                new NumberValue("5"));
     }
 
     @Test

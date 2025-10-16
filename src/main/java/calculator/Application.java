@@ -12,11 +12,11 @@ public class Application {
         String input = Console.readLine();
 
         Parser parser = new Parser();
-        List<Operand> operands = parser.parse(input);
+        List<NumberValue> numberValues = parser.parse(input);
 
-        Calculator calculator = new Calculator(operands);
-        Operand operand = calculator.addAll();
+        Calculator calculator = new Calculator(numberValues);
+        NumberValue numberValue = calculator.addAll();
 
-        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + operand);
+        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + numberValue);
     }
 }

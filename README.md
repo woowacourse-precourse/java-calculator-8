@@ -1,4 +1,4 @@
-# java-operands-precourse
+# java-calculator-precourse
 
 ## 입력
 

@@ -5,25 +5,25 @@ import static calculator.constants.ExceptionMessage.INVALID_INPUT_FORMAT;
 import java.math.BigInteger;
 import java.util.Objects;
 
-public class Operand {
+public class NumberValue {
     private final BigInteger number;
 
-    public Operand() {
+    public NumberValue() {
         this.number = BigInteger.ZERO;
     }
 
-    private Operand(BigInteger number) {
+    private NumberValue(BigInteger number) {
         this.number = number;
     }
 
-    public Operand(String stringValue) {
+    public NumberValue(String stringValue) {
         String trimmed = stringValue.trim();
         validateNumeric(trimmed);
         this.number = parseOrZero(trimmed);
     }
 
-    public Operand add(Operand target) {
-        return new Operand(number.add(target.number));
+    public NumberValue add(NumberValue target) {
+        return new NumberValue(number.add(target.number));
     }
 
     @Override
@@ -57,8 +57,8 @@ public class Operand {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        Operand operand = (Operand) o;
-        return Objects.equals(number, operand.number);
+        NumberValue numberValue = (NumberValue) o;
+        return Objects.equals(number, numberValue.number);
     }
 
     @Override

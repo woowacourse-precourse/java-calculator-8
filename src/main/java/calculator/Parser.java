@@ -12,7 +12,8 @@ public class Parser {
     private static final Integer CUSTOM_DELIMITER_INDEX = 2;
     private static final Integer CUSTOM_DELIMITER_END_INDEX = 5;
 
-    public List<Operand> parse(String input) {
+    public List<NumberValue> parse(String input) {
+        input = input.trim();
         String DELIMITER_REGEX = DELIMITER_REGEX_PREFIX + DELIMITER_REGEX_SUFFIX;
 
         if (checkIsCustomDelimiter(input)) {
@@ -25,7 +26,7 @@ public class Parser {
         }
 
         String[] tokens = input.split(DELIMITER_REGEX);
-        return Arrays.stream(tokens).map(Operand::new).toList();
+        return Arrays.stream(tokens).map(NumberValue::new).toList();
     }
 
     private boolean checkIsCustomDelimiter(String input) {

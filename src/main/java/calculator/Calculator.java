@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Calculator {
-    private final List<Operand> operands;
+    private final List<NumberValue> numberValues;
 
-    public Calculator(List<Operand> operands) {
-        this.operands = new ArrayList<>(operands);
+    public Calculator(List<NumberValue> numberValues) {
+        this.numberValues = new ArrayList<>(numberValues);
     }
 
-    public Operand addAll() {
-        Operand operand = new Operand();
-        for (Operand op : operands) {
-            operand = operand.add(op);
+    public NumberValue addAll() {
+        NumberValue numberValue = new NumberValue();
+        for (NumberValue nv : numberValues) {
+            numberValue = numberValue.add(nv);
         }
-        return operand;
+        return numberValue;
     }
 
 }
