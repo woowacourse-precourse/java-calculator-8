@@ -6,7 +6,7 @@ public class InputValidator {
 
     public static void validateUserInput(String userInput, List<Character> delimiter) {
         if (userInput.length() == 0) {
-            return;
+            throw new IllegalArgumentException("빈 문자열은 입력값으로 허용되지 않습니다.");
         }
         if (!Character.isDigit(userInput.charAt(0)) || !Character.isDigit(userInput.charAt(userInput.length()
                 - 1))) {
