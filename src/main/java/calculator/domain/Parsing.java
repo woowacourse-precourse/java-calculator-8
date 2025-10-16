@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 public class Parsing {
     private final String stringToBeConverted;
+    private final String DEFAULT_DELIMITER = ",";
 
     public Parsing(String inputString) {
         stringToBeConverted = inputString;
@@ -17,8 +18,7 @@ public class Parsing {
             return new Numbers(Collections.emptyList());
         }
 
-        String[] arrayForSplit = stringToBeConverted.split(",");
-        List<Integer> numbersAfterSplit = Arrays.stream(arrayForSplit)
+        List<Integer> numbersAfterSplit = Arrays.stream(stringToBeConverted.split(DEFAULT_DELIMITER))
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
 
