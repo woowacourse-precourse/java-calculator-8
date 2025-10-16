@@ -8,6 +8,9 @@ public class DelimiterExtractor {
 
     // 커스텀 구분자를 추출 후 최종 정규식 반환
     public String extractDelimiterRegex(String text) {
+        if (text == null || text.isEmpty()) {
+            return DEFAULT_DELIMITER_REGEX;
+        }
 
         if (isCustomDelimiterFormat(text)) {
             // 커스텀 구분자 추출
@@ -29,6 +32,9 @@ public class DelimiterExtractor {
 
     // 커스텀 구분자 문자열 있을 때, 실제 숫자 문자열 시작하는 인덱스 반환
     public String extractNumbersText(String text) {
+        if (text == null) {
+            return "";
+        }
 
         String normalizedText = text.replace("\\n", "\n");
 
