@@ -3,18 +3,18 @@ package calculator;
 public class Calculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
 
-    public void run(String input) {
+    public int run(String input) {
         String[] numbers = input.split(DEFAULT_DELIMITER);
-        int[] intNumbers = convertToIntArray(numbers);
+        return parseAndSum(numbers);
     }
 
-    private int[] convertToIntArray(String[] numbers) {
-        int[] intNumbers = new int[numbers.length];
-        for (int i = 0; i < numbers.length; i++) {
-            if (!numbers[i].isEmpty()) {
-                intNumbers[i] = Integer.parseInt(numbers[i]);
+    private int parseAndSum(String[] numbers) {
+        int sum = 0;
+        for (String number : numbers) {
+            if (!number.isEmpty()) {
+                sum += Integer.parseInt(number);
             }
         }
-        return intNumbers;
+        return sum;
     }
 }

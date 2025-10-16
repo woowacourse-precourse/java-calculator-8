@@ -8,6 +8,8 @@ public class Application {
         String input = Console.readLine();
 
         Calculator calculator = new Calculator();
-        calculator.run(input);
+        int result = calculator.run(input);
+
+        System.out.println("결과 : " + result);
     }
 }
