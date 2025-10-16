@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Parsing {
@@ -12,9 +13,9 @@ public class Parsing {
 
     public Numbers parsingString() {
         List<Integer> numbers = new ArrayList<>();
-        if (stringToBeConverted.isEmpty() == true) {
-            numbers.add(0);
+        if (stringToBeConverted.isEmpty()) {
+            return new Numbers(Collections.emptyList());
         }
-        return new Numbers(numbers);
+        return null;
     }
 }
