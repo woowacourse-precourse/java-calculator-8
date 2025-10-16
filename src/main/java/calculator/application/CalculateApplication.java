@@ -17,8 +17,6 @@ public class CalculateApplication {
         printer.print("덧셈할 문자열을 입력해 주세요.");
         String origin = reader.read();
         Input input = Input.from(origin);
-        input.setDelimiters();
-        input.setNumbers();
         printer.print("결과 : " + input.getSumOfNumbers());
     }
 }

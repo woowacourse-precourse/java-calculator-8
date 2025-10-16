@@ -1,24 +1,25 @@
 package calculator.domain;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Numbers {
 
-    private List<Integer> value;
+    private List<BigDecimal> value;
 
     public Numbers() {
         this.value = new ArrayList<>();
     }
 
-    public void addAll(List<Integer> numbers) {
+    public void addAll(List<BigDecimal> numbers) {
         value.addAll(numbers);
     }
 
-    public Integer getSum() {
-        Integer result = 0;
-        for (Integer number : value) {
-            result += number;
+    public BigDecimal getSum() {
+        BigDecimal result = BigDecimal.ZERO;
+        for (BigDecimal number : value) {
+            result = result.add(number);
         }
         return result;
     }

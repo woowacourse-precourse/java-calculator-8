@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import calculator.divider.InputDivider;
+import java.math.BigDecimal;
 
 public class Input {
 
@@ -12,23 +13,25 @@ public class Input {
         this.origin = origin;
         this.delimiters = new Delimiters();
         this.numbers = new Numbers();
+        setDelimiters();
+        setNumbers();
     }
 
     public static Input from(String origin) {
         return new Input(origin);
     }
 
-    public void setDelimiters() {
+    private void setDelimiters() {
         if (delimiters.isHaveCustomDelimiter(origin)) {
-            delimiters.addCustomDelimiter(origin.substring(2, 3));
+            delimiters.parseCustomDelimiterAndSave(origin);
         }
     }
 
-    public void setNumbers() {
+    private void setNumbers() {
         numbers.addAll(InputDivider.separateByParsers(delimiters, origin));
     }
 
-    public Integer getSumOfNumbers() {
+    public BigDecimal getSumOfNumbers() {
         return numbers.getSum();
     }
 }

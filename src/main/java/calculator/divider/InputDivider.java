@@ -1,12 +1,13 @@
 package calculator.divider;
 
 import calculator.domain.Delimiters;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
 public class InputDivider {
 
-    public static List<Integer> separateByParsers(Delimiters delimiters, String origin) {
+    public static List<BigDecimal> separateByParsers(Delimiters delimiters, String origin) {
         String parsingTarget = divideIfCustomParserExist(delimiters, origin);
         String separator = delimiters.buildSeparator();
         return Arrays.stream(parsingTarget.split(separator))
@@ -21,14 +22,14 @@ public class InputDivider {
         return origin;
     }
 
-    private static Integer extractNumber(String numberToSwitch) {
-        int number;
+    private static BigDecimal extractNumber(String numberToSwitch) {
+        BigDecimal number;
         try {
-            number = Integer.parseInt(numberToSwitch);
+            number = new BigDecimal(numberToSwitch);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("잘못된 입력값 입니다.");
         }
-        if (number < 0) {
+        if (number.compareTo(new BigDecimal(0)) < 0) {
             throw new IllegalArgumentException("음수가 입력될 수 없습니다.");
         }
         return number;
