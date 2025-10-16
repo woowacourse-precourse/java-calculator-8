@@ -12,6 +12,7 @@ public class CalculatorService {
         //커스텀 구분자와 구분자(,) & 구분자(:)를 이용하여 숫자+구분자 적용된 문자열 추출
         String parseString = parseNumberbyDelimiter(inputString, customDelimiter);
         //구분자 나누어서 합
+        return sum(parseString, customDelimiter);
 
     }
 
@@ -19,10 +20,10 @@ public class CalculatorService {
     private String extractCustomDelimiter(String inputString) {
         if (inputString.contains("//")) {
             int delimiterStartIdx = inputString.indexOf("//");
-            int delimiterEndIdx = inputString.indexOf("\n");
-            return inputString.substring(delimiterStartIdx, delimiterEndIdx);
+            int delimiterEndIdx = inputString.indexOf("\\n");
+            return inputString.substring(delimiterStartIdx + 2, delimiterEndIdx);
         }
-        //ex: "//;\n1,2,3;4"
+        //ex: "//;\\n1,2,3;4"
         return null;
     }
 
@@ -34,10 +35,10 @@ public class CalculatorService {
     1,2,3;4로 추출해내면 좋음
      */
     private String parseNumberbyDelimiter(String inputString, String customDelimiter) {
-        String parseString = inputString;
+        String parseString = "";
         //커스텀 구분자 있는 경우
         if (customDelimiter != null) {
-            String fullDelimiter = "//" + customDelimiter + "\n";
+            String fullDelimiter = "//" + customDelimiter + "\\n";
             return parseString = inputString.replace(fullDelimiter, "");
         }
         //커스텀 구분자 없는 경우
@@ -47,5 +48,18 @@ public class CalculatorService {
 
     //구분자 나누어서 합
     private int sum(String parseString, String customDelimiter) {
+        String DelimiterRegex = customDelimiter != null
+                ? "[" + customDelimiter + ",:]"
+                : "[,:]";
+        String[] numberArray = parseString.split(DelimiterRegex);
+        int tmpSum = 0;
+        for (String num : numberArray) {
+            int number = Integer.parseInt(num);
+            if (number <= 0) {
+                throw new IllegalArgumentException("양수만 입력");
+            }
+            tmpSum += Integer.parseInt(num);
+        }
+        return tmpSum;
     }
 }

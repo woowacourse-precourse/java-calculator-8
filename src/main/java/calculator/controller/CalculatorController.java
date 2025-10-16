@@ -15,8 +15,7 @@ public class CalculatorController {
         String inputString = inputView.readLine();
 
         //service로 입력 값 넘겨주기
-        calculatorService.calculate(inputString);
-        int result = 0;
+        int result = calculatorService.calculate(inputString);
         //결과 출력
         outputView.printResult(result);
     }
