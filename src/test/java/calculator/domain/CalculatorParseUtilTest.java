@@ -1,5 +1,6 @@
 package calculator.domain;
 
+import static calculator.util.CalculatorParseUtil.*;
 import static org.assertj.core.api.Assertions.*;
 
 import calculator.util.CalculatorParseUtil;
@@ -12,13 +13,13 @@ import org.junit.jupiter.api.Test;
 class CalculatorParseUtilTest {
 
     @Test
-    @DisplayName("커스텀 구분자가 있는 경우 분리를 한다")
+    @DisplayName("검증을 마치고 커스텀 구분자가 있는 경우 분리를 한다")
     void parse_Delimiter(){
         // given
-        String delimiter = "//;tr \n";
+        String delimiter = "//;tr ";
 
         // when
-        List<String> strings = CalculatorParseUtil.parseCustomDelimiter(delimiter);
+        List<String> strings = parseCustomDelimiter(delimiter);
 
         // then
         assertThat(strings).containsExactly(";", "t", "r", " ");
@@ -30,15 +31,15 @@ class CalculatorParseUtilTest {
 
         // given
         List<Delimiter> delimiters = new ArrayList<>();
-        String number = "0;5;8%5";
+        String number = "1;5;8%5";
         delimiters.add(new CustomDelimiter(";"));
         delimiters.add(new CustomDelimiter("%"));
 
         // when
-        List<Long> longs = CalculatorParseUtil.parseNumber(delimiters, number);
+        List<Long> longs = parseNumber(delimiters, number);
 
         // then
-        assertThat(longs).containsExactly(0L, 5L, 8L, 5L);
+        assertThat(longs).containsExactly(1L, 5L, 8L, 5L);
     }
 
     @Test
@@ -55,7 +56,7 @@ class CalculatorParseUtilTest {
         delimiters.add(new CustomDelimiter("%"));
 
         // when
-        List<Long> longs = CalculatorParseUtil.parseNumber(delimiters, number);
+        List<Long> longs = parseNumber(delimiters, number);
 
         // then
         assertThat(longs).containsExactly( 1L, 2L, 3L, 4L, 5L, 6L);
