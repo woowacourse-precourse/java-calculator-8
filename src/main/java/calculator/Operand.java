@@ -19,7 +19,7 @@ public class Operand {
     public Operand(String stringValue) {
         String trimmed = stringValue.trim();
         validateNumeric(trimmed);
-        this.number = parseOrZero(stringValue);
+        this.number = parseOrZero(trimmed);
     }
 
     public Operand add(Operand target) {
