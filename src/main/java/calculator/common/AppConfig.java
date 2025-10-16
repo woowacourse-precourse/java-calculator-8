@@ -2,14 +2,14 @@ package calculator.common;
 
 import calculator.domain.AddCalculator;
 import calculator.domain.Parser;
-import calculator.domain.PositiveNumberAddCalculator;
+import calculator.domain.PositiveNumberParser;
 
 public class AppConfig {
     AddCalculator getAddCalculator(){
-        return new PositiveNumberAddCalculator();
+        return new AddCalculator();
     }
     Parser getParser(){
-        return new Parser();
+        return new PositiveNumberParser();
     }
     CustomConsole getCustomConsole(){
         return new CustomConsole();
