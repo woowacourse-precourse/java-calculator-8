@@ -1,2 +1,4 @@
-package calculator;public class InputReader {
+package calculator;
+
+public class InputReader {
 }

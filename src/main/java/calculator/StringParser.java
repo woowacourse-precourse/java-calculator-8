@@ -1,2 +1,5 @@
-package calculator;public class StringParser {
+package calculator;
+
+public class StringParser{
+
 }
