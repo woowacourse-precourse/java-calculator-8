@@ -12,7 +12,8 @@ public class Application {
         try {
             Sum ans = calculator.add(input);
             System.out.println(ans.toString());
-        } catch (IllegalArgumentException ignored) {
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
         }
     }
 }
