@@ -1,5 +1,6 @@
 package calculator.domain;
 
+import calculator.exception.ErrorCode;
 import java.util.Objects;
 import java.util.Set;
 
@@ -8,7 +9,18 @@ public class Numbers {
     private final Set<Integer> numbers;
 
     public Numbers(Set<Integer> numbers) {
+        validateNumbers(numbers);
         this.numbers = numbers;
+    }
+
+    private void validateNumbers(Set<Integer> numbers) {
+        if(numbers == null || numbers.isEmpty()) {
+            throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_NUMBERS.getMessage());
+        }
+        boolean minus = numbers.stream().anyMatch(number -> number < 1);
+        if(minus) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_NUMBERS.getMessage());
+        }
     }
 
     public int sum() {
