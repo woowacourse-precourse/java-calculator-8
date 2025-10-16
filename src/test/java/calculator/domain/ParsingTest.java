@@ -27,4 +27,10 @@ public class ParsingTest {
         Parsing parserBoth = new Parsing("1:2,3");
         assertThat(parserBoth.parsingString().sum()).isEqualTo(6);
     }
+
+    @Test
+    void 커스텀_구분자_인식() {
+        Parsing parser = new Parsing("//;\n");
+        assertThat(parser.recognizeCustomDelimiter()).isEqualTo(";");
+    }
 }
