@@ -22,6 +22,8 @@ public class Application {
         // 사용자 입력 문자 합 구하기
         sum = sumStr(userStr,custom);
 
+        //결과 값 출력
+        System.out.println("결과 : " + sum);
     }
 
     // 커스텀 구분자 확인
