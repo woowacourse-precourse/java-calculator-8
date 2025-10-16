@@ -3,6 +3,8 @@ package calculator;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 import java.util.Arrays;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Application {
     public static void main(String[] args) {
@@ -19,7 +21,15 @@ public class Application {
             int index = input.indexOf("\\n");
             String custom = input.substring(2, index);
             String numbers = input.substring(index + 2);
-            num = numbers.split(Pattern.quote(custom) + "|,|;");
+            String temp[] = numbers.split(Pattern.quote(custom));
+
+            List<String> list = new ArrayList<>();
+            for (String s : temp){
+                String[] splitNormal = s.split(",|;");
+                list.addAll(Arrays.asList(splitNormal));
+            }
+
+            num = list.toArray(new String[0]);
         }
         else {
             num = input.split(",|;");
