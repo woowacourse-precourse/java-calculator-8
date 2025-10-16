@@ -26,7 +26,6 @@ public class Calculator {
         String[] nums = input.split(token.toString());
 
 
-
         return sum;
     }
 }
