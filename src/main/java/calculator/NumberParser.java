@@ -10,15 +10,31 @@ public class NumberParser {
     public String[] parseNumbers(String input) {
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
         if (matcher.matches()) {
-            String customDelimiter = Pattern.quote(matcher.group(1));
-            String numbersPart = matcher.group(2);
-
-            // 커스텀 구분자와 기본 구분자를 모두 포함하도록 변경
-            String finalDelimiters = DEFAULT_DELIMITERS + "|" + customDelimiter;
-            return numbersPart.split(finalDelimiters);
+            return customParseNumbers(matcher);
         }
 
         return input.split(DEFAULT_DELIMITERS);
     }
 
+    private String[] customParseNumbers(Matcher matcher) {
+        String customDelimiter = Pattern.quote(matcher.group(1));
+        String numbersPart = matcher.group(2);
+
+        validateDelimiterIsNumeric(customDelimiter);
+
+        // 커스텀 구분자와 기본 구분자를 모두 포함하도록 변경
+        String finalDelimiters = DEFAULT_DELIMITERS + "|" + customDelimiter;
+        return numbersPart.split(finalDelimiters);
+    }
+
+    /**
+     * 구분자가 숫자인 경우 예외를 발생시킵니다.
+     * @param delimiter 검증할 구분자 문자열
+     */
+    private void validateDelimiterIsNumeric(String delimiter) {
+        // 구분자가 숫자인지 확인(이미 구분자는 한글자를 보장하므로 첫번째 문자만 확인)
+        if (Character.isDigit(delimiter.charAt(0))) {
+            throw new IllegalArgumentException("구분자로는 숫자를 사용할 수 없습니다.");
+        }
+    }
 }
