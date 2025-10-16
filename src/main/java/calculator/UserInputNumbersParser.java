@@ -5,27 +5,41 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class UserInputNumbersParser {
+
+    private static final int CUSTOM_DELIMITER_START_INDEX = 2;
+
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
+    private static final String BASIC_DELIMITERS_REGEX = "[,:]";
+
     public List<Integer> parse(String userInput) {
-        List<Integer> integers = new ArrayList<>();
+        List<Integer> numbers = new ArrayList<>();
 
-        String customSeparator = "";
+        String delimitersRegex = BASIC_DELIMITERS_REGEX;
+        String numbersPart = userInput;
 
-        if (userInput.contains("//")) {
-            customSeparator = String.valueOf(userInput.toCharArray()[2]);
-            userInput = userInput.substring(5);
+        if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
+            int suffixStartIndex = userInput.indexOf(CUSTOM_DELIMITER_SUFFIX);
+
+            String customDelimiter = userInput.substring(CUSTOM_DELIMITER_START_INDEX, suffixStartIndex);
+            delimitersRegex = BASIC_DELIMITERS_REGEX + "|" + Pattern.quote(customDelimiter);
+
+            int numbersPartStartIndex = suffixStartIndex + CUSTOM_DELIMITER_SUFFIX.length();
+            numbersPart = userInput.substring(numbersPartStartIndex);
         }
 
-        String[] candidates = customSeparator.isEmpty()
-                ? userInput.split("[,:]")
-                : userInput.split("[,:]|" + Pattern.quote(customSeparator));
+        String[] candidates = numbersPart.split(delimitersRegex);
 
         for (String candidate : candidates) {
+            if (candidate.isEmpty()) {
+                continue;
+            }
             if (!Character.isDigit(candidate.charAt(0))) {
                 throw new IllegalArgumentException();
             }
-            integers.add(Integer.parseInt(candidate));
+            numbers.add(Integer.parseInt(candidate));
         }
 
-        return integers;
+        return numbers;
     }
 }
