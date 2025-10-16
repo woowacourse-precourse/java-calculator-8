@@ -19,4 +19,12 @@ class ExpressionTest {
         String numberString = expression.getNumberString();
         assertEquals("1;2;3", numberString);
     }
+
+    @Test
+    void 커스텀_구분자_추출하기(){
+        Expression expression = Expression.of("//can\\n1can2can3");
+        String customDelimiter = expression.extractCustomDelimiter();
+        assertEquals("can", customDelimiter);
+
+    }
 }
