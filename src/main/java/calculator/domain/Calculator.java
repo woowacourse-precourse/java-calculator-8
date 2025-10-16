@@ -15,7 +15,21 @@ public class Calculator {
     public static Calculator buildCalculator(){
         return new Calculator();
     }
-    
+
+    // 누적 총합 갱신
+    public void updateTotal(Integer num){
+        total=total+num;
+    }
+
+    // 사용자 지정 구분자 추가 (구분자 등록)
+    public void updateDelimeter(String customDelimeter){
+        delimeter=delimeter+"|"+Pattern.quote("customDelimeter");
+    }
+
+    // 총합 반환
+    public Integer getTotal(){
+        return total;
+    }
 
 
 }
