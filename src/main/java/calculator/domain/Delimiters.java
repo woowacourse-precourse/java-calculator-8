@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class Delimiters {
+
     private static final List<String> DEFAULT_DELIMITERS = List.of(",", ":");
     private final List<String> delimiters;
 
@@ -23,9 +24,9 @@ public class Delimiters {
 
     public String toRegex() {
         return delimiters.stream()
-            .sorted((a, b) -> Integer.compare(b.length(), a.length()))
-            .map(Pattern::quote)
-            .collect(Collectors.joining("|", "(?:", ")+"));
+                .sorted((a, b) -> Integer.compare(b.length(), a.length()))
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|", "(?:", ")+"));
     }
 
 }

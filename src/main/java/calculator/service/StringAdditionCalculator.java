@@ -8,6 +8,7 @@ import calculator.parser.NumberParser;
 public class StringAdditionCalculator {
 
     private final NumberParser numberParser;
+
     public StringAdditionCalculator(NumberParser numberParser) {
         this.numberParser = numberParser;
     }

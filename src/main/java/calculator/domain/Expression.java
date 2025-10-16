@@ -19,9 +19,9 @@ public class Expression {
         return new Expression(input);
     }
 
-    public boolean hasCustomDelimiter(){
+    public boolean hasCustomDelimiter() {
         return userString.startsWith(CUSTOM_DELIMITER_PREFIX) && userString.contains(
-            CUSTOM_DELIMITER_SEPARATOR);
+                CUSTOM_DELIMITER_SEPARATOR);
     }
 
     public String extractCustomDelimiter() {
