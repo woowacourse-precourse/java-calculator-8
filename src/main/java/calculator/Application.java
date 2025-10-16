@@ -10,6 +10,9 @@ public class Application {
         // 합 저장 변수
         int sum = 0;
 
+        //문자열 입력 메시지 출력
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
+
         // Console을 사용해 사용자 입력 받기
         String userStr = Console.readLine();
 
