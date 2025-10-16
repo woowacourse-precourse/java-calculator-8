@@ -85,6 +85,6 @@ public class InputChecker {
             return CharacterType.SEPARATOR;
         }
 
-        throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
+        return CharacterType.OTHERS;
     }
 }

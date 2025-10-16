@@ -19,7 +19,7 @@ public class InputParser {
             inputChecker.checkValidNumber(number);
             numbers.add(new BigDecimal(number));
         }
-        
+
         return numbers;
     }
 
@@ -27,6 +27,11 @@ public class InputParser {
         String expressions = getExpressions(s);
 
         ArrayList<String> numbers = new ArrayList<>();
+
+        if (s.isEmpty()) {
+            return numbers;
+        }
+        
         String numberNow = "";
         for (int i = 0; i < expressions.length(); i++) {
             char characterNow = expressions.charAt(i);
@@ -34,20 +39,32 @@ public class InputParser {
 
             if (characterType.equals(CharacterType.NUMBER)) {
                 numberNow = numberNow.concat(String.valueOf(characterNow));
-            } else if (characterType.equals(CharacterType.SEPARATOR) && !numberNow.isEmpty()) {
+                continue;
+            }
+
+            if (characterType.equals(CharacterType.SEPARATOR) && !numberNow.isEmpty()) {
                 numbers.add(numberNow);
                 numberNow = "";
+                continue;
             }
+
+            throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
         }
 
         if (!numberNow.isEmpty()) {
             numbers.add(numberNow);
+        } else {
+            throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
         }
 
         return numbers;
     }
 
     public String getExpressions(String s) {
+        if (s.isEmpty()) {
+            return "";
+        }
+
         int expressionIndex = 0;
 
         for (int i = 0; i + 4 < s.length(); i++) {
