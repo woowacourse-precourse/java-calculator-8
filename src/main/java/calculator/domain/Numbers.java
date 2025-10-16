@@ -23,6 +23,10 @@ public class Numbers {
         return new Numbers(values);
     }
 
+    public int sum() {
+        return Arrays.stream(values).sum();
+    }
+
     private void validate() {
         for (int value : values) {
             if (value < 0) {
@@ -31,8 +35,20 @@ public class Numbers {
         }
     }
 
-    public int sum() {
-        return Arrays.stream(values).sum();
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Numbers numbers = (Numbers) obj;
+        return Arrays.equals(values, numbers.values);
     }
 
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(values);
+    }
 }
