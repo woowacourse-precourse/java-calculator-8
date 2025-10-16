@@ -2,8 +2,11 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.logging.Logger;
+
 public class Application {
     public static void main(String[] args) {
+        final Logger logger = Logger.getLogger(Application.class.getName());
         final Calculator calculator = new Calculator();
         // 입력 받기
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -13,7 +16,7 @@ public class Application {
             Sum ans = calculator.add(input);
             System.out.println(ans.toString());
         } catch (IllegalArgumentException e) {
-            e.printStackTrace();
+            logger.warning(e.getMessage());
         }
     }
 }
