@@ -1,6 +1,7 @@
 package calculator;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -11,14 +12,14 @@ public class Application {
         System.out.println("🔢 덧셈할 문자열을 입력해주세요.");
         String input = readLine();
 
-        String[] operands = parseOperands(input);
+        ArrayList<String> operands = parseOperands(input);
         ArrayList<Integer> numbers = checkValidation(operands);
 
-        System.out.println("✅ 계산 결과: " + calculate(numbers));
+        System.out.println("결과 : " + calculate(numbers));
     }
 
     // 구분자 추출 및 피연산자 분리
-    private static String[] parseOperands(String str) {
+    private static ArrayList<String> parseOperands(String str) {
         Pattern pattern = Pattern.compile("^//(.*)\\\\n");
         Matcher matcher = pattern.matcher(str);
 
@@ -32,12 +33,19 @@ public class Application {
             calculateString = str.substring(delimiterEndIndex + DELIMITER_END.length());
         }
 
-        String[] operands = calculateString.split(delimiter);
+        ArrayList<String> operands = new ArrayList<>();
+        if (calculateString.length() == 1) {
+            operands.add(calculateString);
+        } else {
+            String[] splitArray = calculateString.split(delimiter);
+            operands.addAll(Arrays.asList(splitArray));
+        }
+
         return operands;
     }
 
     // 값 유효성 확인
-    private static ArrayList<Integer> checkValidation(String[] operands) {
+    private static ArrayList<Integer> checkValidation(ArrayList<String> operands) {
         ArrayList<Integer> numbers = new ArrayList<>();
         for (String operand : operands) {
             int num;
