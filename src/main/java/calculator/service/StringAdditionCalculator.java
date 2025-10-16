@@ -1,5 +1,9 @@
-package calculator;
+package calculator.service;
 
+
+import calculator.domain.Expression;
+import calculator.domain.Numbers;
+import calculator.parser.NumberParser;
 
 public class StringAdditionCalculator {
 

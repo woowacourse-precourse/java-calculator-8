@@ -1,4 +1,8 @@
-package calculator;
+package calculator.parser;
+
+import calculator.domain.Delimiters;
+import calculator.domain.Expression;
+import calculator.domain.Numbers;
 
 public class NumberParser {
     public Numbers parse(Expression expression) {

@@ -1,5 +1,6 @@
 package calculator;
 
+import calculator.service.StringAdditionCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
