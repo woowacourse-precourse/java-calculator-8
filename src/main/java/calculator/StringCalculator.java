@@ -8,10 +8,17 @@ public class StringCalculator {
 
         String[] numbers = splitNumbers(input);
 
-        return 0;
+        return sum(numbers);
     }
 
     private String[] splitNumbers(String input) {
         return input.split("[,:]");
+    }
+
+    private int sum(String[] numbers) {
+        int total = 0;
+        for (String number : numbers)
+            total += Integer.parseInt(number.trim());
+        return total;
     }
 }
