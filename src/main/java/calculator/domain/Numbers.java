@@ -10,10 +10,8 @@ public class Numbers {
     }
 
     public int sum() {
-        int sum = 0;
-        for (int i : numbers) {
-            sum += i;
-        }
-        return sum;
+        return numbers.stream()
+                .mapToInt(Integer::intValue)
+                .sum();
     }
 }
