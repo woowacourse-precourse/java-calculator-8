@@ -34,6 +34,8 @@ public class Validator {
     }
 
     private static void validateBaseFormat(String input) {
+        if (input.isEmpty()) return;
+
         if (!input.contains(COMMA) && !input.contains(COLON)) {
             throw new IllegalArgumentException(ERROR_INVALID_BASE_FORMAT);
         }
