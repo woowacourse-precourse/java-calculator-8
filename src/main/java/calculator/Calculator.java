@@ -1,21 +1,19 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Calculator {
-    private final List<NumberValue> numberValues;
+    private final Parser parser;
 
-    public Calculator(List<NumberValue> numberValues) {
-        this.numberValues = new ArrayList<>(numberValues);
+    public Calculator() {
+        this.parser = new Parser();
     }
 
-    public NumberValue addAll() {
-        NumberValue numberValue = new NumberValue();
-        for (NumberValue nv : numberValues) {
-            numberValue = numberValue.add(nv);
-        }
-        return numberValue;
+    public NumberValue addAll(String input) {
+        NumberValues parsedNumbers = parser.parse(input);
+        return addAll(parsedNumbers);
+    }
+
+    public NumberValue addAll(NumberValues numberValues) {
+        return numberValues.addAll();
     }
 
 }
