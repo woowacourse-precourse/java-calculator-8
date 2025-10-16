@@ -3,6 +3,8 @@ package calculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
+import java.util.List;
+
 public class CalculatorController {
 
     private final InputView inputView;
@@ -21,6 +23,8 @@ public class CalculatorController {
 
         // 커스텀 구분자 구하기
         String delimiter = separator.getCustomDelimiter(input);
-        System.out.println(delimiter);
+
+        List<Integer> numbers = separator.getNumbers(input,
+                delimiter != null ? delimiter : "[,:]");
     }
 }
