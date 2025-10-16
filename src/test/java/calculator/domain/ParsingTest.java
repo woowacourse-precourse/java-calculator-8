@@ -23,4 +23,12 @@ public class ParsingTest {
         int sum = numbers.sum();
         assertThat(sum).isEqualTo(3);
     }
+
+    @Test
+    void 클론_구분자_파싱() {
+        Parsing parser = new Parsing("1:2");
+        Numbers numbers = parser.parsingString();
+        int sum = numbers.sum();
+        assertThat(sum).isEqualTo(3);
+    }
 }
