@@ -24,6 +24,23 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 커스텀_구분자_숫자일_경우(){
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//1\\n111"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 빈_값_입력(){
+        assertSimpleTest(() -> {
+            run("//;\\n");
+            assertThat(output()).contains("결과 : 0");
+        });
+
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
