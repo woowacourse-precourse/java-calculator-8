@@ -41,6 +41,23 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 매우_큰_수의_덧셈() {
+        assertSimpleTest(() -> {
+            String s1 = "";
+            String s2 = "";
+            String result = "";
+
+            for (int i = 1; i <= 100; i++) {
+                s1 = s1.concat(String.valueOf(1));
+                s2 = s2.concat(String.valueOf(2));
+                result = result.concat(String.valueOf(3));
+            }
+            run(s1 + "," + s2);
+            assertThat(output()).contains("결과 : " + result);
+        });
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("-1,2,3"))
@@ -60,6 +77,22 @@ class ApplicationTest extends NsTest {
     void 예외_테스트_숫자_커스텀_구분자() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//1\\n-1,2,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 숫자로_끝나지_않는_식() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,2,3,"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 연속으로_구분자가_나올_때() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,2,,3"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
