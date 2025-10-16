@@ -20,7 +20,9 @@ public class CalculatorController {
         String input = printEnterOperands();
 
         Delimiter delimiter = DelimiterNumbersParser.parseDelimiter(input);
-        Numbers numbers = DelimiterNumbersParser.parseNumbers(input);
+        Numbers numbers = DelimiterNumbersParser.parseNumbers(input, delimiter);
+
+        int result = numbers.sum();
     }
 
     public String printEnterOperands() {

@@ -4,8 +4,11 @@ import calculator.domain.CustomDelimiter;
 import calculator.domain.DefaultDelimiter;
 import calculator.domain.Delimiter;
 import calculator.domain.Numbers;
+import java.util.Arrays;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class DelimiterNumbersParser {
 
@@ -22,13 +25,21 @@ public class DelimiterNumbersParser {
         return new DefaultDelimiter();
     }
 
-    public static Numbers parseNumbers(String input) {
+    public static Numbers parseNumbers(String input, Delimiter delimiter) {
         Pattern pattern = Pattern.compile(CUSTOM_DELIMITER_REGEX);
         Matcher matcher = pattern.matcher(input);
+        String numbersGroup = input;
         if (matcher.matches()) {
-            String numbers = matcher.group(NUMBERS);
-            return new Numbers(numbers);
+            numbersGroup = matcher.group(NUMBERS);
         }
-        return new Numbers(input);
+        Set<Integer> numbers = splitNumbersWithDelimiter(numbersGroup, delimiter);
+        return new Numbers(numbers);
+    }
+
+    private static Set<Integer> splitNumbersWithDelimiter(String number, Delimiter delimiter) {
+        String[] numbers = number.split(delimiter.getDelimiter());
+        return Arrays.stream(numbers)
+                .map(Integer::parseInt)
+                .collect(Collectors.toSet());
     }
 }

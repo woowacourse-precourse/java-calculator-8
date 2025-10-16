@@ -7,4 +7,9 @@ public class CustomDelimiter implements Delimiter {
     public CustomDelimiter(String delimiter) {
         this.delimiter = delimiter;
     }
+
+    @Override
+    public String getDelimiter() {
+        return delimiter;
+    }
 }
