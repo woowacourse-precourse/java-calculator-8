@@ -2,6 +2,7 @@ package calculator.domain;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class CustomParser implements Parser {
@@ -16,7 +17,7 @@ public class CustomParser implements Parser {
         String delimiter = findDelimiter(input);
 
         String parseStr = findNumbersPart(input);
-        String[] parseInput = parseStr.split(delimiter);
+        String[] parseInput = parseStr.split(Pattern.quote(delimiter));
 
         try {
             return Arrays.stream(parseInput)
