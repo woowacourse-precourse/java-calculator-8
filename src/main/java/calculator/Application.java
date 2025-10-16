@@ -34,7 +34,18 @@ public class Application {
         else {
             num = input.split(",|;");
         }
+        for (String s : num){
+            try{
+                int a = Integer.parseInt(s);
+                if (a < 0)  {
+                    throw new IllegalArgumentException("입력값은 양수나 구분자여야만 합니다.");
+                }
+            }
+            catch (NumberFormatException e){
+                throw new IllegalArgumentException("입력값은 양수나 구분자여야만 합니다.");
+            }
 
+        }
         return;
     }
 }
