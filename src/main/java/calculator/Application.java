@@ -8,12 +8,13 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("덧셈할 문자열을 입력해주세요.");
+        System.out.println("🔢 덧셈할 문자열을 입력해주세요.");
         String input = readLine();
 
         String[] operands = parseOperands(input);
         ArrayList<Integer> numbers = checkValidation(operands);
-        System.out.println(numbers);
+
+        System.out.println("✅ 계산 결과: " + calculate(numbers));
     }
 
     // 구분자 추출 및 피연산자 분리
@@ -57,7 +58,7 @@ public class Application {
     }
 
     // 계산
-    private static int calculate(int[] arr) {
-        return 0;
+    private static int calculate(ArrayList<Integer> numbers) {
+        return numbers.stream().mapToInt(Integer::intValue).sum();
     }
 }
