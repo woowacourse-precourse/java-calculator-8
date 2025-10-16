@@ -1,6 +1,9 @@
 package calculator;
 
 
+import calculator.view.InputView;
+import calculator.view.OutputView;
+
 public class Calculator {
     private final Validator validator;
     private final InputView inputView;
