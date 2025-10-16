@@ -20,6 +20,10 @@ public class Calculator {
     public int sum(String userInput) {
         int sum = 0;
 
+        if (userInput.trim().isEmpty()) {
+            return 0;
+        }
+
         StringBuilder splitDelimiters = new StringBuilder();
         for (Character delimiter : delimiterList) {
             splitDelimiters.append(delimiter);
