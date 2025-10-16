@@ -7,13 +7,22 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         int result;
+        String[] numbers;
+        int sum = 0;
 
         if (input.isEmpty()) {
             result = 0;
-        } else {
-            result = Integer.parseInt(input);
-        }
+            System.out.println("결과 : " + result);
+            return;
 
-        System.out.println("결과 : " + result);
+        } else {
+            numbers = input.split(",");
+
+            for (int i = 0; i < numbers.length; i++) {
+                sum += Integer.parseInt(numbers[i]);
+            }
+
+            System.out.println("결과 : " + sum);
+        }
     }
 }
