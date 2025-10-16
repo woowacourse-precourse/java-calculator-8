@@ -2,6 +2,7 @@ package calculator.domain;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import calculator.Application;
 import camp.nextstep.edu.missionutils.test.NsTest;
@@ -24,7 +25,8 @@ class CustomApplicationTest extends NsTest {
             "1,2+3",
             "1,2,3+6",
             "1,2:3+6",
-            "//;\\n1;2;3+6"
+            "//;\\n1;2;3+6",
+            "1+1"
     },delimiter = '+')
     @DisplayName("나머지 요구사항 예시는 통과해야함")
     void test2(String readLine,int expect) {
@@ -33,7 +35,14 @@ class CustomApplicationTest extends NsTest {
             assertThat(output()).contains("결과 : %d".formatted(expect));
         });
     }
-    
+    @Test
+    void 예외_테스트() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("0"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});

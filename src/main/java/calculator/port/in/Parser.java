@@ -24,7 +24,9 @@ public class Parser {
             throw new IllegalArgumentException();
         if(readLine.isBlank())
             return ;
-
+        if("0".equals(readLine)){
+            throw new IllegalArgumentException("0만 있으면 안됨 ");
+        }
 
         List<Long> result = Arrays.stream(getCustomReadLine(readLine).split(getRegex(readLine)))
                 .map(Long::parseLong)

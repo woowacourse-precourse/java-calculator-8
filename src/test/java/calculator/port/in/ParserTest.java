@@ -88,7 +88,8 @@ class ParserTest {
             "//;\\n1;",
             "100:",
             "100,",
-            ":100"
+            ":100",
+            "0"
     },delimiter = ' ')
     @DisplayName("조건에 맞지않으면, 예외를 반환한다")
     void test2(String readLine){
