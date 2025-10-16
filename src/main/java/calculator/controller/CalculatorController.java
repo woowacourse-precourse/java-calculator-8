@@ -1,8 +1,10 @@
 package calculator.controller;
 
-import calculator.domain.Operands;
+import calculator.domain.Delimiter;
+import calculator.domain.Numbers;
 import calculator.input.ConsoleInput;
 import calculator.output.ConsoleOutput;
+import calculator.util.DelimiterNumbersParser;
 
 public class CalculatorController {
 
@@ -16,6 +18,9 @@ public class CalculatorController {
 
     public void run() {
         String input = printEnterOperands();
+
+        Delimiter delimiter = DelimiterNumbersParser.parseDelimiter(input);
+        Numbers numbers = DelimiterNumbersParser.parseNumbers(input);
     }
 
     public String printEnterOperands() {
