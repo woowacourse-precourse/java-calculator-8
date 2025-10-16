@@ -19,6 +19,7 @@ public class InputParser {
             inputChecker.checkValidNumber(number);
             numbers.add(new BigDecimal(number));
         }
+        
         return numbers;
     }
 
@@ -39,7 +40,10 @@ public class InputParser {
             }
         }
 
-        numbers.add(numberNow);
+        if (!numberNow.isEmpty()) {
+            numbers.add(numberNow);
+        }
+
         return numbers;
     }
 
