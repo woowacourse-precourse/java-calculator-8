@@ -5,6 +5,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class ExpressionTest {
+    @Test
+    void 입력이_빈칸으로_주어질때(){
+        Expression expression = Expression.of("");
+        String numberString = expression.getNumberString();
+        assertEquals("0", numberString);
+    }
 
     @Test
     void 커스텀_구분자_있는_경우() {
