@@ -12,7 +12,7 @@ public class Operand {
         this.number = BigInteger.ZERO;
     }
 
-    public Operand(BigInteger number) {
+    private Operand(BigInteger number) {
         this.number = number;
     }
 
@@ -26,8 +26,9 @@ public class Operand {
         return new Operand(number.add(target.number));
     }
 
-    public BigInteger value() {
-        return number;
+    @Override
+    public String toString() {
+        return number.toString();
     }
 
     private BigInteger parseOrZero(String string) {

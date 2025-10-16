@@ -4,7 +4,6 @@ import static calculator.constants.OutputViewMessage.ADD_INFO_GUIDANCE;
 import static calculator.constants.OutputViewMessage.RESULT_INFO_GUIDANCE;
 
 import camp.nextstep.edu.missionutils.Console;
-import java.math.BigInteger;
 
 public class Application {
     public static void main(String[] args) {
@@ -17,7 +16,6 @@ public class Application {
         Calculator calculator = new Calculator(tokens);
         Operand operand = calculator.addAll();
 
-        BigInteger value = operand.value();
-        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + value.toString());
+        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + operand);
     }
 }
