@@ -10,8 +10,8 @@ public class Application {
         final String input = Console.readLine();
         //덧셈 계산기 작동
         try {
-            Long ans = calculator.add(input);
-            System.out.println("결과 : " + ans);
+            Sum ans = calculator.add(input);
+            System.out.println(ans.toString());
         } catch (IllegalArgumentException ignored) {
         }
     }
