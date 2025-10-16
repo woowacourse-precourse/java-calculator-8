@@ -6,17 +6,21 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.Test;
 
 class StringCalculatorTest {
+    private final StringCalculator stringCalculator = new StringCalculator();
 
     @Test
     void 공백_입력_시_0을_반환한다() {
-        StringCalculator stringCalculator = new StringCalculator();
         assertThat(stringCalculator.sum("")).isEqualTo(0);
     }
 
     @Test
     void 구분자로_구분_시_문자_포함할_경우_예외() {
-        StringCalculator stringCalculator = new StringCalculator();
         assertThatThrownBy(() -> stringCalculator.sum("1,2,A"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 입력_받은_값을_구분자로_구분하여_덧셈한다() {
+        assertThat(stringCalculator.sum("1,2:3")).isEqualTo(6);
     }
 }
