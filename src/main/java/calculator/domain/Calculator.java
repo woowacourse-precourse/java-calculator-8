@@ -10,6 +10,10 @@ public class Calculator {
     }
 
     public int calculate(String input){
+        if(input == null || input.trim().isEmpty()){
+            return 0;
+        }
+
         List<Integer> parseNumbers = parser.parse(input);
 
         validate(parseNumbers);
