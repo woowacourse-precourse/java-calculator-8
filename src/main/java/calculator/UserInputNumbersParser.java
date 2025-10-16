@@ -2,44 +2,30 @@ package calculator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class UserInputNumbersParser {
-    public List<Integer> parseIntList(String userInput) {
-        char customSeparator = ',';
-
+    public List<Integer> parse(String userInput) {
         List<Integer> integers = new ArrayList<>();
 
-        if (userInput.contains("//")) {
-            char[] userInputChars = userInput.toCharArray();
-            customSeparator = userInputChars[2];
+        String customSeparator = "";
 
-            String substring = userInput.substring(5);
-            userInput = substring;
+        if (userInput.contains("//")) {
+            customSeparator = String.valueOf(userInput.toCharArray()[2]);
+            userInput = userInput.substring(5);
         }
 
-        for (char candidate : userInput.toCharArray()) {
-            if (Character.isDigit(candidate)) {
-                int digitCandidate = candidate - '0';
+        String[] candidates = customSeparator.isEmpty()
+                ? userInput.split("[,:]")
+                : userInput.split("[,:]|" + Pattern.quote(customSeparator));
 
-                if (digitCandidate < 0) {
-                    throw new IllegalArgumentException();
-                }
-                integers.add(digitCandidate);
-                continue;
-            }
-            if (candidate == ',') {
-                continue;
-            }
-            if (candidate == ':') {
-                continue;
-            }
-            if (candidate == customSeparator) {
-                continue;
-            }
-            if (!Character.isDigit(candidate)) {
+        for (String candidate : candidates) {
+            if (!Character.isDigit(candidate.charAt(0))) {
                 throw new IllegalArgumentException();
             }
+            integers.add(Integer.parseInt(candidate));
         }
+
         return integers;
     }
 }

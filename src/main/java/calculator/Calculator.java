@@ -12,7 +12,7 @@ public class Calculator {
 
         String userInput = ioHandler.askUserInput();
 
-        List<Integer> integers = parser.parseIntList(userInput);
+        List<Integer> integers = parser.parse(userInput);
 
         int sum = alu.sum(integers);
 
