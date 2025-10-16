@@ -23,6 +23,7 @@ public class CalculatorController {
         Numbers numbers = DelimiterNumbersParser.parseNumbers(input, delimiter);
 
         int result = numbers.sum();
+        consoleOutput.printResult(result);
     }
 
     public String printEnterOperands() {
