@@ -4,17 +4,24 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
-        // Console을 사용해 사용자 입력 받기
-        String userStr = Console.readLine();
-
         // 사용자 커스텀 구분자
         String custom = null;
+
+        // 합 저장 변수
+        int sum = 0;
+
+        // Console을 사용해 사용자 입력 받기
+        String userStr = Console.readLine();
 
         // 커스텀 구분자 확인: 있으면 반환, 없으면 null
         custom = checkCustom(userStr);
 
         // 사용자 입력 예외 처리
         checkException(userStr,custom);
+
+        // 사용자 입력 문자 합 구하기
+        sum = sumStr(userStr,custom);
+
     }
 
     // 커스텀 구분자 확인
@@ -73,5 +80,36 @@ public class Application {
                 throw new IllegalArgumentException();
             }
         }
+    }
+
+
+    //사용자 입력 문자열 합 구하기
+    private static int sumStr(String userStr,String custom){
+        // userStr에서 구분자 제외 후 저장 배열
+        String[] numStr = null;
+
+        //반환 할 변수
+        int sum = 0;
+
+        // 커스텀 구분자 null 체크
+        if(custom == null){
+            // null이라면 정해진 기본 구분자[,|:]제외 문자 저장
+            numStr = userStr.split("[,:]");
+        }else{
+            // 커스텀 종료 문자까지 자르고 새 문자열로 문자 저장
+            int customEnd = userStr.indexOf("\\n");
+
+            // "\n"까지 자르기 위해 +2
+            String newStr = userStr.substring(customEnd + 2);
+            numStr = newStr.split(custom + "|,|:");
+        }
+
+        //합 구한 후 반환
+        for(String s : numStr){
+            int num = Integer.parseInt(s);
+            sum += num;
+        }
+
+        return sum;
     }
 }
