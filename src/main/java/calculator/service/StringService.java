@@ -1,21 +1,22 @@
 package calculator.service;
 
+import static calculator.validator.CustomDelimiterValidator.MAX_DELIMITER_LENGTH;
+
+import calculator.domain.Delimiter;
+import calculator.parser.DelimiterParser;
 import java.util.Arrays;
 import java.util.List;
 
 public class StringService {
 
-    private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
-    private static final String DEFAULT_DELIMITER = ",|:";
-
     public List<Integer> getNumbersFromString(String input) {
-        String delimiter = DEFAULT_DELIMITER;
+        String delimiter = Delimiter.DEFAULT;
 
-        String customDelimiter = getCustomDelimiter(input);
-        if (customDelimiter.length() == 1) {
+        String customDelimiter = DelimiterParser.parse(input);
+        if (customDelimiter.length() == MAX_DELIMITER_LENGTH) {
             delimiter += "|" + customDelimiter;
-            input = input.substring(CUSTOM_DELIMITER_PREFIX.length() + CUSTOM_DELIMITER_SUFFIX.length() + 1);
+            input = input.substring(
+                    Delimiter.CUSTOM_PREFIX.length() + Delimiter.CUSTOM_SUFFIX.length() + MAX_DELIMITER_LENGTH);
         }
 
         try {
@@ -24,21 +25,12 @@ public class StringService {
                     .map(Integer::parseInt)
                     .toList();
 
-            if (nums.stream().anyMatch(num -> num <= 0)) throw new IllegalArgumentException();
+            if (nums.stream().anyMatch(num -> num <= 0)) {
+                throw new IllegalArgumentException();
+            }
             return nums;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException();
         }
-    }
-
-    private String getCustomDelimiter(String input) {
-        int prefixIndex = input.indexOf(CUSTOM_DELIMITER_PREFIX);
-        int suffixIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
-        if (prefixIndex == -1 && suffixIndex == -1) return "";
-        else if (prefixIndex == -1 || suffixIndex == -1) throw new IllegalArgumentException();
-
-        String customDelimiter = input.substring(prefixIndex + CUSTOM_DELIMITER_PREFIX.length(), suffixIndex);
-        if (customDelimiter.length() > 1) throw new IllegalArgumentException();
-        return customDelimiter;
     }
 }
