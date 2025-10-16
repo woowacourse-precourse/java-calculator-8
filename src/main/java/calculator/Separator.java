@@ -20,6 +20,7 @@ public class Separator {
     }
 
     public List<Integer> getNumbers(String input, String delimiter) {
+        if(delimiter == null) delimiter = "[,:]";
         String[] tokens = input.split(delimiter);
         validator.validateTokens(tokens);
         List<Integer> numbers = new ArrayList<>();

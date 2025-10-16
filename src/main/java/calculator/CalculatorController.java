@@ -24,7 +24,6 @@ public class CalculatorController {
         // 커스텀 구분자 구하기
         String delimiter = separator.getCustomDelimiter(input);
 
-        List<Integer> numbers = separator.getNumbers(input,
-                delimiter != null ? delimiter : "[,:]");
+        List<Integer> numbers = separator.getNumbers(input, delimiter);
     }
 }
