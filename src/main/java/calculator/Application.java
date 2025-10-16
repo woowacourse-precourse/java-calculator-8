@@ -33,6 +33,9 @@ public class Application {
     }
 
     public static String getRegexString(String customSeparator) {
+        if (customSeparator.isBlank()) {
+            return REST_SEPARATOR + "|" + COLON_SEPARATOR;
+        }
         return REST_SEPARATOR + "|" + COLON_SEPARATOR + "|" + customSeparator;
     }
 
