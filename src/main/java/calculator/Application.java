@@ -1,5 +1,8 @@
 package calculator;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -10,25 +13,27 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해주세요.");
         String input = readLine();
 
-        String delimiter = parseDelimiter(input);
+        String[] operands = parseOperands(input);
+        System.out.println(Arrays.toString(operands));
     }
 
-    // 구분자 확인
-    private static String parseDelimiter(String str) {
+    // 구분자 추출 및 피연산자 분리
+    private static String[] parseOperands(String str) {
         Pattern pattern = Pattern.compile("^//(.*)\\\\n");
         Matcher matcher = pattern.matcher(str);
 
-        String delimiter = ",;";
+        String DELIMITER_END = "\\n";
+        String delimiter = ",|;";
+        String calculateString = str;
         if (matcher.find()) {
             delimiter = matcher.group(1);
+
+            int delimiterEndIndex = str.indexOf(DELIMITER_END);
+            calculateString = str.substring(delimiterEndIndex + DELIMITER_END.length());
         }
 
-        return delimiter;
-    }
-
-    // 숫자 분리
-    private static int[] parseOperand(String str, String delimiter) {
-        return new int[0];
+        String[] operands = calculateString.split(delimiter);
+        return operands;
     }
 
     // 값 유효성 확인
