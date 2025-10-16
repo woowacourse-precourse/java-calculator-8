@@ -22,8 +22,8 @@
 - [x] 숫자들의 합 계산
 
 ## 4. 예외 처리 기능
-- [ ] 음수 입력 시 IllegalArgumentException 발생
-- [ ] 숫자로 변환할 수 없는 문자 입력 시 IllegalArgumentException 발생
+- [x] 음수 입력 시 IllegalArgumentException 발생
+- [x] 숫자로 변환할 수 없는 문자 입력 시 IllegalArgumentException 발생
 
 ## 5. 출력 기능
-- [ ] 계산 결과를 "결과 : {숫자}" 형식으로 출력
+- [x] 계산 결과를 "결과 : {숫자}" 형식으로 출력

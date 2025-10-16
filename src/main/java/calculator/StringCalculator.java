@@ -42,8 +42,28 @@ public class StringCalculator {
 
     private int sum(String[] numbers) {
         int total = 0;
+        validate(numbers);
         for (String number : numbers)
             total += Integer.parseInt(number.trim());
         return total;
+    }
+
+    private void validate(String[] numbers) {
+        for (String number : numbers) {
+            String trimmed = number.trim();
+
+            if (trimmed.isEmpty())
+                continue; // 비어있는 경우 어떻게 해야할까
+
+            try {
+                int value = Integer.parseInt(trimmed);
+
+                if (value < 0)
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
+        }
     }
 }
