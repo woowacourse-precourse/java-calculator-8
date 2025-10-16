@@ -14,7 +14,7 @@ public class StringCalculator {
         OutputView.printResult(sum(InputView.inputValue()));
     }
 
-    private int sum(String inputValue) {
+    public int sum(String inputValue) {
         if (isBlank(inputValue)) {
             return DEFAULT_VALUE;
         }
