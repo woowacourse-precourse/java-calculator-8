@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.print("Please enter the string to add : ");
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         int result;
         try {
@@ -14,7 +14,7 @@ public class Application {
         } catch (IllegalArgumentException e) {
             throw e;
         }
-        System.out.println("Result : " + result);
+        System.out.println("결과 : " + result);
     }
 
     public static int calculate(String str) throws IllegalArgumentException {
