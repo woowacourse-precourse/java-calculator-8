@@ -1,13 +1,20 @@
 package calculator.domain;
 
 import java.util.Objects;
+import java.util.Set;
 
 public class Numbers {
 
-    private final String numbers;
+    private final Set<Integer> numbers;
 
-    public Numbers(String numbers) {
+    public Numbers(Set<Integer> numbers) {
         this.numbers = numbers;
+    }
+
+    public int sum() {
+        return numbers.stream()
+                .mapToInt(n -> n)
+                .sum();
     }
 
     @Override
