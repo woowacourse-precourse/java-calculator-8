@@ -1,6 +1,6 @@
 package calculator.service;
 
-import static calculator.validator.CustomDelimiterValidator.MAX_DELIMITER_LENGTH;
+import static calculator.validator.DelimiterValidator.MAX_DELIMITER_LENGTH;
 
 import calculator.domain.Delimiter;
 import calculator.parser.DelimiterParser;

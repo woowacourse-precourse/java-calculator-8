@@ -1,12 +1,12 @@
 package calculator.validator;
 
-public final class CustomDelimiterValidator {
+public final class DelimiterValidator {
 
     public static final int MAX_DELIMITER_LENGTH = 1;
 
-    private CustomDelimiterValidator() {}
+    private DelimiterValidator() {}
 
-    public static void validateFormat(String input, int prefixIndex, int suffixIndex) {
+    public static void validateFormat(int prefixIndex, int suffixIndex) {
         if (hasPrefixOrSuffixOnly(prefixIndex, suffixIndex)) {
             throw new IllegalArgumentException();
         }

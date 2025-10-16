@@ -3,7 +3,7 @@ package calculator.parser;
 import static calculator.domain.Delimiter.CUSTOM_PREFIX;
 import static calculator.domain.Delimiter.CUSTOM_SUFFIX;
 
-import calculator.validator.CustomDelimiterValidator;
+import calculator.validator.DelimiterValidator;
 
 public final class DelimiterParser {
 
@@ -15,11 +15,11 @@ public final class DelimiterParser {
 
         if (hasNoCustomDelimiter(prefixIndex, suffixIndex)) return "";
 
-        CustomDelimiterValidator.validateFormat(input, prefixIndex, suffixIndex);
+        DelimiterValidator.validateFormat(prefixIndex, suffixIndex);
 
         String customDelimiter = extractCustomDelimiter(input, prefixIndex, suffixIndex);
 
-        CustomDelimiterValidator.validateLength(customDelimiter);
+        DelimiterValidator.validateLength(customDelimiter);
 
         return customDelimiter;
     }
