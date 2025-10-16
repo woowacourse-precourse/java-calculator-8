@@ -1,26 +1,19 @@
 package calculator.Valid;
 
+import java.util.regex.Pattern;
+
 public class DelimiterFormatValid {
 
     public boolean checkCustomDelimiterFormat(String delimiterFormat) {
 
-        String testStr = addTestDummeData(delimiterFormat);
-        String[] split = testStr.split("\n");
-
-        System.out.println(split[0]);
-
-        if(split.length != 2){
-            throw new IllegalArgumentException();
-        }
-        if(!split[0].startsWith("//")){
-            throw new IllegalArgumentException();
+        if (delimiterFormat.startsWith("//") && !delimiterFormat.contains("\\n")){
+            throw new IllegalArgumentException("커스텀 구분자를 지정하는 형식을 지켜주세요 (형식) // + 구분자 + \\n");
         }
 
         return true;
     }
 
     private String addTestDummeData(String format) {
-        String testStr = format.concat("1;2;3");
-        return testStr;
+        return format.concat("1;2;3");
     }
 }
