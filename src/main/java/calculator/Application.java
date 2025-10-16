@@ -56,6 +56,7 @@ public class Application {
         return inputList;
     }
 
+    // TODO: getInputList에 stream 문법으로 검증 끼워넣기
     public static void validateNum(Integer i) {
         if (i < 0) {
             throw new IllegalArgumentException(EXCEPTION_MINUS_NUM_MESSAGE);
@@ -63,11 +64,8 @@ public class Application {
     }
 
     public static int calculate(List<Integer> inputList) {
-        int sum = 0;
-        for (Integer i : inputList) {
-            sum += i;
-        }
-        return sum;
+        return inputList.stream()
+                .mapToInt(Integer::intValue).sum();
     }
 
     public static void main(String[] args) {
