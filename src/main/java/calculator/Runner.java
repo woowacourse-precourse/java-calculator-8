@@ -14,6 +14,11 @@ public class Runner {
 
     public void run(){
         String s = this.in.readLine();
-        this.out.println(s);
+        if(s.isEmpty()){
+            this.out.println("0");
+        }
+        else{
+
+        }
     }
 }
