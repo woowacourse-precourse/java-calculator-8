@@ -1,18 +1,11 @@
 package calculator.io;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleInput implements Input {
 
     @Override
     public String readLine() {
-        try {
-            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            return br.readLine();
-        } catch (IOException e) {
-            throw new IllegalStateException("입력 값을 읽는 중 오류 발생");
-        }
+        return Console.readLine();
     }
 }
