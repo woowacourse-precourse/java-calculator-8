@@ -4,9 +4,9 @@
 
 ### 1. 입력
 
-- [ ] "덧셈할 문자열을 입력해 주세요." 안내 문구를 **정확히 한 번** 출력한다.
-- [ ] `camp.nextstep.edu.missionutils.Console.readLine()`으로 문자열을 입력받는다.
-- [ ] 입력값이 null/빈 문자열/공백뿐이면 계산 결과 0을 반환한다.
+- [x] "덧셈할 문자열을 입력해 주세요." 안내 문구를 **정확히 한 번** 출력한다.
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()`으로 문자열을 입력받는다.
+- [x] 입력값이 null/빈 문자열/공백뿐이면 계산 결과 0을 반환한다.
 
 ### 2. 파싱
 
