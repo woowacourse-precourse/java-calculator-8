@@ -43,6 +43,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 기본_구분자_사용3() {
+        assertSimpleTest(() -> {
+            run("10:2:3");
+            assertThat(output()).contains("결과 : 15");
+        });
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("-1,2,3"))
