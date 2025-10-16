@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 public class Parsing {
     private final String stringToBeConverted;
     private final String DEFAULT_DELIMITER = "[,:]";
-    private final String customDelimiter = "//(.)\n";
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n");
 
     public Parsing(String inputString) {
         stringToBeConverted = inputString;
@@ -30,8 +30,7 @@ public class Parsing {
     }
 
     public String recognizeCustomDelimiter() {
-        Pattern delimiter = Pattern.compile(customDelimiter);
-        Matcher matcher = delimiter.matcher(stringToBeConverted);
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(stringToBeConverted);
         if (matcher.find()) {
             return matcher.group(1);
         }
