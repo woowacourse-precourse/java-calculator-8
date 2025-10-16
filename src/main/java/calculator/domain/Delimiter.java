@@ -1,17 +1,20 @@
-package calculator;
+package calculator.domain;
 
 import java.util.StringTokenizer;
 
-public class StringCalculator {
-    public int calculate(String input) {
-        String delimiter = extractDelimiter(input);
-        String numbers = extractNumbers(input);
-        int[] tokens = splitByDelimiter(numbers, delimiter);
+public class Delimiter {
+    private final String value;
 
-        return sumNumbers(tokens);
+    public Delimiter(String value) {
+        this.value = value;
     }
 
-    private String extractDelimiter(String input) {
+    public static Delimiter from(String input) {
+        String extractDelimiter = Delimiter.extractDelimiter(input);
+        return new Delimiter(extractDelimiter);
+    }
+
+    public static String extractDelimiter(String input) {
         //  커스텀 구분자 추출 ("//"와 "\n" 사이) 없으면 기본 구분자
         if (input.contains("//")) {
             int startIndex = input.indexOf("//") + 2;
@@ -28,19 +31,9 @@ public class StringCalculator {
         return ",|:";
     }
 
-    private String extractNumbers(String input) {
-        // 커스텀 구분자 있으면 "\n" 이후 부분 반환
-        if (input.contains("//") && input.contains("\\n")) {
-            int index = input.indexOf("\\n") + 2;
-            return input.substring(index);
-        }
-
-        return input;
-    }
-
-    private int[] splitByDelimiter(String numbers, String delimiter) {
+    public int[] splitByDelimiter(String numbers) {
         // 구분자로 문자열 분리
-        StringTokenizer st = new StringTokenizer(numbers, delimiter);
+        StringTokenizer st = new StringTokenizer(numbers, value);
         int[] tokens = new int[st.countTokens()];
 
         int index = 0;
@@ -58,14 +51,5 @@ public class StringCalculator {
         }
 
         return tokens;
-    }
-
-    private int sumNumbers(int[] tokes) {
-        int total = 0;
-        for (int num : tokes) {
-            total += num;
-        }
-
-        return total;
     }
 }
