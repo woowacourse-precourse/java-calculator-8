@@ -10,10 +10,10 @@
 - [ ] **예외 처리**
     - [ ] 입력 값에 음수가 포함될 경우 `IllegalArgumentException`을 발생시킨다.
     - [ ] 입력 값에 숫자가 아닌 문자가 포함될 경우 `IllegalArgumentException`을 발생시킨다.
-- [ ] **입출력 처리**
-    - [ ] 사용자에게 입력을 요청하는 안내 문구를 출력한다.
-    - [ ] `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 통해 사용자 입력을 받는다.
-    - [ ] 최종 계산 결과를 형식에 맞게 출력한다.
+- [x] **입출력 처리**
+    - [x] 사용자에게 입력을 요청하는 안내 문구를 출력한다.
+    - [x] `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 통해 사용자 입력을 받는다.
+    - [x] 최종 계산 결과를 형식에 맞게 출력한다.
 <br>
 
 ## 🔄 실행 흐름

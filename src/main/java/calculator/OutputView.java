@@ -7,7 +7,7 @@ public class OutputView {
         System.out.println(REQUEST_MESSAGE);
     }
 
-    public void printResult(int result) {
+    public void printResult(long result) {
         System.out.printf(RESULT_MESSAGE, result);
     }
 }
