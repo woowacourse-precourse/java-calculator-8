@@ -10,15 +10,9 @@ public class Application {
             String[] inputs = input();
             String separator = inputs[0], inputToAdd = inputs[1];
 
-            if (separator.matches(".*[0-9].*")) { // 구분자에 숫자가 포함되어있으면 예외처리
-                throw new IllegalArgumentException();
-            }
+            verifyInput(separator, inputToAdd);
 
-            for (int i = 0; i < inputToAdd.length(); i++) {
-                if (("0123456789" + separator).indexOf(inputToAdd.charAt(i)) == -1) { // 입력이 구분자도 숫자도 아닌 다른 문자일 경우
-                    throw new IllegalArgumentException();
-                }
-            }
+
         } catch (Exception e) {
             return;
         }
@@ -43,5 +37,18 @@ public class Application {
 
         return new String[]{separator, inputToAdd};
     }
+
+    static void verifyInput(String separator, String inputToAdd) throws IllegalArgumentException {
+        if (separator.matches(".*[0-9].*")) { // 구분자에 숫자가 포함되어있으면 예외처리
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < inputToAdd.length(); i++) {
+            if (("0123456789" + separator).indexOf(inputToAdd.charAt(i))
+                    == -1) { // 계산할 문자열에 숫자와 구분자 외의 문자가 포함되어있으면 예외처리
+                throw new IllegalArgumentException();
+            }
+        }
+    }
+
 
 }
