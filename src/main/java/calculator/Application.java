@@ -1,7 +1,34 @@
 package calculator;
 
+import camp.nextstep.edu.missionutils.Console;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        //입력 요청 메시지
+        System.out.println("Enter numbers to add: ");
+
+        //입력 받기
+        String input = Console.readLine();
+
+        //덧셈 계산
+        int result = StringAdder(input);
+
+
+        //확인용(임시)
+        System.out.println("Result: " + result);
+
     }
+    // 입력값 처리 + 덧셈 계산
+    private static int StringAdder(String input) {
+        //기능 1: 빈 문자열이면 0 반환
+        if (input.isEmpty()) {
+            return 0;
+        }
+
+        //구분자 기능 추가 예정
+        return 1;
+
+    };
+
+
 }
