@@ -1,0 +1,14 @@
+BasedOnStyle: Google
+Language: Java
+
+# 4.2 블록 들여쓰기: +4 스페이스
+IndentWidth: 4
+
+# 4.4 열 제한: 120자
+ColumnLimit: 120
+
+# 4.5.2 줄바꿈 시 최소 +8 들여쓰기
+ContinuationIndentWidth: 8
+
+# 4.6.1 빈 줄 관련
+MaxEmptyLinesToKeep: 2

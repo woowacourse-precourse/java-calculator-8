@@ -1,0 +1,8 @@
+#!/bin/bash
+echo "🧹 Running clang-format..."
+
+for file in $(git diff --cached --name-only --diff-filter=ACM | grep '\.java$'); do
+  echo "Formatting $file"
+  ./tools/clang-format -i "$file"
+  git add "$file"
+done
