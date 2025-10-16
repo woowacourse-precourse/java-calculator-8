@@ -16,7 +16,7 @@ class DelimiterNumbersParserTest {
     @DisplayName("구분자 파싱 테스트")
     void parseDelimiterTest() {
         // given
-        String input1 = "//;\n1;2;3";
+        String input1 = "//;\\n1;2;3";
         String input2 = "1,2:3";
 
         // when
@@ -32,7 +32,7 @@ class DelimiterNumbersParserTest {
     @DisplayName("숫자 파싱 테스트")
     void parseNumbersTest() {
         // given
-        String input1 = "//;\n1;2;3";
+        String input1 = "//;\\n1;2;3";
         String input2 = "1,2:3";
         Delimiter delimiter1 = calculator.util.DelimiterNumbersParser.parseDelimiter(input1);
         Delimiter delimiter2 = calculator.util.DelimiterNumbersParser.parseDelimiter(input2);

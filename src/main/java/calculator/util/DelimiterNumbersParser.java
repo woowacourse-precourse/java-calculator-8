@@ -14,7 +14,7 @@ public class DelimiterNumbersParser {
 
     private static final String CUSTOM_DELIMITER = "customDelimiter";
     private static final String NUMBERS = "numbers";
-    private static final String CUSTOM_DELIMITER_REGEX = "^//(?<" + CUSTOM_DELIMITER + ">.+)\\n(?<" + NUMBERS + ">.+)";
+    private static final String CUSTOM_DELIMITER_REGEX = "^//(?<" + CUSTOM_DELIMITER + ">.+)\\\\n(?<" + NUMBERS + ">.+)";
 
     public static Delimiter parseDelimiter(String input) {
         Pattern pattern = Pattern.compile(CUSTOM_DELIMITER_REGEX);
