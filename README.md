@@ -82,39 +82,40 @@ src/
 │   └── java/
 │       └── calculator/
 │           ├── io/
-│           │   ├── ConsoleInput.java
-│           │   ├── ConsoleOutput.java
-│           │   ├── Input.java
-│           │   └── Output.java
+│           │   ├── ConsoleInput.java (콘솔에서 문자열 입력을 읽는 구현체: Input을 구현)
+│           │   ├── ConsoleOutput.java (계산 결과/메시지를 콘솔에 출력하는 구현체: Output을 구현)
+│           │   ├── Input.java (입력 추상화 포트 인터페이스: UI 교체를 위한 확장 지점)
+│           │   └── Output.java (출력 추상화 포트 인터페이스: UI/뷰 교체를 위한 확장 지점)
 │           ├── number/
-│           │   ├── NumberConverter.java
-│           │   └── SumCalculator.java
+│           │   ├── NumberConverter.java (토큰 문자열을 정수로 변환하고 유효성 검사, 음수 검증 수행)
+│           │   └── SumCalculator.java (정수 컬렉션의 합을 순수 연산으로 계산하는 도메인 로직)
 │           ├── parser/
-│           │   └── DelimiterParser.java
+│           │   └── DelimiterParser.java (기본/커스텀 구분자 규칙 파싱 및 입력 문자열 토큰화)
 │           ├── service/
-│           │   └── StringCalculator.java
+│           │   └── StringCalculator.java (서비스: 입력 -> 토큰화 -> 정수 변환 -> 합산)
 │           ├── view/
-│           │   ├── Prompt.java
-│           │   └── ResultFormatter.java
-│           ├── Application.java
-│           └── AppRunner.java
+│           │   ├── Prompt.java (입력 안내 사용자 프롬프트 문구 제공)
+│           │   └── ResultFormatter.java (계산된 sum 값을 출력 포맷으로 변환)
+│           ├── Application.java (프로그램 진입점)
+│           └── AppRunner.java (애플리케이션 실행 흐름 구성: IO 바인딩, 서비스 호출)
 └── test/
     └── java/
         └── calculator/
             ├── io/
-            │   ├── ConsoleInputTest.java
-            │   └── ConsoleOutputTest.java
+            │   ├── ConsoleInputTest.java (콘솔 입력 구현의 동작/에러 처리 테스트)
+            │   └── ConsoleOutputTest.java (콘솔 출력 구현의 출력 형식/호출 테스트)
             ├── number/
-            │   ├── NumberConverterTest.java
-            │   └── SumCalculatorTest.java
+            │   ├── NumberConverterTest.java (문자열 -> 정수 변환 및 유효성/음수 처리 테스트)
+            │   └── SumCalculatorTest.java (합계 연산의 정확성/경계값 테스트)
             ├── parser/
-            │   └── DelimiterParserTest.java
+            │   └── DelimiterParserTest.java (기본·커스텀 구분자 파싱/토큰화 규칙 테스트)
             ├── service/
-            │   ├── CustomDelimiterTest.java
-            │   ├── DelimiterTest.java
-            │   └── NegativeNumberTest.java
+            │   ├── CustomDelimiterTest.java (커스텀 구분자가 포함된 입력의 end-to-end 계산 검증)
+            │   ├── DelimiterTest.java (여러 구분자 조합, 연속 구분자 등의 처리 검증)
+            │   └── NegativeNumberTest.java (음수 포함 시 예외 발생 및 메시지 검증)
             ├── view/
-            │   └── ResultFormatterTest.java
-            └── ApplicationTest.java
+            │   └── ResultFormatterTest.java (출력 포맷 문자열 규격 테스트)
+            └── ApplicationTest.java (전체 실행 플로우의 통합 테스트)
+
 ~~~
 
