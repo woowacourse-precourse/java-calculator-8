@@ -1,19 +1,18 @@
 package calculator;
 
+import calculator.io.ConsoleInputHandler;
+import calculator.io.ConsoleOutputHandler;
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
-        startCalculator();
-        inputUserString();
+
+        ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
+        ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
+
+
+        consoleOutputHandler.showCaculatorStart();
+        String userInputStr = consoleInputHandler.getUserInput();
     }
 
-    private static void startCalculator() {
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
-    }
-
-    private static void inputUserString(){
-        String str = Console.readLine();
-        System.out.println(str);
-    }
 }
