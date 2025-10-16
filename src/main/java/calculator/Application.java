@@ -35,14 +35,14 @@ public class Application {
         return REST_SEPARATOR + "|" + RCOLON_SEPARATOR + "|" + customSeparator;
     }
 
-    public static List<Integer> getInputList(String input, String regex) {
+    public static List<Integer> getNumbers(String input, String regex) {
         return Arrays.stream(input.split(regex))
                 .map(Integer::parseInt).collect(Collectors.toList());
     }
 
-    public static List<Integer> parseInput() {
+    public static List<Integer> parseNumbers() {
         String inputString = Console.readLine();
-        List<Integer> inputList;
+        List<Integer> numbers;
         String customSeparator = "";
         String regex;
 
@@ -52,19 +52,19 @@ public class Application {
         }
 
         regex = getRegexString(customSeparator);
-        inputList = getInputList(inputString, regex);
-        return inputList;
+        numbers = getNumbers(inputString, regex);
+        return numbers;
     }
 
-    // TODO: getInputList에 stream 문법으로 검증 끼워넣기
+    // TODO: getNumbers에 stream 문법으로 검증 끼워넣기
     public static void validateNum(Integer i) {
         if (i < 0) {
             throw new IllegalArgumentException(EXCEPTION_MINUS_NUM_MESSAGE);
         }
     }
 
-    public static int calculate(List<Integer> inputList) {
-        return inputList.stream()
+    public static int calculate(List<Integer> numbers) {
+        return numbers.stream()
                 .mapToInt(Integer::intValue).sum();
     }
 
@@ -72,8 +72,8 @@ public class Application {
         int resultNum;
 
         System.out.println(INPUT_INFORMATION);
-        List<Integer> inputList = parseInput();
-        resultNum = calculate(inputList);
+        List<Integer> numbers = parseNumbers();
+        resultNum = calculate(numbers);
         System.out.print(OUTPUT_INFORMATION + resultNum);
     }
 }
