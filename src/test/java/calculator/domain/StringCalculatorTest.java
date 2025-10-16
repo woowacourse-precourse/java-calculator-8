@@ -23,4 +23,9 @@ class StringCalculatorTest {
     void 입력_받은_값을_구분자로_구분하여_덧셈한다() {
         assertThat(stringCalculator.sum("1,2:3")).isEqualTo(6);
     }
+
+    @Test
+    void 커스텀_구분자_추출() {
+        assertThat(stringCalculator.sum("//@\\n2@3@5")).isEqualTo(10);
+    }
 }
