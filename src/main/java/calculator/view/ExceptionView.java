@@ -1,4 +1,4 @@
-package view;
+package calculator.view;
 
 public class ExceptionView {
     private static final String EXCEPTION_MESSAGE = "[ERROR] ";
