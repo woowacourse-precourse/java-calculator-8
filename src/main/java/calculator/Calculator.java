@@ -1,9 +1,18 @@
 package calculator;
 
 public class Calculator {
+    private final DelimiterExtractor delimiterExtractor = new DelimiterExtractor();
 
     public int add(String text) {
-        String[] numberTokens = text.split("[,:]");
+
+        // 구분자 추출
+        String regex = delimiterExtractor.extractDelimiterRegex(text);
+
+        // 숫자 문자열 추출
+        String numbersText = delimiterExtractor.extractNumbersText(text);
+
+        // 숫자로 분리
+        String[] numberTokens = numbersText.split(regex);
 
         return sum(numberTokens);
     }
