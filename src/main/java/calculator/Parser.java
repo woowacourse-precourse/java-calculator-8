@@ -2,6 +2,9 @@ package calculator;
 
 import static calculator.constants.ExceptionMessage.CUSTOM_DELIMITER_CANNOT_BE_NUMBER;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class Parser {
     private static final String CHECK_CUSTOM_DELIMITER_REGEX = "^//.\\\\n.*";
     private static final String DELIMITER_REGEX_PREFIX = "[,|:|";
@@ -9,7 +12,7 @@ public class Parser {
     private static final Integer CUSTOM_DELIMITER_INDEX = 2;
     private static final Integer CUSTOM_DELIMITER_END_INDEX = 5;
 
-    public String[] parse(String input) {
+    public List<Operand> parse(String input) {
         String DELIMITER_REGEX = DELIMITER_REGEX_PREFIX + DELIMITER_REGEX_SUFFIX;
 
         if (checkIsCustomDelimiter(input)) {
@@ -19,10 +22,10 @@ public class Parser {
 
             input = input.substring(CUSTOM_DELIMITER_END_INDEX);
             DELIMITER_REGEX = combineCustomRegex(customDelimiter);
-            return input.split(DELIMITER_REGEX);
         }
 
-        return input.split(DELIMITER_REGEX);
+        String[] tokens = input.split(DELIMITER_REGEX);
+        return Arrays.stream(tokens).map(Operand::new).toList();
     }
 
     private boolean checkIsCustomDelimiter(String input) {

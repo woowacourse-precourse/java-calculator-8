@@ -1,18 +1,13 @@
 package calculator;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Calculator {
     private final List<Operand> operands;
 
     public Calculator(List<Operand> operands) {
-        this.operands = operands;
-    }
-
-    public Calculator(String[] operandString) {
-        List<Operand> operands = Arrays.stream(operandString).map(Operand::new).toList();
-        this.operands = operands;
+        this.operands = new ArrayList<>(operands);
     }
 
     public Operand addAll() {
