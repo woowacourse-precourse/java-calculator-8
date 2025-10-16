@@ -33,7 +33,7 @@ public class NumberParser {
         String pattern = "^(" + allowedCharsRegex + ")+$";
 
         if (!inputString.matches(pattern)) {
-            throw new IllegalArgumentException("입력 문자열에 허용되지 않은 문자가 포함되어 있습니다.");
+            throw new IllegalArgumentException("입력 문자열에 구분자 외의 허용되지 않은 문자가 포함되어 있습니다.");
         }
 
     }
