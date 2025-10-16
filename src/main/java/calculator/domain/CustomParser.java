@@ -8,6 +8,8 @@ public class CustomParser implements Parser {
 
     @Override
     public List<Integer> parse(String input) {
+        input = input.replace("\\n", "\n");
+
         if(!(input.startsWith("//") && input.contains("\n"))){
             throw new IllegalArgumentException("올바른 커스텀 구분자 형식이 아닙니다.");
         }
