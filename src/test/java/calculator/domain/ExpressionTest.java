@@ -1,0 +1,22 @@
+package calculator.domain;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class ExpressionTest {
+
+    @Test
+    void 커스텀_구분자_있는_경우() {
+        Expression expression = Expression.of("//;\\n1;2;3");
+        String numberString = expression.getNumberString();
+        assertEquals("1;2;3", numberString);
+    }
+
+    @Test
+    void 커스텀_구분자_없는_경우() {
+        Expression expression = Expression.of("1;2;3");
+        String numberString = expression.getNumberString();
+        assertEquals("1;2;3", numberString);
+    }
+}
