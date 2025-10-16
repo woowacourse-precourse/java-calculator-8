@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 
 public class Parsing {
     private final String stringToBeConverted;
-    private final String DEFAULT_DELIMITER = ",";
+    private final String DEFAULT_DELIMITER = "[,:]";
 
     public Parsing(String inputString) {
         stringToBeConverted = inputString;
