@@ -1,6 +1,8 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
     public static void main(String[] args) {
@@ -23,7 +25,7 @@ public class Application {
             return 0;
         }
 
-        String[] numString = input.split(",|:");;
+        String[] numString = customsSymbol(input); //커스텀 구분자를 판별
 
         int sum = 0;
         for (String token : numString) {
@@ -40,5 +42,19 @@ public class Application {
             }
         }
         return sum;
+    }
+
+    public static String[] customsSymbol(String input){ //커스텀 구분자를 파악하는 함수 쳐
+        Matcher mat = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
+        String[] result;
+        if (mat.matches()){
+            String CustomSB = mat.group(1);
+            String num = mat.group(2);
+
+            result = num.split(Pattern.quote(CustomSB));
+            return result;
+        }
+        result = input.split(",|:");
+        return result;
     }
 }
