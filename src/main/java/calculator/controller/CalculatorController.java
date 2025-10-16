@@ -25,6 +25,10 @@ public class CalculatorController {
             return;
         }
 
+        // 시작/끝 문자 확인
+        Validator.checkFirst(inputMessage);
+        Validator.checkLast(inputMessage);
+
         List<String> messageList = splitMessage(inputMessage);
         String numberString = messageList.get(0);
 
