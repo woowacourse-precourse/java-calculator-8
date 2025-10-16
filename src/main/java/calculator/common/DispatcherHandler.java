@@ -1,7 +1,7 @@
 package calculator.common;
 
 import calculator.domain.AddCalculator;
-import calculator.domain.Parser;
+import calculator.port.in.Parser;
 import java.util.List;
 
 public class DispatcherHandler {

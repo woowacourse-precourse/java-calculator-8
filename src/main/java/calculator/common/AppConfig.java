@@ -1,8 +1,8 @@
 package calculator.common;
 
 import calculator.domain.AddCalculator;
-import calculator.domain.Parser;
-import calculator.domain.PositiveNumberParser;
+import calculator.port.in.Parser;
+import calculator.port.in.PositiveNumberParser;
 
 public class AppConfig {
     AddCalculator getAddCalculator(){

@@ -1,4 +1,4 @@
-package calculator.domain;
+package calculator.port.in;
 
 import java.util.Arrays;
 import java.util.HashSet;
