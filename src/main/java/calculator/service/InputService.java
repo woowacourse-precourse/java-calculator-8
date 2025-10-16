@@ -3,9 +3,9 @@ package calculator.service;
 import calculator.parser.InputParser;
 import java.util.List;
 
-public class StringService {
+public class InputService {
 
-    public List<Integer> getNumbersFromString(String input) {
+    public List<Integer> getNumbers(String input) {
         return InputParser.parse(input);
     }
 }
