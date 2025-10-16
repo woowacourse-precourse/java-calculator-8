@@ -10,6 +10,7 @@ public class Application {
         String userInput = Console.readLine();
         Calculator calculator = new Calculator();
         InputValidator.validateUserInput(userInput, calculator.getDelimiterList());
-
+        int result = calculator.sum(userInput);
+        System.out.println("결과 : " + result);
     }
 }

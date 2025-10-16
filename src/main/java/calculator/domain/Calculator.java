@@ -16,4 +16,20 @@ public class Calculator {
     public List<Character> getDelimiterList() {
         return delimiterList;
     }
+
+    public int sum(String userInput) {
+        int sum = 0;
+
+        StringBuilder splitDelimiters = new StringBuilder();
+        for (Character delimiter : delimiterList) {
+            splitDelimiters.append(delimiter);
+        }
+
+        String[] numbers = userInput.split("[" + splitDelimiters + "]");
+
+        for (String number : numbers) {
+            sum += Integer.parseInt(number);
+        }
+        return sum;
+    }
 }
