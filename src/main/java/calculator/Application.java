@@ -7,6 +7,13 @@ public class Application {
         // TODO: 프로그램 구현
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String str = Console.readLine();
-        System.out.println("결과 : " + str);
+
+        long sum = 0L;
+        String[] numbers = str.split("[,:]");
+        for (String number : numbers) {
+            sum += Long.parseLong(number);
+        }
+
+        System.out.println("결과 : " + sum);
     }
 }
