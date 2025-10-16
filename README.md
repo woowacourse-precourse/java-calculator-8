@@ -14,7 +14,7 @@
 
 ---
 
-## 기능 요구 사항
+## 기능 세부 요구 사항
 
 1. 기본 구분자 지원
     - 쉼표(`,`), 콜론(`:`)을 구분자로 사용
@@ -25,18 +25,21 @@
     - 형식: `"//<구분자>\n<숫자들>"`
     - 예: `"//;\n1;2;3" => 6`
 
-3. 숫자 규칙
+3. 기본 + 커스텀 구분자 동시 지원
+    - 커스텀 구분자와 기본 구분자를 동시에 지원
+    - 형식: `"//<구분자>\n<숫자들>"`
+    - 예: `"//;\n1,2;3:4" => 6`
+
+4. 숫자 규칙
     - 양수(0 포함)만 허용
     - 공백 입력(`""`)은 0 반환
     - 숫자 이외의 토큰, 음수, 잘못된 포맷은 예외 처리
 
-4. 예외 처리
+5. 예외 처리
     - 다음 상황에서 `IllegalArgumentException` 발생
         - 음수 포함: `"1,-2,3"`
         - 숫자 외 문자 포함: `"1,a:3"`
         - 잘못된 커스텀 구분자 헤더: `"//;\r1;2"`
-        - 비정상 포맷(연속/끝 구분자 등): `"1,,2"`, `"1,2:"`
-    - 예외 발생 시 애플리케이션 종료
 
 ---
 
@@ -69,46 +72,49 @@
 - [ ] E1. 변환된 정수 리스트를 합산한다.
 - [ ] E2. 출력 형식을 `결과 : <합계>`로 일관되게 출력한다.
 
-### F. 구조 및 품질
-
-- [ ] F1. 입출력(Console)과 도메인 로직(파싱/검증/계산)을 분리한다.
-- [ ] F2. JDK 21, `Application.main()` 진입점, 외부 라이브러리 불사용 등 프리코스 규칙을 준수한다.
-- [ ] F3. 단위 테스트를 작성한다. (가능 범위 내)
-
 ---
 
-## 커밋 계획 (AngularJS 컨벤션, 기능 목록 1:1 매핑)
+### 디렉터리 구조
 
-- `feat: 콘솔 입력 처리 및 빈 문자열 기본값(0) 적용 (A1, A2)`
-- `feat: 기본 구분자(, :) 파싱 (B1)`
-- `feat: 커스텀 구분자 헤더(//<d>\\n) 파싱 (B2)`
-- `chore: 커스텀-기본 구분자 혼용 정책 결정 및 반영 (B3)`
-- `feat: 본문 토큰화 및 정수 변환 (C1, C2)`
-- `feat: 0 이상 정수만 허용 로직 (C3)`
-- `feat: 음수 입력 시 예외 처리 (D1)`
-- `feat: 숫자 이외 토큰 검증 및 예외 처리 (D2)`
-- `feat: 비정상 포맷 검증 및 예외 처리 (D3)`
-- `feat: 예외 발생 시 종료 흐름 정리 (D4)`
-- `feat: 합산 및 결과 출력 포맷 구현 (E1, E2)`
-- `refactor: I/O와 도메인 로직 분리 (F1)`
-- `chore: 프리코스 규칙 준수 점검(JDK 21, main 진입점 등) (F2)`
-- `test: 핵심 시나리오 단위 테스트 추가 (F3)`
-
-> 원칙: **한 커밋은 최소 한 기능 목록 항목만 포함**. 복수 항목 포함 시 커밋 메시지에 항목 코드를 병기(A1, B2 등).
-
----
-
-## 디렉터리 스케치
-
-src
-├─ main/java/calculator
-│ ├─ Application.java
-│ ├─ StringCalculator.java
-│ ├─ DelimiterParser.java
-│ ├─ NumberValidator.java
-│ └─ ConsoleView.java
-└─ test/java/calculator
-├─ StringCalculatorTest.java
-├─ DelimiterParserTest.java
-└─ NumberValidatorTest.java
+~~~
+src/
+├── main/
+│   └── java/
+│       └── calculator/
+│           ├── io/
+│           │   ├── ConsoleInput.java
+│           │   ├── ConsoleOutput.java
+│           │   ├── Input.java
+│           │   └── Output.java
+│           ├── number/
+│           │   ├── NumberConverter.java
+│           │   └── SumCalculator.java
+│           ├── parser/
+│           │   └── DelimiterParser.java
+│           ├── service/
+│           │   └── StringCalculator.java
+│           ├── view/
+│           │   ├── Prompt.java
+│           │   └── ResultFormatter.java
+│           ├── Application.java
+│           └── AppRunner.java
+└── test/
+    └── java/
+        └── calculator/
+            ├── io/
+            │   ├── ConsoleInputTest.java
+            │   └── ConsoleOutputTest.java
+            ├── number/
+            │   ├── NumberConverterTest.java
+            │   └── SumCalculatorTest.java
+            ├── parser/
+            │   └── DelimiterParserTest.java
+            ├── service/
+            │   ├── CustomDelimiterTest.java
+            │   ├── DelimiterTest.java
+            │   └── NegativeNumberTest.java
+            ├── view/
+            │   └── ResultFormatterTest.java
+            └── ApplicationTest.java
+~~~
 
