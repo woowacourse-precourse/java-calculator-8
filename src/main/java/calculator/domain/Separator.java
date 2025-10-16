@@ -9,7 +9,7 @@ public class Separator {
 
     private Integer cnt;
     private List<String> separatorList;
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\\n");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)(\\n|\\\\n)");
 
 
     public Separator(){
