@@ -17,6 +17,12 @@ public class CustomParser implements Parser {
         String delimiter = findDelimiter(input);
 
         String parseStr = findNumbersPart(input);
+        
+        // 빈 문자열이면 빈 리스트 반환 (0을 반환하기 위해)
+        if(parseStr.trim().isEmpty()) {
+            return Arrays.asList();
+        }
+        
         String[] parseInput = parseStr.split(Pattern.quote(delimiter));
 
         try {
