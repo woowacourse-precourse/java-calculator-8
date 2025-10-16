@@ -19,12 +19,12 @@ public class Calculator {
         if (matcher.find()) {
             String customDelimiter = matcher.group(1);
             content = matcher.group(2);
-            token.addToken(customDelimiter);
+            token = token.addToken(customDelimiter);
         }
 
         //문자열에서 숫자만 분리하기
-        String[] nums = input.split(token.toString());
-
+        Numbers nums = new Numbers(content.split(token.toString()));
+        sum = nums.plus();
 
         return sum;
     }
