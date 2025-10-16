@@ -39,6 +39,21 @@ class ApplicationTest extends NsTest {
             assertThat(output()).contains("결과 : 0");
         });
     }
+    @Test
+    void 숫자_없는_문자열() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException(","))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 중간_빈_문자열_입력() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//;\\n1;;2"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 
     @Test
     void 커스텀_문자열_숫자_입력(){

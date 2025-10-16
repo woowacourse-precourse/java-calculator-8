@@ -12,8 +12,7 @@ public class NumberParser {
         if (matcher.matches()) {
             return customParseNumbers(matcher);
         }
-
-        return input.split(DEFAULT_DELIMITERS);
+        return input.split(DEFAULT_DELIMITERS, -1);
     }
 
     private String[] customParseNumbers(Matcher matcher) {
@@ -22,13 +21,16 @@ public class NumberParser {
 
         validateDelimiterIsNumeric(customDelimiter);
 
-        // 커스텀 구분자와 기본 구분자를 모두 포함하도록 변경
+        if(numbersPart.isEmpty()){
+            return new String[0];
+        }
+        // 커스텀 구분자와 기본 구분자를 모두 포함하도록 변경(요구사항이 애매하므로 이렇게 처리)
         String finalDelimiters = DEFAULT_DELIMITERS + "|" + customDelimiter;
         return numbersPart.split(finalDelimiters);
     }
 
     /**
-     * 구분자가 숫자인 경우 예외를 발생시킵니다.
+     * 구분자가 숫자인 경우 예외를 발생시킵니다.("//1\n123"와 같은 입력 방지)
      * @param delimiter 검증할 구분자 문자열
      */
     private void validateDelimiterIsNumeric(String delimiter) {

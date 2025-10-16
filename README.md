@@ -9,8 +9,8 @@
 - [x] **예외 처리**
     - [x] 입력 값에 음수가 포함될 경우 `IllegalArgumentException`을 발생시킨다.
     - [x] 입력 값에 숫자가 아닌 문자가 포함될 경우 `IllegalArgumentException`을 발생시킨다.
-    - [x] 빈 문자열 또는 null이 입력될 경우 0을 반환한다. (""은 예외 발생하지 않음)
     - [x] 커스텀 문자열에 숫자가 포함될 경우 `IllegalArgumentException`을 발생시킨다.
+    - [x] 숫자 입력 없이 구분자만 입력될 경우 `IllegalArgumentException`을 발생시킨다.
 - [x] **입출력 처리**
     - [x] 사용자에게 입력을 요청하는 안내 문구를 출력한다.
     - [x] `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 통해 사용자 입력을 받는다.
