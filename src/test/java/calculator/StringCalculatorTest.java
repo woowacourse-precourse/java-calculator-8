@@ -1,8 +1,8 @@
 package calculator;
 
-// @Test 애너테이션을 쓰기 위해 필요
+// 테스트 어노테이션
 import org.junit.jupiter.api.Test;
-// assertThat(...)을 쓰기 위한 정적 임포트
+// 검증(assertThat)
 import static org.assertj.core.api.Assertions.assertThat;
 
 class StringCalculatorTest {
@@ -17,5 +17,11 @@ class StringCalculatorTest {
     @Test
     void sum_with_comma_and_colon() {
         assertThat(StringCalculator.add("1,2:3")).isEqualTo(6);
+    }
+
+    // 커스텀 구분자: "//;\n1;2;3" -> 6
+    @Test
+    void custom_delimiter_semicolon() {
+        assertThat(StringCalculator.add("//;\n1;2;3")).isEqualTo(6);
     }
 }
