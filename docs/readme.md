@@ -8,3 +8,6 @@
     - autoClose 먹히게끔 구현함.
 - [x] DispatcherHandler 구현한다
   - 만든 객체를 사용하여, 사용하는 객체
+- [x] Appconfig를 구현한다
+  - 객체생성을 담당하는 객체
+  - 만든 객체를 실행하는 메소드 있음.
