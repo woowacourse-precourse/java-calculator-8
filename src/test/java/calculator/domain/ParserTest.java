@@ -10,12 +10,22 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class ParserTest {
     @Test
-    @DisplayName("null이나 비어 있는 경우는 예외를 반환한다")
+    @DisplayName("null인경우는 예외를 반환한다")
      void test1(){
         Assertions.assertThatThrownBy(()->new Parser().parseLongs(null)).isInstanceOf(IllegalArgumentException.class);
-        Assertions.assertThatThrownBy(()->new Parser().parseLongs("")).isInstanceOf(IllegalArgumentException.class);
-        Assertions.assertThatThrownBy(()->new Parser().parseLongs(" ")).isInstanceOf(IllegalArgumentException.class);
     }
+    @Test
+    @DisplayName("비어 있으면 0이 나온다.")
+    void test10(){
+        for (String readLine : List.of("", " ")) {
+            List<Long> expected = List.of(0L);
+            List<Long> result = new Parser().parseLongs(readLine);
+            Assertions.assertThat(result).isEqualTo(expected);
+        }
+    }
+
+
+
     @ParameterizedTest
     @CsvSource(value = {
             "1,2,4",

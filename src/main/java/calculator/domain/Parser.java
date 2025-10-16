@@ -11,14 +11,20 @@ public class Parser {
     public List<Long> parseLongs(String readLine){
         splitor = new HashSet<>(Set.of(",", ":"));
         validate(readLine);
+
+        if(readLine.isBlank()){
+            return List.of(0L);
+        }
         return Arrays.stream(getCustomReadLine(readLine).split(getRegex(readLine)))
                 .map(Long::parseLong)
                 .toList();
     }
     private void validate(String readLine) {
-        if (readLine == null || readLine.isBlank()) {
+        if (readLine == null)
             throw new IllegalArgumentException();
-        }
+        if(readLine.isBlank())
+            return ;
+
 
         List<Long> result = Arrays.stream(getCustomReadLine(readLine).split(getRegex(readLine)))
                 .map(Long::parseLong)
