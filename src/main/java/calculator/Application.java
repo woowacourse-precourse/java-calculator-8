@@ -5,22 +5,21 @@ import camp.nextstep.edu.missionutils.Console;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        try {
-            String[] inputs = input();
-            String separator = inputs[0], inputToAdd = inputs[1];
+        String[] inputs = input();
+        String separator = inputs[0], inputToAdd = inputs[1];
 
-            verifyInput(separator, inputToAdd);
-            int result = 0;
-            String regex = "[" + separator + "]";
-            String[] nums = inputToAdd.split(regex);
-            for (String num : nums) {
-                result += Integer.parseInt(num);
+        verifyInput(separator, inputToAdd);
+        int result = 0;
+        String regex = "[" + separator + "]";
+        String[] nums = inputToAdd.split(regex);
+        for (String num : nums) {
+            if (num.isEmpty()) {
+                continue;
             }
-
-            System.out.println("결과 : " + result);
-        } catch (Exception e) {
-            return;
+            result += Integer.parseInt(num);
         }
+
+        System.out.println("결과 : " + result);
     }
 
     static String[] input() throws IllegalArgumentException {
