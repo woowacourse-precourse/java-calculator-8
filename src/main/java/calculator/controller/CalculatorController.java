@@ -7,17 +7,13 @@ import calculator.view.CalculatorView;
 public class CalculatorController {
 
     private final CalculatorView calculatorView;
-    private final InputService inputService;
-    private final CalculatorService calculatorService;
 
-    public CalculatorController(CalculatorView calculatorView, InputService inputService, CalculatorService calculatorService) {
+    public CalculatorController(CalculatorView calculatorView) {
         this.calculatorView = calculatorView;
-        this.inputService = inputService;
-        this.calculatorService = calculatorService;
     }
 
     public void run() {
         String input = calculatorView.getInput();
-        calculatorView.printResult(calculatorService.sumOfNumbers(inputService.getNumbers(input)));
+        calculatorView.printResult(CalculatorService.sumOfNumbers(InputService.getNumbers(input)));
     }
 }
