@@ -1,6 +1,7 @@
 package calculator.parser;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class CustomSeparatorParser implements Parser {
 
@@ -12,7 +13,7 @@ public class CustomSeparatorParser implements Parser {
         String separator = input.substring(ParserConstants.CUSTOM_PREFIX.length(), delimiterIndex);
         String body = input.substring(delimiterIndex + ParserConstants.CUSTOM_DELIMITER.length());
 
-        String[] tokens = body.split(separator);
+        String[] tokens = body.split(Pattern.quote(separator));
 
         return List.of(tokens);
     }
