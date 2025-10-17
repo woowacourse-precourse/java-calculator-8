@@ -74,6 +74,9 @@ public class Parsing {
         if (customDelimiter.isEmpty()) {
             throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
         }
+        if(customDelimiter.length()>=2){
+            throw new IllegalArgumentException("구분자는 하나");
+        }
 
         String delimiterRegex="[,:"+customDelimiter+"]";
         String invalidRegex = "[^0-9,:"+customDelimiter+"]";
