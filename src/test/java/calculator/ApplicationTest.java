@@ -116,6 +116,13 @@ class ApplicationTest extends NsTest {
         assertThat(isnotnumber).isEqualTo(false);
     }
 
+    @Test
+    void 음수인지_검사_테스트() {
+        Integer[] numberarray = new Integer[]{-1, 2, 3};
+        boolean isnegativenumber = IntegerCheck_isNegativeNumber(numberarray);
+        assertThat(isnegativenumber).isEqualTo(true);
+    }
+
 
     @Override
     public void runMain() {
