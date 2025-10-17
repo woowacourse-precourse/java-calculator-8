@@ -3,10 +3,13 @@ package calculator.application;
 import calculator.domain.Calculator;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class StringAddService {
 
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\R(.*)$", Pattern.DOTALL);
 
     private final Calculator calculator;
 
@@ -33,6 +36,12 @@ public class StringAddService {
     }
 
     private String[] splitTokens(String input) {
+        Matcher m = CUSTOM_DELIMITER_PATTERN.matcher(input);
+        if (m.matches()) {
+            String custom = Pattern.quote(m.group(1));
+            String numbersPart = m.group(2);
+            return numbersPart.split(custom);
+        }
         return input.split(DEFAULT_DELIMITERS_REGEX);
     }
 

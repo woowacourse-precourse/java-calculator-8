@@ -88,7 +88,7 @@ class StringAddServiceTest {
         int result = service.add(" 1 , 2 : 3 , 4 : 5 ");
         assertEquals(15, result);
     }
-    
+
     @Test
     @DisplayName("음수를 포함한 문자열을 입력하면 정상적으로 합을 반환한다.")
     void should_add_numbers_with_negatives() {
@@ -97,4 +97,11 @@ class StringAddServiceTest {
         assertEquals(2, result);
     }
 
+    @Test
+    @DisplayName("커스텀 구분자가 있는 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
+    void should_add_numbers_with_custom_delimiter() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("//;\n1;2;3");
+        assertEquals(6, result);
+    }
 }
