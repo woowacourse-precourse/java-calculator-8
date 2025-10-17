@@ -6,12 +6,14 @@ public class Calculator {
     private static final String CUSTOM_SUFFIX = "\\n";
 
     public int run(String input) {
+        String delimiter = DEFAULT_DELIMITER;
+
         if (hasCustomDelimiter(input)) {
-            //커스텀 구분자 추출 기능 구현
-            //...
+            delimiter = appendCustomDelimiter(input);
+            //커스텀 구분자 지정 형식을 문자열에서 제거하는 기능 구현
         }
         Validator.validateCorrectInput(input);
-        String[] numbers = input.split(DEFAULT_DELIMITER);
+        String[] numbers = input.split(delimiter);
         Validator.validateNumberFormat(numbers);
         return sum(parseToInt(numbers));
     }
@@ -22,6 +24,11 @@ public class Calculator {
         }
         String header = input.substring(0, 5);
         return header.startsWith(CUSTOM_PREFIX) && header.endsWith(CUSTOM_SUFFIX);
+    }
+
+    private String appendCustomDelimiter(String input) {
+        char customDelimiter = input.charAt(2);
+        return DEFAULT_DELIMITER + "|" + customDelimiter;
     }
 
     private int[] parseToInt(String[] numbers) {
