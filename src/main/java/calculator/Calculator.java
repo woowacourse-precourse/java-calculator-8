@@ -2,15 +2,29 @@ package calculator;
 
 public class Calculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
+    private static final String CUSTOM_PREFIX = "//";
+    private static final String CUSTOM_SUFFIX = "\\n";
 
     public int run(String input) {
+        if (hasCustomDelimiter(input)) {
+            //커스텀 구분자 추출 기능 구현
+            //...
+        }
         Validator.validateCorrectInput(input);
         String[] numbers = input.split(DEFAULT_DELIMITER);
         Validator.validateNumberFormat(numbers);
-        return sum(parse(numbers));
+        return sum(parseToInt(numbers));
     }
 
-    private int[] parse(String[] numbers) {
+    private boolean hasCustomDelimiter(String input) {
+        if (input.length() < 5) {
+            return false;
+        }
+        String header = input.substring(0, 5);
+        return header.startsWith(CUSTOM_PREFIX) && header.endsWith(CUSTOM_SUFFIX);
+    }
+
+    private int[] parseToInt(String[] numbers) {
         int[] intNumbers = new int[numbers.length]; //int[] 생성 시 자동으로 0 초기화
         for (int i = 0; i < numbers.length; i++) {
             if (!numbers[i].isEmpty()) {
