@@ -1,37 +1,20 @@
 package calculator.domain;
 
 import calculator.divider.InputDivider;
-import java.math.BigDecimal;
 
 public class Input {
+    public String value;
 
-    private final String origin;
-    private final Delimiters delimiters;
-    private final Numbers numbers;
-
-    public Input(String origin) {
-        this.origin = origin;
-        this.delimiters = new Delimiters();
-        this.numbers = new Numbers();
-        setDelimiters();
-        setNumbers();
+    public Input(String value) {
+        this.value = value;
     }
 
-    public static Input from(String origin) {
-        return new Input(origin);
+    public String getValue() {
+        return value;
     }
 
-    private void setDelimiters() {
-        if (delimiters.isHaveCustomDelimiter(origin)) {
-            delimiters.parseCustomDelimiterAndSave(origin);
-        }
-    }
-
-    private void setNumbers() {
-        numbers.addAll(InputDivider.separateByParsers(delimiters, origin));
-    }
-
-    public BigDecimal getSumOfNumbers() {
-        return numbers.getSum();
+    public void updateValue() {
+        int customDelimiterIndex = value.indexOf("\\n");
+        value = InputDivider.divideByIndex(customDelimiterIndex + 2, value);
     }
 }
