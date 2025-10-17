@@ -88,5 +88,13 @@ class StringAddServiceTest {
         int result = service.add(" 1 , 2 : 3 , 4 : 5 ");
         assertEquals(15, result);
     }
+    
+    @Test
+    @DisplayName("음수를 포함한 문자열을 입력하면 정상적으로 합을 반환한다.")
+    void should_add_numbers_with_negatives() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("-1,2,-3:4");
+        assertEquals(2, result);
+    }
 
 }
