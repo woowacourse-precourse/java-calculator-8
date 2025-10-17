@@ -1,6 +1,7 @@
 package calculator.output;
 
 import java.math.BigDecimal;
+import java.text.DecimalFormat;
 
 /**
  * <h2>출력 서비스 클래스</h2>
@@ -32,7 +33,7 @@ public class OutputService {
 
     /**
      * <h3>BigDecimal 출력 처리</h3>
-     * <p>BigDecimal 값을 지수 표기법을 활용하여 나타냅니다.</p>
+     * <p>BigDecimal 값을 지수 표기법으로 나타냅니다.</p>
      *
      * @param bigDecimal 형식화할 BigDecimal 값
      * @return 형식화된 문자열
@@ -40,12 +41,10 @@ public class OutputService {
      * @since 2025.10.17
      */
     private String formatBigDecimal(BigDecimal bigDecimal) {
-        // 소숫점이 0이면 정수만 반환
-        if (bigDecimal.stripTrailingZeros().scale() <= 0) {
-            return bigDecimal.toBigInteger().toString();
-        }
-        // 지수 표기법 사용
-        return bigDecimal.toPlainString();
+        BigDecimal stripped = bigDecimal.stripTrailingZeros(); // 소숫점이 0일 경우 제거
+        DecimalFormat df = new DecimalFormat("0.################E0"); // double의 정확도를 표시하기위한 # 16자리
+        df.setMaximumFractionDigits(50); // 정밀도는 50자리까지
+        return df.format(stripped);
     }
 
     /**
