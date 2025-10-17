@@ -27,7 +27,13 @@ public class NumberExtractor {
     private List<Long> convertToNumbers(String[] numbers) {
         return Arrays.stream(numbers)
                 .filter((s) -> !s.isEmpty())
-                .map(Long::valueOf)
+                .map((numStr) -> {
+                    try {
+                        return Long.valueOf(numStr);
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("입력한 숫자의 범위가 너무 큽니다.");
+                    }
+                })
                 .toList();
     }
 
