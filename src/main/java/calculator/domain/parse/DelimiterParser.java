@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 public class DelimiterParser {
 
     private static final String DEFAULT_REGEX = ",|:";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//([^0-9/])\\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//([^0-9/])\\\\n(.*)");
 
     public ParingResult parse(String input) {
 
@@ -17,15 +17,16 @@ public class DelimiterParser {
             return new ParingResult(DEFAULT_REGEX, "");
         }
 
+        input = input.trim();
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
         if (matcher.find()) {
-            return handleCustomDelimiter(input, matcher);
+            return handleCustomDelimiter(matcher);
         }
 
         return handleDefaultDelimiter(input);
     }
 
-    private ParingResult handleCustomDelimiter(String input, Matcher matcher) {
+    private ParingResult handleCustomDelimiter(Matcher matcher) {
 
         String customDelimiter = matcher.group(1);
         String parsedInput = matcher.group(2);
@@ -56,7 +57,7 @@ public class DelimiterParser {
 
     private boolean unAllowedCharacter(String input, String customDelimiter) {
         String delimiterRule = ",:" + Pattern.quote(customDelimiter);
-        Pattern dynamicInvalidPattern = Pattern.compile("[^" + delimiterRule + "0-9]");
+        Pattern dynamicInvalidPattern = Pattern.compile("[^" + delimiterRule + "0-9\\s]");
         return dynamicInvalidPattern.matcher(input).find();
     }
 }
