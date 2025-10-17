@@ -8,7 +8,8 @@ public class Application {
         CalculatorController calculatorController = new CalculatorController(
                 new InputView(),
                 new OutputView(),
-                new Separator(new Validator()));
+                new Separator(new Validator()),
+                new Calculator());
         calculatorController.start();
     }
 }

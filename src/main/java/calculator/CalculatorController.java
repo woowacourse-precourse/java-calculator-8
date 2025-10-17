@@ -10,11 +10,13 @@ public class CalculatorController {
     private final InputView inputView;
     private final OutputView outputView;
     private final Separator separator;
+    private final Calculator calculator;
 
-    public CalculatorController(InputView inputView, OutputView outputView, Separator separator) {
+    public CalculatorController(InputView inputView, OutputView outputView, Separator separator, Calculator calculator) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.separator = separator;
+        this.calculator = calculator;
     }
 
     public void start() {
@@ -25,5 +27,8 @@ public class CalculatorController {
         String delimiter = separator.getCustomDelimiter(input);
 
         List<Integer> numbers = separator.getNumbers(input, delimiter);
+
+        int sum = calculator.sum(numbers);
+        System.out.println(sum);
     }
 }
