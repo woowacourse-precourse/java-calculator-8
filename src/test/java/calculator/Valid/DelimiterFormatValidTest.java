@@ -40,4 +40,15 @@ class DelimiterFormatValidTest {
         Assertions.assertThat(valid.checkCustomDelimiterFormat(test2)).isTrue();
     }
 
+    @Test
+    @DisplayName("커스텀 구분자에 숫자가 들어간 경우 예외 발생")
+    void custom_delimiter_no_number() {
+        // given
+        String test1 = "//123\\n1,2,3";
+
+        // when - then
+        Assertions.assertThatThrownBy(() -> valid.checkCustomDelimiterFormat(test1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 }
