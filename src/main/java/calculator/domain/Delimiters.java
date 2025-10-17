@@ -7,18 +7,18 @@ import java.util.List;
 
 public class Delimiters {
 
-    private final List<Character> basicDelimiters;
+    private final List<Character> defaultDelimiters;
     private List<Character> customDelimiters;
 
     public Delimiters() {
-        this.basicDelimiters = new ArrayList<>(List.of(':', ','));
+        this.defaultDelimiters = new ArrayList<>(List.of(':', ','));
         this.customDelimiters = new ArrayList<>();
     }
 
     public String buildSeparator() {
         StringBuilder separator = new StringBuilder();
         separator.append("[");
-        for (Character delimiter : basicDelimiters) {
+        for (Character delimiter : defaultDelimiters) {
             separator.append(delimiter);
         }
         for (Character delimiter : customDelimiters) {
@@ -64,7 +64,7 @@ public class Delimiters {
         if (customDelimiters.contains(customDelimiter)) {
             throw new IllegalDelimiterException(ExceptionMessage.DUPLICATED_CUSTOM_DELIMITER);
         }
-        if (basicDelimiters.contains(customDelimiter)) {
+        if (defaultDelimiters.contains(customDelimiter)) {
             throw new IllegalDelimiterException(ExceptionMessage.DEFAULT_DELIMITER_NOT_ALLOWED);
         }
     }
