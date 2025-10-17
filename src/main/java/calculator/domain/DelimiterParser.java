@@ -11,7 +11,7 @@ public final class DelimiterParser {
     private DelimiterParser() {}; 
 
     // 커스텀 구분자 상수
-    private static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.)\\n(.*)");
+    private static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.)\\R(.*)", Pattern.DOTALL);
 
     public static String[] split(String input) {
 
