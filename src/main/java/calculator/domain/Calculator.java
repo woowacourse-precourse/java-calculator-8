@@ -1,17 +1,22 @@
 package calculator.domain;
 
+import static calculator.common.exception.ExceptionMessage.CANNOT_INPUT_NEGATIVE_INTEGER;
+import static calculator.common.exception.ExceptionMessage.OVERFLOW_OCCURRED;
+
 import java.util.List;
 
 public class Calculator {
 
+    public static final int ZERO = 0;
+
     public int add(List<Integer> numbers) {
-        if (isBlank(numbers)) {
-            return 0;
+        if (isNullOrEmpty(numbers)) {
+            return ZERO;
         }
 
-        int result = 0;
+        int result = ZERO;
         for (int n : numbers) {
-            validateIsContainNegativeInteger(n);
+            validateNonNegative(n);
             try {
                 result = Math.addExact(result, n);
             } catch (ArithmeticException e) {
@@ -21,20 +26,20 @@ public class Calculator {
         return result;
     }
 
-    private void validateIsContainNegativeInteger(int n) {
-        if (n < 0) {
-            throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + n);
+    private void validateNonNegative(int n) {
+        if (n < ZERO) {
+            throw new IllegalArgumentException(CANNOT_INPUT_NEGATIVE_INTEGER + n);
         }
     }
 
-    private boolean isBlank(List<Integer> numbers) {
+    private boolean isNullOrEmpty(List<Integer> numbers) {
         return numbers == null || numbers.isEmpty();
     }
 
 
     private void handleOverflow(int a, int b) {
         throw new IllegalStateException(
-                String.format("오버플로우 발생: %d + %d (int 범위 초과)", a, b)
+                String.format(OVERFLOW_OCCURRED, a, b)
         );
     }
 }

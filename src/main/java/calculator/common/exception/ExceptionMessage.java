@@ -1,0 +1,7 @@
+package calculator.common.exception;
+
+public abstract class ExceptionMessage {
+
+    public static final String CANNOT_INPUT_NEGATIVE_INTEGER = "음수는 입력할 수 없습니다: ";
+    public static final String OVERFLOW_OCCURRED = "오버플로우 발생: %d + %d (int 범위 초과)";
+}

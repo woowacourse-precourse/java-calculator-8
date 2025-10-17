@@ -21,7 +21,7 @@ public class StringAddService {
     }
 
     public int add(String input) {
-        if (isBlank(input)) {
+        if (isNullOrEmpty(input)) {
             return 0;
         }
         String normalized = normalize(input);
@@ -30,7 +30,7 @@ public class StringAddService {
         return calculator.add(numbers);
     }
 
-    private boolean isBlank(String s) {
+    private boolean isNullOrEmpty(String s) {
         return s == null || s.isBlank();
     }
 
