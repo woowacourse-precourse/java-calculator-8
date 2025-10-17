@@ -8,50 +8,52 @@ public class Application {
     public static void main(String[] args) {
 
         System.out.println("덧셈할 문자열을 입력해 주세요");
-        String input = Console.readLine(); //되기는 하네
+        String input = Console.readLine();
 
         try {
-            int result = CaC(input);
+            int result = calculate(input);
             System.out.println("결과 : " + result);
 
         } catch (IllegalArgumentException e) {
-            System.err.println("오류가 발생했습니다: " + e.getMessage());
+            throw e;
         }
     }
 
-    public static int CaC(String input) { //Comma and Colons Detect Func
+    //쉼표(,) 혹은 콜론(:)을 감지해 문자열을 분리 및 덧셈을 수행
+    public static int calculate(String input) {
 
         if (input == null || input.isBlank()){
             return 0;
         }
 
-        String[] numString = customsSymbol(input); //커스텀 구분자를 판별
+        String[] numString = customSymbol(input); //커스텀 구분자를 판별
 
         int sum = 0;
         for (String token : numString) {
-            try{
+            try {
                 int number = Integer.parseInt(token.trim());
 
-                if (number < 0 ) {
-                    throw new IllegalArgumentException("음수는 입력이 안됩니다.");
+                if (number < 0) {
+                    throw new IllegalArgumentException();
                 }
 
                 sum += number;
-            } catch (NumberFormatException e){
-                throw new IllegalArgumentException("입력 문자열에 숫자가 아닌 값이 포함되어 있습니다.");
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
             }
         }
         return sum;
     }
 
-    public static String[] customsSymbol(String input){ //커스텀 구분자를 파악하는 함수 쳐
+    //커스텀 구분자를 파악하는 함수
+    public static String[] customSymbol(String input){
         Matcher mat = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
         String[] result;
-        if (mat.matches()){
-            String CustomSB = mat.group(1);
+        if (mat.matches()) {
+            String customSymbol = mat.group(1);
             String num = mat.group(2);
 
-            result = num.split(Pattern.quote(CustomSB));
+            result = num.split(Pattern.quote(customSymbol));
             return result;
         }
         result = input.split(",|:");
