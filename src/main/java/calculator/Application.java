@@ -23,5 +23,8 @@ public class Application {
         if (isCustom) {
             delim = matcher.group();
         }
+
+        // 3. 문자열 분리
+        String[] strArr = input.split(delim);
     }
 }
