@@ -4,6 +4,7 @@ import domain.Delimiter;
 import dto.CalculatorRequest;
 import view.ConsoleOutput;
 
+import java.util.Arrays;
 import java.util.regex.Pattern;
 
 public class CalculatorService {
@@ -28,18 +29,10 @@ public class CalculatorService {
 
             String numPart = input.substring(5);
 
-            String[] split = numPart.split(delimiter.getValue());
-
-            int sum = 0;
-            for (String s : split) {
-                sum += Integer.parseInt(s);
-            }
-
-            System.out.println("결과 : " + sum);
-            return sum;
+            return Arrays.stream(delimiter.splitToInts(numPart))
+                    .sum();
 
         }
-
         boolean matches = Pattern.matches(pattern, input);
 
         if (!matches) throw new IllegalArgumentException("입력 형식 오류입니다.");
@@ -47,12 +40,7 @@ public class CalculatorService {
 
         delimiter.updateValue(input.substring(2, 3));
 
-        String[] numbers = input.split("[,:]");
-        int sum = 0;
-        for (String number : numbers) {
-            sum += Integer.parseInt(number);
-        }
-        return sum;
-
+        return Arrays.stream(delimiter.splitToInts(input))
+                .sum();
     }
 }
