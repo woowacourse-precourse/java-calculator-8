@@ -24,7 +24,7 @@
 
 3. **예외 처리**
 
-    * [ ] 사용자가 잘못된 값을 입력할 경우 (음수, 형식에 맞지 않은 문자열) `IllegalArgumentException` 예외 추가
+    * [x] 사용자가 잘못된 값을 입력할 경우 (음수, 형식에 맞지 않은 문자열) `IllegalArgumentException` 예외 추가 (**커스텀 구분자, 음수, 숫자 아닌 값 등에 예외 처리**)
 
 <details> <summary><strong>상세 요구사항</strong></summary>
 

@@ -16,12 +16,20 @@ public class Application {
         String customSign = "";
         if (input.startsWith("//")) {
             int nextLineIndex = input.indexOf("\n");
+            // 커스텀 구분자 형식 예외 처리
+            if (nextLineIndex == -1) {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
+            }
             customSign = input.substring(2, nextLineIndex);
+            // 커스텀 구분자 공백 예외 처리
+            if (customSign.isEmpty()) {
+                throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
+            }
             input = input.substring(nextLineIndex + 1);
         }
 
         // 숫자, 구분자 분리
-        String sign = ",|:";
+        String sign = "[,:]";
         if (!customSign.isEmpty()) {
             sign += "|" + Pattern.quote(customSign);
         }
@@ -33,10 +41,20 @@ public class Application {
             if (n == null || n.isEmpty()) {
                 continue;
             }
-            sum += Integer.parseInt(n);
+            try {
+                int number = Integer.parseInt(n);
+                // 음수 예외 처리
+                if (number < 0) {
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
+                }
+                sum += number;
+            } catch (NumberFormatException e) {
+                // 숫자 아닌 값 예외 처리
+                throw new IllegalArgumentException("숫자 아닌 값이 입력되었습니다: " + n);
+            }
         }
 
-        // 결과
+        // 결과 출력
         System.out.println("결과 : " + sum);
     }
 }
