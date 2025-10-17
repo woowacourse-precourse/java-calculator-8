@@ -26,7 +26,7 @@
 - [x] 커스텀구분자 지정 여부 검사
 - [x] 커스텀구분자 추출
 - [ ] 커스텀구분자 유효성 검사
-    - [ ] 길이`2` 이상 예외 `IllegalArgumentException`
+    - [x] 길이`1` 초과 예외 `IllegalArgumentException`
     - [ ] 공백`` 예외 `IllegalArgumentException`
     - [ ] 숫자`[0-9]` 예외 `IllegalArgumentException`
 - [ ] 입력받은 문자열의 유효성 검사
