@@ -24,7 +24,26 @@ public class CalculatorService {
         return calculator.getTotal();
 
     }
-    
+
+    public void splitCustomDelimeter(String inputMessage){
+        //사용자 지정 구분자 등록
+        for (int i=0;i<inputMessage.length();i+=5){
+            findCustomDelimeter(inputMessage.substring(i,i+5));
+        }
+    }
+
+    // 사용자 지정 구분자 호출 (구분자는 한글자 문자로 제한)
+    public void findCustomDelimeter(String delimeterMessage){
+        //  //\n안에 있는 문자로 updateDelimeter 호출
+        Pattern pattern=Pattern.compile("//(.)\\\\n");
+        Matcher matcher=pattern.matcher(delimeterMessage);
+        if (!matcher.find()){
+            throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT_FORMAT.getMessage());
+        }
+        String customDelimeter=matcher.group(1);
+        calculator.updateDelimeter(customDelimeter);
+    }
+
 
 
 }

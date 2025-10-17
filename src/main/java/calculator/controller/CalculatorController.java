@@ -36,12 +36,11 @@ public class CalculatorController {
 
         // 사용자 구분자 있음
         if (messageList.size() == 2) {
-            // TODO: 사용자 지정 구분자 등록 로직 추가해야함
+            calculatorService.splitCustomDelimeter(messageList.get(0));
             numberString = messageList.get(1);
         }
         result=calculatorService.useCalculate(numberString);
 
-        // TODO: result를 실제 계산 값으로 수정 필요!
         printMessage(String.format(Message.PRINT_FINAL_RESULT, result));
     }
 
