@@ -2,6 +2,7 @@ package calculator.domain;
 
 import static calculator.common.exception.ExceptionMessage.CANNOT_INPUT_NEGATIVE_INTEGER;
 import static calculator.common.exception.ExceptionMessage.CANNOT_INPUT_NULL;
+import static calculator.common.exception.ExceptionMessage.EMPTY_NUMBER_LIST;
 import static calculator.common.exception.ExceptionMessage.OVERFLOW_OCCURRED;
 
 import java.util.List;
@@ -11,9 +12,7 @@ public class Calculator {
     public static final int ZERO = 0;
 
     public int add(List<Integer> numbers) {
-        if (isNullOrEmpty(numbers)) {
-            return ZERO;
-        }
+        validateIsEmptyList(numbers);
 
         int result = ZERO;
         for (Integer num : numbers) {
@@ -25,6 +24,12 @@ public class Calculator {
             }
         }
         return result;
+    }
+
+    private void validateIsEmptyList(List<Integer> numbers) {
+        if (isNullOrEmpty(numbers)) {
+            throw new IllegalArgumentException(EMPTY_NUMBER_LIST);
+        }
     }
 
     private boolean isNullOrEmpty(List<Integer> numbers) {

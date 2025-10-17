@@ -20,17 +20,19 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("계산기는 빈 리스트를 입력 받으면 0을 반환한다.")
-    void should_return_zero_for_empty_list() {
-        int result = calculator.add(List.of());
-        assertEquals(0, result);
+    @DisplayName("빈 리스트가 입력되면 예외가 발생한다.")
+    void should_throw_exception_for_empty_list() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add(List.of());
+        });
     }
 
     @Test
-    @DisplayName("계산기는 null 리스트를 입력 받으면 0을 반환한다.")
-    void should_return_zero_for_null_list() {
-        int result = calculator.add(null);
-        assertEquals(0, result);
+    @DisplayName("null 리스트가 입력되면 예외가 발생한다.")
+    void should_throw_exception_for_null_list() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add(null);
+        });
     }
 
     @Test
