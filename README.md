@@ -5,7 +5,7 @@
   - ex. `"" -> 0`
   - ex. `"1, 2" -> 3`, `"1, 2, 3" -> 6`, `"1,2:3" -> 6`
 - '//' 와 '\n' 사이의 커스텀 구문자를 둘 수 있음 
-  - ex. `"\\;\n1;2;3" -> 6`
+  - ex. `"//;\n1;2;3" -> 6`
 - 음수, 숫자 이외 토큰, 잘못된 입력 -> `IllegalArgumentException` 예외 발생
 - JDK 21 버전에서 실행, System.exit() 사용 금지, 프로그램 시작은 main()에서 실행
 - 라이브러리는 `camp.nextstep.edu.missionutils.Console` 사용
