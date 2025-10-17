@@ -1,5 +1,7 @@
 package calculator.application;
 
+import static calculator.common.exception.ExceptionMessage.INVALID_TOKEN;
+
 import calculator.domain.Calculator;
 import java.util.Arrays;
 import java.util.List;
@@ -9,8 +11,11 @@ import java.util.regex.Pattern;
 public class StringAddService {
 
     public static final String OR = "|";
+
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.+?)\\\\n(.*)$");
+    private static final String TOKEN_NUMBER_REGEX = "\\d+";
+
     private static final int CUSTOM_DELIM_GROUP = 1;
     private static final int NUMBERS_PART_GROUP = 2;
 
@@ -52,7 +57,14 @@ public class StringAddService {
         return Arrays.stream(tokens)
                 .map(String::trim)
                 .filter(t -> !t.isEmpty())
-                .map(Integer::parseInt)
+                .map(this::parseIntStrict)
                 .toList();
+    }
+
+    private int parseIntStrict(String token) {
+        if (!token.matches(TOKEN_NUMBER_REGEX)) {
+            throw new IllegalArgumentException(INVALID_TOKEN + token);
+        }
+        return Integer.parseInt(token);
     }
 }

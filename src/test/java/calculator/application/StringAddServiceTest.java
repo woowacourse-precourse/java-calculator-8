@@ -27,6 +27,14 @@ class StringAddServiceTest {
     }
 
     @Test
+    @DisplayName("허용되지 않은 구분자가 있는 문자열을 입력하면 예외가 발생한다.")
+    void should_throw_exception_for_invalid_delimiter() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.add("1;2;3");
+        });
+    }
+
+    @Test
     @DisplayName("숫자 하나를 문자열로 입력하면 해당 숫자를 반환한다.")
     void should_return_number_for_single_input() {
         int result = service.add("5");
