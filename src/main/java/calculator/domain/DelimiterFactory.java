@@ -8,12 +8,12 @@ import java.util.regex.Pattern;
 
 public class DelimiterFactory {
 
-    private CustomDelimiterExtractor customDelimiterExtractor = new CustomDelimiterExtractor();
+    private final CustomDelimiterExtractor customDelimiterExtractor = new CustomDelimiterExtractor();
 
     public List<Delimiter> getDelimiters(String data) {
 
         if(!data.startsWith("//")){
-            return List.of(new DefaultDelimiter(","), new DefaultDelimiter(";"));
+            return List.of(new DefaultDelimiter(","), new DefaultDelimiter(":"));
         }
 
         String[] split = data.split(Pattern.quote("\\n"));
@@ -21,7 +21,7 @@ public class DelimiterFactory {
                 .map((m) -> (Delimiter) new CustomDelimiter(m))
                 .toList());
         list.add(new DefaultDelimiter(","));
-        list.add(new DefaultDelimiter(";"));
+        list.add(new DefaultDelimiter(":"));
 
         return List.copyOf(list);
     }
