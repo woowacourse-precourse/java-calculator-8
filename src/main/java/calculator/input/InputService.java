@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  */
 public class InputService {
 
-    private final Pattern customPattern = Pattern.compile("^//(.)\\n(.*)$"); // 커스텀 형식의 정규식 패턴
+    private final Pattern customPattern = Pattern.compile("^//(.)\\\\n(.*)$"); // 커스텀 형식의 정규식 패턴
 
     /**
      * <h3>입력 프로세스</h3>
@@ -44,7 +44,7 @@ public class InputService {
     private Input extractCustomDelimiter(String inputString) {
         Matcher matcher = customPattern.matcher(inputString);
         if (matcher.matches()) { // 커스텀 형식인지 확인
-            return Input.createCustomInput(matcher.group(1), matcher.group(2)); // 커스텀 패턴으로 입력 객체 생성
+            return Input.createCustomInput(matcher.group(2), matcher.group(1)); // 커스텀 패턴으로 입력 객체 생성
         } else {
             return Input.createDefaultInput(inputString); // 기본 입력 객체 생성
         }

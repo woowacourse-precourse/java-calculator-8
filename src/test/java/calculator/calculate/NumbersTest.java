@@ -1,4 +1,4 @@
-package calculator.output;
+package calculator.calculate;
 
 import calculator.input.Numbers;
 import org.junit.jupiter.api.DisplayName;

@@ -1,6 +1,5 @@
-package calculator.output;
+package calculator.calculate;
 
-import calculator.calculate.CalculateService;
 import calculator.input.Numbers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
