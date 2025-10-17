@@ -1,4 +1,6 @@
-package calculator;
+package calculator.input;
+
+import calculator.ExceptionGenerator;
 
 import java.math.BigDecimal;
 

@@ -1,8 +1,7 @@
-package calculator;
+package calculator.input;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.math.BigDecimal;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
