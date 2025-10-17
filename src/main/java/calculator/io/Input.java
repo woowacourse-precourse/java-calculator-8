@@ -5,20 +5,20 @@ import camp.nextstep.edu.missionutils.Console;
 // 입력
 public class Input {
 
-    public static int run() {
+    public String readLine() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
 
-        String value = Console.readLine();
+        String val = Console.readLine();
 
-        if (isNullOrBlank(value)) {
-            return 0;
+        if (isNullOrBlank(val)) {
+            return null;
         }
 
-        return 1;
+        return val;
     }
 
-    private static boolean isNullOrBlank(String value) {
-        return value == null || value.isBlank();
+    private static boolean isNullOrBlank(String val) {
+        return val == null || val.isBlank();
     }
 
 }
