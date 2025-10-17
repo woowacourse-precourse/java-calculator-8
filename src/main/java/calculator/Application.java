@@ -20,10 +20,8 @@ public class Application {
             if (!matches) throw new IllegalArgumentException("입력 형식 오류입니다.");
 
             delimiter = input.substring(2, 3);
-            System.out.println(delimiter);
 
             String numPart = input.substring(5);
-            System.out.println(numPart);
 
             String[] split = numPart.split(Pattern.quote(delimiter));
 
@@ -32,7 +30,7 @@ public class Application {
                 sum += Integer.parseInt(s);
             }
 
-            System.out.println(sum);
+            System.out.println("결과 : " + sum);
             return ;
 
         }
@@ -49,7 +47,8 @@ public class Application {
         for (String number : numbers) {
             sum += Integer.parseInt(number);
         }
-        System.out.println(sum);
+        System.out.println("결과 : " + sum);
+        return ;
 
     }
 }
