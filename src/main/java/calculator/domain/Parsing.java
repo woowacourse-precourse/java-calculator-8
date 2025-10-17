@@ -71,17 +71,21 @@ public class Parsing {
         String customDelimiter = matcher.group(1);
         String parsableString = matcher.group(2);
 
-        if (customDelimiter.isEmpty()) {
-            throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
-        }
-        if(customDelimiter.length()>=2){
-            throw new IllegalArgumentException("구분자는 하나");
-        }
+        validateCustomDelimiter(customDelimiter);
 
-        String delimiterRegex="[,:"+customDelimiter+"]";
-        String invalidRegex = "[^0-9,:"+customDelimiter+"]";
+        String delimiterRegex = "[,:" + customDelimiter + "]";
+        String invalidRegex = "[^0-9,:" + customDelimiter + "]";
         Pattern invalidPattern = Pattern.compile(invalidRegex);
 
         return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
+    }
+
+    private void validateCustomDelimiter(String customDelimiter) {
+        if (customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
+        }
+        if (customDelimiter.length() >= 2) {
+            throw new IllegalArgumentException("구분자는 하나");
+        }
     }
 }
