@@ -11,7 +11,7 @@ public class StringController {
     }
 
     public static boolean StringCheck_ContainCustomSeparator(String str) {
-        return str.startsWith("//") &&  str.endsWith("\\n");
+        return str.startsWith("//") &&  str.contains("\\n");
     }
 
     public static String AddCustomSeparator(String str) {
