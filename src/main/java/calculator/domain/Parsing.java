@@ -43,11 +43,16 @@ public class Parsing {
 
         components.validate();
 
-        List<Integer> numbersAfterSplit = Arrays.stream(components.stringToBeConverted.split(components.delimiterRegex))
+        String[] splitString = components.stringToBeConverted.split(components.delimiterRegex);
+        if (Arrays.stream(splitString).anyMatch(String::isEmpty)) {
+            throw new IllegalArgumentException("구분자는 연속으로 불가");
+        }
+
+        List<Integer> numbers = Arrays.stream(splitString)
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
 
-        return new Numbers(numbersAfterSplit);
+        return new Numbers(numbers);
     }
 
     private ParsingComponents prepareComponents() {
