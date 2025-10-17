@@ -31,9 +31,20 @@ public class Application {
         String[] strArr = input.split(delim);
 
         // 4. 문자열 숫자 변환
+        // 7. 잘못된 입력값일 시 예외 발생
         List<Integer> nums = new ArrayList<>();
         for (String s : strArr) {
-            nums.add(Integer.parseInt(s));
+            try {
+                int num = Integer.parseInt(s);
+
+                if (num < 0) {
+                    throw new IllegalArgumentException();
+                }
+
+                nums.add(num);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
+            }
         }
 
         // 5. 각 숫자 덧셈
