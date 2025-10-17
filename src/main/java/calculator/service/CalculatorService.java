@@ -37,8 +37,12 @@ public class CalculatorService {
 
     private long sum(List<Long> numbers) {
         long sum = 0;
-        for (Long number : numbers) {
-            sum += number;
+        try {
+            for (Long number : numbers) {
+                sum = Math.addExact(sum,number);
+            }
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("합한 숫자의 범위가 너무 큽니다");
         }
         return sum;
     }
