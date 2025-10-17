@@ -1,5 +1,6 @@
 package calculator;
 
+import calculator.domain.Calculator;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
@@ -68,25 +69,13 @@ public class Application {
         }
     }
 
-    // TODO: getNumbers에 stream 문법으로 검증 끼워넣기
-    public static void validateNum(Integer i) {
-        if (i < 0) {
-            throw new IllegalArgumentException(EXCEPTION_MINUS_NUM_MESSAGE);
-        }
-    }
-
-    public static int calculate(List<Integer> numbers) {
-        return numbers.stream()
-                .mapToInt(Integer::intValue).sum();
-    }
-
     public static void main(String[] args) {
         int resultNum;
 
         System.out.println(INPUT_INFORMATION);
         List<Integer> numbers = parseNumbers();
 
-        resultNum = calculate(numbers);
+        resultNum = Calculator.calculate(numbers);
 
         System.out.print(OUTPUT_INFORMATION + resultNum);
     }
