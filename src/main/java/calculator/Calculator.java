@@ -4,7 +4,6 @@ import java.util.List;
 
 public class Calculator {
 
-    // List<Integer>를 인자로 받고 int를 반환해야 합니다.
     public int sum(List<Integer> numbers) {
         int sum = 0;
 

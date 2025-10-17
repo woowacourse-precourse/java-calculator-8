@@ -24,11 +24,9 @@ public class Application {
             System.out.println("결과 : " + result);
 
         } catch (IllegalArgumentException e) {
-            // 잘못된 입력 예외 처리
+            // 잘못된 입력(음수, 숫자가 아닌 값 등) 시 발생하는 예외 처리
             System.err.println("잘못된 값이 입력되었습니다. 오류 메시지:");
             System.err.println(e.getMessage());
-
-            System.exit(1);
 
         } catch (Exception e) {
             // 그 밖의 예외
