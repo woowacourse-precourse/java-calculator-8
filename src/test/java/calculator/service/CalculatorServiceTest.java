@@ -74,11 +74,13 @@ class CalculatorServiceTest {
     @Test
     void over_size_sum_number(){
         // given
-        String input1 = "4611686018427387903,4611686018427387903";
+
+        String input1 = Long.MAX_VALUE + "," + "1";
 
         // when - then
         assertThatThrownBy(() -> calculatorService.getSum(input1))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("합한 숫자의 범위가 너무 큽니다");
     }
 
 
