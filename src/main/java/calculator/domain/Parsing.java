@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public class Parsing {
     private final String input;
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\n(.*)");
 
     private static class ParsingComponents {
         final String stringToBeConverted;
@@ -58,7 +58,7 @@ public class Parsing {
                 .collect(Collectors.toList());
     }
 
-    private ParsingComponents prepareComponents() {
+    private ParsingComponents prepareComponents() throws IllegalArgumentException {
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
         String parsableString = input;
         String customDelimiter = "";
@@ -66,6 +66,10 @@ public class Parsing {
         if (matcher.find()) {
             customDelimiter = matcher.group(1);
             parsableString = matcher.group(2);
+
+            if (customDelimiter.isEmpty()) {
+                throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
+            }
         }
 
         String delimiterRegex = "[,:" + customDelimiter + "]";
