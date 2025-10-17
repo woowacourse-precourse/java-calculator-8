@@ -6,6 +6,8 @@ import java.util.List;
 
 public class StringAddService {
 
+    private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
+
     private final Calculator calculator;
 
     public StringAddService(Calculator calculator) {
@@ -13,16 +15,28 @@ public class StringAddService {
     }
 
     public int add(String input) {
-        if (input == null || input.isEmpty()) {
+        if (isBlank(input)) {
             return 0;
         }
-        List<Integer> numbers = parseInput(input);
+        String normalized = normalize(input);
+        String[] tokens = splitTokens(normalized);
+        List<Integer> numbers = toIntegers(tokens);
         return calculator.add(numbers);
     }
 
-    private List<Integer> parseInput(String input) {
-        String trimmedInput = input.trim();
-        String[] tokens = trimmedInput.split("[,:]");
+    private boolean isBlank(String s) {
+        return s == null || s.isBlank();
+    }
+
+    private String normalize(String input) {
+        return input.trim();
+    }
+
+    private String[] splitTokens(String input) {
+        return input.split(DEFAULT_DELIMITERS_REGEX);
+    }
+
+    private List<Integer> toIntegers(String[] tokens) {
         return Arrays.stream(tokens)
                 .map(String::trim)
                 .map(Integer::parseInt)
