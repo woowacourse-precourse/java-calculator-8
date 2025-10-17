@@ -1,6 +1,7 @@
 package calculator.extractor;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import calculator.domain.CustomDelimiter;
 import calculator.domain.Delimiter;
@@ -48,5 +49,16 @@ class NumberExtractorTest {
 
         // then
         assertThat(longs).containsExactly( 1L, 2L, 3L, 4L, 5L, 6L);
+    }
+
+    @DisplayName("Long의 범위가 넘어오는 문자열이 들어오는 경우 예외 발생 한다")
+    @Test
+    void over_size_number(){
+        // given
+        String[] nums = {"999999999999999999","999999999999999999999999"};
+        // when - then
+        assertThatThrownBy(() -> numberExtractor.convertToNumbers(nums))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("입력한 숫자의 범위가 너무 큽니다.");
     }
 }
