@@ -20,7 +20,11 @@ public class InputParser {
             findIndex = input.indexOf("//", endIndex + 1);
         }
 
-        String numbersPart = input.substring(input.lastIndexOf("\\n") + 2);
+        int last = input.lastIndexOf("\\n");
+        String numbersPart = input;
+        if(last >= 0) {
+            numbersPart = input.substring(last + 2);
+        }
         return numbersPart.split(delimiterPattern.toString());
     }
 }
