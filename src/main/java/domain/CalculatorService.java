@@ -21,8 +21,11 @@ public class CalculatorService {
         return getSum(input);
     }
 
-    private int getSum(String numPart) {
-        return Arrays.stream(delimiter.splitToInts(numPart))
+    private int getSum(String input) {
+        return Arrays.stream(delimiter.splitToInts(input))
+                .peek(i -> {
+                    if (i < 0) throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                })
                 .sum();
     }
 }
