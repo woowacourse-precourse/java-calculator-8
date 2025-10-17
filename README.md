@@ -131,3 +131,42 @@
 - [ ]  `build.gradle` 미수정, 외부 라이브러리 미사용
 - [ ]  패키지/파일명 변경 금지
 - [ ]  GitHub PR 제출 및 플랫폼에 PR 링크 등록
+
+<br>
+
+## **🔗 도메인 설계**
+
+```
+src/main/java/calculator
+├─ Application.java                  
+├─ domain
+│  ├─ controller
+│  │  └─ ConsoleController.java
+│  ├─ dto
+│  │  ├─ CalculateRequest.java
+│  │  └─ CalculateResponse.java
+│  ├─ entity
+│  │  ├─ DelimiterSet.java
+│  │  ├─ Tokens.java
+│  │  └─ ParsedHeader.java
+│  └─ service
+│     ├─ StringCalculator.java
+│     ├─ StringCalculatorService.java
+│     ├─ ParsingService.java         
+│     ├─ ValidationService.java
+│     └─ SumService.java
+└─ global
+   ├─ config
+   │  └─ Delimiter.java
+   ├─ exception
+   │  ├─ InvalidFormatException.java
+   │  └─ ErrorMessages.java
+   ├─ constant
+   │  └─ Messages.java
+   ├─ io
+   │  ├─ ConsoleReader.java
+   │  └─ ConsoleWriter.java
+   └─ util
+      ├─ Strings.java
+      └─ RegexUtil.java
+```
