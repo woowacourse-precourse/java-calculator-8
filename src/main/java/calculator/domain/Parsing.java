@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 public class Parsing {
     private final String stringToBeConverted;
     private final String DEFAULT_DELIMITER = "[,:]";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
 
     public Parsing(String inputString) {
         stringToBeConverted = inputString;
@@ -40,10 +40,12 @@ public class Parsing {
     public Numbers parsingCustomDelimiter() {
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(stringToBeConverted);
         String customDelimiter = null;
+        String stringAfterDelimiter = null;
         if (matcher.find()) {
             customDelimiter = matcher.group(1);
+            stringAfterDelimiter = matcher.group(2);
         }
-        List<Integer> numbersAfterSplit = Arrays.stream(stringToBeConverted.substring(4).split(customDelimiter))
+        List<Integer> numbersAfterSplit = Arrays.stream(stringAfterDelimiter.split(customDelimiter))
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
 
