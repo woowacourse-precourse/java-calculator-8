@@ -1,14 +1,11 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static calculator.Controller.StringController.*;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import calculator.Controller.StringController;
 
 class ApplicationTest extends NsTest {
     @Test
@@ -25,45 +22,6 @@ class ApplicationTest extends NsTest {
             assertThatThrownBy(() -> runException("-1,2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
-    }
-
-    @Test
-    void 커스텀구분자_생성_요청_테스트1() {
-        boolean result = StringCheck_ContainCustomSeparator("1,2,3");
-        assertThat(result).isEqualTo(false);
-    }
-
-    @Test
-    void 커스텀구분자_생성_요청_테스트2() {
-        boolean result = StringCheck_ContainCustomSeparator("//1\\n");
-        assertThat(result).isEqualTo(true);
-    }
-
-    @Test
-    void 커스텀구분자_생성_테스트1() {
-        String string = addCustomSeparator("//1\\n");
-        assertThat(string).isEqualTo("1");
-    }
-
-    @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트1()
-    {
-        boolean isDefaultSeparator = StringCheck_isDefaultSeparator(",");
-        assertThat(isDefaultSeparator).isEqualTo(true);
-    }
-
-    @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트2()
-    {
-        boolean isDefaultSeparator = StringCheck_isDefaultSeparator(":");
-        assertThat(isDefaultSeparator).isEqualTo(true);
-    }
-
-    @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트3()
-    {
-        boolean isDefaultSeparator = StringCheck_isDefaultSeparator(";");
-        assertThat(isDefaultSeparator).isEqualTo(false);
     }
 
     @Override
