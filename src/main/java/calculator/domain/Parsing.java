@@ -36,4 +36,17 @@ public class Parsing {
         }
         return null;
     }
+
+    public Numbers parsingCustomDelimiter() {
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(stringToBeConverted);
+        String customDelimiter = null;
+        if (matcher.find()) {
+            customDelimiter = matcher.group(1);
+        }
+        List<Integer> numbersAfterSplit = Arrays.stream(stringToBeConverted.substring(4).split(customDelimiter))
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+
+        return new Numbers(numbersAfterSplit);
+    }
 }
