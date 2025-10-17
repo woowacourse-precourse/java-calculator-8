@@ -11,7 +11,10 @@ public class Application {
         String[] numbers = input.split("[,:]");
         long sum = 0;
         for (String n : numbers) {
-            sum += Integer.parseInt(n);
+            if (n != null && n.isEmpty()) {
+                continue;
+            }
+            sum += Integer.valueOf(n);
         }
 
         System.out.println("결과 : " + sum);
