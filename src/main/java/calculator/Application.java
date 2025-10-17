@@ -10,12 +10,12 @@ public class Application {
 
     public static void main(String[] args) {
         InputView input = new InputView();
-        StringAddCaculator caculator = new StringAddCaculator();
+        StringAddCaculator calculator = new StringAddCaculator();
         OutputView output = new OutputView();
 
         System.out.println(INPUT_GUIDE_MESSAGE);
         String inputString = input.readInput();
-        int sum = caculator.addString(inputString);
+        int sum = calculator.addString(inputString);
         output.printResultAddition(sum);
     }
 }
