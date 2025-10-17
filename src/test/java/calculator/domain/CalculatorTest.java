@@ -32,11 +32,13 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("계산기는 음수를 포함한 리스트를 더할 수 있다.")
-    void should_add_integers_with_negatives() {
+    @DisplayName("음수가 포함되면 예외가 발생한다.")
+    void should_throw_exception_for_negative_numbers() {
         Calculator calculator = new Calculator();
-        int result = calculator.add(List.of(-1, -2, 3, 4));
-        assertEquals(4, result);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add(List.of(1, -2, 3));
+        });
     }
 
     @Test
@@ -46,16 +48,6 @@ class CalculatorTest {
 
         assertThrows(IllegalStateException.class, () -> {
             calculator.add(List.of(Integer.MAX_VALUE, 1));
-        });
-    }
-
-    @Test
-    @DisplayName("숫자를 더하던 중 언더플로우가 발생하면 예외를 던진다.")
-    void should_throw_exception_on_underflow() {
-        Calculator calculator = new Calculator();
-
-        assertThrows(IllegalStateException.class, () -> {
-            calculator.add(List.of(Integer.MIN_VALUE, -1));
         });
     }
 
