@@ -6,15 +6,11 @@ public class Calculator {
             return 0;
         }
 
-        if (input.contains(",")) {
-            int result = 0;
-            String[] numbers = input.split(",");
-            for (String numStr : numbers) {
-                result += Integer.parseInt(numStr);
-            }
-            return result;
+        int result = 0;
+        String[] numbers = input.split("[,:]");
+        for (String numStr : numbers) {
+            result += Integer.parseInt(numStr);
         }
-
-        return Integer.parseInt(input);
+        return result;
     }
 }

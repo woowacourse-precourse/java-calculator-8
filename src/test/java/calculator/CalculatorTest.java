@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -24,10 +25,11 @@ public class CalculatorTest {
         assertThat(result).isEqualTo(999);
     }
 
-    @Test
-    @DisplayName("입력한 문자열이 쉼표를 구분자로 가질 경우 구분자를 기준으로 분리한 각 숫자의 합을 반환")
-    void calculate_comma() {
-        int result = Calculator.calculate("1,2");
+    @ParameterizedTest
+    @ValueSource(strings = {"1,2", "1:2"})
+    @DisplayName("입력한 문자열이 쉼표나 콜론을 구분자로 가질 경우 구분자를 기준으로 분리한 각 숫자의 합을 반환")
+    void calculate_comma_or_colon(String input) {
+        int result = Calculator.calculate(input);
         assertThat(result).isEqualTo(3);
     }
 }
