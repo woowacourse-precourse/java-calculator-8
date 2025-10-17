@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CalculatorService {
-    private static String DELIMITER = "[:,]";
+    private static final String DEFAULT_DELIMITER = "[:,]";
+    private static String DELIMITER = DEFAULT_DELIMITER;
 
-    public String inCaseSpecialDelimiter(String line) {
+
+    public String caseOfSpecialDelimiter(String line) {
         if (line.startsWith("//")) {
             int idx = line.indexOf("\\n");
             DELIMITER = line.substring(2, idx);
@@ -17,7 +19,7 @@ public class CalculatorService {
     }
 
     public List<Integer> splitDelimiter(String line) {
-        line = inCaseSpecialDelimiter(line);
+        line = caseOfSpecialDelimiter(line);
 
         String[] numbers = line.split(DELIMITER);
 
