@@ -27,14 +27,6 @@ public class Numbers {
         return Arrays.stream(values).sum();
     }
 
-    private void validate() {
-        for (int value : values) {
-            if (value < 0) {
-                throw new IllegalArgumentException();
-            }
-        }
-    }
-
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -50,5 +42,13 @@ public class Numbers {
     @Override
     public int hashCode() {
         return Arrays.hashCode(values);
+    }
+
+    private void validate() {
+        for (int value : values) {
+            if (value < 0) {
+                throw new IllegalArgumentException();
+            }
+        }
     }
 }
