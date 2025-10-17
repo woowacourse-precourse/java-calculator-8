@@ -16,5 +16,13 @@ class CalculatorTest {
         assertThat(calculator.calculate("")).isEqualTo(0);
         assertThat(calculator.calculate(null)).isEqualTo(0);
     }
-    
+
+    @Test
+    @DisplayName("숫자 하나만 문자열에 들어왔을 경우 그대로 반환한다.")
+    void calculate_oneNumber() {
+        Calculator calculator = new Calculator();
+
+        assertThat(calculator.calculate("3")).isEqualTo(3);
+        assertThat(calculator.calculate("8")).isEqualTo(8);
+    }
 }
