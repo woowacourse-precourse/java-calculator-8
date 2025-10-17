@@ -43,4 +43,15 @@ class CalculatorTest {
         assertThat(calculator.calculate("1,2")).isEqualTo(3);
         assertThat(calculator.calculate("3:5")).isEqualTo(8);
     }
+
+    @Test
+    @DisplayName("여러개의 구분자가 있는 문자열을 구분자로 각각 분리해서 각 숫자의 합을 반환한다.")
+    void calculate_numberWithMultipleDelimiter() {
+        Calculator calculator = new Calculator();
+
+        assertThat(calculator.calculate("1,2,3")).isEqualTo(6);
+        assertThat(calculator.calculate("3:5:7")).isEqualTo(15);
+        assertThat(calculator.calculate("2,3:5")).isEqualTo(10);
+        assertThat(calculator.calculate("40,35:12,100")).isEqualTo(187);
+    }
 }
