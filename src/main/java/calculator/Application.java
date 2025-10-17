@@ -2,6 +2,10 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 import dto.CalculatorRequest;
+import view.ConsoleInput;
+import view.ConsoleOutput;
+import view.Input;
+import view.Output;
 
 import java.util.regex.Pattern;
 
@@ -9,11 +13,16 @@ public class Application {
 
     static final String pattern = "^\\d+([,:]\\d+)*$";
     static final String customPattern = "^//(.)\\\\n\\d+(\\1\\d+)*$";
+    static Input input;
+    static Output output;
     static String delimiter = null;
+
+
 
     public static void main(String[] args) {
 
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        input = new ConsoleInput();
+        input.printInput();
         CalculatorRequest calculatorRequest = new CalculatorRequest(Console.readLine());
         String input = calculatorRequest.getInput();
 
@@ -49,8 +58,9 @@ public class Application {
         for (String number : numbers) {
             sum += Integer.parseInt(number);
         }
-        System.out.println("결과 : " + sum);
-        return ;
 
+        output = new ConsoleOutput();
+        output.printOutput(sum);
+        return ;
     }
 }
