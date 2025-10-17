@@ -51,6 +51,7 @@ public class StringAddService {
     private List<Integer> toIntegers(String[] tokens) {
         return Arrays.stream(tokens)
                 .map(String::trim)
+                .filter(t -> !t.isEmpty())
                 .map(Integer::parseInt)
                 .toList();
     }

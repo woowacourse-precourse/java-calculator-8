@@ -9,6 +9,9 @@ import org.junit.jupiter.api.Test;
 
 class StringAddServiceTest {
 
+
+    private final StringAddService service = new StringAddService(new Calculator());
+
     @Test
     @DisplayName("Calculator를 주입 받아 StringAddService 객체를 성공적으로 생성할 수 있다.")
     void should_create_string_add_service() {
@@ -187,6 +190,37 @@ class StringAddServiceTest {
         StringAddService service = new StringAddService(new Calculator());
         assertThrows(IllegalArgumentException.class, () -> {
             service.add("//;\\n1;-2,3:4");
+        });
+    }
+
+    @Test
+    @DisplayName("입력 문자열이 모두 공백 문자일 때 0을 반환한다.")
+    void should_return_zero_for_all_whitespace_string() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("     ");
+        assertEquals(0, result);
+    }
+
+    @Test
+    @DisplayName("연속된 구분자(빈 토큰)는 무시하고 합산한다")
+    void should_ignore_empty_tokens_between_delimiters() {
+        int result = service.add("1,,2,3");
+        assertEquals(6, result);
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자 내에서도 빈 토큰을 무시한다")
+    void should_ignore_empty_tokens_with_custom_delimiter() {
+        int result = service.add("//;\\n1;;2;3;");
+        assertEquals(6, result);
+    }
+
+
+    @Test
+    @DisplayName("숫자가 아닌 값이 포함되면 예외를 던진다")
+    void should_throw_when_non_number_token_exists() {
+        assertThrows(NumberFormatException.class, () -> {
+            service.add("1,2,three");
         });
     }
 }
