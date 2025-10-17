@@ -62,22 +62,10 @@ public class Parsing {
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
 
         if (!matcher.find()) {
-            String delimiterRegex = "[,:]";
-            String invalidRegex = "[^0-9,:]";
-            Pattern invalidPattern = Pattern.compile(invalidRegex);
-            return new ParsingComponents(input, delimiterRegex, invalidPattern);
+            return createDefaultComponents();
         }
 
-        String customDelimiter = matcher.group(1);
-        String parsableString = matcher.group(2);
-
-        validateCustomDelimiter(customDelimiter);
-
-        String delimiterRegex = "[,:" + customDelimiter + "]";
-        String invalidRegex = "[^0-9,:" + customDelimiter + "]";
-        Pattern invalidPattern = Pattern.compile(invalidRegex);
-
-        return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
+        return createCustomComponents(matcher);
     }
 
     private void validateCustomDelimiter(String customDelimiter) {
@@ -90,5 +78,24 @@ public class Parsing {
         if (Character.isDigit(customDelimiter.charAt(0))) {
             throw new IllegalArgumentException("구분자는 문자만");
         }
+    }
+
+    private ParsingComponents createDefaultComponents() {
+        String delimiterRegex = "[,:]";
+        String invalidRegex = "[^0-9,:]";
+        Pattern invalidPattern = Pattern.compile(invalidRegex);
+        return new ParsingComponents(input, delimiterRegex, invalidPattern);
+    }
+
+    private ParsingComponents createCustomComponents(Matcher matcher) {
+        String customDelimiter = matcher.group(1);
+        String parsableString = matcher.group(2);
+
+        validateCustomDelimiter(customDelimiter);
+
+        String delimiterRegex = "[,:" + customDelimiter + "]";
+        String invalidRegex = "[^0-9,:" + customDelimiter + "]";
+        Pattern invalidPattern = Pattern.compile(invalidRegex);
+        return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
     }
 }
