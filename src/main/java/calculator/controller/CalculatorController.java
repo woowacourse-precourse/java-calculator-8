@@ -1,11 +1,12 @@
 package calculator.controller;
 
 import calculator.dto.Delimiters;
+import calculator.parser.CustomParser;
+import calculator.parser.DefaultParser;
+import calculator.parser.Parser;
 import calculator.view.InputView;
 import calculator.view.OutputView;
-import camp.nextstep.edu.missionutils.Console;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -13,9 +14,9 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class CalculatorController {
+    private static final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\\\n.*");
+    private static final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
 
-    private final Pattern CUSTOM_DELIMITER_SPECIFIER = Pattern.compile("^//.{1}\\\\n.*");
-    private final Pattern DEFAULT_DELIMITER_PATTERN = Pattern.compile("^[,:0-9].*");
     private final Delimiters delimiters;
 
     public CalculatorController() {
@@ -25,8 +26,8 @@ public class CalculatorController {
     public void run() {
         String input = InputView.input();
 
-        // TODO. 다형성을 활용한 분기처리
-        String[] parsed = parse(delimiters, input);
+        Parser parser = createParser(input);
+        String[] parsed = parser.parse(delimiters, input);
 
         // TODO. Wrapper 객체로 책임 분리
         List<Integer> numbers = getNumbers(parsed);
@@ -37,6 +38,17 @@ public class CalculatorController {
         // TODO. OutputView로 책임 분리
         OutputView.printResult(answer);
     }
+
+    Parser createParser(String input) {
+        if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()) {
+            return new CustomParser();
+        }
+        if (DEFAULT_DELIMITER_PATTERN.matcher(input).matches() || input.isBlank()) {
+            return new DefaultParser();
+        }
+        throw new IllegalArgumentException("[ERROR] 입력 형식에 맞지 않습니다.");
+    }
+
 
     public List<Integer> getNumbers(String[] parsed) {
         List<Integer> numbers = new ArrayList<>();
@@ -52,35 +64,6 @@ public class CalculatorController {
             }
         }
         return numbers;
-    }
-
-    public String[] parse(Delimiters delimiters, String input) {
-        if (input == null) {
-            throw new IllegalArgumentException("[ERROR] 입력 값이 null 입니다.");
-        }
-        if (CUSTOM_DELIMITER_SPECIFIER.matcher(input).matches()) {
-            return customParser(delimiters, input);
-        }
-        if (DEFAULT_DELIMITER_PATTERN.matcher(input).matches()) {
-            return defaultParser(delimiters, input);
-        }
-        if (input.isBlank()) {
-            return new String[0];
-        }
-        throw new IllegalArgumentException("[ERROR] 입력 형식에 맞지 않습니다.");
-    }
-
-
-    private String[] customParser(Delimiters delimiters, String rawInput) {
-        String[] split = rawInput.replaceFirst("//", "")
-                .split("\\\\n");
-        delimiters.addDelimiter(split[0]);
-        String input = split[1];
-        return input.split(delimiters.getDelimiterToRegex());
-    }
-
-    private String[] defaultParser(Delimiters delimiters, String input) {
-        return input.split(delimiters.getDelimiterToRegex());
     }
 
     public int sum(List<Integer> numbers) {
