@@ -1,7 +1,9 @@
 package calculator.application;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import calculator.domain.Calculator;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +20,7 @@ class StringAddServiceTest {
     void should_return_zero_for_empty_string() {
         StringAddService service = new StringAddService(new Calculator());
         int result = service.add("");
-        Assertions.assertEquals(0, result);
+        assertEquals(0, result);
     }
 
     @Test
@@ -26,7 +28,7 @@ class StringAddServiceTest {
     void should_return_number_for_single_input() {
         StringAddService service = new StringAddService(new Calculator());
         int result = service.add("5");
-        Assertions.assertEquals(5, result);
+        assertEquals(5, result);
     }
 
     @Test
@@ -34,6 +36,16 @@ class StringAddServiceTest {
     void should_return_zero_for_null_input() {
         StringAddService service = new StringAddService(new Calculator());
         int result = service.add(null);
-        Assertions.assertEquals(0, result);
+        assertEquals(0, result);
+    }
+
+    @Test
+    @DisplayName("숫자 이외의 문자열을 입력하면 NumberFormatException을 던진다.")
+    void should_throw_exception_for_non_numeric_input() {
+        StringAddService service = new StringAddService(new Calculator());
+
+        assertThrows(NumberFormatException.class, () -> {
+            service.add("abc");
+        });
     }
 }
