@@ -49,10 +49,18 @@ class StringAddServiceTest {
     }
 
     @Test
-    @DisplayName("숫자 이외의 문자열을 입력하면 NumberFormatException을 던진다.")
+    @DisplayName("숫자 이외의 문자열을 입력하면 예외가 발생한다.")
     void should_throw_exception_for_non_numeric_input() {
-        assertThrows(NumberFormatException.class, () -> {
+        assertThrows(IllegalArgumentException.class, () -> {
             service.add("abc");
+        });
+    }
+
+    @Test
+    @DisplayName("기본 구분자만 입력한 경우 예외가 발생한다.")
+    void should_throw_exception_for_only_default_delimiters() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.add(",,,:,,");
         });
     }
 
@@ -96,6 +104,14 @@ class StringAddServiceTest {
     void should_add_numbers_with_custom_delimiter() {
         int result = service.add("//;\\n1;2;3");
         assertEquals(6, result);
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자만 입력된 경우 예외가 발생한다.")
+    void should_throw_exception_for_only_custom_delimiter() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.add("//;\\n;;;");
+        });
     }
 
     @Test
@@ -198,7 +214,7 @@ class StringAddServiceTest {
     @Test
     @DisplayName("숫자가 아닌 값이 포함되면 예외를 던진다")
     void should_throw_when_non_number_token_exists() {
-        assertThrows(NumberFormatException.class, () -> {
+        assertThrows(IllegalArgumentException.class, () -> {
             service.add("1,2,three");
         });
     }

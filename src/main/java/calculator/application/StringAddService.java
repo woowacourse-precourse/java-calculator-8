@@ -1,6 +1,7 @@
 package calculator.application;
 
 import static calculator.common.exception.ExceptionMessage.INVALID_TOKEN;
+import static calculator.common.exception.ExceptionMessage.ONLY_DELIMITER_INPUT;
 
 import calculator.domain.Calculator;
 import java.util.Arrays;
@@ -11,11 +12,9 @@ import java.util.regex.Pattern;
 public class StringAddService {
 
     public static final String OR = "|";
-
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.+?)\\\\n(.*)$");
     private static final String TOKEN_NUMBER_REGEX = "\\d+";
-
     private static final int CUSTOM_DELIM_GROUP = 1;
     private static final int NUMBERS_PART_GROUP = 2;
 
@@ -54,11 +53,14 @@ public class StringAddService {
     }
 
     private List<Integer> toIntegers(String[] tokens) {
-        return Arrays.stream(tokens)
+        List<Integer> numbers = Arrays.stream(tokens)
                 .map(String::trim)
                 .filter(t -> !t.isEmpty())
                 .map(this::parseIntStrict)
                 .toList();
+
+        validateHasAtLeastOneNumber(numbers);
+        return numbers;
     }
 
     private int parseIntStrict(String token) {
@@ -66,5 +68,11 @@ public class StringAddService {
             throw new IllegalArgumentException(INVALID_TOKEN + token);
         }
         return Integer.parseInt(token);
+    }
+
+    private void validateHasAtLeastOneNumber(List<Integer> numbers) {
+        if (numbers.isEmpty()) {
+            throw new IllegalArgumentException(ONLY_DELIMITER_INPUT);
+        }
     }
 }
