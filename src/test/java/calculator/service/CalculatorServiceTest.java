@@ -57,7 +57,7 @@ class CalculatorServiceTest {
         assertThat(calculatorService.getSum(input)).isEqualTo(14L);
     }
 
-    @DisplayName("매우 큰 숫자가 들어오는 경우 예외 발생 한다")
+    @DisplayName("Long의 범위가 넘어오는 문자열이 들어오는 경우 예외 발생 한다")
     @Test
     void over_size_number(){
         // given
@@ -65,9 +65,22 @@ class CalculatorServiceTest {
 
         // when - then
         assertThatThrownBy(() -> calculatorService.getSum(input1))
-                .isInstanceOf(Exception.class);
-
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("입력한 숫자의 범위가 너무 큽니다.");
     }
+
+
+    @DisplayName("총 합이 Long의 범위를 넘는 경우 예외 발생 한다.")
+    @Test
+    void over_size_sum_number(){
+        // given
+        String input1 = "4611686018427387903,4611686018427387903";
+
+        // when - then
+        assertThatThrownBy(() -> calculatorService.getSum(input1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 
 
 }
