@@ -1,5 +1,7 @@
 package calculator;
 
+import calculator.service.Calculator;
+import calculator.service.Separator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
