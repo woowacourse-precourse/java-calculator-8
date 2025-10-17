@@ -105,8 +105,8 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 숫자_총합_테스트1() {
-        String[] splitstring = new String[]{"0", "1", "2", "3"};
-        Integer total = getTotal(splitstring);
+        Integer[] numberarray = new Integer[]{};
+        Integer total = Total(numberarray);
         assertThat(total).isEqualTo(6);
     }
 
