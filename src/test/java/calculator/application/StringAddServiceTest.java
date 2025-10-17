@@ -128,4 +128,12 @@ class StringAddServiceTest {
         int result = service.add("//;\\n 1 ; 2 , 3 : 4 ");
         assertEquals(10, result);
     }
+
+    @Test
+    @DisplayName("커스텀 구분자가 두 글자 이상인 경우에도 정상적으로 동작한다.")
+    void should_add_numbers_with_multi_char_custom_delimiter() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("//***\\n1***2***3");
+        assertEquals(6, result);
+    }
 }

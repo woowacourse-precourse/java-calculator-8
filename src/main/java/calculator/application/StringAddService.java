@@ -10,9 +10,10 @@ public class StringAddService {
 
     public static final String OR = "|";
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\\\n(.*)$");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.+?)\\\\n(.*)$");
     private static final int CUSTOM_DELIM_GROUP = 1;
     private static final int NUMBERS_PART_GROUP = 2;
+
     private final Calculator calculator;
 
     public StringAddService(Calculator calculator) {
