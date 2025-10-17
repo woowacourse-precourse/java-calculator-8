@@ -21,7 +21,12 @@ public class Application {
             return 0;
         }
 
-        // 이후에 계산 로직 추가 예정 (임시 반환)
-        return 1;
+        String[] numbers = value.split(",|:");
+        int result = 0;
+        for(String number : numbers){
+            result += Integer.parseInt(number);
+        }
+
+        return result;
     }
 }
