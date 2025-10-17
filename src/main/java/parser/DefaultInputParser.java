@@ -1,5 +1,7 @@
 package parser;
 
+import calculator.error.ErrorMessages;
+
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -29,7 +31,7 @@ public class DefaultInputParser implements InputParser {
     private List<String> parseCustomDelimited(String input) {
         int delimiterIndex = input.indexOf(NEW_LINE_LITERAL);
         if (delimiterIndex == INVALID_INDEX) {
-            throw new IllegalArgumentException("[ERROR] 커스텀 구분자 형식이 잘못되었습니다.");
+            throw new IllegalArgumentException(ErrorMessages.INVALID_CUSTOM_DELIMITER);
         }
 
         String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterIndex);
@@ -45,7 +47,7 @@ public class DefaultInputParser implements InputParser {
     private void validateTokens(String[] tokens) {
         for (String token : tokens) {
             if (token.isEmpty()) {
-                throw new IllegalArgumentException("[ERROR] 구분자 연속 사용 등으로 빈 값이 포함되었습니다.");
+                throw new IllegalArgumentException(ErrorMessages.EMPTY_TOKEN);
             }
         }
     }

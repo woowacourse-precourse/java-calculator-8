@@ -1,5 +1,7 @@
 package calculator.model;
 
+import calculator.error.ErrorMessages;
+
 import java.util.List;
 
 public class StringCalculator {
@@ -29,11 +31,11 @@ public class StringCalculator {
         try {
             int number = Integer.parseInt(token.trim());
             if (number < 0) {
-                throw new IllegalArgumentException("[ERROR] 음수는 허용되지 않습니다: " + number);
+                throw new IllegalArgumentException(ErrorMessages.NON_POSITIVE_NUMBER + number);
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자가 아닌 값이 포함되었습니다: " + token);
+            throw new IllegalArgumentException(ErrorMessages.INVALID_NUMBER + token);
         }
     }
 }

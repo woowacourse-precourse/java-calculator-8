@@ -1,5 +1,7 @@
 package calculator.validator;
 
+import calculator.error.ErrorMessages;
+
 import java.util.regex.Pattern;
 
 public class DefaultInputValidator implements InputValidator {
@@ -9,18 +11,18 @@ public class DefaultInputValidator implements InputValidator {
 
     @Override
     public void validate(String input) {
-        if (input == null) throw new IllegalArgumentException("[ERROR] 입력이 null입니다.");
+        if (input == null) throw new IllegalArgumentException(ErrorMessages.INPUT_NULL);
         if (input.isBlank()) return;
 
         if (input.startsWith("//")) {
             if (!CUSTOM_HEADER.matcher(input).matches()) {
-                throw new IllegalArgumentException("[ERROR] 커스텀 구분자 형식이 잘못되었습니다.");
+                throw new IllegalArgumentException(ErrorMessages.INVALID_CUSTOM_DELIMITER);
             }
             return;
         }
 
         if (!VALID_DEFAULT_INPUT.matcher(input).matches()) {
-            throw new IllegalArgumentException("[ERROR] 구분자 형식이 잘못되었습니다.");
+            throw new IllegalArgumentException(ErrorMessages.INVALID_SEPARATOR_FORMAT);
         }
     }
 }
