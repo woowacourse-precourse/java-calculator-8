@@ -1,6 +1,7 @@
 # java-calculator-precourse
 ## 기능 목록
 
+- 계산기 작업 관리자 기능 : CalculatorManager - start()
 - 문자열 입력 멘트 출력 기능 : InputStartWriter - write()
 - 문자열을 입력 받는 기능 : InputReader - read()
 - 문자열을 분해 및 해석 : StringParser - parse()
