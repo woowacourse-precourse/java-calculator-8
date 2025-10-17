@@ -25,10 +25,10 @@
 - [x] 문자열이 비어있다면 덧셈 결과를 0으로 처리
 - [x] 커스텀구분자 지정 여부 검사
 - [x] 커스텀구분자 추출
-- [ ] 커스텀구분자 유효성 검사
+- [x] 커스텀구분자 유효성 검사
     - [x] 길이`1` 초과 예외 `IllegalArgumentException`
     - [x] 공백 문자 예외 `IllegalArgumentException`
-    - [ ] 숫자`[0-9]` 예외 `IllegalArgumentException`
+    - [x] 숫자`[0-9]` 예외 `IllegalArgumentException`
 - [ ] 입력받은 문자열의 유효성 검사
     - [ ] 구분자, 숫자 외 문자 포함 시 예외 `IllegalArgumentException`
 - [x] 입력 문자열 중 수식부분을 구분자로 분리

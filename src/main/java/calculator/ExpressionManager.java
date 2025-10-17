@@ -23,6 +23,19 @@ public class ExpressionManager {
     private static void validateCustomDelimiter(String customDelimiter) {
         validateBlank(customDelimiter);
         validateLength(customDelimiter);
+        validateDigit(customDelimiter);
+    }
+
+    private static void validateDigit(String customDelimiter) {
+        if (hasDigit(customDelimiter)) {
+            String message = "커스텀 구분자는 숫자로 지정할 수 없습니다.";
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    private static boolean hasDigit(String customDelimiter) {
+        return customDelimiter.chars()
+                .anyMatch(delimiter -> ('0' <= delimiter) && (delimiter <= '9'));
     }
 
     private static void validateBlank(String customDelimiter) {
