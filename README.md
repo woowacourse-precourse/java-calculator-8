@@ -35,8 +35,10 @@
 ## Refactoring 
 - [x] InputView 분리
   - 사용자 입력(Console.readLine()) 책임을 InputView 클래스로 이동
-- [ ] 다형성 활용한 parse() 분기 처리
+  - 사용자 입력이 null 인지 아닌지만 검증
+- [x] 다형성 활용한 parse() 분기 처리
   - parse() 로직을 인터페이스(Parser) 기반으로 분리
+  - 각 구현체의 parse() 메서드에서 blank, empty 관련 분기 처리 진행
 - [ ] Wrapper 객체로 책임 분리
   - 문자열 → 숫자 변환 로직을 NumberWrapper (또는 StringToIntegerConverter)로 분리
 - [ ] SumOperator 객체로 책임 분리
