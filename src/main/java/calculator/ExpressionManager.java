@@ -13,9 +13,16 @@ public class ExpressionManager {
         List<Integer> numbers = new ArrayList<>();
 
         if (hasCustomDelimiter(rawExpression)) {
+            String customDelimiter = extractCustomDelimiter(rawExpression);
         }
 
         return numbers;
+    }
+
+    private static String extractCustomDelimiter(String rawExpression) {
+        int start = CUSTOM_DELIMITER_COMMAND_PREFIX.length();
+        int end = rawExpression.indexOf(CUSTOM_DELIMITER_COMMAND_POSTFIX);
+        return rawExpression.substring(start, end);
     }
 
     private static boolean hasCustomDelimiter(String rawExpression) {
