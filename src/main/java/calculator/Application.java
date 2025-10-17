@@ -25,7 +25,11 @@ public class Application {
                 nums = Arrays.stream(tokens)
                         .filter(token -> !token.trim().isEmpty())
                         .map(String::trim)
-                        .map(Integer::parseInt)
+                        .map(token -> {
+                            int n = Integer.parseInt(token);
+                            if (n < 1) throw new IllegalArgumentException();
+                            return n;
+                        })
                         .collect(Collectors.toList());
 
             } else {
@@ -38,13 +42,19 @@ public class Application {
                 nums = Arrays.stream(tokens)
                         .filter(token -> !token.trim().isEmpty())
                         .map(String::trim)
-                        .map(Integer::parseInt)
+                        .map(token -> {
+                            int n = Integer.parseInt(token);
+                            if (n < 1) throw new IllegalArgumentException();
+                            return n;
+                        })
                         .collect(Collectors.toList());
             }
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
-
+        for(var n : nums){
+            sum += n;
+        }
 
         System.out.println("결과 : " + sum);
     }
