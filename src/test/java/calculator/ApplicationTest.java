@@ -93,6 +93,15 @@ class ApplicationTest extends NsTest {
         assertThat(splitstring[2]).isEqualTo("3");
     }
 
+    @Test
+    void 문자열_분리_테스트4()
+    {
+        String[] splitstring = SplitString("1k;2:3", "1");
+        assertThat(splitstring[0]).isEqualTo("");
+        assertThat(splitstring[1]).isEqualTo("k;2");
+        assertThat(splitstring[2]).isEqualTo("3");
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
