@@ -1,7 +1,6 @@
 package calculator;
 
 import config.AppConfig;
-import controller.CalculatorController;
 
 
 public class Application {

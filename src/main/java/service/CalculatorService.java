@@ -3,10 +3,8 @@ package service;
 import domain.Delimiter;
 import dto.CalculatorRequest;
 import util.PatternValidator;
-import view.ConsoleOutput;
-
 import java.util.Arrays;
-import java.util.regex.Pattern;
+
 
 public class CalculatorService {
 

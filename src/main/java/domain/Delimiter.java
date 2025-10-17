@@ -10,10 +10,6 @@ public class Delimiter {
         this.value = value;
     }
 
-    public String getValue() {
-        return value;
-    }
-
     public void updateValue(String value) {
         this.value = value;
     }
