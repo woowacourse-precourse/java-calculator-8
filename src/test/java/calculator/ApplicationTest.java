@@ -17,6 +17,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 음수_사용() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("-1,2,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 숫자대신_문자가_입력됨() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("a,2,3"))
