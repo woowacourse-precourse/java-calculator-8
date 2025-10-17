@@ -62,4 +62,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("구분자 시그니처 속 문자필요");
     }
+
+    @Test
+    void 구분자_2개이상_예외처리() {
+        Parsing parser = new Parsing("//;;\n1");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("구분자는 하나");
+    }
 }
