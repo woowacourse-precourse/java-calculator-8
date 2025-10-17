@@ -1,5 +1,6 @@
 package service;
 
+import domain.Delimiter;
 import dto.CalculatorRequest;
 import view.ConsoleOutput;
 
@@ -10,7 +11,12 @@ public class CalculatorService {
 
     static final String pattern = "^\\d+([,:]\\d+)*$";
     static final String customPattern = "^//(.)\\\\n\\d+(\\1\\d+)*$";
-    static String delimiter = null;
+
+    private final Delimiter delimiter;
+
+    public CalculatorService(Delimiter delimiter) {
+        this.delimiter = delimiter;
+    }
 
     public int calculate(CalculatorRequest calculatorRequest) {
 
@@ -20,11 +26,9 @@ public class CalculatorService {
             boolean matches = Pattern.matches(customPattern, input);
             if (!matches) throw new IllegalArgumentException("입력 형식 오류입니다.");
 
-            delimiter = input.substring(2, 3);
-
             String numPart = input.substring(5);
 
-            String[] split = numPart.split(Pattern.quote(delimiter));
+            String[] split = numPart.split(delimiter.getValue());
 
             int sum = 0;
             for (String s : split) {
@@ -41,7 +45,7 @@ public class CalculatorService {
         if (!matches) throw new IllegalArgumentException("입력 형식 오류입니다.");
 
 
-        delimiter = input.substring(2, 3);
+        delimiter.updateValue(input.substring(2, 3));
 
         String[] numbers = input.split("[,:]");
         int sum = 0;
