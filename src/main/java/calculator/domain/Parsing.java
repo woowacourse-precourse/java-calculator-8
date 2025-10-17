@@ -60,20 +60,23 @@ public class Parsing {
 
     private ParsingComponents prepareComponents() throws IllegalArgumentException {
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
-        String parsableString = input;
-        String customDelimiter = "";
 
-        if (matcher.find()) {
-            customDelimiter = matcher.group(1);
-            parsableString = matcher.group(2);
-
-            if (customDelimiter.isEmpty()) {
-                throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
-            }
+        if (!matcher.find()) {
+            String delimiterRegex = "[,:]";
+            String invalidRegex = "[^0-9,:]";
+            Pattern invalidPattern = Pattern.compile(invalidRegex);
+            return new ParsingComponents(input, delimiterRegex, invalidPattern);
         }
 
-        String delimiterRegex = "[,:" + customDelimiter + "]";
-        String invalidRegex = "[^0-9:," + customDelimiter + "]";
+        String customDelimiter = matcher.group(1);
+        String parsableString = matcher.group(2);
+
+        if (customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("구분자 시그니처 속 문자필요");
+        }
+
+        String delimiterRegex="[,:"+customDelimiter+"]";
+        String invalidRegex = "[^0-9,:"+customDelimiter+"]";
         Pattern invalidPattern = Pattern.compile(invalidRegex);
 
         return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
