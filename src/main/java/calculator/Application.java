@@ -16,5 +16,6 @@ public class Application {
 
         Integer[] numbers = inputParser.splitNumbers(input);
         int sum = calculatorUtil.sum(numbers);
+        System.out.println("결과 : " + sum);
     }
 }
