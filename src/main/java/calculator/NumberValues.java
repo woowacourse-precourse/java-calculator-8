@@ -11,11 +11,7 @@ public class NumberValues {
     }
 
     public NumberValue addAll() {
-        NumberValue numberValue = new NumberValue();
-        for (NumberValue nv : numberValues) {
-            numberValue = numberValue.add(nv);
-        }
-        return numberValue;
+        return numberValues.stream().reduce(new NumberValue(), NumberValue::add);
     }
 
 }
