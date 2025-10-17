@@ -72,12 +72,20 @@ class StringAddServiceTest {
         int result = service.add("1:2:3");
         assertEquals(6, result);
     }
-    
+
     @Test
     @DisplayName("쉼표와 콜론 구분자가 혼합된 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
     void should_add_numbers_with_mixed_delimiters() {
         StringAddService service = new StringAddService(new Calculator());
         int result = service.add("1,2:3,4:5");
+        assertEquals(15, result);
+    }
+
+    @Test
+    @DisplayName("구분자 사이에 공백이 혼합된 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
+    void should_add_numbers_with_mixed_delimiters_and_whitespace() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add(" 1 , 2 : 3 , 4 : 5 ");
         assertEquals(15, result);
     }
 
