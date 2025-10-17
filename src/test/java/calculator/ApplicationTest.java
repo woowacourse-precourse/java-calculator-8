@@ -41,7 +41,7 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 커스텀구분자_생성_테스트1() {
-        String string = addCustomSeparator("//1\\n");
+        String string = AddCustomSeparator("//1\\n");
         assertThat(string).isEqualTo("1");
     }
 
@@ -64,6 +64,15 @@ class ApplicationTest extends NsTest {
     {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(";");
         assertThat(isDefaultSeparator).isEqualTo(false);
+    }
+
+    @Test
+    void 문자열_분리_테스트1()
+    {
+        String[] splitstring = SplitString("1,2,3", "");
+        assertThat(splitstring[0]).isEqualTo("1");
+        assertThat(splitstring[1]).isEqualTo("2");
+        assertThat(splitstring[2]).isEqualTo("3");
     }
 
     @Override
