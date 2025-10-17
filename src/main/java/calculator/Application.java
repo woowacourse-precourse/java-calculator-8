@@ -17,13 +17,14 @@ public class Application {
         // 2. 구분자 찾기
         String delim = "[,;]";
 
-        String regex = "//.*?(?=\\\\n)";
+        String regex = "//(.*?)\\\\n(.*)";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(input);
 
         boolean isCustom = matcher.find();
         if (isCustom) {
-            delim = matcher.group();
+            delim = matcher.group(1);
+            input = matcher.group(2);
         }
 
         // 3. 문자열 분리
@@ -31,10 +32,8 @@ public class Application {
 
         // 4. 문자열 숫자 변환
         List<Integer> nums = new ArrayList<>();
-
-        int start = isCustom ? 2 : 0;
-        for (int i = start; i < strArr.length; i++) {
-            nums.add(Integer.parseInt(strArr[i]));
+        for (String s : strArr) {
+            nums.add(Integer.parseInt(s));
         }
 
         // 5. 각 숫자 덧셈
