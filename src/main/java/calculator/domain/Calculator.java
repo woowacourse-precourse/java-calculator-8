@@ -9,7 +9,7 @@ public class Calculator {
 
     private Calculator (){
         this.total=0;
-        this.delimeter= Pattern.quote(",")+"|"+Pattern.quote(";");
+        this.delimeter= Pattern.quote(",")+"|"+Pattern.quote(":");
     }
 
     // static 메소드 팩토리
@@ -24,7 +24,7 @@ public class Calculator {
 
     // 사용자 지정 구분자 추가 (구분자 등록)
     public void updateDelimeter(String customDelimeter){
-        delimeter=delimeter+"|"+Pattern.quote("customDelimeter");
+        delimeter=delimeter+"|"+Pattern.quote(customDelimeter);
     }
 
     // 총합 반환
