@@ -26,8 +26,7 @@ public class Application {
 
             if (matcher.find()) {
                 String delimiter = matcher.group(1);
-
-                String numsString = str.substring(4 + delimiter.length());
+                String numsString = matcher.group(2);
                 String[] nums = numsString.split(delimiter);
                 return add(nums);
             } else {
