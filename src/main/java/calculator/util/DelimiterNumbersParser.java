@@ -4,6 +4,7 @@ import calculator.domain.CustomDelimiter;
 import calculator.domain.DefaultDelimiter;
 import calculator.domain.Delimiter;
 import calculator.domain.Numbers;
+import calculator.exception.ErrorCode;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -38,8 +39,12 @@ public class DelimiterNumbersParser {
 
     private static Set<Integer> splitNumbersWithDelimiter(String number, Delimiter delimiter) {
         String[] numbers = number.split(delimiter.getDelimiter());
-        return Arrays.stream(numbers)
-                .map(Integer::parseInt)
-                .collect(Collectors.toSet());
+        try {
+            return Arrays.stream(numbers)
+                    .map(Integer::parseInt)
+                    .collect(Collectors.toSet());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_INPUT.getMessage());
+        }
     }
 }
