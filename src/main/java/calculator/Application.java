@@ -20,6 +20,12 @@ public class Application {
             delimiterPattern=Pattern.quote(input.substring(2,delimiterEndIndex));
             input=input.substring(delimiterEndIndex+1);
         }
+
+        String [] numbers=input.split(delimiterPattern);
+        for (String number : numbers) {
+            result+=Integer.parseInt(number);
+        }
+
         return result;
     }
 }
