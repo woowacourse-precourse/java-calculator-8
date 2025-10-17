@@ -12,7 +12,6 @@ public class Application {
     }
 
     public static int splitAndSum(String input){
-        //로직은 추후 구현
-        return 0;
+        return StringCalculator.splitAndSum(input);
     }
 }
