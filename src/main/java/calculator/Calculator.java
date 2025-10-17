@@ -1,8 +1,27 @@
 package calculator;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Calculator {
 
+    private static final String DELIMITER_REGEX = "[,:]";
+
+    private List<String> tokenizeByDelimiters(String rawExpression) {
+        return List.of(rawExpression.split(DELIMITER_REGEX));
+    }
+
     public void operate(String rawExpression) {
-        String[] tokens = rawExpression.split(",;");
+        List<String> tokens = tokenizeByDelimiters(rawExpression);
+        List<Integer> numbers = parseTokenToInteger(tokens);
+    }
+
+    private List<Integer> parseTokenToInteger(List<String> tokens) {
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            Integer number = Integer.parseInt(token);
+            numbers.add(number);
+        }
+        return numbers;
     }
 }
