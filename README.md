@@ -64,7 +64,7 @@
       숫자들을 보관하고 검증, 연산하는 객체
     - 행위
   
-      `isPositiveNumber()`
+      `validateNoNegativeNumbers()`
   
       `sum()`
     - 속성
