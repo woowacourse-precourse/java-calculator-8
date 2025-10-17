@@ -119,6 +119,16 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 문자열_정수_변환_테스트() {
+        String[] splitstring = new String[]{"", "1", "2", "3"};
+        Integer[] numberarray = ChangeToNumber(splitstring);
+        assertThat(numberarray[0]).isEqualTo(0);
+        assertThat(numberarray[1]).isEqualTo(1);
+        assertThat(numberarray[1]).isEqualTo(2);
+        assertThat(numberarray[1]).isEqualTo(3);
+    }
+
+    @Test
     void 음수인지_검사_테스트() {
         Integer[] numberarray = new Integer[]{-1, 2, 3};
         boolean isnegativenumber = IntegerCheck_isNegativeNumber(numberarray);
