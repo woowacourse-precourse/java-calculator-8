@@ -8,7 +8,7 @@ public class Delimiter {
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
-    private final String value;
+    private final String pattern;
     private final String calculation;
 
     public Delimiter(final String input) {
@@ -17,12 +17,12 @@ public class Delimiter {
         if (hasCustomDelimiter(input)) {
             validateCustomDelimiter(input);
 
-            this.value = parseCustomDelimiter(input);
+            this.pattern = parseCustomDelimiter(input);
             this.calculation = parseCustomCalculation(input);
             return;
         }
 
-        this.value = getDelimiterPattern(DEFAULT_DELIMITERS);
+        this.pattern = getDelimiterPattern(DEFAULT_DELIMITERS);
         this.calculation = input;
     }
 
@@ -31,7 +31,7 @@ public class Delimiter {
             return List.of();
         }
 
-        final String[] numbers = calculation.split(value);
+        final String[] numbers = calculation.split(pattern);
         validateNumbers(numbers);
 
         return List.of(numbers);
@@ -80,8 +80,8 @@ public class Delimiter {
         return input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + 2);
     }
 
-    public String getValue() {
-        return value;
+    public String getPattern() {
+        return pattern;
     }
 
     public String getCalculation() {

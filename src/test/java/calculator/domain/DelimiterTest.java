@@ -18,7 +18,7 @@ class DelimiterTest {
         final Delimiter delimiter = new Delimiter(input);
 
         // then
-        assertThat(delimiter.getValue()).isEqualTo("[,:]");
+        assertThat(delimiter.getPattern()).isEqualTo("[,:]");
         assertThat(delimiter.getCalculation()).isEqualTo(input);
     }
 
@@ -31,7 +31,7 @@ class DelimiterTest {
         final Delimiter delimiter = new Delimiter(input);
 
         // then
-        assertThat(delimiter.getValue()).isEqualTo("[,:;]");
+        assertThat(delimiter.getPattern()).isEqualTo("[,:;]");
         assertThat(delimiter.getCalculation()).isEqualTo("1;2;3");
     }
 
