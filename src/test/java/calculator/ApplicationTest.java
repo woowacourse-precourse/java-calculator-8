@@ -7,6 +7,7 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+// 핵심 비즈니스 로직 검증을 위한 통합 테스트
 class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자_사용() {
