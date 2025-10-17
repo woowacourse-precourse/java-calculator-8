@@ -80,7 +80,7 @@ public class StringController {
         return false;
     }
 
-    public static Integer getTotal(Integer[] numberarray) {
+    public static Integer Total(Integer[] numberarray) {
         Integer total = 0;
         for (Integer n : numberarray) {
             total += n;
