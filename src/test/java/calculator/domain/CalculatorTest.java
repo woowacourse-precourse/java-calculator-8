@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -36,6 +37,16 @@ class CalculatorTest {
         Calculator calculator = new Calculator();
         int result = calculator.add(List.of(-1, -2, 3, 4));
         assertEquals(4, result);
+    }
+
+    @Test
+    @DisplayName("숫자를 더하던 중 오버플로우가 발생하면 예외를 던진다.")
+    void should_throw_exception_on_overflow() {
+        Calculator calculator = new Calculator();
+
+        assertThrows(IllegalStateException.class, () -> {
+            calculator.add(List.of(Integer.MAX_VALUE, 1));
+        });
     }
 
 }
