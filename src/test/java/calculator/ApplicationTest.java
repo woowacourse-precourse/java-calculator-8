@@ -96,6 +96,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 문자열_분리_테스트5() {
+        String[] splitstring = SplitString("-1;2:3", ";");
+        assertThat(splitstring[0]).isEqualTo("-1");
+        assertThat(splitstring[1]).isEqualTo("2");
+        assertThat(splitstring[2]).isEqualTo("3");
+    }
+
+    @Test
     void 숫자_총합_테스트1() {
         String[] splitstring = new String[]{"0", "1", "2", "3"};
         Integer total = getTotal(splitstring);
