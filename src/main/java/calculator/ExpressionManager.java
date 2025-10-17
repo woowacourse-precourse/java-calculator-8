@@ -21,7 +21,17 @@ public class ExpressionManager {
     }
 
     private static void validateCustomDelimiter(String customDelimiter) {
+        validateBlank(customDelimiter);
         validateLength(customDelimiter);
+    }
+
+    private static void validateBlank(String customDelimiter) {
+        for (int i = 0; i < customDelimiter.length(); i++) {
+            if (Character.isWhitespace(customDelimiter.charAt(i))) {
+                String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
+                throw new IllegalArgumentException(message);
+            }
+        }
     }
 
     private static void validateLength(String customDelimiter) {
