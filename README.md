@@ -17,4 +17,4 @@
 - [x] 커스텀 구분자로 숫자 분리 후 합계 반환
 
 ### 예외 처리
-- [] 잘못된 값 입력 시 IllegalArgumentException 발생
+- [x] 잘못된 값 입력 시 IllegalArgumentException 발생
