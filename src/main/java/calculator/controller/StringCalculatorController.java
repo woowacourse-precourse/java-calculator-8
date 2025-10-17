@@ -4,11 +4,11 @@ import calculator.domain.StringCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
-public record StringCalculatorController(StringCalculator calculator) {
+public class StringCalculatorController {
 
     public void run() {
-        String userString = InputView.getUserString();
-        long result = calculator.calculateSum(userString);
+        String userInput = InputView.getUserInput();
+        long result = StringCalculator.calculateSum(userInput);
         OutputView.printResult(result);
     }
 }
