@@ -25,7 +25,9 @@ public class Separator {
         validator.validateTokens(tokens);
         List<Integer> numbers = new ArrayList<>();
         for (String token : tokens) {
-            numbers.add(Integer.parseInt(token));
+            int num = Integer.parseInt(token);
+            validator.validateNumber(num);
+            numbers.add(num);
         }
         return numbers;
     }
