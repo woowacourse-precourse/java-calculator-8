@@ -5,41 +5,35 @@ import java.util.List;
 
 public class Delimiters {
     private final List<String> defaultDelimiters = List.of(",", ":");
-    private final List<String> customDelimiters = new ArrayList<>();
+    private final List<String> customDelimiters;
 
     public Delimiters(String customDelimiters) {
         validateCustomDelimiters(customDelimiters);
-        addCustomDelimiters(customDelimiters);
+        this.customDelimiters = addCustomDelimiters(customDelimiters);
     }
 
-    private void addCustomDelimiters(String customDelimiters) {
+    private List<String> addCustomDelimiters(String customDelimiters) {
+        List<String> customDelimitersList = new ArrayList<>();
         for (char each : customDelimiters.toCharArray()) {
-            this.customDelimiters.add(String.valueOf(each));
+            customDelimitersList.add(String.valueOf(each));
         }
+        return List.copyOf(customDelimitersList);
     }
 
     private void validateCustomDelimiters(String customDelimiters) {
         for (char each : customDelimiters.toCharArray()) {
-            if (Character.isLetterOrDigit(each) && !Character.isLetter(each)) {
+            if (Character.isDigit(each)) {
                 throw new IllegalArgumentException("문자가 아닌 숫자는 구분자가 될 수 없습니다");
             }
         }
     }
 
     public String getDelimitersRegex() {
-        StringBuilder result = new StringBuilder();
-        result.append("[");
+        List<String> allDelimiters = new ArrayList<>(defaultDelimiters);
+        allDelimiters.addAll(customDelimiters);
 
-        for (String each : defaultDelimiters) {
-            result.append(each);
-        }
+        String joinedDelimiters = String.join("", allDelimiters);
 
-        for (String each : customDelimiters) {
-            result.append(each);
-        }
-
-        result.append("]");
-
-        return result.toString();
+        return "[" + joinedDelimiters + "]";
     }
 }
