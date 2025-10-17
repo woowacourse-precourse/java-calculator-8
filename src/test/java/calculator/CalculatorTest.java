@@ -34,4 +34,13 @@ class CalculatorTest {
         assertThat(calculator.calculate("20")).isEqualTo(20);
         assertThat(calculator.calculate("365")).isEqualTo(365);
     }
+
+    @Test
+    @DisplayName("구분자가 들어가 있는 문자열은 구분자를 기준으로 분리해서 각 숫자의 합을 반환한다.")
+    void calculate_numberWithDelimiter() {
+        Calculator calculator = new Calculator();
+
+        assertThat(calculator.calculate("1,2")).isEqualTo(3);
+        assertThat(calculator.calculate("3:5")).isEqualTo(8);
+    }
 }
