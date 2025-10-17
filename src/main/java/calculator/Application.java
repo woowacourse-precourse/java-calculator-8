@@ -14,13 +14,29 @@ public class Application {
         String input = Console.readLine();
 
         if (input.startsWith("//")) {
-            System.out.println(Pattern.matches(customPattern, input));
-            return;
+            boolean matches = Pattern.matches(customPattern, input);
+            if (!matches) throw new IllegalArgumentException("입력 형식 오류입니다.");
+
+            String delimeter = input.substring(2, 3);
+            System.out.println(delimeter);
+
+            String numPart = input.substring(5);
+            System.out.println(numPart);
+
+            String[] split = numPart.split(Pattern.quote(delimeter));
+
+            int sum = 0;
+            for (String s : split) {
+                sum += Integer.parseInt(s);
+            }
+
+            System.out.println(sum);
+
         }
 
         boolean matches = Pattern.matches(pattern, input);
         System.out.println(matches);
-        return;
+
 
     }
 }
