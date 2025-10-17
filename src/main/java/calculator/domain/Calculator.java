@@ -2,6 +2,7 @@ package calculator.domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class Calculator {
 
@@ -26,7 +27,7 @@ public class Calculator {
 
         StringBuilder splitDelimiters = new StringBuilder();
         for (Character delimiter : delimiterList) {
-            splitDelimiters.append(delimiter);
+            splitDelimiters.append(Pattern.quote(String.valueOf(delimiter)));
         }
 
         String[] numbers = userInput.split("[" + splitDelimiters + "]");
