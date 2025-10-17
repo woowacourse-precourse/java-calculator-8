@@ -27,6 +27,10 @@ public class Calculator {
         return result;
     }
 
+    private boolean isNullOrEmpty(List<Integer> numbers) {
+        return numbers == null || numbers.isEmpty();
+    }
+
     private void validateNumber(Integer num) {
         validateNotNull(num);
         validateNonNegative(num);
@@ -43,11 +47,6 @@ public class Calculator {
             throw new IllegalArgumentException(CANNOT_INPUT_NEGATIVE_INTEGER + n);
         }
     }
-
-    private boolean isNullOrEmpty(List<Integer> numbers) {
-        return numbers == null || numbers.isEmpty();
-    }
-
 
     private void handleOverflow(int a, int b) {
         throw new IllegalStateException(
