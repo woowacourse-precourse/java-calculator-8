@@ -1,22 +1,21 @@
 package calculator.util;
 
-import calculator.constant.CalculatorConstants;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class InputCustomParser {
-    Pattern pattern = Pattern.compile(CalculatorConstants.CUSTOM_SEPARATOR_REGEX);
-    Matcher matcher;
+    private final String customSeparator;
+    private final String content;
 
     public InputCustomParser(String input) {
-        this.matcher = pattern.matcher(input);
+        String[] parse = input.split("\n");
+        this.customSeparator = parse[0].substring(2);
+        this.content = parse[1];
     }
 
-    public String getCustomSeparator(String input) {
-        return matcher.group(0);
+    public String getCustomSeparator() {
+        return customSeparator;
     }
 
-    public String getCustomInput(String input) {
-        return matcher.group(1);
+    public String getContent() {
+        return content;
     }
 }
