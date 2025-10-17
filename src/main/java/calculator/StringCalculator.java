@@ -48,7 +48,9 @@ public class StringCalculator {
 
     // 커스텀 구분자 포맷 검증
     private void validateCustom(int newlineIndex) {
-      
+        if (newlineIndex <= 2) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
+        }
     }
 
     // 토큰 배열의 합을 계산
@@ -60,11 +62,15 @@ public class StringCalculator {
     private int positiveInteger(String token) {
         for (int i = 0; i < token.length(); i++) {
             char c = token.charAt(i);
-            
+            if (c < '0' || c > '9') {
+                throw new IllegalArgumentException("숫자가 아닌 문자가 포함되어 있습니다: " + token);
+            }
         }
 
         int number = Integer.parseInt(token);
-      
+        if (number <= 0) {
+            throw new IllegalArgumentException("0 또는 음수는 입력할 수 없습니다: " + token);
+        }
         return number;
     }
 }
