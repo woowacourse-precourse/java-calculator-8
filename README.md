@@ -39,8 +39,8 @@
 - [x] 다형성 활용한 parse() 분기 처리
   - parse() 로직을 인터페이스(Parser) 기반으로 분리
   - 각 구현체의 parse() 메서드에서 blank, empty 관련 분기 처리 진행
-- [ ] Wrapper 객체로 책임 분리
-  - 문자열 → 숫자 변환 로직을 NumberWrapper (또는 StringToIntegerConverter)로 분리
+- [x] Converter 객체로 책임 분리
+  - 문자열 → 숫자 변환 로직을 IntegerConverter로 분리
 - [ ] SumOperator 객체로 책임 분리
   - 합계 계산 로직(sum())을 별도 SumOperator 객체로 이동
 - [x] OutputView 분리
