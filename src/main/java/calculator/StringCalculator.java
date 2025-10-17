@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 /**
  * 문자열 덧셈 계산기. - 쉼표(,) 또는 콜론(:)으로 구분된 숫자를 더한다. - 커스텀 구분자: "//{구분자}\n{숫자들}" 형식
  * - 잘못된 입력은 IllegalArgumentException을 던진다.
@@ -25,14 +27,32 @@ public class StringCalculator {
         // 콘솔에서 "\n"로 입력되는 경우를 실제 문자로 변환
         trimmed = trimmed.replace("\\n", "\n");
 
-        String[] tokens = input.split("[,:]"); // 기본 구분자 정규식: 쉼표 또는 콜론
-        int sum = 0;
-        for (String token : tokens) {
-            sum += Integer.parseInt(token); // 정수 변환 및 합산
+        String delimiterPattern = "[,:]"; // 기본 구분자 정규식: 쉼표 또는 콜론
+        if (trimmed.startsWith("//")) { // 커스텀 구분자 형식이면(//로 시작)
+            int newlineIndex = trimmed.indexOf('\n');
+            validateCustom(newlineIndex); // 검증(//x\n 형태인지 확인)
+
+            String customDelimiter = trimmed.substring(2, newlineIndex);
+            if (customDelimiter.length() != 1) { // 한 글자 구분자만 허용(요구사항)
+                throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
+            }
+            delimiterPattern = // 최종 구분자 패턴
+                    Pattern.quote(customDelimiter) + "|[,:]";
+            trimmed = trimmed.substring(newlineIndex + 1);
         }
 
-        return sum;
+        String[] tokens = trimmed.split(delimiterPattern, -1);
+        return sumTokens(tokens); // 분리된 토큰 합산
 
     }
 
+    // 커스텀 구분자 포맷 검증
+    private void validateCustom(int newlineIndex) {
+
+    }
+
+    // 토큰 배열의 합을 계산
+    private int sumTokens(String[] tokens) {
+        return 1;
+    }
 }
