@@ -9,4 +9,8 @@ public class StringAddService {
     public StringAddService(Calculator calculator) {
         this.calculator = calculator;
     }
+
+    public int add(String input) {
+        return 0;
+    }
 }

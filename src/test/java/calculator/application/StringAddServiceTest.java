@@ -1,6 +1,7 @@
 package calculator.application;
 
 import calculator.domain.Calculator;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -12,4 +13,11 @@ class StringAddServiceTest {
         StringAddService service = new StringAddService(new Calculator());
     }
 
+    @Test
+    @DisplayName("빈 문자열을 입력하면 0을 반환한다.")
+    void should_return_zero_for_empty_string() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("");
+        Assertions.assertEquals(0, result);
+    }
 }
