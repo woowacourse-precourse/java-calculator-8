@@ -27,4 +27,19 @@ public class StringController {
 
         return str.split("[," + sep + ":]");
     }
+
+    public static int getTotal(String[] splitstr) {
+        int total = 0;
+        for (String s : splitstr) {
+            int realNumber;
+            try {
+                realNumber = Integer.parseInt(s);
+            }
+            catch (NumberFormatException e) {
+                throw new IllegalArgumentException("구분자, 숫자가 아닌 문자는 입력할 수 없습니다.");
+            }
+            total += realNumber;
+        }
+        return total;
+    }
 }
