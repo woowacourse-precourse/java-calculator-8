@@ -12,9 +12,9 @@ public class CalculatorController {
     }
 
     public void run() {
-        String inputExpression = readExpression();
-        
-        Integer result = calculator.operate(inputExpression);
+        String userInput = readExpression();
+
+        Integer result = calculator.operate(userInput);
         outputView.printResult(result);
     }
 

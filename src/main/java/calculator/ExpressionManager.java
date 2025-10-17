@@ -12,18 +12,15 @@ public class ExpressionManager {
     private static final int CUSTOM_DELIMITER_LENGTH_MAX = 1;
 
     public static List<Integer> parseUserInputToNumbers(String userInput) {
-        String customDelimiter = "";
-        if (hasCustomDelimiter(userInput)) {
-            customDelimiter = extractCustomDelimiter(userInput);
-            validateCustomDelimiter(customDelimiter);
-        }
+        Delimiter delimiter = DelimiterParser.inputToDelimiter(userInput);
+
         String expression = userInput;
-        if (!customDelimiter.isEmpty()) {
+        if (delimiter.hasCustomDelimiter()) {
             expression = extractExpression(userInput);
         }
-        validateExpression(expression, customDelimiter);
+        validateExpression(expression, delimiter.getCustomDelimiter());
 
-        return parseExpressionToNumbers(expression, customDelimiter);
+        return parseExpressionToNumbers(expression, delimiter.getCustomDelimiter());
     }
 
     private static List<Integer> parseExpressionToNumbers(String expression, String customDelimiter) {
@@ -69,55 +66,5 @@ public class ExpressionManager {
             String message = "수식은 구분자와 아라비아 숫자로만 이루어져야합니다.";
             throw new IllegalArgumentException(message);
         }
-    }
-
-    private static void validateCustomDelimiter(String customDelimiter) {
-        validateCustomDelimiterBlank(customDelimiter);
-        validateCustomDelimiterLength(customDelimiter);
-        validateDigit(customDelimiter);
-    }
-
-    private static void validateDigit(String customDelimiter) {
-        if (hasDigit(customDelimiter)) {
-            String message = "커스텀 구분자는 숫자로 지정할 수 없습니다.";
-            throw new IllegalArgumentException(message);
-        }
-    }
-
-    private static boolean hasDigit(String customDelimiter) {
-        return customDelimiter.chars()
-                .anyMatch(delimiter -> ('0' <= delimiter) && (delimiter <= '9'));
-    }
-
-    private static void validateCustomDelimiterBlank(String customDelimiter) {
-        if (customDelimiter.isBlank()) {
-            String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
-            throw new IllegalArgumentException(message);
-        }
-        for (int i = 0; i < customDelimiter.length(); i++) {
-            if (Character.isWhitespace(customDelimiter.charAt(i))) {
-                String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
-                throw new IllegalArgumentException(message);
-            }
-        }
-
-    }
-
-    private static void validateCustomDelimiterLength(String customDelimiter) {
-        if (CUSTOM_DELIMITER_LENGTH_MAX < customDelimiter.length()) {
-            String message = "커스텀 구분자는 문자 " + CUSTOM_DELIMITER_LENGTH_MAX + "개 까지만 지정 가능합니다.";
-            throw new IllegalArgumentException(message);
-        }
-    }
-
-    private static String extractCustomDelimiter(String rawExpression) {
-        int start = CUSTOM_DELIMITER_COMMAND_PREFIX.length();
-        int end = rawExpression.indexOf(CUSTOM_DELIMITER_COMMAND_POSTFIX);
-        return rawExpression.substring(start, end);
-    }
-
-    private static boolean hasCustomDelimiter(String rawExpression) {
-        return rawExpression.startsWith(CUSTOM_DELIMITER_COMMAND_PREFIX)
-                && rawExpression.contains("\\n");
     }
 }
