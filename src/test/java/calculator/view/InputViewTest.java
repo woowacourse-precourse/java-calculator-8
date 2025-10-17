@@ -12,15 +12,15 @@ class InputViewTest extends NsTest {
 //    테스트 값 예시, "1,2" / "1,2,3" / "1,2:3"
     @Test
     void 정상입력() {
-        assertThatThrownBy(() -> {
+        assertSimpleTest(() -> {
             run("1,2:3");
-            assertThat(output()).contains("덧셈할 문자열을 입력해주세요.");
+            assertThat(output()).contains("결과 : 6");
         });
     }
 
     @Test
     void 빈문자열입력() {
-        assertSimpleTest(() -> run(""));
+        assertSimpleTest(() -> run("\n"));
     }
 
 //    MissionUtils 환경에서는 null 입력 자체가 불가능, 테스트 불가능

@@ -13,7 +13,7 @@ public class InputView {
 
 //        세번째 기능, 입력이 null 값을 입력할 경우,
 //        IllegalArgumentException발생시키고 애플리케이션 종료한다.
-        if (input == null || input.isEmpty()) {
+        if (input == null) {
             throw  new IllegalArgumentException("잘못된 값 입력");
         }
 
