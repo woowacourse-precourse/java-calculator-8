@@ -8,29 +8,52 @@ public class StringCalculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
     // //문자\n...
     private static final Pattern CUSTOM_DELIMITER = Pattern.compile("^//(.)\\n(.*)$");
+    private static final Pattern POSITIVE_INT = Pattern.compile("^[1-9][0-9]*$");
+    private static final String ERROR_MESSAGE = "잘못된 입력입니다.";
 
     static int splitAndSum(String input) {
         if (input == null || input.isEmpty()) {
-            return 0; //F1
+            return 0; // 빈 문자열 0 리턴 (F1)
         }
 
-        String[] tokens;
-        Matcher matcher=CUSTOM_DELIMITER.matcher(input);
-        if (matcher.matches()) { //F3
-            String delimiter = Pattern.quote(matcher.group(1));
-            tokens=matcher.group(2).split(delimiter);
-        } else {
-            tokens=input.split(DEFAULT_DELIMITER); //F2
-        }
+        String[] tokens=tokenize(input);
 
         int sum=0;
-        for(String t:tokens){
-            if (t.isEmpty()) {
-                //추후 구현
-            }
-            sum+=Integer.parseInt(t);
 
+        for(String token:tokens) {
+            String t=safeTrim(token);
+            // 빈 토큰/공백 오류 (F4)
+            if (t.isEmpty()) {
+                //에러
+            }
+            // 숫자 형식 검증(양의 정수만 허용) (F4)
+            if(!POSITIVE_INT.matcher(t).matches()) {
+                //에러
+            }
+            int n=Integer.parseInt(t);
+            sum+=n;
         }
         return sum;
+    }
+
+    private static String[] tokenize(String input) {
+        Matcher matcher=CUSTOM_DELIMITER.matcher(input);
+        if (matcher.matches()) {
+            //커스텀 구분자 지원 (F3)
+            String delimiter = Pattern.quote(matcher.group(1));
+            String nums= matcher.group(1);
+
+            if (nums == null || nums.isEmpty()) {
+                //에러
+            }
+            return nums.split(delimiter,-1); //빈 토큰 보존
+        } else {
+            // 기본 구분자 지원 (F2)
+            return input.split(DEFAULT_DELIMITER,-1);
+        }
+    }
+
+    private static String safeTrim(String s) {
+        return s == null ? "" : s.trim();
     }
 }
