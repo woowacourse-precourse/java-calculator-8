@@ -36,7 +36,7 @@ public class InputTest {
 
     @Test
     void 구분자를_포함한_문자열_입력_테스트() {
-        String input = "//@\n1,2:3";
+        String input = "//@\\n1,2:3";
         setTestInput(input);
 
         String result = inputTest.readInput();
