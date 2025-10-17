@@ -36,5 +36,8 @@ public class Application {
         for (int i = start; i < strArr.length; i++) {
             nums.add(Integer.parseInt(strArr[i]));
         }
+
+        // 5. 각 숫자 덧셈
+        int sum = nums.stream().mapToInt(n -> n).sum();
     }
 }
