@@ -1,28 +1,56 @@
 package calculator;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ExpressionManager {
     private static final String BASE_DELIMITER = ",:";
     private static final String REGEX_OPEN_BRACKET = "[";
     private static final String REGEX_CLOSE_BRACKET = "]";
-    private static final String REGEX_MORE = "+";
     private static final String CUSTOM_DELIMITER_COMMAND_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_COMMAND_POSTFIX = "\\n";
     private static final int CUSTOM_DELIMITER_LENGTH_MAX = 1;
 
-    public static List<Integer> parseStringToNumbers(String rawExpression) {
-        List<Integer> numbers = new ArrayList<>();
+    public static List<Integer> parseUserInputToNumbers(String userInput) {
         String customDelimiter = "";
-        if (hasCustomDelimiter(rawExpression)) {
-            customDelimiter = extractCustomDelimiter(rawExpression);
+        if (hasCustomDelimiter(userInput)) {
+            customDelimiter = extractCustomDelimiter(userInput);
             validateCustomDelimiter(customDelimiter);
         }
-        String expression = extractExpression(rawExpression);
+        String expression = userInput;
+        if (!customDelimiter.isEmpty()) {
+            expression = extractExpression(userInput);
+        }
         validateExpression(expression, customDelimiter);
 
+        return parseExpressionToNumbers(expression, customDelimiter);
+    }
+
+    private static List<Integer> parseExpressionToNumbers(String expression, String customDelimiter) {
+        String delimiterRegex = REGEX_OPEN_BRACKET
+                + BASE_DELIMITER
+                + customDelimiter
+                + REGEX_CLOSE_BRACKET;
+        List<String> tokens = Arrays.stream(expression.split(delimiterRegex)).toList();
+        List<Integer> numbers = parseTokensToNumbers(tokens);
+        validateNumbers(numbers);
         return numbers;
+    }
+
+    private static void validateNumbers(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(num -> num <= 0)) {
+            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    private static List<Integer> parseTokensToNumbers(List<String> tokens) {
+        try {
+            return tokens.stream().map(Integer::parseInt).toList();
+        } catch (NumberFormatException e) {
+            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
+            throw new IllegalArgumentException(message);
+        }
     }
 
     private static String extractExpression(String rawExpression) {
@@ -34,8 +62,11 @@ public class ExpressionManager {
     }
 
     private static void validateExpression(String expression, String customDelimiter) {
-        if (!expression.matches("^[0-9,:]+$")) {
-            String message = "수식은 구분자와 아라비아 숫자 이외 입력 불가능합니다.";
+        if (!expression.matches("^[0-9"
+                + BASE_DELIMITER
+                + customDelimiter
+                + "]+$")) {
+            String message = "수식은 구분자와 아라비아 숫자로만 이루어져야합니다.";
             throw new IllegalArgumentException(message);
         }
     }
@@ -83,11 +114,5 @@ public class ExpressionManager {
     private static boolean hasCustomDelimiter(String rawExpression) {
         return rawExpression.startsWith(CUSTOM_DELIMITER_COMMAND_PREFIX)
                 && rawExpression.contains("\\n");
-    }
-
-    private static List<String> tokenize(String rawExpression) {
-        return List.of(rawExpression.split(REGEX_OPEN_BRACKET +
-                BASE_DELIMITER +
-                REGEX_CLOSE_BRACKET));
     }
 }

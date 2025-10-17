@@ -4,19 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Calculator {
-
-    private static final String DELIMITER_REGEX = "[,:]";
-
-    private List<String> tokenizeByDelimiters(String rawExpression) {
-        return List.of(rawExpression.split(DELIMITER_REGEX));
-    }
-
     public Integer operate(String rawExpression) {
         if (rawExpression.isBlank()) {
             return 0;
         }
-        List<String> tokens = tokenizeByDelimiters(rawExpression);
-        List<Integer> numbers = parseTokenToInteger(tokens);
+        List<Integer> numbers = ExpressionManager.parseUserInputToNumbers(rawExpression);
         return calc(numbers);
     }
 

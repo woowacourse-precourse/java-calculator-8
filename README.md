@@ -33,8 +33,8 @@
 - [x] 입력받은 문자열의 유효성 검사
     - [x] 구분자, 숫자 외 문자 포함 시 예외 `IllegalArgumentException`
 - [x] 입력 문자열 중 수식부분을 구분자로 분리
-- [ ] 분리된 문자열이 허용된 숫자인지 유효성 검사
-    - [ ] 양의 정수 외 모두 예외 `IllegalArgumentException`
+- [x] 분리된 문자열이 허용된 숫자인지 유효성 검사
+    - [x] 양의 정수 외 모두 예외 `IllegalArgumentException`
 - [x] 분리된 문자열을 정수로 변환
 - [x] 덧셈 수행
 - [x] 계산 결과를 `결과 : N`형식으로 출력
