@@ -23,7 +23,7 @@ class InputValidateTest {
 
     @Test
     void startCustomForm() {
-        assertThat(InputValidate.startCustomForm("// \n")).isEqualTo(true);
+        assertThat(InputValidate.startCustomForm("// \n 123")).isEqualTo(true);
 
         assertThatThrownBy(() -> InputValidate.startCustomForm("//.\n"))
                 .isInstanceOf(IllegalArgumentException.class)

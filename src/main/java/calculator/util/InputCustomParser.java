@@ -8,7 +8,7 @@ public class InputCustomParser {
     public InputCustomParser(String input) {
         String[] parse = input.split("\n");
         this.customSeparator = parse[0].substring(2);
-        this.content = parse[1];
+        this.content = parse[1].trim();
     }
 
     public String getCustomSeparator() {
