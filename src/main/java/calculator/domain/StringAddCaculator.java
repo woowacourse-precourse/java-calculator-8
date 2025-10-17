@@ -14,17 +14,10 @@ public class StringAddCaculator {
             // "\"\""로 입력되는 경우 ""로 대체
             if (trimmed.equals("\"\"")) {
                 input = "";
-            // //;\\n1로 입력되는 경우 \n로 대체
-            } else if (input.contains("\\n")) { 
-                input = input.replace("\\n", "\n");
-            }
+            }}
+
+            String[] tokens = DelimiterParser.split(input);
+            int[] numbers = Validator.parseAndValidate(tokens);
+            return Arrays.stream(numbers).sum();
         }
-
-        String[] tokens = DelimiterParser.split(input);
-        int[] numbers = Validator.parseAndValidate(tokens);
-        return Arrays.stream(numbers).sum();
     }
-
-
-    
-}
