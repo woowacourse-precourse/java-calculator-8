@@ -1,5 +1,7 @@
 package calculator.service;
 
+import java.util.regex.Pattern;
+
 public class CalculatorService {
 
     public int calculate(String inputString) {
@@ -21,7 +23,14 @@ public class CalculatorService {
         if (inputString.contains("//")) {
             int delimiterStartIdx = inputString.indexOf("//");
             int delimiterEndIdx = inputString.indexOf("\\n");
-            return inputString.substring(delimiterStartIdx + 2, delimiterEndIdx);
+            if (delimiterStartIdx == -1 || delimiterEndIdx == -1) {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 사용입니다.");
+            }
+            String customDelimiter = inputString.substring(delimiterStartIdx + 2, delimiterEndIdx);
+            if (customDelimiter.isEmpty()) {
+                throw new IllegalArgumentException("커스텀 구분자로 아무것도 입력되지 않았습니다.");
+            }
+            return customDelimiter;
         }
         //ex: "//;\\n1,2,3;4"
         return null;
@@ -48,17 +57,25 @@ public class CalculatorService {
 
     //구분자 나누어서 합
     private int sum(String parseString, String customDelimiter) {
-        String DelimiterRegex = customDelimiter != null
-                ? "[" + customDelimiter + ",:]"
-                : "[,:]";
+        String DelimiterRegex;
+        if (customDelimiter != null) {
+            String escaped = Pattern.quote(customDelimiter);
+            DelimiterRegex = escaped + "|[,:]";
+        } else {
+            DelimiterRegex = "[,:]";
+        }
         String[] numberArray = parseString.split(DelimiterRegex);
         int tmpSum = 0;
         for (String num : numberArray) {
-            int number = Integer.parseInt(num);
-            if (number <= 0) {
-                throw new IllegalArgumentException("양수만 입력");
+            try {
+                int number = Integer.parseInt(num);
+                if (number <= 0) {
+                    throw new IllegalArgumentException("양수만 입력");
+                }
+                tmpSum += number;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("문자는 입력할 수 없습니다.");
             }
-            tmpSum += Integer.parseInt(num);
         }
         return tmpSum;
     }
