@@ -16,7 +16,8 @@ class ApplicationTest extends NsTest {
         });
     }
     @Test
-    void 다양한_커스텀_구분자_사용() {
+    void
+    다양한_커스텀_구분자_사용() {
         assertSimpleTest(() -> {
             run("//!@#$%^&*\\n1!2@3#4$5%6^7&8*9");
             assertThat(output()).contains("결과 : 45");
@@ -28,14 +29,6 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             run("1,2,3,4,5");
             assertThat(output()).contains("결과 : 15");
-        });
-    }
-
-    @Test
-    void 숫자를_커스텀_구분자로_사용한_사용자_입력() {
-        assertSimpleTest(() -> {
-            run("//123\\n4152637");
-            assertThat(output()).contains("결과 : 22");
         });
     }
 
@@ -77,6 +70,14 @@ class ApplicationTest extends NsTest {
                 assertThatThrownBy(() -> runException("------------"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    @Test
+    void 숫자를_커스텀_구분자로_사용한_사용자_입력() {
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("//123\n4152637"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
     }
 
     @Override
