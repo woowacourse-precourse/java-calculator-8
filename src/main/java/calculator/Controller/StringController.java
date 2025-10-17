@@ -36,4 +36,16 @@ public class StringController {
         }
         return total;
     }
+
+    public static boolean isNotNumber(String[] splitstr) {
+        for (String s : splitstr) {
+            try {
+                Integer.parseInt(s);
+            }
+            catch (NumberFormatException e) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
