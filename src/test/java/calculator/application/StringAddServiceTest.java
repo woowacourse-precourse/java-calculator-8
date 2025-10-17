@@ -28,4 +28,12 @@ class StringAddServiceTest {
         int result = service.add("5");
         Assertions.assertEquals(5, result);
     }
+
+    @Test
+    @DisplayName("null을 입력하면 0을 반환한다.")
+    void should_return_zero_for_null_input() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add(null);
+        Assertions.assertEquals(0, result);
+    }
 }
