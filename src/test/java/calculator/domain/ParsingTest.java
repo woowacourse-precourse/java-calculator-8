@@ -39,4 +39,11 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1;2");
         assertThat(parser.parsingCustomDelimiter().sum()).isEqualTo(3);
     }
+
+    @Test
+    void 모든_구분자_파싱() {
+        Parsing parser = new Parsing("//;\n1;2,3:4");
+        assertThat(parser.parsingAnyDelimiter().sum()).isEqualTo(10);
+    }
+
 }
