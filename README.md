@@ -17,9 +17,9 @@
 - [✅] 분리된 숫자들의 합을 계산한다.
 
 ### 4. 입력값 유효성 검증
-- [x] 숫자가 아닌 값이 포함되어 있다면, `IllegalArgumentException`을 발생시킨다.
-- [x] 음수나 0이 포함되어 있다면,`IllegalArgumentException`을 발생시킨다.
-- [x] 잘못된 커스텀 구분자 형식이라면, `IllegalArgumentException`을 발생시킨다.
+- [✅] 숫자가 아닌 값이 포함되어 있다면, `IllegalArgumentException`을 발생시킨다.
+- [✅] 음수나 0이 포함되어 있다면,`IllegalArgumentException`을 발생시킨다.
+- [✅] 잘못된 커스텀 구분자 형식이라면, `IllegalArgumentException`을 발생시킨다.
 
 ### 5. 결과 출력
 - [x] 계산된 합은 `결과 : {sum}` 의 형식으로 출력한다.
