@@ -23,6 +23,7 @@ public class CalculatorController {
             inputMessage = getInput();
         } catch (NoSuchElementException e) {
             result = 0;
+            printMessage(String.format(Message.PRINT_FINAL_RESULT, result));
             return;
         }
 
