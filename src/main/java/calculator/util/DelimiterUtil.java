@@ -32,4 +32,13 @@ public class DelimiterUtil {
             throw new IllegalArgumentException();
         }
     }
+
+    public String getDelimiterRegistrationRemovedInput(String input) {
+        validateDelimiterRegisterForm(input);
+        if (input.startsWith("//") && input.contains("\\n")) {
+            int beginIndex = input.indexOf("\\n") + "\\n".length();
+            return input.substring(beginIndex);
+        }
+        return input;
+    }
 }
