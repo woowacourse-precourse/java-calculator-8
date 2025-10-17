@@ -124,8 +124,8 @@ class ApplicationTest extends NsTest {
         Integer[] numberarray = ChangeToNumber(splitstring);
         assertThat(numberarray[0]).isEqualTo(0);
         assertThat(numberarray[1]).isEqualTo(1);
-        assertThat(numberarray[1]).isEqualTo(2);
-        assertThat(numberarray[1]).isEqualTo(3);
+        assertThat(numberarray[2]).isEqualTo(2);
+        assertThat(numberarray[3]).isEqualTo(3);
     }
 
     @Test
@@ -137,7 +137,7 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 숫자_총합_테스트1() {
-        Integer[] numberarray = new Integer[]{};
+        Integer[] numberarray = new Integer[]{1, 2, 3};
         Integer total = Total(numberarray);
         assertThat(total).isEqualTo(6);
     }
