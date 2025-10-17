@@ -33,6 +33,12 @@ class ApplicationTest extends NsTest {
         assertThat(result).isEqualTo(false);
     }
 
+    @Test
+    void 커스텀구분자_생성_요청_테스트2() {
+        boolean result = StringCheck_ContainCustomSeparator("//1\\n");
+        assertThat(result).isEqualTo(true);
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
