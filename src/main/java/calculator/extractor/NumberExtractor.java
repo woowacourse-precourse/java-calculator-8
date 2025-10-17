@@ -15,10 +15,16 @@ public class NumberExtractor {
 
     public List<Long> parseNumber(List<Delimiter> delimiters, String data) {
         String splitData = getSplitData(data);
+        String[] numbers = splitNumber(delimiters, splitData);
+        return convertToNumbers(numbers);
+    }
 
+    private String[] splitNumber(List<Delimiter> delimiters, String splitData) {
         String pattern = builder.buildRegexPattern(delimiters);
-        String[] numbers = splitData.split(pattern);
+        return splitData.split(pattern);
+    }
 
+    private List<Long> convertToNumbers(String[] numbers) {
         return Arrays.stream(numbers)
                 .filter((s) -> !s.isEmpty())
                 .map(Long::valueOf)
