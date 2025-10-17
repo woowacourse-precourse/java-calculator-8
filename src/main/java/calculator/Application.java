@@ -1,5 +1,10 @@
 package calculator;
 
+import calculator.calculate.CalculateService;
+import calculator.input.InputService;
+import calculator.input.Numbers;
+import calculator.output.OutputService;
+
 /**
  * <h2>문자열 덧셈 계산기</h2>
  * 문자열의 숫자를 추출해서 더합니다.
@@ -23,5 +28,8 @@ public class Application {
         Numbers numbers = inputService.inputProcess();
         CalculateService calculateService = new CalculateService();
         Number number = calculateService.processCalculate(numbers);
+        OutputService outputService = new OutputService();
+        String result = outputService.outputProcess(number);
+        System.out.println("결과 : " + result);
     }
 }

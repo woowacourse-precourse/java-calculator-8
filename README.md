@@ -5,13 +5,16 @@
 ## 구조
 ```
 calculator/
+├── input/                            # 입력 패키지
+│   ├── Input                         # 구분자와 입력값을 관리하는 불변 도메인 클래스입니다.
+│   ├── InputService                  # 입력의 프로세스를 진행하는 서비스 클래스입니다.
+│   └── Numbers                       # 숫자 배열과 BigDecimal 여부를 필드로 가지며 검증 및 파싱을 담당하는 불변 도메인 클래스입니다.
+├── calculate/                        # 계산 패키지
+│   └── CalculateService              # 계산을 담당하는 클래스입니다.
+├── outputService/                           # 출력 패키지
+│    └── Output                       # 출력을 담당하는 클래스입니다.
 ├── Application                       # 애플리케이션 실행점입니다.
-├── Input                             # 구분자와 입력값을 관리하는 불변 도메인 클래스입니다.
-├── InputService                      # 입력의 프로세스를 진행하는 서비스 클래스입니다.
-├── Numbers                           # 숫자 배열과 BigDecimal 여부를 필드로 가지며 검증 및 파싱을 담당하는 불변 도메인 클래스입니다.
-├── CalculateService                  # 계산을 담당하는 클래스입니다.
-├── Output                            # 출력을 담당하는 클래스입니다.
-├── ExceptionGenerator                # 예외를 중앙에서 발생시키는 클래스입니다.
+└──  ExceptionGenerator               # 예외를 중앙에서 발생시키는 클래스입니다.
 ```
 ## 기능 목록
 
@@ -47,6 +50,7 @@ calculator/
 ### 출력
 - 결과가 BigDecimal일 경우 지수 표기법을 활용하여 출력한다.
 - 결과가 double일 경우 기본 숫자 표기로 출력한다.
+- 소숫점이 0일경우 제거하고 정수만 반환한다.
 
 ### 예외발생기
 - 모든 예외는 중앙의 ExceptionGenerator 클래스에 넘기고 발생시킨다.
