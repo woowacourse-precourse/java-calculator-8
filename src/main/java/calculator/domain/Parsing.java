@@ -87,5 +87,8 @@ public class Parsing {
         if (customDelimiter.length() >= 2) {
             throw new IllegalArgumentException("구분자는 하나");
         }
+        if (Character.isDigit(customDelimiter.charAt(0))) {
+            throw new IllegalArgumentException("구분자는 문자만");
+        }
     }
 }
