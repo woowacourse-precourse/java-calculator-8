@@ -1,6 +1,7 @@
 package domain;
 
 import java.util.Arrays;
+import java.util.regex.Pattern;
 
 public class Delimiter {
 
@@ -15,8 +16,16 @@ public class Delimiter {
     }
 
     public int[] splitToInts(String numberPart) {
-        return Arrays.stream(numberPart.split(value))
+        return Arrays.stream(numberPart.split(Pattern.quote(value)))
                 .mapToInt(i -> Integer.parseInt(i))
                 .toArray();
+    }
+
+    public String extractNumbers(String input) {
+
+        if (input.startsWith("//")) {
+            return input.substring(5);
+        }
+        return input;
     }
 }
