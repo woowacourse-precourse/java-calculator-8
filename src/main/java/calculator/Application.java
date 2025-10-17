@@ -1,5 +1,6 @@
 package calculator;
 
+import calculator.action.Runner;
 import calculator.io.ConsoleInput;
 import calculator.io.ConsoleOutput;
 
@@ -9,5 +10,6 @@ public class Application {
         ConsoleInput in = new ConsoleInput();
         ConsoleOutput out = new ConsoleOutput();
         Runner run = new Runner(in,out);
+        run.run();
     }
 }
