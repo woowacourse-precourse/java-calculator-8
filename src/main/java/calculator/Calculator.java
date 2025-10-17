@@ -12,6 +12,9 @@ public class Calculator {
     }
 
     public Integer operate(String rawExpression) {
+        if (rawExpression.isBlank()) {
+            return 0;
+        }
         List<String> tokens = tokenizeByDelimiters(rawExpression);
         List<Integer> numbers = parseTokenToInteger(tokens);
         return calc(numbers);
