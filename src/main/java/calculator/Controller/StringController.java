@@ -85,7 +85,7 @@ public class StringController {
             model.setSeparator(AddCustomSeparator(model.getString()));
         }
 
-        if (StringCheck_isDefaultSeparator(model.getString())) {
+        if (StringCheck_isDefaultSeparator(model.getSeparator())) {
             throw new IllegalArgumentException("디폴트구분자를 커스텀구분자로 생성할 수 없습니다.");
         }
         model.setSplitstring(SplitString(model.getString(), model.getSeparator()));
