@@ -28,6 +28,7 @@ public class CalculatorController {
             outputView.printResult(result);
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
+            throw  e;
         }
     }
 }
