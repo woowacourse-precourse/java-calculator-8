@@ -54,4 +54,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("구분자는 연속으로 불가");
     }
+
+    @Test
+    void 구분자_시그니처_비었을때_예외처리() {
+        Parsing parser = new Parsing("//\n1");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("구분자 시그니처 속 문자필요");
+    }
 }
