@@ -7,7 +7,7 @@ public class ExtractedNumbers {
 
     public ExtractedNumbers(List<Double> numbers) {
         validateNoNegativeNumbers(numbers);
-        this.numbers = numbers;
+        this.numbers = List.copyOf(numbers);
     }
 
     private void validateNoNegativeNumbers(List<Double> numbers) {

@@ -17,12 +17,6 @@ class ExtractedNumbersTest {
     void negativeNumber_throwsException() {
         List<Double> negativeNumbers = List.of(-1d, -2d, 3d);
 
-        IllegalArgumentException illegalArgumentException = assertThrows(IllegalArgumentException.class, () -> {
-            new ExtractedNumbers(negativeNumbers);
-        });
-        String message = illegalArgumentException.getMessage();
-        assertEquals("사용자는 음수를 입력할 수 없습니다", message);
-
         assertThatThrownBy(() -> new ExtractedNumbers(negativeNumbers))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("사용자는 음수를 입력할 수 없습니다");
@@ -45,6 +39,6 @@ class ExtractedNumbersTest {
 
         double result = extractedNumbers.sum();
 
-        assertThat(result).isEqualTo(0);
+        assertThat(result).isZero();
     }
 }
