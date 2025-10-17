@@ -18,6 +18,12 @@ public class NumberParserTest {
         assertThat(result).containsExactly(0);
     }
 
+    @Test
+    void 숫자만입력() {
+        List<Integer> result = parser.parse("1");
+        assertThat(result).containsExactly(1);
+    }
+
 //    테스트 값 예시, "1,2" / "1,2,3" / "1,2:3"
     @Test
     void 기본구분자문자열() {
@@ -29,6 +35,12 @@ public class NumberParserTest {
     void 커스텀구분자문자열() {
         List<Integer> result = parser.parse("//;\n1;2;3");
         assertThat(result).containsExactly(1, 2, 3);
+    }
+
+    @Test
+    void 커스텀구분자숫자만입력() {
+        List<Integer> result = parser.parse("//;\n1");
+        assertThat(result).containsExactly(1);
     }
 
     @Test
