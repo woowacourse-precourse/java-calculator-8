@@ -70,4 +70,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("구분자는 하나");
     }
+
+    @Test
+    void 구분자가_숫자일때_예외처리() {
+        Parsing parser = new Parsing("//3\n1,3,3");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("구분자는 문자만");
+    }
 }
