@@ -35,7 +35,7 @@ public class Parsing {
     }
 
     public Numbers parsingString() {
-        if (input.isEmpty()) {
+        if (input == null || input.isEmpty()) {
             return new Numbers(Collections.emptyList());
         }
 
