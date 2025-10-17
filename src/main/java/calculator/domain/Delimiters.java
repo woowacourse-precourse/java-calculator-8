@@ -53,6 +53,10 @@ public class Delimiters {
         }
     }
 
+    public List<Character> getCustomDelimiters() {
+        return customDelimiters;
+    }
+
     private void checkCustomDelimiterCondition(char customDelimiter) {
         if (Character.isDigit(customDelimiter)) {
             throw new IllegalDelimiterException(ExceptionMessage.DELIMITER_CONTAINS_NUMBER);
