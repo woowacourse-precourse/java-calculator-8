@@ -16,6 +16,16 @@ public class Application {
             result = 0;
             System.out.println("결과 : " + result);
             return;
+        } else if (input.startsWith("//")) {
+            String delimter = input.substring(2, 3);
+            String newInput = input.substring(5);
+            numbers = newInput.split(delimter);
+
+            for (int i = 0; i < numbers.length; i++) {
+                sum += Integer.parseInt(numbers[i]);
+            }
+            System.out.println("결과 : " + sum);
+
         } else {
             numbers = replaceInput.split(",");
 
