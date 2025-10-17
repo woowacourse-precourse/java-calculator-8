@@ -1,9 +1,9 @@
-package calculator.ui;
+package calculator.view;
 
 import static calculator.constants.OutputViewMessage.ADD_INFO_GUIDANCE;
 import static calculator.constants.OutputViewMessage.RESULT_INFO_GUIDANCE;
 
-import calculator.NumberValue;
+import calculator.domain.NumberValue;
 
 public class ConsoleOutputView implements OutputView {
     @Override

@@ -1,4 +1,4 @@
-package calculator.ui;
+package calculator.view;
 
 import camp.nextstep.edu.missionutils.Console;
 

@@ -1,6 +1,6 @@
-package calculator.ui;
+package calculator.view;
 
-import calculator.NumberValue;
+import calculator.domain.NumberValue;
 
 public interface OutputView {
     void printAddInfoGuidance();

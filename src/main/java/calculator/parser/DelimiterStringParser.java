@@ -1,7 +1,9 @@
-package calculator;
+package calculator.parser;
 
 import static calculator.constants.ExceptionMessage.CUSTOM_DELIMITER_CANNOT_BE_NUMBER;
 
+import calculator.domain.NumberValue;
+import calculator.domain.NumberValues;
 import java.util.Arrays;
 import java.util.List;
 

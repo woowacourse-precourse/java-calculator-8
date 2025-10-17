@@ -1,7 +1,10 @@
-package calculator;
+package calculator.controller;
 
-import calculator.ui.InputView;
-import calculator.ui.OutputView;
+import calculator.domain.NumberValue;
+import calculator.domain.NumberValues;
+import calculator.parser.Parser;
+import calculator.view.InputView;
+import calculator.view.OutputView;
 
 public class CalculatorApp {
     private final InputView inputView;

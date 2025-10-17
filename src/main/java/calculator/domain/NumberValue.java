@@ -1,4 +1,4 @@
-package calculator;
+package calculator.domain;
 
 import static calculator.constants.ExceptionMessage.INVALID_INPUT_FORMAT;
 

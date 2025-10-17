@@ -3,6 +3,7 @@ package calculator;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import calculator.parser.DelimiterStringParser;
 import org.junit.jupiter.api.Test;
 
 class ParserTest {
