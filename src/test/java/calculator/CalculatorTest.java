@@ -18,11 +18,20 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("숫자 하나만 문자열에 들어왔을 경우 그대로 반환한다.")
+    @DisplayName("한자리의 숫자만 문자열에 들어왔을 경우 그대로 반환한다.")
     void calculate_oneNumber() {
         Calculator calculator = new Calculator();
 
         assertThat(calculator.calculate("3")).isEqualTo(3);
         assertThat(calculator.calculate("8")).isEqualTo(8);
+    }
+
+    @Test
+    @DisplayName("두자리 이상의 숫자만 문자열에 들어왔을 경우 그대로 반환한다.")
+    void calculate_multiDigitNumber() {
+        Calculator calculator = new Calculator();
+
+        assertThat(calculator.calculate("20")).isEqualTo(20);
+        assertThat(calculator.calculate("365")).isEqualTo(365);
     }
 }
