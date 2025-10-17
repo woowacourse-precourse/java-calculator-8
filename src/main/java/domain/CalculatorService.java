@@ -1,6 +1,5 @@
-package service;
+package domain;
 
-import domain.Delimiter;
 import dto.CalculatorRequest;
 import util.PatternValidator;
 import java.util.Arrays;
@@ -21,7 +20,7 @@ public class CalculatorService {
         String input = calculatorRequest.getInput();
 
         if (input.startsWith("//")) {
-            String numPart = input.substring(5);
+            String numPart = input.substring(5);// -> //*\n
             return Arrays.stream(delimiter.splitToInts(numPart))
                     .sum();
         }

@@ -2,7 +2,7 @@ package config;
 
 import controller.CalculatorController;
 import domain.Delimiter;
-import service.CalculatorService;
+import domain.CalculatorService;
 import view.ConsoleInput;
 import view.ConsoleOutput;
 import view.Input;

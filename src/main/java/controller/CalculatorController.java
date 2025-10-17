@@ -2,7 +2,7 @@ package controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import dto.CalculatorRequest;
-import service.CalculatorService;
+import domain.CalculatorService;
 import view.Input;
 import view.Output;
 
