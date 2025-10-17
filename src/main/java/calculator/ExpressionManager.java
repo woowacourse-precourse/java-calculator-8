@@ -72,8 +72,8 @@ public class ExpressionManager {
     }
 
     private static void validateCustomDelimiter(String customDelimiter) {
-        validateBlank(customDelimiter);
-        validateLength(customDelimiter);
+        validateCustomDelimiterBlank(customDelimiter);
+        validateCustomDelimiterLength(customDelimiter);
         validateDigit(customDelimiter);
     }
 
@@ -89,16 +89,21 @@ public class ExpressionManager {
                 .anyMatch(delimiter -> ('0' <= delimiter) && (delimiter <= '9'));
     }
 
-    private static void validateBlank(String customDelimiter) {
+    private static void validateCustomDelimiterBlank(String customDelimiter) {
+        if (customDelimiter.isBlank()) {
+            String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
+            throw new IllegalArgumentException(message);
+        }
         for (int i = 0; i < customDelimiter.length(); i++) {
             if (Character.isWhitespace(customDelimiter.charAt(i))) {
                 String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
                 throw new IllegalArgumentException(message);
             }
         }
+
     }
 
-    private static void validateLength(String customDelimiter) {
+    private static void validateCustomDelimiterLength(String customDelimiter) {
         if (CUSTOM_DELIMITER_LENGTH_MAX < customDelimiter.length()) {
             String message = "커스텀 구분자는 문자 " + CUSTOM_DELIMITER_LENGTH_MAX + "개 까지만 지정 가능합니다.";
             throw new IllegalArgumentException(message);
