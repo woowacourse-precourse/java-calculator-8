@@ -8,25 +8,16 @@ import view.ConsoleOutput;
 import view.Input;
 import view.Output;
 
+// Factory 객체
 public class AppConfig {
 
-    private final CalculatorController calculatorController;
-    private final CalculatorService calculatorService;
-    private final Delimiter delimiter;
-    private final Input input;
-    private final Output output;
 
-    public AppConfig() {
-        // 클래스 의존성 주입
-        this.delimiter = new Delimiter("[,:]");
-        this.calculatorService = new CalculatorService(delimiter);
-        this.input = new ConsoleInput();
-        this.output = new ConsoleOutput();
-        this.calculatorController = new CalculatorController(input, output, calculatorService);
-
-        // 의존성 주입 후 Controller 실행
-        calculatorController.run();
+    public CalculatorController calculatorController() {
+        Delimiter delimiter = new Delimiter("[,:]");
+        CalculatorService service = new CalculatorService(delimiter);
+        Input input = new ConsoleInput();
+        Output output = new ConsoleOutput();
+        return new CalculatorController(input, output, service);
     }
-
 
 }
