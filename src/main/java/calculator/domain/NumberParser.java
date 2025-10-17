@@ -43,7 +43,11 @@ public class NumberParser {
 
 //    커스텀 구분자로 구분
     private List<Integer> parseCustom(String input) {
-        Matcher matcher = Pattern.compile("^//(.)\\n(.*)$").matcher(input);
+//        테스트 코드에서 "//;\\n1"으로 입력 문자열이 들어올 때, 오류 발생
+        input = input.replace("\\n", "\n");
+
+        Pattern pattern = Pattern.compile("//(.)\n(.*)");
+        Matcher matcher = pattern.matcher(input);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("잘못된 커스텀 형식");
         }
