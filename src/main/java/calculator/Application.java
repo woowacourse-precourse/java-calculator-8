@@ -15,5 +15,6 @@ public class Application {
         CalculatorUtil calculatorUtil = new CalculatorUtil();
 
         Integer[] numbers = inputParser.splitNumbers(input);
+        int sum = calculatorUtil.sum(numbers);
     }
 }
