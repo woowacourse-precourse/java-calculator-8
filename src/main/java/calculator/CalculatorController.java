@@ -13,6 +13,7 @@ public class CalculatorController {
 
     public void run() {
         String inputExpression = readExpression();
+        
         Integer result = calculator.operate(inputExpression);
         outputView.printResult(result);
     }
