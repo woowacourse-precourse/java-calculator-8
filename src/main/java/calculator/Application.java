@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import controller.CalculatorController;
 import dto.CalculatorRequest;
 import service.CalculatorService;
 import view.ConsoleInput;
@@ -21,12 +22,8 @@ public class Application {
 
     public static void main(String[] args) {
 
-        input = new ConsoleInput();
-        input.printInput();
-        CalculatorRequest calculatorRequest = new CalculatorRequest(Console.readLine());
-        int sum = calculatorService.calculate(calculatorRequest);
-        output = new ConsoleOutput();
-        output.printOutput(sum);
+        CalculatorController calculatorController = new CalculatorController(new ConsoleInput(), new ConsoleOutput(), new CalculatorService());
+        calculatorController.run();
 
     }
 }

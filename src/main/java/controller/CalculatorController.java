@@ -23,7 +23,6 @@ public class CalculatorController {
 
     public void run() {
 
-
         input.printInput();
         CalculatorRequest calculatorRequest = new CalculatorRequest(Console.readLine());
         int sum = calculatorService.calculate(calculatorRequest);
