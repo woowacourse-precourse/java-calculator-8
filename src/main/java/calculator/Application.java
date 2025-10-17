@@ -11,29 +11,25 @@ public class Application {
         Calculator calculator = new Calculator();
 
         try {
-            // InputReader 호출
-            String inputString = reader.readInput("덧셈할 문자열을 입력해 주세요. (예: 1,2:3 또는 //;\n1;2)");
-
-            // StringParser 호출
+            // 정상 로직
+            String inputString = reader.readInput("덧셈할 문자열을 입력해 주세요. ");
             List<Integer> numbers = parser.parse(inputString);
-
-            // Calculator 호출
             int result = calculator.sum(numbers);
-
-            // 결과 출력
             System.out.println("결과 : " + result);
 
         } catch (IllegalArgumentException e) {
-            // 잘못된 입력(음수, 숫자가 아닌 값 등) 시 발생하는 예외 처리
+            // 사용자에게 오류 메시지를 출력합니다.
             System.err.println("잘못된 값이 입력되었습니다. 오류 메시지:");
             System.err.println(e.getMessage());
 
+            throw e;
+
         } catch (Exception e) {
-            // 그 밖의 예외
+            // 예상치 못한 오류에 대한 처리
             System.err.println("예상치 못한 오류가 발생하여 프로그램을 종료합니다.");
             System.err.println(e.getMessage());
 
-            System.exit(1);
+            throw new RuntimeException(e);
         }
     }
 }
