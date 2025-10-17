@@ -22,4 +22,12 @@ class CalculatorTest {
         assertEquals(15, result);
     }
 
+    @Test
+    @DisplayName("계산기는 빈 리스트를 입력 받으면 0을 반환한다.")
+    void should_return_zero_for_empty_list() {
+        Calculator calculator = new Calculator();
+        int result = calculator.add(List.of());
+        assertEquals(0, result);
+    }
+
 }
