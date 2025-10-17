@@ -1,13 +1,10 @@
 package calculator.validate;
 
-public class InputValidate {
-    private static final String USER_SEPARATOR_REGEX = "^//n(^[^0-9.])\\n.*";
+import calculator.constant.RegexConstants;
 
+public class InputValidate {
     public static boolean isUserDefineSeparate(String input) {
-        if (input.matches(USER_SEPARATOR_REGEX)) {
-            return true;
-        }
-        throw new IllegalArgumentException();
+        return input.matches(RegexConstants.USER_SEPARATOR_REGEX);
     }
 
     public static boolean checkSeparator(String input, String separator) {
