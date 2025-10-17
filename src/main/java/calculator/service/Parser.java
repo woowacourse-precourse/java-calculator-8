@@ -18,5 +18,20 @@ public class Parser {
         return ',';
     }
 
+    private List<String> separate(String data, int startIndex, List<Character> separators) {
+        List<String> result = new ArrayList<>();
+        int startNum = startIndex;
+        for (int i = startIndex; i < data.length(); i++) {
+            if (separators.contains(data.charAt(i))) {
+                result.add(data.substring(startNum, i));
+                startNum = i + 1;
+            }
+        }
+        if (startNum < data.length()) {
+            result.add(data.substring(startNum));
+        }
+        return result;
+    }
+
 
 }
