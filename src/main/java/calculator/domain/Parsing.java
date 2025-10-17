@@ -51,4 +51,22 @@ public class Parsing {
 
         return new Numbers(numbersAfterSplit);
     }
+
+    public Numbers parsingAnyDelimiter() {
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(stringToBeConverted);
+        StringBuilder delimiter = new StringBuilder();
+        String stringAfterDelimiter = null;
+        delimiter.append("[,:");
+
+        if (matcher.find()) {
+            delimiter.append(matcher.group(1)).append("]");
+            stringAfterDelimiter = matcher.group(2);
+        }
+
+        List<Integer> numbersAfterSplit = Arrays.stream(stringAfterDelimiter.split(delimiter.toString()))
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+
+        return new Numbers(numbersAfterSplit);
+    }
 }
