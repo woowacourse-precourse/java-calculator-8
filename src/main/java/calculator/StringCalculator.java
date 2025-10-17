@@ -48,11 +48,23 @@ public class StringCalculator {
 
     // 커스텀 구분자 포맷 검증
     private void validateCustom(int newlineIndex) {
-
+      
     }
 
     // 토큰 배열의 합을 계산
     private int sumTokens(String[] tokens) {
         return 1;
+    }
+
+    // 문자열이 양의 정수인지 검증 후 반환
+    private int positiveInteger(String token) {
+        for (int i = 0; i < token.length(); i++) {
+            char c = token.charAt(i);
+            
+        }
+
+        int number = Integer.parseInt(token);
+      
+        return number;
     }
 }
