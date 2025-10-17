@@ -1,5 +1,6 @@
 package calculator.domain;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class Calculator {
@@ -29,6 +30,12 @@ public class Calculator {
     // 총합 반환
     public Integer getTotal(){
         return total;
+    }
+
+    // 구분자로 숫자 쪼개기
+    public String[] splitNumber(String numberString){
+        String[] numberList=numberString.split(delimeter);
+        return numberList;
     }
 
 
