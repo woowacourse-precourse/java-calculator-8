@@ -103,12 +103,6 @@ class ApplicationTest extends NsTest {
         assertThat(splitstring[2]).isEqualTo("3");
     }
 
-    @Test
-    void 숫자_총합_테스트1() {
-        Integer[] numberarray = new Integer[]{};
-        Integer total = Total(numberarray);
-        assertThat(total).isEqualTo(6);
-    }
 
     @Test
     void 숫자_아닌지_검사_테스트1() {
@@ -131,6 +125,12 @@ class ApplicationTest extends NsTest {
         assertThat(isnegativenumber).isEqualTo(true);
     }
 
+    @Test
+    void 숫자_총합_테스트1() {
+        Integer[] numberarray = new Integer[]{};
+        Integer total = Total(numberarray);
+        assertThat(total).isEqualTo(6);
+    }
 
     @Override
     public void runMain() {
