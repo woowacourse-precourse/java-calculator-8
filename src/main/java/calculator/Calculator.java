@@ -20,7 +20,7 @@ public class Calculator {
     }
 
     private void validateNull(String userInput) {
-        if (userInput.equals(null)) {
+        if (userInput == null) {
             throw new IllegalArgumentException("null은 입력할 수 없습니다.");
         }
     }
