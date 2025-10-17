@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 public class StringAddService {
 
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\R(.*)$", Pattern.DOTALL);
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\\\n(.*)$");
     private static final int CUSTOM_DELIM_GROUP = 1;
     private static final int NUMBERS_PART_GROUP = 2;
 

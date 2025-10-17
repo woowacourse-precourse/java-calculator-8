@@ -101,7 +101,15 @@ class StringAddServiceTest {
     @DisplayName("커스텀 구분자가 있는 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
     void should_add_numbers_with_custom_delimiter() {
         StringAddService service = new StringAddService(new Calculator());
-        int result = service.add("//;\n1;2;3");
+        int result = service.add("//;\\n1;2;3");
+        assertEquals(6, result);
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자 사이에 공백이 있는 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
+    void should_add_numbers_with_custom_delimiter_and_whitespace() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("//;\\n 1 ; 2 ; 3 ");
         assertEquals(6, result);
     }
 }
