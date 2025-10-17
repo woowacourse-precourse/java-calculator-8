@@ -49,4 +49,14 @@ class CalculatorTest {
         });
     }
 
+    @Test
+    @DisplayName("숫자를 더하던 중 언더플로우가 발생하면 예외를 던진다.")
+    void should_throw_exception_on_underflow() {
+        Calculator calculator = new Calculator();
+
+        assertThrows(IllegalStateException.class, () -> {
+            calculator.add(List.of(Integer.MIN_VALUE, -1));
+        });
+    }
+
 }
