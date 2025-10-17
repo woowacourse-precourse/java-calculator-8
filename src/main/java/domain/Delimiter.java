@@ -11,10 +11,6 @@ public class Delimiter {
         this.value = value;
     }
 
-    public void updateValue(String value) {
-        this.value = value;
-    }
-
     public int[] splitToInts(String numberPart) {
         return Arrays.stream(numberPart.split(Pattern.quote(value)))
                 .mapToInt(i -> Integer.parseInt(i))
@@ -22,8 +18,8 @@ public class Delimiter {
     }
 
     public String extractNumbers(String input) {
-
         if (input.startsWith("//")) {
+            this.value = input.substring(2,3);
             return input.substring(5);
         }
         return input;
