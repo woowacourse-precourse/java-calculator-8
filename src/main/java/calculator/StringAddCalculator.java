@@ -10,21 +10,25 @@ public class StringAddCalculator {
     private static final String CUSTOM_DELIMITER_CLOSER = "\\n";
 
     public static int add(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException("문자열은 반드시 입력해야합니다.");
-        }
+        CalculatorValidator.checkInputIsNotNull(input);
 
         if (input.isEmpty()) {
             return 0;
         }
 
         DelimiterSpec spec = parseDelimiter(input);
+        String[] tokens = spec.numbers.split(spec.regex, -1);
 
-        String[] tokens = spec.numbers.split(spec.regex);
         int sum = 0;
         for (String token : tokens) {
-            if (token.isEmpty()) continue;
-            sum += Integer.parseInt(token);
+            CalculatorValidator.checkTokenNotEmpty(token);
+            CalculatorValidator.checkTokenHasNoWhitespace(token);
+            CalculatorValidator.checkTokenIsInteger(token);
+
+            int number = Integer.parseInt(token);
+            CalculatorValidator.checkIsPositive(number);
+
+            sum += number;
         }
 
         return sum;
@@ -36,20 +40,13 @@ public class StringAddCalculator {
         }
 
         int customDelimCloserIndex = input.indexOf(CUSTOM_DELIMITER_CLOSER);
-        if (customDelimCloserIndex < 0) {
-            throw new IllegalArgumentException("커스텀 구분자 형식 오류: 리터럴 \\n 누락");
-        }
+        CalculatorValidator.checkCustomDelimiterExists(customDelimCloserIndex);
 
         String delimiterPart = input.substring(CUSTOM_DELIMITER_PREFIX.length(), customDelimCloserIndex);
-
-        if (delimiterPart.length() != 1) {
-            throw new IllegalArgumentException("커스텀 구분자는 반드시 1문자여야 합니다.");
-        }
+        CalculatorValidator.checkCustomDelimiterLengthIsOne(delimiterPart);
 
         char delimiter = delimiterPart.charAt(0);
-        if(Character.isDigit(delimiter)) {
-            throw new IllegalArgumentException("숫자는 커스텀 구분자로 활용할 수 없습니다: " + delimiter);
-        }
+        CalculatorValidator.checkCustomDelimiterIsNotDigit(delimiter);
 
         String regex = Pattern.quote(String.valueOf(delimiter));
         String numbers = input.substring(customDelimCloserIndex + CUSTOM_DELIMITER_CLOSER.length());
