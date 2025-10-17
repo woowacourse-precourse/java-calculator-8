@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.List;
+
 public class CalculatorManager {
 
 	private InputStartWriter inputStartWriter = new InputStartWriter();
@@ -8,5 +10,8 @@ public class CalculatorManager {
 	public void start() {
 		inputStartWriter.writeStartComment();
 		String inputString = inputReader.read();
+
+		CustomDelimiterExtractor customDelimiterExtractor = new CustomDelimiterExtractor();
+		List<String> delimiters = customDelimiterExtractor.extract(inputString);
 	}
 }
