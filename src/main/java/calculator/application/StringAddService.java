@@ -10,6 +10,8 @@ public class StringAddService {
 
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\R(.*)$", Pattern.DOTALL);
+    private static final int CUSTOM_DELIM_GROUP = 1;
+    private static final int NUMBERS_PART_GROUP = 2;
 
     private final Calculator calculator;
 
@@ -38,8 +40,8 @@ public class StringAddService {
     private String[] splitTokens(String input) {
         Matcher m = CUSTOM_DELIMITER_PATTERN.matcher(input);
         if (m.matches()) {
-            String custom = Pattern.quote(m.group(1));
-            String numbersPart = m.group(2);
+            String custom = Pattern.quote(m.group(CUSTOM_DELIM_GROUP));
+            String numbersPart = m.group(NUMBERS_PART_GROUP);
             return numbersPart.split(custom);
         }
         return input.split(DEFAULT_DELIMITERS_REGEX);
