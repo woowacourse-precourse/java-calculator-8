@@ -22,7 +22,14 @@ public class Application {
         }
 
         for (String num : nums) {
-            ans += Integer.parseInt(num);
+            if (num.isBlank()) {
+                continue;
+            }
+            int pos = Integer.parseInt(num);
+            if (pos <= 0) {
+                throw new IllegalArgumentException();
+            }
+            ans += pos;
         }
 
         System.out.println("결과 : " + ans);
