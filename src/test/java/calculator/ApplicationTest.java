@@ -46,29 +46,25 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트1()
-    {
+    void 커스텀구분자가_디폴트구분자인지_검사_테스트1() {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(",");
         assertThat(isDefaultSeparator).isEqualTo(true);
     }
 
     @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트2()
-    {
+    void 커스텀구분자가_디폴트구분자인지_검사_테스트2() {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(":");
         assertThat(isDefaultSeparator).isEqualTo(true);
     }
 
     @Test
-    void 커스텀구분자가_디폴트구분자인지_검사_테스트3()
-    {
+    void 커스텀구분자가_디폴트구분자인지_검사_테스트3() {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(";");
         assertThat(isDefaultSeparator).isEqualTo(false);
     }
 
     @Test
-    void 문자열_분리_테스트1()
-    {
+    void 문자열_분리_테스트1() {
         String[] splitstring = SplitString("1,2,3", "");
         assertThat(splitstring[0]).isEqualTo("1");
         assertThat(splitstring[1]).isEqualTo("2");
@@ -76,8 +72,7 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 문자열_분리_테스트2()
-    {
+    void 문자열_분리_테스트2() {
         String[] splitstring = SplitString("1,2:3", "");
         assertThat(splitstring[0]).isEqualTo("1");
         assertThat(splitstring[1]).isEqualTo("2");
@@ -85,8 +80,7 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 문자열_분리_테스트3()
-    {
+    void 문자열_분리_테스트3() {
         String[] splitstring = SplitString("1:2:3", "");
         assertThat(splitstring[0]).isEqualTo("1");
         assertThat(splitstring[1]).isEqualTo("2");
@@ -94,12 +88,18 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 문자열_분리_테스트4()
-    {
+    void 문자열_분리_테스트4() {
         String[] splitstring = SplitString("1k;2:3", "1");
         assertThat(splitstring[0]).isEqualTo("");
         assertThat(splitstring[1]).isEqualTo("k;2");
         assertThat(splitstring[2]).isEqualTo("3");
+    }
+
+    @Test
+    void 숫자_총합_테스트1() {
+        String[] splitstring = new String[]{"0", "1", "2", "3"};
+        Integer total = getTotal(splitstring);
+        assertThat(total).isEqualTo(6);
     }
 
     @Override
