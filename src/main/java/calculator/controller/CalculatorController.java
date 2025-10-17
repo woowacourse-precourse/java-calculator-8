@@ -19,15 +19,19 @@ public class CalculatorController {
     public void run() {
         String input = printEnterOperands();
 
-        Delimiter delimiter = DelimiterNumbersParser.parseDelimiter(input);
-        Numbers numbers = DelimiterNumbersParser.parseNumbers(input, delimiter);
+        int result = calculate(input);
 
-        int result = numbers.sum();
         consoleOutput.printResult(result);
     }
 
-    public String printEnterOperands() {
+    private String printEnterOperands() {
         consoleOutput.printEnterOperands();
         return consoleInput.readOperands();
+    }
+
+    private int calculate(String input) {
+        Delimiter delimiter = DelimiterNumbersParser.parseDelimiter(input);
+        Numbers numbers = DelimiterNumbersParser.parseNumbers(input, delimiter);
+        return numbers.sum();
     }
 }
