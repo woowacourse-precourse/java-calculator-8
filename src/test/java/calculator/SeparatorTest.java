@@ -3,6 +3,8 @@ package calculator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class SeparatorTest {
@@ -56,6 +58,20 @@ class SeparatorTest {
         assertThrows(IllegalArgumentException.class, () ->
                 separator.getCustomDelimiter(input)
         );
+    }
+
+    @DisplayName("구분자에 특수 문자 있는 경우")
+    @Test
+    void specialChar(){
+        // given
+        String input = "//.\\n5.4.3";
+
+        // when
+        String delimiter = separator.getCustomDelimiter(input);
+        List<Integer> numbers = separator.getNumbers(input, delimiter);
+
+        //then
+        assertEquals(List.of(5, 4, 3), numbers);
     }
 
 }
