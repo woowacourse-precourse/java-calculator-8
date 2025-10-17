@@ -1,6 +1,5 @@
 package calculator;
 
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,5 +22,12 @@ public class CalculatorTest {
     void calculate() {
         int result = Calculator.calculate("999");
         assertThat(result).isEqualTo(999);
+    }
+
+    @Test
+    @DisplayName("입력한 문자열이 쉼표를 구분자로 가질 경우 구분자를 기준으로 분리한 각 숫자의 합을 반환")
+    void calculate_comma() {
+        int result = Calculator.calculate("1,2");
+        assertThat(result).isEqualTo(3);
     }
 }
