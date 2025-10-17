@@ -31,6 +31,7 @@ public class CalculatorController {
         List<Integer> numbers = separator.getNumbers(input, delimiter);
 
         int sum = calculator.sum(numbers);
-        System.out.println(sum);
+
+        outputView.printSum(sum);
     }
 }
