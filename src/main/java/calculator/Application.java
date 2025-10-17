@@ -10,7 +10,17 @@ public class Application {
         String userInput = Console.readLine();
         Calculator calculator = new Calculator();
         InputValidator.validateUserInput(userInput, calculator.getDelimiterList());
-        int result = calculator.sum(userInput);
+
+        String numbersInput;
+        if (userInput.contains("\\n")) {
+            String customDelimiterInput = userInput.split("\\\\n")[0];
+            numbersInput = userInput.split("\\\\n")[1];
+            calculator.addDelimiter(customDelimiterInput);
+        } else {
+            numbersInput = userInput;
+        }
+
+        int result = calculator.sum(numbersInput);
         System.out.println("결과 : " + result);
     }
 }

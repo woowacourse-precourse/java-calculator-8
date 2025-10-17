@@ -36,4 +36,10 @@ public class Calculator {
         }
         return sum;
     }
+
+    public void addDelimiter(String customDelimiterInput) {
+        for (int i = 2; i < customDelimiterInput.length(); i++) {
+            delimiterList.add(customDelimiterInput.charAt(i));
+        }
+    }
 }
