@@ -24,11 +24,11 @@ public class StringCalculator {
             String t=safeTrim(token);
             // 빈 토큰/공백 오류 (F4)
             if (t.isEmpty()) {
-                //에러
+                throw new IllegalArgumentException(ERROR_MESSAGE);
             }
             // 숫자 형식 검증(양의 정수만 허용) (F4)
             if(!POSITIVE_INT.matcher(t).matches()) {
-                //에러
+                throw new IllegalArgumentException(ERROR_MESSAGE);
             }
             int n=Integer.parseInt(t);
             sum+=n;
@@ -41,10 +41,11 @@ public class StringCalculator {
         if (matcher.matches()) {
             //커스텀 구분자 지원 (F3)
             String delimiter = Pattern.quote(matcher.group(1));
-            String nums= matcher.group(1);
+            String nums= matcher.group(2);
 
+            // 커스텀 구분자에서 내용이 비면 오류
             if (nums == null || nums.isEmpty()) {
-                //에러
+                throw new IllegalArgumentException(ERROR_MESSAGE);
             }
             return nums.split(delimiter,-1); //빈 토큰 보존
         } else {
