@@ -33,5 +33,30 @@ public class Parser {
         return result;
     }
 
+    public List<Double> parseString(String data) {
+        Character customSeparator = getCustomSeparator(data);
+        List<Character> currSeparator = new ArrayList<>(defaultSeparators);
 
+        int startIndex = 0;
+        if (customSeparator != ',') {
+            currSeparator.add(customSeparator);
+            startIndex = 5;
+        }
+
+        List<String> separatedData = separate(data, startIndex, currSeparator);
+        List<Double> result = new ArrayList<>();
+        for (String item: separatedData) {
+            try {
+                double itemValue = Double.parseDouble(item);
+                if (itemValue < 0) {
+                    throw new IllegalArgumentException("숫자가 음수일 수 없습니다.");
+                }
+                result.add(itemValue);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("double 형식이 아닙니다: " + item);
+            }
+        }
+
+        return result;
+    }
 }
