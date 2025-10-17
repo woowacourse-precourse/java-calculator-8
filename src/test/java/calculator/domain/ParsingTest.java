@@ -46,4 +46,12 @@ public class ParsingTest {
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 연속된_구분자_예외처리() {
+        Parsing parser = new Parsing("1,,3");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("구분자는 연속으로 불가");
+    }
 }
