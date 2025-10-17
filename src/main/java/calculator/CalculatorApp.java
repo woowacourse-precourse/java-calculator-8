@@ -6,19 +6,19 @@ import calculator.ui.OutputView;
 public class CalculatorApp {
     private final InputView inputView;
     private final OutputView outputView;
-    private final Calculator calculator;
+    private final Parser parser;
 
     public CalculatorApp(InputView inputView,
                          OutputView outputView,
                          Parser parser) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.calculator = new Calculator(parser);
+        this.parser = parser;
     }
 
     public void run() {
         String input = requestInput();
-        NumberValue result = calculate(input);
+        NumberValue result = addAll(input);
         displayResult(result);
     }
 
@@ -27,8 +27,9 @@ public class CalculatorApp {
         return inputView.readExpression();
     }
 
-    private NumberValue calculate(String input) {
-        return calculator.addAll(input);
+    private NumberValue addAll(String input) {
+        NumberValues parsedNumbers = parser.parse(input);
+        return parsedNumbers.addAll();
     }
 
     private void displayResult(NumberValue result) {
