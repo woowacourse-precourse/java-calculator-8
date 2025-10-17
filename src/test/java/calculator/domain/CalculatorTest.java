@@ -30,4 +30,12 @@ class CalculatorTest {
         assertEquals(0, result);
     }
 
+    @Test
+    @DisplayName("계산기는 음수를 포함한 리스트를 더할 수 있다.")
+    void should_add_integers_with_negatives() {
+        Calculator calculator = new Calculator();
+        int result = calculator.add(List.of(-1, -2, 3, 4));
+        assertEquals(4, result);
+    }
+
 }
