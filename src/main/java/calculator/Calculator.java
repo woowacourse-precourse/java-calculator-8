@@ -6,6 +6,7 @@ public class Calculator {
     public int run(String input) {
         Validator.validateCorrectInput(input);
         String[] numbers = input.split(DEFAULT_DELIMITER);
+        Validator.validateNumberFormat(numbers);
         return parseAndSum(numbers);
     }
 
