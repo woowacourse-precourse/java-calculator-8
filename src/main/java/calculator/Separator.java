@@ -14,6 +14,7 @@ public class Separator {
     public String getCustomDelimiter(String input) {
         if (input.startsWith("//")) {
             int endIdx = input.indexOf("\\n");
+            validator.validateCustomDelimiterFormat(endIdx);
             String delimiter = input.substring(2, endIdx);
             validator.validateCustomDelimiter(delimiter);
             return delimiter;
