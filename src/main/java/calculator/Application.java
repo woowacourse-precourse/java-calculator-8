@@ -22,15 +22,28 @@ public class Application {
             numbers = newInput.split(delimter);
 
             for (int i = 0; i < numbers.length; i++) {
-                sum += Integer.parseInt(numbers[i]);
+                try {
+                    sum += Integer.parseInt(numbers[i]);
+                    if (Integer.parseInt(numbers[i]) < 0) {
+                        throw new IllegalArgumentException();
+                    }
+                }catch (NumberFormatException e) {
+                    throw new IllegalArgumentException();
+                }
             }
             System.out.println("결과 : " + sum);
-
         } else {
             numbers = replaceInput.split(",");
 
             for (int i = 0; i < numbers.length; i++) {
-                sum += Integer.parseInt(numbers[i]);
+                try {
+                    sum += Integer.parseInt(numbers[i]);
+                    if (Integer.parseInt(numbers[i]) < 0) {
+                        throw new IllegalArgumentException("오류");
+                    }
+                }catch (NumberFormatException e) {
+                    throw new IllegalArgumentException();
+                }
             }
             System.out.println("결과 : " + sum);
         }
