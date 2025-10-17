@@ -9,7 +9,7 @@ public class Application {
             calculator.StartProcess();
         }
         catch (IllegalArgumentException e) {
-            e.getMessage();
+            System.out.println(e.getMessage());
         }
     }
 }
