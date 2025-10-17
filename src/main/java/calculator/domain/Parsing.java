@@ -11,15 +11,14 @@ import java.util.stream.Collectors;
 public class Parsing {
     private final String stringToBeConverted;
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
-    private static final Pattern INVALID_PATTERN = Pattern.compile("[^0-9:,]");
 
     public Parsing(String inputString) {
-        validate(inputString);
         stringToBeConverted = inputString;
     }
 
-    private void validate(String inputString) throws IllegalArgumentException {
-        Matcher matcher = INVALID_PATTERN.matcher(inputString);
+    private void validate(String inputString, String regex) throws IllegalArgumentException {
+        Pattern invalidPattern = Pattern.compile(regex);
+        Matcher matcher = invalidPattern.matcher(inputString);
         boolean isFound = matcher.find();
         System.out.println(isFound);
         if (isFound) {
@@ -34,15 +33,20 @@ public class Parsing {
 
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(stringToBeConverted);
         StringBuilder delimiter = new StringBuilder();
+        StringBuilder invalidRegex = new StringBuilder();
         String parsableString = stringToBeConverted;
         delimiter.append("[,:");
+        invalidRegex.append("[^0-9:,");
 
         if (matcher.find()) {
             delimiter.append(matcher.group(1));
+            invalidRegex.append(matcher.group(1));
             parsableString = matcher.group(2);
         }
-
         delimiter.append("]");
+        invalidRegex.append("]");
+
+        validate(parsableString, invalidRegex.toString());
 
         List<Integer> numbersAfterSplit = Arrays.stream(parsableString.split(delimiter.toString()))
                 .map(Integer::parseInt)
