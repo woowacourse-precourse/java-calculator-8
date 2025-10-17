@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import dto.CalculatorRequest;
 
 import java.util.regex.Pattern;
 
@@ -13,7 +14,8 @@ public class Application {
     public static void main(String[] args) {
 
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
+        CalculatorRequest calculatorRequest = new CalculatorRequest(Console.readLine());
+        String input = calculatorRequest.getInput();
 
         if (input.startsWith("//")) {
             boolean matches = Pattern.matches(customPattern, input);
