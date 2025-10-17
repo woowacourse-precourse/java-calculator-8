@@ -17,7 +17,7 @@ public class Separator {
             validator.validateCustomDelimiterFormat(endIdx);
             String delimiter = input.substring(2, endIdx);
             validator.validateCustomDelimiter(delimiter);
-            return delimiter;
+            return escapeIfSpecialChar(delimiter);
         }
         return null;
     }
@@ -41,4 +41,17 @@ public class Separator {
         }
         return numbers;
     }
+
+    // 구분자에 특수 문자가 있는 경우 escape 처리
+    public String escapeIfSpecialChar(String delimiter) {
+        String regexSpecialChars = ".^$|?*+()[]{}\\";
+
+        for (char c : delimiter.toCharArray()) {
+            if (regexSpecialChars.indexOf(c) != -1) {
+                return "\\" + delimiter;
+            }
+        }
+        return delimiter;
+    }
+
 }
