@@ -15,12 +15,67 @@ class ApplicationTest extends NsTest {
             assertThat(output()).contains("결과 : 1");
         });
     }
+    @Test
+    void 다양한_커스텀_구분자_사용() {
+        assertSimpleTest(() -> {
+            run("//!@#$%^&*\\n1!2@3#4$5%6^7&8*9");
+            assertThat(output()).contains("결과 : 45");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_지정하지_않은_사용자_입력() {
+        assertSimpleTest(() -> {
+            run("1,2,3,4,5");
+            assertThat(output()).contains("결과 : 15");
+        });
+    }
+
+    @Test
+    void 숫자를_커스텀_구분자로_사용한_사용자_입력() {
+        assertSimpleTest(() -> {
+            run("//123\\n4152637");
+            assertThat(output()).contains("결과 : 22");
+        });
+    }
+
+    @Test
+    void 구분자만_연속적으로_나타나는_사용자_입력() {
+        assertSimpleTest(() -> {
+            run(",,,,,,,,");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
 
     @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("-1,2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 커스텀_지정_형식이_올바르지_않은_사용자_입력() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//@#\\t1@3#4"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 지정되지_않은_구분자_사용_사용자_입력() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//:\\n1!2@3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 지정되지_않은_구분자만_연속해_나타나는_사용자_입력() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("------------"))
+                        .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
