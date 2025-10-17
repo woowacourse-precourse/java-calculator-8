@@ -37,7 +37,7 @@ public class StringController {
         return total;
     }
 
-    public static boolean isNotNumber(String[] splitstr) {
+    public static boolean StringCheck_isNotNumber(String[] splitstr) {
         for (String s : splitstr) {
             try {
                 Integer.parseInt(s);
