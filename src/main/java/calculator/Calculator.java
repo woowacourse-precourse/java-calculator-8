@@ -8,7 +8,7 @@ public class Calculator {
         }
 
         if (text.contains(",") || text.contains(":")) {
-            String[] stringNumbers = text.split(",|:");
+            String[] stringNumbers = text.split("[,:]");
             int sum = 0;
 
             for (String s : stringNumbers) {
