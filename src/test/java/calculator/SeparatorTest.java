@@ -34,4 +34,28 @@ class SeparatorTest {
         );
     }
 
+    @DisplayName("커스텀 구분자가 숫자인 경우 IllegalArgumentException")
+    @Test
+    void numericDelimiterThrowsException() {
+        // given
+        String input = "//22\n22542";
+
+        // When & Then
+        assertThrows(IllegalArgumentException.class, () ->
+                separator.getCustomDelimiter(input)
+        );
+    }
+
+    @DisplayName("커스텀 구분자 형식이 올바르지 않은 경우 IllegalArgumentException")
+    @Test
+    void invalidCustomDelimiterFormatThrowsException() {
+        // given
+        String input = "//b9b3b2";
+
+        // When & Then
+        assertThrows(IllegalArgumentException.class, () ->
+                separator.getCustomDelimiter(input)
+        );
+    }
+
 }
