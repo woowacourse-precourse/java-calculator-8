@@ -80,11 +80,10 @@ public class StringController {
         return false;
     }
 
-    public static int getTotal(String[] splitstr) {
-        int total = 0;
-        for (String s : splitstr) {
-            int realNumber = Integer.parseInt(s);
-            total += realNumber;
+    public static Integer getTotal(Integer[] numberarray) {
+        Integer total = 0;
+        for (Integer n : numberarray) {
+            total += n;
         }
         return total;
     }
