@@ -12,7 +12,7 @@ public class StringController {
         return str.startsWith("//") &&  str.endsWith("\\n");
     }
 
-    public static String addCustomSeparator(String str) {
+    public static String AddCustomSeparator(String str) {
         int index = str.indexOf("n");
         return str.substring(2, index - 1);
     }
