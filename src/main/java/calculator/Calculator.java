@@ -14,7 +14,11 @@ public class Calculator {
         int[] intNumbers = new int[numbers.length]; //int[] 생성 시 자동으로 0 초기화
         for (int i = 0; i < numbers.length; i++) {
             if (!numbers[i].isEmpty()) {
-                intNumbers[i] = Integer.parseInt(numbers[i]);
+                try {
+                    intNumbers[i] = Integer.parseInt(numbers[i]);
+                }  catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("입력은 int 범위를 초과할 수 없습니다.");
+                }
             }
         }
         return intNumbers;
