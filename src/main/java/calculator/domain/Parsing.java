@@ -44,15 +44,18 @@ public class Parsing {
         components.validate();
 
         String[] splitString = components.stringToBeConverted.split(components.delimiterRegex);
+        List<Integer> numbers = validateAndConvertToNumbers(splitString);
+        return new Numbers(numbers);
+    }
+
+    private List<Integer> validateAndConvertToNumbers(String[] splitString) {
         if (Arrays.stream(splitString).anyMatch(String::isEmpty)) {
             throw new IllegalArgumentException("구분자는 연속으로 불가");
         }
 
-        List<Integer> numbers = Arrays.stream(splitString)
+        return Arrays.stream(splitString)
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
-
-        return new Numbers(numbers);
     }
 
     private ParsingComponents prepareComponents() {
