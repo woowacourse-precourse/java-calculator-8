@@ -18,29 +18,33 @@ public class Application {
         }
 
         List<Integer> nums = new ArrayList<>();
+        try {
+            if (!str.startsWith("//")) {
+                String[] tokens = str.split("[,;]");
 
-        if (!str.startsWith("//")) {
-            String[] tokens = str.split("[,;]");
+                nums = Arrays.stream(tokens)
+                        .filter(token -> !token.trim().isEmpty())
+                        .map(String::trim)
+                        .map(Integer::parseInt)
+                        .collect(Collectors.toList());
 
-            nums = Arrays.stream(tokens)
-                    .filter(token -> !token.trim().isEmpty())
-                    .map(String::trim)
-                    .map(Integer::parseInt)
-                    .collect(Collectors.toList());
+            } else {
+                int newlineIndex = str.indexOf("\n");
+                String customDelimiter = str.substring(2, newlineIndex);
+                String numbersPart = str.substring(newlineIndex + 1);
 
-        } else {
-            int newlineIndex = str.indexOf("\n");
-            String customDelimiter = str.substring(2, newlineIndex);
-            String numbersPart = str.substring(newlineIndex + 1);
+                String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
 
-            String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
-
-            nums = Arrays.stream(tokens)
-                    .filter(token -> !token.trim().isEmpty())
-                    .map(String::trim)
-                    .map(Integer::parseInt)
-                    .collect(Collectors.toList());
+                nums = Arrays.stream(tokens)
+                        .filter(token -> !token.trim().isEmpty())
+                        .map(String::trim)
+                        .map(Integer::parseInt)
+                        .collect(Collectors.toList());
+            }
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e);
         }
+
 
         System.out.println("결과 : " + sum);
     }
