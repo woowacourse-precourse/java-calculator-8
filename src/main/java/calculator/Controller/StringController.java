@@ -76,10 +76,10 @@ public class StringController {
         return total;
     }
 
-    public void StartProcess() {
+    public void StartProcess(String str) {
         StringModel model = new StringModel();
         StringView view = new StringView();
-        model.setString(Input());
+        model.setString(str);
 
         if (StringCheck_ContainCustomSeparator(model.getString())) {
             model.setSeparator(AddCustomSeparator(model.getString()));
