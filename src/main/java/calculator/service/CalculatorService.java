@@ -1,5 +1,6 @@
 package calculator.service;
 
+import calculator.Valid.DelimiterFormatValid;
 import calculator.Valid.NumberFormatValid;
 import calculator.domain.Delimiter;
 import calculator.domain.DelimiterFactory;
@@ -11,14 +12,19 @@ public class CalculatorService {
     private final DelimiterFactory delimiterFactory;
     private final NumberFormatValid numberFormatValid;
     private final NumberExtractor numberExtractor;
+    private final DelimiterFormatValid delimiterFormatValid;
 
     public CalculatorService() {
         this.delimiterFactory = new DelimiterFactory();
-        this.numberFormatValid = new NumberFormatValid();
         this.numberExtractor = new NumberExtractor();
+        this.numberFormatValid = new NumberFormatValid();
+        this.delimiterFormatValid = new DelimiterFormatValid();
     }
 
     public long getSum(String readData){
+
+        // 입력 문자열 중 커스텀 구분자가 있는 형식 구조 검증
+        delimiterFormatValid.checkCustomDelimiterFormat(readData);
 
         List<Delimiter> delimiters = delimiterFactory.getDelimiters(readData);
 
