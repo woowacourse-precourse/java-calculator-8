@@ -59,4 +59,12 @@ class CalculatorTest {
         });
     }
 
+    @Test
+    @DisplayName("계산기는 단일 숫자 리스트를 더할 수 있다.")
+    void should_add_single_integer() {
+        Calculator calculator = new Calculator();
+        int result = calculator.add(List.of(42));
+        assertEquals(42, result);
+    }
+
 }
