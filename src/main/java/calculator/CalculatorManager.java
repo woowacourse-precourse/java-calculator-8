@@ -1,6 +1,6 @@
 package calculator;
 
-import java.util.List;
+import java.util.Set;
 
 public class CalculatorManager {
 
@@ -12,6 +12,6 @@ public class CalculatorManager {
 		String inputString = inputReader.read();
 
 		CustomDelimiterExtractor customDelimiterExtractor = new CustomDelimiterExtractor();
-		List<String> delimiters = customDelimiterExtractor.extract(inputString);
+		Set<String> delimiters = customDelimiterExtractor.extract(inputString);
 	}
 }

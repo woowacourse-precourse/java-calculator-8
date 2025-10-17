@@ -2,7 +2,7 @@ package calculator;
 
 public class CustomDelimiterValidator {
 
-	public boolean validate(String s) {
-		return true;
+	public void validate(String s) {
+
 	}
 }

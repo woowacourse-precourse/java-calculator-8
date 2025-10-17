@@ -1,17 +1,18 @@
 package calculator;
 
-import java.util.List;
+import java.util.Set;
 
 public class CustomDelimiterExtractor {
 
-	private List<String> delimiters = List.of(",", ":");
+	private Set<String> delimiters = Set.of(",", ":");
 	private CustomDelimiterValidator customDelimiterValidator = new CustomDelimiterValidator();
 
-	public List<String> extract(String s) {
-		if (customDelimiterValidator.validate(s)) {
-			String customDelimiter = s.substring(2, 3);
-			delimiters.add(customDelimiter);
-		}
+	public Set<String> extract(String s) {
+		customDelimiterValidator.validate(s);
+
+		String customDelimiter = s.substring(2, 3);
+		delimiters.add(customDelimiter);
+
 		return delimiters;
 	}
 
