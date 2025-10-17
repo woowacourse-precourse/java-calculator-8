@@ -8,5 +8,9 @@ public class StringController {
         return Console.readLine();
     }
 
+    public static boolean StringCheck_ContainCustomSeparator(String str) {
+        return str.startsWith("//") &&  str.endsWith("\\n");
+    }
+
 
 }
