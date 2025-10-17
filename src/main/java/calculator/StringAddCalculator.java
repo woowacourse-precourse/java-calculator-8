@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 public class StringAddCalculator {
 
-    private final static String DEFUALT_DELIMITERS = ",|:";
+    private static final String DEFUALT_DELIMITERS = ",|:";
 
     public static int calculate(String input) {
         if (input == null || input.isEmpty()) {
@@ -13,7 +13,7 @@ public class StringAddCalculator {
         }
 
         String[] tokens = split(input);
-        return 0;
+        return sum(tokens);
     }
 
     private static String[] split(String input) {
@@ -24,6 +24,27 @@ public class StringAddCalculator {
             return numbers.split(customDelimiter);
         }
         return input.split(DEFUALT_DELIMITERS);
+    }
+
+    private static int sum(String[] tokens) {
+        int sum = 0;
+        for (String token : tokens) {
+            int number = parseNumber(token);
+            sum += number;
+        }
+        return sum;
+    }
+
+    private static int parseNumber(String token) {
+        if (!InputValidator.isNumeric(token)) {
+            throw new IllegalArgumentException("잘못된 입력값이 포함되어 있습니다.");
+        }
+
+        int number = Integer.parseInt(token);
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + token);
+        }
+        return number;
     }
 
 }
