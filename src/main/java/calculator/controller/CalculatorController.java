@@ -1,5 +1,6 @@
 package calculator.controller;
 import calculator.exception.Validator;
+import calculator.service.CalculatorService;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ public class CalculatorController {
 
 
     // Controller 메인 함수
-    public void doCalculate() {
+    public void doCalculate(CalculatorService calculatorService) {
         Integer result = -1;
         String inputMessage = "";
         printMessage(Message.REQUEST_STRING_INPUT);
@@ -37,9 +38,9 @@ public class CalculatorController {
             // TODO: 사용자 지정 구분자 등록 로직 추가해야함
             numberString = messageList.get(1);
         }
+        result=calculatorService.useCalculate(numberString);
 
         // TODO: result를 실제 계산 값으로 수정 필요!
-        result = 10;
         printMessage(String.format(Message.PRINT_FINAL_RESULT, result));
     }
 
