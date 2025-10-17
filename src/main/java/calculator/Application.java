@@ -34,13 +34,24 @@ public class Application {
 
             } else {
                 int newlineIndex = str.indexOf("\n");
+                int offsetAfterNewline = 1;
+
+                if (newlineIndex < 0){
+                    newlineIndex = str.indexOf("\\n");
+                    offsetAfterNewline = 2;
+                }
+
+                if (newlineIndex < 0) {
+                    throw new IllegalArgumentException();
+                }
+
                 String customDelimiter = str.substring(2, newlineIndex);
-                String numbersPart = str.substring(newlineIndex + 1);
+                String numbersPart = str.substring(newlineIndex + offsetAfterNewline);
 
                 String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
 
                 nums = Arrays.stream(tokens)
-                        .filter(token -> !token.trim().isEmpty())
+                        .filter(token -> !token.isEmpty())
                         .map(String::trim)
                         .map(token -> {
                             int n = Integer.parseInt(token);
