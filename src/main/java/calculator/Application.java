@@ -2,6 +2,8 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,5 +28,13 @@ public class Application {
 
         // 3. 문자열 분리
         String[] strArr = input.split(delim);
+
+        // 4. 문자열 숫자 변환
+        List<Integer> nums = new ArrayList<>();
+
+        int start = isCustom ? 2 : 0;
+        for (int i = start; i < strArr.length; i++) {
+            nums.add(Integer.parseInt(strArr[i]));
+        }
     }
 }
