@@ -21,11 +21,14 @@ public class CalculatorService {
 
         if (input.startsWith("//")) {
             String numPart = input.substring(5);// -> //*\n
-            return Arrays.stream(delimiter.splitToInts(numPart))
-                    .sum();
+            return getSum(numPart);
         }
         delimiter.updateValue(input.substring(2, 3));
-        return Arrays.stream(delimiter.splitToInts(input))
+        return getSum(input);
+    }
+
+    private int getSum(String numPart) {
+        return Arrays.stream(delimiter.splitToInts(numPart))
                 .sum();
     }
 }

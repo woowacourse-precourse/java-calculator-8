@@ -10,7 +10,6 @@ public class PatternValidator {
     private static final String CUSTOM_PATTERN = "^//(.)\\\\n\\d+(\\1\\d+)*$";
 
 
-
     public static void validate(CalculatorRequest calculatorRequest) {
 
         String input = calculatorRequest.getInput();
