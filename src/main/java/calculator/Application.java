@@ -1,8 +1,7 @@
 package calculator;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import calculator.HeaderParser.Result;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -21,35 +20,16 @@ public class Application {
             return 0;
         }
 
-        // 기본 구분자(쉼표, 콜론) 등록
-        Set<String> delimiters = new HashSet<>(Arrays.asList(",", ":"));
-        String numbers = input;
-
         // 커스텀 구분자를 등록
-        while (numbers.startsWith("//")) {
-            int pos = numbers.indexOf("\\n");
-            if (pos < 0) {
-                throw new IllegalArgumentException("\\n 이 없습니다. (문자 그대로 입력해야 함)");
-            }
-
-            String header = numbers.substring(2, pos);
-            if (header.isEmpty()) {
-                throw new IllegalArgumentException("구분자가 비어 있습니다.");
-            }
-            for (char c : header.toCharArray()) {
-                if (Character.isDigit(c)) {
-                    throw new IllegalArgumentException("숫자는 구분자로 사용할 수 없습니다: " + header);
-                }
-            }
-
-            delimiters.add(header);
-
-            numbers = numbers.substring(pos + 2);
-        }
+        Result parsed = new HeaderParser().parse(input);
+        DelimiterSet delimiterSet = parsed.delimiters();
+        String numbers = parsed.body();
 
         int sum = 0;
         boolean lastWasDelimiter = true;
         StringBuilder buf = new StringBuilder();
+
+        List<String> delimiters = delimiterSet.byLengthDesc();
 
         while (!numbers.isEmpty()) {
             String match = findMatchingDelimiter(numbers, delimiters);
@@ -92,7 +72,7 @@ public class Application {
         return sum;
     }
 
-    private static String findMatchingDelimiter(String s, Set<String> delimiters) {
+    private static String findMatchingDelimiter(String s, List<String> delimiters) {
         for (String d : delimiters) {
             if (s.startsWith(d)) {
                 return d;
