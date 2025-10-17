@@ -11,8 +11,16 @@ class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
-            run("//;\\n1");
+            run("//;\n1");
             assertThat(output()).contains("결과 : 1");
+        });
+    }
+
+    @Test
+    void 큰따옴표로_둘러싼_빈문자열() {
+        assertSimpleTest(() -> {
+            run("\"\"");
+            assertThat(output()).contains("결과 : 0");
         });
     }
 
