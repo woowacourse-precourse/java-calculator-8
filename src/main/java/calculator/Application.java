@@ -13,7 +13,7 @@ public class Application {
         String input = Console.readLine();
 
         // 2. 구분자 찾기
-        String delim = ",;";
+        String delim = "[,;]";
 
         String regex = "//.*?(?=\\\\n)";
         Pattern pattern = Pattern.compile(regex);
