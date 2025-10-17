@@ -29,25 +29,22 @@ public class Application {
 
                 String numsString = str.substring(4 + delimiter.length());
                 String[] nums = numsString.split(delimiter);
-                int total = 0;
-                for (String num : nums) {
-                    if (Integer.parseInt(num) <= 0) {
-                        throw new IllegalArgumentException();
-                    }
-                    total += Integer.parseInt(num);
-                }
-                return total;
+                return add(nums);
             } else {
                 String[] nums = str.split(",|:");
-                int total = 0;
-                for (String num : nums) {
-                    if (Integer.parseInt(num) <= 0) {
-                        throw new IllegalArgumentException();
-                    }
-                    total += Integer.parseInt(num);
-                }
-                return total;
+                return add(nums);
             }
         }
+    }
+
+    public static int add(String[] nums) {
+        int total = 0;
+        for (String num : nums) {
+            if (Integer.parseInt(num) <= 0) {
+                throw new IllegalArgumentException();
+            }
+            total += Integer.parseInt(num);
+        }
+        return total;
     }
 }
