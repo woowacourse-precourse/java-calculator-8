@@ -4,6 +4,7 @@ package calculator;
  * 문자열 덧셈 계산기. - 쉼표(,) 또는 콜론(:)으로 구분된 숫자를 더한다. - 커스텀 구분자: "//{구분자}\n{숫자들}" 형식
  * - 잘못된 입력은 IllegalArgumentException을 던진다.
  */
+
 public class StringCalculator {
 
     /**
@@ -18,6 +19,7 @@ public class StringCalculator {
         if (input == null || input.isEmpty()) {
             return 0;
         }
-        return 0;
+        return 1;
+
     }
 }
