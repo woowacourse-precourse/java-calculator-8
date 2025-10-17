@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import static calculator.common.exception.ExceptionMessage.CANNOT_INPUT_NEGATIVE_INTEGER;
+import static calculator.common.exception.ExceptionMessage.CANNOT_INPUT_NULL;
 import static calculator.common.exception.ExceptionMessage.OVERFLOW_OCCURRED;
 
 import java.util.List;
@@ -15,15 +16,26 @@ public class Calculator {
         }
 
         int result = ZERO;
-        for (int n : numbers) {
-            validateNonNegative(n);
+        for (Integer num : numbers) {
+            validateNumber(num);
             try {
-                result = Math.addExact(result, n);
+                result = Math.addExact(result, num);
             } catch (ArithmeticException e) {
-                handleOverflow(result, n);
+                handleOverflow(result, num);
             }
         }
         return result;
+    }
+
+    private void validateNumber(Integer num) {
+        validateNotNull(num);
+        validateNonNegative(num);
+    }
+
+    private void validateNotNull(Integer boxed) {
+        if (boxed == null) {
+            throw new IllegalArgumentException(CANNOT_INPUT_NULL);
+        }
     }
 
     private void validateNonNegative(int n) {

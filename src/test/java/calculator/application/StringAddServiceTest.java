@@ -4,13 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import calculator.domain.Calculator;
+import java.util.Arrays;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class StringAddServiceTest {
 
     public static final StringAddService service = new StringAddService(new Calculator());
-    
+
     @Test
     @DisplayName("입력 문자열이 모두 공백 문자일 때 0을 반환한다.")
     void should_return_zero_for_all_whitespace_string() {
@@ -191,6 +192,24 @@ class StringAddServiceTest {
     void should_throw_when_non_number_token_exists() {
         assertThrows(NumberFormatException.class, () -> {
             service.add("1,2,three");
+        });
+    }
+
+    @Test
+    @DisplayName("정수 오버플로우가 발생하면 예외를 던진다.")
+    void should_throw_exception_on_overflow() {
+        StringAddService service = new StringAddService(new Calculator());
+        assertThrows(IllegalStateException.class, () -> {
+            service.add(Integer.MAX_VALUE + ",1");
+        });
+    }
+
+    @Test
+    @DisplayName("입력 리스트에 null 값이 포함되면 예외를 던진다.")
+    void should_throw_exception_when_null_element_exists() {
+        Calculator calculator = new Calculator();
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add(Arrays.asList(1, null, 2));
         });
     }
 }
