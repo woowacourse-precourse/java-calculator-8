@@ -9,17 +9,17 @@ class ParserTest {
 
     @Test
     void parse_커스텀_구분자로_공백이_가능하다() {
-        Parser parser = new Parser();
+        DelimiterStringParser delimiterStringParser = new DelimiterStringParser();
         String input = "// \\n1 2 3,4:5";
 
-        assertThatNoException().isThrownBy(() -> parser.parse(input));
+        assertThatNoException().isThrownBy(() -> delimiterStringParser.parse(input));
     }
 
     @Test
     void parse_커스텀_구분자가_숫자인_경우_예외가_발생한다() {
-        Parser parser = new Parser();
+        DelimiterStringParser delimiterStringParser = new DelimiterStringParser();
         String input = "//1\\n1,2,3,4:5";
 
-        assertThatThrownBy(() -> parser.parse(input)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> delimiterStringParser.parse(input)).isInstanceOf(IllegalArgumentException.class);
     }
 }

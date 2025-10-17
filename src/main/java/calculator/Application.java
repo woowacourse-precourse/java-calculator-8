@@ -13,7 +13,8 @@ public class Application {
         outputView.printAddInfoGuidance();
         String input = inputView.readExpression();
 
-        Calculator calculator = new Calculator();
+        DelimiterStringParser parser = new DelimiterStringParser();
+        Calculator calculator = new Calculator(parser);
         NumberValue result = calculator.addAll(input);
 
         outputView.printResultInfoGuidance(result);
