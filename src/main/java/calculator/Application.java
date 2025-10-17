@@ -20,7 +20,7 @@ public class Application {
         List<Integer> nums = new ArrayList<>();
         try {
             if (!str.startsWith("//")) {
-                String[] tokens = str.split("[,;]");
+                String[] tokens = str.split("[,:]");
 
                 nums = Arrays.stream(tokens)
                         .filter(token -> !token.trim().isEmpty())
