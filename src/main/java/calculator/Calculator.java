@@ -8,7 +8,6 @@ public class Calculator {
         if (userInput.isBlank()) {
             return 0;
         }
-
         // 받은 입력에서 커스텀 구분자를 구분하기
 
         // 문자열 구분자로 분리하는 기능
@@ -23,5 +22,16 @@ public class Calculator {
         if (userInput == null) {
             throw new IllegalArgumentException("null은 입력할 수 없습니다.");
         }
+    }
+
+    private String[] separate(String userInput) {
+        if(userInput.startsWith("//")) {
+            String[] result = userInput.split("\\n", 2);
+            String custom = result[0].substring(2);
+            String tail = result[1];
+            String delimiterRegex = "[,:" + custom + "]+";
+            return new String[]{delimiterRegex, tail};
+        }
+        return new String[]{"[,:]+", userInput};
     }
 }
