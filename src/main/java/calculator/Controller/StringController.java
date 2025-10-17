@@ -31,13 +31,7 @@ public class StringController {
     public static int getTotal(String[] splitstr) {
         int total = 0;
         for (String s : splitstr) {
-            int realNumber;
-            try {
-                realNumber = Integer.parseInt(s);
-            }
-            catch (NumberFormatException e) {
-                throw new IllegalArgumentException("구분자, 숫자가 아닌 문자는 입력할 수 없습니다.");
-            }
+            int realNumber = Integer.parseInt(s);
             total += realNumber;
         }
         return total;
