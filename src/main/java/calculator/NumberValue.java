@@ -26,10 +26,6 @@ public class NumberValue {
         return new NumberValue(number.add(target.number));
     }
 
-    @Override
-    public String toString() {
-        return number.toString();
-    }
 
     private BigInteger parseOrZero(String string) {
         if (isBlank(string)) {
@@ -48,6 +44,10 @@ public class NumberValue {
         }
     }
 
+    @Override
+    public String toString() {
+        return number.toString();
+    }
 
     @Override
     public boolean equals(Object o) {
