@@ -9,9 +9,9 @@ public class Calculator {
             return 0;
         }
         // 받은 입력에서 커스텀 구분자를 구분하기
-
+        String[] separated = separate(userInput);
         // 문자열 구분자로 분리하는 기능
-
+        
         // 분리한 배열에서 수를 추출하는 기능
 
         // 추출한 수를 합하여 결과를 계산하는 기능
