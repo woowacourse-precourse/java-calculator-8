@@ -55,9 +55,12 @@ class NumberExtractorTest {
     @Test
     void over_size_number(){
         // given
-        String[] nums = {"999999999999999999","999999999999999999999999"};
+        List<Delimiter> delimiters = new ArrayList<>();
+        delimiters.add(new CustomDelimiter("!"));
+        String test = "9999999999999999999!9999999999999999999";
+
         // when - then
-        assertThatThrownBy(() -> numberExtractor.convertToNumbers(nums))
+        assertThatThrownBy(() -> numberExtractor.parseNumber(delimiters, test))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("입력한 숫자의 범위가 너무 큽니다.");
     }
