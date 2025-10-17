@@ -13,6 +13,7 @@ public class StringCalculator {
      * @return 숫자의 총합
      * @throws IllegalArgumentException 잘못된 입력일 경우
      */
+    
     public int add(String input) {
         if (input == null || input.isEmpty()) {
             return 0;
