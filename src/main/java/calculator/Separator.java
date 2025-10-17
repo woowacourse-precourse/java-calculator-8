@@ -23,9 +23,16 @@ public class Separator {
     }
 
     public List<Integer> getNumbers(String input, String delimiter) {
-        if(delimiter == null) delimiter = "[,:]";
+        if(delimiter == null) {
+            delimiter = "[,:]";
+        } else {
+            int idxAfterDelimiter = input.indexOf("\\n") + 2;
+            input = input.substring(idxAfterDelimiter);
+        }
+
         String[] tokens = input.split(delimiter);
         validator.validateTokens(tokens);
+
         List<Integer> numbers = new ArrayList<>();
         for (String token : tokens) {
             int num = Integer.parseInt(token);
