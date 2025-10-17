@@ -20,8 +20,8 @@ class DelimiterNumbersParserTest {
         String input2 = "1,2:3";
 
         // when
-        Delimiter delimiter1 = calculator.util.DelimiterNumbersParser.parseDelimiter(input1);
-        Delimiter delimiter2 = calculator.util.DelimiterNumbersParser.parseDelimiter(input2);
+        Delimiter delimiter1 = DelimiterNumbersParser.parseDelimiter(input1);
+        Delimiter delimiter2 = DelimiterNumbersParser.parseDelimiter(input2);
 
         // then
         assertThat(delimiter1).isExactlyInstanceOf(CustomDelimiter.class);
@@ -34,12 +34,12 @@ class DelimiterNumbersParserTest {
         // given
         String input1 = "//;\\n1;2;3";
         String input2 = "1,2:3";
-        Delimiter delimiter1 = calculator.util.DelimiterNumbersParser.parseDelimiter(input1);
-        Delimiter delimiter2 = calculator.util.DelimiterNumbersParser.parseDelimiter(input2);
+        Delimiter delimiter1 = DelimiterNumbersParser.parseDelimiter(input1);
+        Delimiter delimiter2 = DelimiterNumbersParser.parseDelimiter(input2);
 
         // when
-        Numbers numbers1 = calculator.util.DelimiterNumbersParser.parseNumbers(input1, delimiter1);
-        Numbers numbers2 = calculator.util.DelimiterNumbersParser.parseNumbers(input2, delimiter2);
+        Numbers numbers1 = DelimiterNumbersParser.parseNumbers(input1, delimiter1);
+        Numbers numbers2 = DelimiterNumbersParser.parseNumbers(input2, delimiter2);
 
         // then
         assertThat(numbers1).isEqualTo(new Numbers(Set.of(1, 2, 3)));
