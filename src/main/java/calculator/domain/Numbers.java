@@ -33,6 +33,10 @@ public class Numbers {
         return result;
     }
 
+    public List<BigDecimal> getValue() {
+        return value;
+    }
+
     private BigDecimal extractNumber(String numberToSwitch) {
         BigDecimal number;
         if (numberToSwitch.isEmpty()) {
