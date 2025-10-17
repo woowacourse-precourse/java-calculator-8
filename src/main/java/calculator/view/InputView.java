@@ -12,6 +12,8 @@ public class InputView {
     private static final String SEPARATOR_BEFORE_CUSTOM = "//";
     private static final String SEPARATOR_AFTER_CUSTOM = "\\n";
     private static final String SEPARATOR_AFTER_CUSTOM_FOR_REGEX = "\\\\n";
+    private static final int BEFORE_STRING_INDEX = 0;
+    private static final int AFTER_STRING_INDEX = 1;
 
     private static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
 
@@ -37,11 +39,12 @@ public class InputView {
     }
 
     public String getCustomSeparator(String input) {
-        return input.split(SEPARATOR_BEFORE_CUSTOM)[1].split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[0];
+        return input.split(SEPARATOR_BEFORE_CUSTOM)[AFTER_STRING_INDEX].split(
+                SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[BEFORE_STRING_INDEX];
     }
 
     public String getInputStringWithoutCustomSeparator(String input) {
-        return input.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[1];
+        return input.split(SEPARATOR_AFTER_CUSTOM_FOR_REGEX)[AFTER_STRING_INDEX];
     }
 
     public String getRegexString(String customSeparator) {
@@ -58,12 +61,11 @@ public class InputView {
     }
 
     public List<Integer> parseNumbers() {
-        String userInput = userInput();
-
         List<Integer> numbers;
         String customSeparator = "";
         String regex;
 
+        String userInput = userInput();
         if (isContainCustomSeparator(userInput)) {
             customSeparator = getCustomSeparator(userInput);
             userInput = getInputStringWithoutCustomSeparator(userInput);
