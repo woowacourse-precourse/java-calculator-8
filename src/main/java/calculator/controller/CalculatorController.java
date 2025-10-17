@@ -2,6 +2,7 @@ package calculator.controller;
 
 import calculator.converter.IntegerConverter;
 import calculator.dto.Delimiters;
+import calculator.operator.SumOperator;
 import calculator.parser.CustomParser;
 import calculator.parser.DefaultParser;
 import calculator.parser.Parser;
@@ -19,10 +20,12 @@ public class CalculatorController {
 
     private final Delimiters delimiters;
     private final IntegerConverter converter;
+    private final SumOperator operator;
 
     public CalculatorController() {
         this.delimiters = new Delimiters(new HashSet<>(Arrays.asList(",", ":")));
         this.converter = new IntegerConverter();
+        this.operator = new SumOperator();
     }
 
     public void run() {
@@ -33,8 +36,7 @@ public class CalculatorController {
 
         List<Integer> numbers = converter.getNumbers(parsed);
 
-        // TODO. SumOperator 객체로 책임 분리
-        int answer = sum(numbers);
+        int answer = operator.sum(numbers);
 
         // TODO. OutputView로 책임 분리
         OutputView.printResult(answer);
@@ -48,10 +50,5 @@ public class CalculatorController {
             return new DefaultParser();
         }
         throw new IllegalArgumentException("[ERROR] 입력 형식에 맞지 않습니다.");
-    }
-
-
-    public int sum(List<Integer> numbers) {
-        return numbers.stream().mapToInt(Integer::intValue).sum();
     }
 }

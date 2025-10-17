@@ -41,7 +41,7 @@
   - 각 구현체의 parse() 메서드에서 blank, empty 관련 분기 처리 진행
 - [x] Converter 객체로 책임 분리
   - 문자열 → 숫자 변환 로직을 IntegerConverter로 분리
-- [ ] SumOperator 객체로 책임 분리
+- [x] SumOperator 객체로 책임 분리
   - 합계 계산 로직(sum())을 별도 SumOperator 객체로 이동
 - [x] OutputView 분리
   - 결과 출력(System.out.println)을 OutputView 클래스로 이동
