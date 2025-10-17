@@ -8,11 +8,11 @@ import java.util.regex.Pattern;
 
 public class StringAddService {
 
+    public static final String OR = "|";
     private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("^//(.)\\\\n(.*)$");
     private static final int CUSTOM_DELIM_GROUP = 1;
     private static final int NUMBERS_PART_GROUP = 2;
-
     private final Calculator calculator;
 
     public StringAddService(Calculator calculator) {
@@ -42,7 +42,7 @@ public class StringAddService {
         if (m.matches()) {
             String custom = Pattern.quote(m.group(CUSTOM_DELIM_GROUP));
             String numbersPart = m.group(NUMBERS_PART_GROUP);
-            return numbersPart.split(custom);
+            return numbersPart.split(custom + OR + DEFAULT_DELIMITERS_REGEX);
         }
         return input.split(DEFAULT_DELIMITERS_REGEX);
     }

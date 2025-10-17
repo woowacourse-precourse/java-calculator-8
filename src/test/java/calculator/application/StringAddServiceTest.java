@@ -112,4 +112,12 @@ class StringAddServiceTest {
         int result = service.add("//;\\n 1 ; 2 ; 3 ");
         assertEquals(6, result);
     }
+
+    @Test
+    @DisplayName("커스텀 구분자와 기본 구분자가 혼합된 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
+    void should_add_numbers_with_custom_and_default_delimiters() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("//;\\n1;2,3:4");
+        assertEquals(10, result);
+    }
 }
