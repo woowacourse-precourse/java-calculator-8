@@ -1,30 +1,10 @@
 package calculator.Controller;
 
+import calculator.View.StringView;
 import camp.nextstep.edu.missionutils.Console;
 import calculator.Model.StringModel;
 
 public class StringController {
-    public void StartProcess() {
-        StringModel model = new StringModel();
-        model.setString(Input());
-
-        if (StringCheck_ContainCustomSeparator(model.getString())) {
-            model.setSeparator(AddCustomSeparator(model.getString()));
-        }
-
-        if (StringCheck_isDefaultSeparator(model.getString())) {
-            throw new IllegalArgumentException("디폴트구분자를 커스텀구분자로 생성할 수 없습니다.");
-        }
-
-        model.setSplitstring(SplitString(model.getString(), model.getSeparator()));
-
-        if (StringCheck_isNotNumber(model.getSplitstring())) {
-            throw new IllegalArgumentException("구분자, 양의 정수 형태가 아닌 문자는 입력할 수 없습니다.");
-        }
-
-
-    }
-
     public static String Input() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         return Console.readLine();
@@ -86,5 +66,32 @@ public class StringController {
             total += n;
         }
         return total;
+    }
+
+    public void StartProcess() {
+        StringModel model = new StringModel();
+        StringView view = new StringView();
+        model.setString(Input());
+
+        if (StringCheck_ContainCustomSeparator(model.getString())) {
+            model.setSeparator(AddCustomSeparator(model.getString()));
+        }
+
+        if (StringCheck_isDefaultSeparator(model.getString())) {
+            throw new IllegalArgumentException("디폴트구분자를 커스텀구분자로 생성할 수 없습니다.");
+        }
+        model.setSplitstring(SplitString(model.getString(), model.getSeparator()));
+
+        if (StringCheck_isNotNumber(model.getSplitstring())) {
+            throw new IllegalArgumentException("구분자, 양의 정수 형태가 아닌 문자는 입력할 수 없습니다.");
+        }
+        model.setNumberarray(ChangeToNumber(model.getSplitstring()));
+
+        if (IntegerCheck_isNegativeNumber(model.getNumberarray())) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
+        model.setTotal(Total(model.getNumberarray()));
+
+        view.Output(model.getTotal());
     }
 }
