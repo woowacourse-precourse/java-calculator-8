@@ -102,6 +102,14 @@ class ApplicationTest extends NsTest {
         assertThat(total).isEqualTo(6);
     }
 
+    @Test
+    void 숫자_아닌지_검사_테스트1() {
+        String[] splitstring = new String[]{"k", "1", "2", "3"};
+        boolean isnotnumber = StringCheck_isNotNumber(splitstring);
+        assertThat(isnotnumber).isEqualTo(true);
+    }
+
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
