@@ -34,10 +34,6 @@ public class CalculatorService {
         numbers.setValue(parsedNumbers);
     }
 
-    public boolean isHaveCustomDelimiter() {
-        return delimiters.isHaveCustomerDelimiter();
-    }
-
     public void updateInput() {
         input.updateValue();
     }

@@ -15,6 +15,9 @@ public class Input {
 
     public void updateValue() {
         int customDelimiterIndex = value.indexOf("\\n");
+        if (customDelimiterIndex == -1) {
+            return;
+        }
         value = InputDivider.divideByIndex(customDelimiterIndex + 2, value);
     }
 }

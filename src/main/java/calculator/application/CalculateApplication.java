@@ -18,10 +18,8 @@ public class CalculateApplication {
         String origin = reader.read();
         CalculatorService calculatorService = new CalculatorService(origin);
         calculatorService.saveCustomDelimiters();
+        calculatorService.updateInput();
         calculatorService.saveNumbers();
-        if (calculatorService.isHaveCustomDelimiter()) {
-            calculatorService.updateInput();
-        }
         printer.print("결과 : " + calculatorService.getSumOfNumbers());
     }
 }
