@@ -20,4 +20,11 @@ public class StringController {
     public static boolean StringCheck_isDefaultSeparator(String str) {
         return str.equals(",") || str.equals(":");
     }
+
+    public static String[] SplitString(String str, String sep) {
+        int index = str.indexOf("n");
+        str = str.substring(index + 1);
+
+        return str.split("[," + sep + ":]");
+    }
 }
