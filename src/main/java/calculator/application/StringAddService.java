@@ -21,7 +21,8 @@ public class StringAddService {
     }
 
     private List<Integer> parseInput(String input) {
-        String[] tokens = input.split(",");
+        String trimmedInput = input.trim();
+        String[] tokens = trimmedInput.split(",");
         return Arrays.stream(tokens)
                 .map(String::trim)
                 .map(Integer::parseInt)
