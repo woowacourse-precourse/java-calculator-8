@@ -1,18 +1,16 @@
 package calculator;
 
+import java.util.List;
+
 public class Calculator {
 
-    // 배열을 받아 합계를 반환하는 메서드
-    public int sum(int[] arr) {
-        if (arr == null) {
-            return 0;
-        }
-
+    // List<Integer>를 인자로 받고 int를 반환해야 합니다.
+    public int sum(List<Integer> numbers) {
         int sum = 0;
-        int n = arr.length;
 
-        for (int i = 0; i < n; i++) {
-            sum += arr[i];
+        // 리스트의 모든 요소를 더합니다.
+        for (int number : numbers) {
+            sum += number;
         }
 
         return sum;
