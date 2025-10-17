@@ -7,8 +7,11 @@ public class Application {
 
     public static void main(String[] args) {
 
-        System.out.println(INPUT_MESSAGE);
-        String value = Console.readLine();
+        String value = readInput();
+    }
 
+    private static String readInput(){
+        System.out.println(INPUT_MESSAGE);
+        return Console.readLine();
     }
 }
