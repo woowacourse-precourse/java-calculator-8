@@ -18,7 +18,7 @@ public class Application {
     }
 
     public static int calculate(String str) throws IllegalArgumentException {
-        if (str == "") {
+        if (str.isEmpty()) {
             return 0;
         } else {
             Pattern pattern = Pattern.compile("//(.+?)\\\\n(.*)");
