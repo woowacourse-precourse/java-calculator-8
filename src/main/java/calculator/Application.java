@@ -1,20 +1,21 @@
 package calculator;
 
-import static calculator.constants.OutputViewMessage.ADD_INFO_GUIDANCE;
-import static calculator.constants.OutputViewMessage.RESULT_INFO_GUIDANCE;
-
 import calculator.ui.ConsoleInputView;
+import calculator.ui.ConsoleOutputView;
 import calculator.ui.InputView;
+import calculator.ui.OutputView;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println(ADD_INFO_GUIDANCE.getMessage());
+        OutputView outputView = new ConsoleOutputView();
         InputView inputView = new ConsoleInputView();
+
+        outputView.printAddInfoGuidance();
         String input = inputView.readExpression();
 
         Calculator calculator = new Calculator();
         NumberValue result = calculator.addAll(input);
 
-        System.out.println(RESULT_INFO_GUIDANCE.getMessage() + result);
+        outputView.printResultInfoGuidance(result);
     }
 }
