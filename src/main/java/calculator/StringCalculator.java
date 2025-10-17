@@ -5,6 +5,7 @@ import calculator.io.ConsoleOutputHandler;
 
 public class StringCalculator {
 
+
     public void startCalculator(){
         ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
         ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
@@ -14,54 +15,101 @@ public class StringCalculator {
         calculateByString(getCalculatingValue(consoleInputHandler));
     }
 
-    private static String getCalculatingValue(ConsoleInputHandler consoleInputHandler) {
+    private String getCalculatingValue(ConsoleInputHandler consoleInputHandler) {
         return consoleInputHandler.getUserInput();
     }
 
-    private static void calculateByString(String calculatingString) {
-        // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자
-        // 콤마면 1 or 열거형 comma 리턴
-        // 콜론이면 2 or 열거형 콜론 리턴
-        // 커스텀 구분자면 3 or 열거형 커스텀 리턴
-        int type = extractValidType(calculatingString);
+    private void calculateByString(String calculatingString) {
+        // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자 / 잘못된 구분자
+        Seperator type = extractValidType(calculatingString);
         System.out.println(type);
 
-        // 만약 userString이 "" 라면
-        // 리턴 0
-        // 만약 userString이 유효한 문자열이라면
-        //
-        // 추출 작업 시작
-        // 만약 userString이 유효하지 않은 문자열이라면
-        // 에러 리턴
+
     }
 
-    private static int extractValidType(String userString){
-        String[] ifcommaStr = userString.split(",");
-        String[] ifColonStr = userString.split(":");
+    private Seperator extractValidType(String userString) {
+        boolean isComma = normalParseAsInteger(userString, ",");
+        boolean isColon = normalParseAsInteger(userString, ":");
+        boolean isCustom = customParseAsInteger(userString);
 
-        boolean isComma = canParseAsInteger(ifcommaStr);
-        boolean isColon = canParseAsInteger(ifColonStr);
-
-        if(isComma){
-            return 1;
+        if (isComma) {
+            return Seperator.COMMA;
         }
 
-        if(isColon){
-            return 2;
+        if (isColon) {
+            return Seperator.COLON;
         }
 
-        return 0;
+        if (isCustom) {
+            return Seperator.CUSTOM;
+        }
+
+        return Seperator.WRONG_SEPERATOR;
     }
 
-    private static boolean canParseAsInteger(String[] ifcommaStr) {
+
+    private boolean customParseAsInteger(String userString) {
+        char[] userStringArr = userString.toCharArray();
+        boolean front = false;
+        boolean back = false;
+        int secondBoarderIndex = 0;
+
+        if(userStringArr[0] == '/' && userStringArr[1] == '/'){
+            front = true;
+        }
+
+        for(int i = 2; i < userStringArr.length-1; i++){
+            if(userStringArr[i] == '\\' && userStringArr[i+1] == 'n'){
+                secondBoarderIndex = i;
+                back = true;
+            }
+        }
+
+
+        // 커스텀 구분자 구하기(여러 문자로 이루어졌을 경우 반영)
+        if(secondBoarderIndex != 0) {
+            int sepratorLength = secondBoarderIndex - 2;
+            char[] seperatorCharArray = new char[sepratorLength];
+            for (int i = 0; i < seperatorCharArray.length; i++) {
+                seperatorCharArray[i] = userStringArr[i + 2];
+            }
+            String seperator = new String(seperatorCharArray);
+
+            // 문자열 마지막에 커스텀 문자가 오는지 검증하기
+            if(userString.endsWith(seperator)) {
+                return false;
+            }
+        }
+
+        if(front && back){
+            return true;
+        }
+
+        return false;
+    }
+
+
+    private boolean normalParseAsInteger(String userString, String Seperator) {
+        String[] seperatedStr = userString.split(Seperator);
+
         try {
-            for (String s : ifcommaStr) {
+            for (String s : seperatedStr) {
                 Integer.parseInt(s);
             }
         } catch (NumberFormatException e) {
-            //throw new IllegalArgumentException();
             return false;
         }
+
+        // split()이 맨 앞/뒤 구분자를 못잡는 경우를 대응
+        char[] userStringArr = userString.toCharArray();
+
+        String firstUserStr = String.valueOf(userStringArr[0]);
+        String lastUserStr = String.valueOf(userStringArr[userStringArr.length-1]);
+
+        if(firstUserStr.equals(Seperator) || lastUserStr.equals(Seperator)){
+            return false;
+        }
+
         return true;
     }
 
