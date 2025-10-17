@@ -65,6 +65,9 @@ public class StringController {
         Integer[] numberarr = new Integer[splitstr.length];
 
         for (int i = 0; i < splitstr.length; i++) {
+            if (splitstr[i].isEmpty()) {
+                numberarr[i] = 0;
+            }
             int realNumber = Integer.parseInt(splitstr[i]);
             numberarr[i] = realNumber;
         }
