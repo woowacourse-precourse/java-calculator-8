@@ -12,8 +12,4 @@ public class DelimiterFormatValid {
 
         return true;
     }
-
-    private String addTestDummeData(String format) {
-        return format.concat("1;2;3");
-    }
 }
