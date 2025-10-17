@@ -7,13 +7,14 @@ public class Calculator {
 
     public int run(String input) {
         String delimiter = DEFAULT_DELIMITER;
+        String targetInput = input;
 
         if (hasCustomDelimiter(input)) {
             delimiter = appendCustomDelimiter(input);
-            //커스텀 구분자 지정 형식을 문자열에서 제거하는 기능 구현
+            targetInput = removeCustomHeader(input);
         }
-        Validator.validateCorrectInput(input);
-        String[] numbers = input.split(delimiter);
+        Validator.validateCorrectInput(targetInput);
+        String[] numbers = targetInput.split(delimiter);
         Validator.validateNumberFormat(numbers);
         return sum(parseToInt(numbers));
     }
@@ -31,8 +32,12 @@ public class Calculator {
         return DEFAULT_DELIMITER + "|" + customDelimiter;
     }
 
+    private String removeCustomHeader(String input) {
+        return input.substring(5);
+    }
+
     private int[] parseToInt(String[] numbers) {
-        int[] intNumbers = new int[numbers.length]; //int[] 생성 시 자동으로 0 초기화
+        int[] intNumbers = new int[numbers.length];
         for (int i = 0; i < numbers.length; i++) {
             if (!numbers[i].isEmpty()) {
                 try {
