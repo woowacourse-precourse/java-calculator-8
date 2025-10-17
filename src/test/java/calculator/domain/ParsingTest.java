@@ -42,7 +42,6 @@ public class ParsingTest {
 
     @Test
     void 정의되지않은_구분자_예외처리() {
-        Parsing parser = new Parsing("1[3");
         assertThatThrownBy(() -> new Parsing("1[3"))
                 .isInstanceOf(IllegalArgumentException.class);
     }

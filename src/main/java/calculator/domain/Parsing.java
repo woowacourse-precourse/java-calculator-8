@@ -11,9 +11,20 @@ import java.util.stream.Collectors;
 public class Parsing {
     private final String stringToBeConverted;
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
+    private static final Pattern INVALID_PATTERN = Pattern.compile("[^0-9:,]");
 
     public Parsing(String inputString) {
+        validate(inputString);
         stringToBeConverted = inputString;
+    }
+
+    private void validate(String inputString) throws IllegalArgumentException {
+        Matcher matcher = INVALID_PATTERN.matcher(inputString);
+        boolean isFound = matcher.find();
+        System.out.println(isFound);
+        if (isFound) {
+            throw new IllegalArgumentException();
+        }
     }
 
     public Numbers parsingString() {
