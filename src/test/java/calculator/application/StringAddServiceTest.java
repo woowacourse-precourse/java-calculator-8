@@ -136,4 +136,12 @@ class StringAddServiceTest {
         int result = service.add("//***\\n1***2***3");
         assertEquals(6, result);
     }
+
+    @Test
+    @DisplayName("커스텀 구분자가 특수문자인 경우에도 정상적으로 동작한다.")
+    void should_add_numbers_with_special_char_custom_delimiter() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("//.$.\\n1.$.2.$.3");
+        assertEquals(6, result);
+    }
 }
