@@ -11,8 +11,8 @@
 
 **✔️ 프로그램 시작/입출력**
 
-- [ ]  `덧셈할 문자열을 입력해 주세요.`  프롬프트 출력
-- [ ] `camp.nextstep.edu.missionutils.Console.readLine()`으로 입력 받기
+- [x]  `덧셈할 문자열을 입력해 주세요.`  프롬프트 출력
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()`으로 입력 받기
 
 <br>
 
@@ -84,7 +84,7 @@
 
 **✔️ 결과 출력하기**
 
-- [ ]  `결과 : {sum}` 형식으로 출력하기
+- [x]  `결과 : {sum}` 형식으로 출력하기
 
 <br>
 
@@ -93,8 +93,7 @@
 - [ ]  **순수 함수** `StringCalculator.add(String input)` 구현(입력→합 리턴)
     - (I/O와 계산 로직 분리: 테스트 용이, 재사용 가능)
 
-- [ ]  모듈 분리(선택):
-    - [ ]  `DelimiterExtractor`(커스텀/기본 구분자 수집, 이스케이프)
+- [ ]  모듈 분리:
     - [ ]  `Validator`(형식/토큰/구분자 배치 검증)
     - [ ]  `Tokenizer`(split)
     - [ ]  `Adder`(합산)
