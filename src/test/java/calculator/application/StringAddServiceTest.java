@@ -48,4 +48,12 @@ class StringAddServiceTest {
             service.add("abc");
         });
     }
+
+    @Test
+    @DisplayName(", 구분자가 있는 문자열을 입력하면 해당 숫자들의 합을 반환한다.")
+    void should_add_numbers_with_delimiters() {
+        StringAddService service = new StringAddService(new Calculator());
+        int result = service.add("1,2,3");
+        assertEquals(6, result);
+    }
 }
