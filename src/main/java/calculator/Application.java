@@ -39,5 +39,8 @@ public class Application {
 
         // 5. 각 숫자 덧셈
         int sum = nums.stream().mapToInt(n -> n).sum();
+
+        // 6. 덧셈 결과 출력
+        System.out.println("결과 : " + sum);
     }
 }
