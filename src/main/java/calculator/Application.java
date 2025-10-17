@@ -10,6 +10,8 @@ public class Application {
         validateInput(input);
         String[] tokens = getTokens(input);
         int[] numbers = getNumbers(tokens);
+
+        System.out.println("결과 : " + calculateSum(numbers));
     }
 
     private static void validateInput(String input) {
@@ -60,5 +62,15 @@ public class Application {
         validateNumber(number);
 
         return number;
+    }
+
+    private static int calculateSum(int[] numbers) {
+        int sum = 0;
+
+        for (int number : numbers) {
+            sum += number;
+        }
+
+        return sum;
     }
 }
