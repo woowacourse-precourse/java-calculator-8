@@ -24,6 +24,7 @@ public class StringController {
 
 
     }
+
     public static String Input() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         return Console.readLine();
@@ -45,7 +46,6 @@ public class StringController {
     public static String[] SplitString(String str, String sep) {
         int index = str.indexOf("n");
         str = str.substring(index + 1);
-
         return str.split("[," + sep + ":]");
     }
 
@@ -59,6 +59,16 @@ public class StringController {
             }
         }
         return false;
+    }
+
+    public static Integer[] ChangeToNumber(String[] splitstr) {
+        Integer[] numberarr = new Integer[splitstr.length];
+
+        for (int i = 0; i < splitstr.length; i++) {
+            int realNumber = Integer.parseInt(splitstr[i]);
+            numberarr[i] = realNumber;
+        }
+        return numberarr;
     }
 
     public static boolean IntegerCheck_isNegativeNumber(Integer[] numberarray) {
