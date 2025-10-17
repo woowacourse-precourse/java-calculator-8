@@ -24,7 +24,6 @@ public class Application {
         input = new ConsoleInput();
         input.printInput();
         CalculatorRequest calculatorRequest = new CalculatorRequest(Console.readLine());
-
         int sum = calculatorService.calculate(calculatorRequest);
         output = new ConsoleOutput();
         output.printOutput(sum);
