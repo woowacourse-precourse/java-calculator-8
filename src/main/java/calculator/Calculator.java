@@ -16,7 +16,7 @@ public class Calculator {
             if (!numbers[i].isEmpty()) {
                 try {
                     intNumbers[i] = Integer.parseInt(numbers[i]);
-                }  catch (NumberFormatException e) {
+                } catch (NumberFormatException e) {
                     throw new IllegalArgumentException("입력은 int 범위를 초과할 수 없습니다.");
                 }
             }
@@ -27,7 +27,11 @@ public class Calculator {
     private int sum(int[] intNumbers) {
         int sum = 0;
         for (int number : intNumbers) {
-            sum += number;
+            try{
+                sum = Math.addExact(sum, number);
+            } catch (ArithmeticException e) {
+                throw new IllegalArgumentException("합계가 int 범위를 초과하였습니다.");
+            }
         }
         return sum;
     }
