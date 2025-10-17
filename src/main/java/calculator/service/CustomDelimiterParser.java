@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public class CustomDelimiterParser {
 
-    private static final String LINE_BREAK = "\n";
+    private static final String LINE_BREAK_PATTERN = "\\\\n";
     private static final String CUSTOM_PREFIX = "//";
 
     public ParsedInput parse(String input) {
@@ -12,7 +12,7 @@ public class CustomDelimiterParser {
             throw new IllegalArgumentException("커스텀 구분자 형식이 아닙니다.");
         }
 
-        String[] split = input.split(LINE_BREAK, 2);
+        String[] split = input.split(LINE_BREAK_PATTERN, 2);
         if (split.length < 2) {
             throw new IllegalArgumentException("입력 문자열 형식이 잘못되었습니다. (\\n 기준 분리 실패)");
         }
@@ -32,7 +32,7 @@ public class CustomDelimiterParser {
         if (delimiter.length() != 1) {
             throw new IllegalArgumentException("커스텀 구분자는 한 글자만 가능합니다.");
         }
-        if (delimiter.matches("[0-9]")) {
+        if (Pattern.matches("[0-9]", delimiter)) {
             throw new IllegalArgumentException("숫자는 구분자로 사용할 수 없습니다.");
         }
     }
