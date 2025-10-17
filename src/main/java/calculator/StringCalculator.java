@@ -18,7 +18,7 @@ public class StringCalculator {
 
         String[] tokens=tokenize(input);
 
-        int sum=0;
+        long sum=0; // 오버플로우 확인을 위해 long
 
         for(String token:tokens) {
             String t=safeTrim(token);
@@ -30,10 +30,20 @@ public class StringCalculator {
             if(!POSITIVE_INT.matcher(t).matches()) {
                 throw new IllegalArgumentException(ERROR_MESSAGE);
             }
-            int n=Integer.parseInt(t);
+
+            final int n;
+            try {
+                n = Integer.parseInt(t); // 값이 int 범위를 넘으면 NumberFormatException
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(ERROR_MESSAGE);
+            }
             sum+=n;
+            //오버플로우 방지->int 범위 초과 시 예외발생
+            if(sum>Integer.MAX_VALUE) {
+                throw new IllegalArgumentException(ERROR_MESSAGE);
+            }
         }
-        return sum;
+        return (int) sum;
     }
 
     private static String[] tokenize(String input) {
