@@ -4,6 +4,7 @@ public class Calculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
 
     public int run(String input) {
+        Validator.validateCorrectInput(input);
         String[] numbers = input.split(DEFAULT_DELIMITER);
         return parseAndSum(numbers);
     }
