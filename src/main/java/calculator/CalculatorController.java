@@ -13,8 +13,8 @@ public class CalculatorController {
 
     public void run() {
         String inputExpression = readExpression();
-
-        calculator.operate(inputExpression);
+        Integer result = calculator.operate(inputExpression);
+        outputView.printResult(result);
     }
 
     private String readExpression() {

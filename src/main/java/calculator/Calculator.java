@@ -11,10 +11,10 @@ public class Calculator {
         return List.of(rawExpression.split(DELIMITER_REGEX));
     }
 
-    public void operate(String rawExpression) {
+    public Integer operate(String rawExpression) {
         List<String> tokens = tokenizeByDelimiters(rawExpression);
         List<Integer> numbers = parseTokenToInteger(tokens);
-        Integer result = calc(numbers);
+        return calc(numbers);
     }
 
     private Integer calc(List<Integer> numbers) {
