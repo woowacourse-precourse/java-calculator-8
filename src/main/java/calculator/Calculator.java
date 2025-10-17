@@ -14,6 +14,13 @@ public class Calculator {
     public void operate(String rawExpression) {
         List<String> tokens = tokenizeByDelimiters(rawExpression);
         List<Integer> numbers = parseTokenToInteger(tokens);
+        Integer result = calc(numbers);
+    }
+
+    private Integer calc(List<Integer> numbers) {
+        return numbers.stream()
+                .mapToInt(Integer::intValue)
+                .sum();
     }
 
     private List<Integer> parseTokenToInteger(List<String> tokens) {
