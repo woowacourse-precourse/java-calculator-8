@@ -22,10 +22,6 @@ public class CustomDelimiterParser {
 
         validateDelimiter(delimiterPart);
 
-        System.out.println("👉 커스텀 구분자: " + delimiterPart);
-        System.out.println("👉 본문 문자열: " + body);
-        System.out.println("👉 숫자 구분 함수 호출 예정");
-
         return new ParsedInput(delimiterPart, body);
     }
 
@@ -38,9 +34,6 @@ public class CustomDelimiterParser {
         }
         if (delimiter.matches("[0-9]")) {
             throw new IllegalArgumentException("숫자는 구분자로 사용할 수 없습니다.");
-        }
-        if (Pattern.compile("[*|.+?^${}()\\[\\]\\\\]").matcher(delimiter).find()) {
-            System.out.println("⚠️ 정규식 특수문자 감지됨 → escape 처리 필요");
         }
     }
 

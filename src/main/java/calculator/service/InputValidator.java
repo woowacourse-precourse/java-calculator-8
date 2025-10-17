@@ -15,7 +15,6 @@ public class InputValidator {
             if (!input.contains(LINE_BREAK) || input.endsWith(LINE_BREAK)) {
                 throw new IllegalArgumentException("잘못된 형식의 입력입니다. (\\n 구분자 확인)");
             }
-            System.out.println("👉 커스텀 구분자 확인 함수 호출 예정");
             return;
         }
 
@@ -23,6 +22,5 @@ public class InputValidator {
             throw new IllegalArgumentException("숫자, 쉼표(,), 콜론(:)만 입력 가능합니다.");
         }
 
-        System.out.println("👉 숫자 구분 함수 호출 예정");
     }
 }
