@@ -1,5 +1,8 @@
 package calculator.domain;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -9,6 +12,14 @@ class CalculatorTest {
     @DisplayName("계산기 객체를 성공적으로 생성할 수 있다.")
     void should_create_calculator() {
         Calculator calculator = new Calculator();
+    }
+
+    @Test
+    @DisplayName("계산기는 정수 리스트를 입력 받아 이를 더할 수 있다.")
+    void should_add_integers() {
+        Calculator calculator = new Calculator();
+        int result = calculator.add(List.of(1, 2, 3, 4, 5));
+        assertEquals(15, result);
     }
 
 }
