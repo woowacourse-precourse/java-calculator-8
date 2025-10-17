@@ -22,6 +22,12 @@ public class InputView {
         return new InputView();
     }
 
+    public String userInput() {
+        String userInput = Console.readLine();
+        validateInput(userInput);
+        return userInput;
+    }
+
     public void printInputInfo() {
         System.out.println(INPUT_INFORMATION);
     }
@@ -52,20 +58,19 @@ public class InputView {
     }
 
     public List<Integer> parseNumbers() {
-        String input = Console.readLine();
-        validateInput(input);
+        String userInput = userInput();
 
         List<Integer> numbers;
         String customSeparator = "";
         String regex;
 
-        if (isContainCustomSeparator(input)) {
-            customSeparator = getCustomSeparator(input);
-            input = getInputStringWithoutCustomSeparator(input);
+        if (isContainCustomSeparator(userInput)) {
+            customSeparator = getCustomSeparator(userInput);
+            userInput = getInputStringWithoutCustomSeparator(userInput);
         }
 
         regex = getRegexString(customSeparator);
-        numbers = getNumbers(input, regex);
+        numbers = getNumbers(userInput, regex);
         return numbers;
     }
 
