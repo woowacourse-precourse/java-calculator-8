@@ -50,7 +50,7 @@ public class Application {
     private static int sumNumber(String[] numbers){
         int result = 0;
         for (String number : numbers) {
-            DigitCheck(number);
+            checkNumber(number);
             int num = Integer.parseInt(number);
             checkNegative(num);
             result += num;
@@ -64,7 +64,7 @@ public class Application {
         }
     }
 
-    private static void DigitCheck(String value){
+    private static void checkNumber(String value){
         if(!value.matches("[+-]?\\d+")){
             throw new IllegalArgumentException("숫자가 아닌 값을 입력했습니다.");
             }
