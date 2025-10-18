@@ -16,7 +16,13 @@ public class Application {
     }
 
     public static int[] splitToNumbers(String input, String delimiter) {
-        String[] inputNumbers = input.split("[,:]|" + Pattern.quote(delimiter));
+        String regex = "[,:]"; // 기본 구분자
+
+        if (delimiter != null && !delimiter.isEmpty()) {
+            regex += "|" + Pattern.quote(delimiter);
+        }
+
+        String[] inputNumbers = input.split(regex);
         int[] numbers = new int[inputNumbers.length];
         for (int i = 0; i < numbers.length; i++) {
             try {
