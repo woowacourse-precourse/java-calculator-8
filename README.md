@@ -12,4 +12,3 @@
     * /n
 4. 예외 처리 기능
     * IllegalArgumentException 발생
-5. 덧셈 기능
