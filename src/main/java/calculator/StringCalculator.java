@@ -3,7 +3,6 @@ package calculator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /** Add calculator for String. */
 public class StringCalculator {
@@ -18,7 +17,7 @@ public class StringCalculator {
     this.operands = new ArrayList<>();
   }
 
-  ArrayList<String> run() {
+  int run() {
     // System.out.println(this.operands);
     int start = 0;
 
@@ -37,8 +36,16 @@ public class StringCalculator {
         this.operands.add(s);
       }
     }
-    System.out.println("DELIMITER: " + this.delimiter);
-//    return new ArrayList<>(this.operands);
 
+    // string add
+    for (String s : this.operands) {
+      result += Integer.parseInt(s);
+    }
+
+    // log
+    System.out.println("     INPUT : \"" + this.input + "\"");
+    System.out.println("     DELIM : \"" + this.delimiter + "\"");
+
+    return this.result;
   }
 }

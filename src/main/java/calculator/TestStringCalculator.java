@@ -52,7 +52,7 @@ public class TestStringCalculator {
       String output = "";
 
       System.out.println("TEST_" + i + ":");
-      System.out.println("     INPUT : \"" + input + "\"");
+//      System.out.println("     INPUT : \"" + input + "\"");
       i++;
       try {
         StringCalculator cal = new StringCalculator(input);
