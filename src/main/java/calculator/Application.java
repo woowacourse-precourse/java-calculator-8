@@ -1,5 +1,6 @@
 package calculator;
 
+import calculator.domain.StringCalculator;
 import calculator.parser.DelimiterParser;
 import calculator.parser.ExpressionTokenizer;
 
@@ -26,6 +27,9 @@ public class Application {
 
 
         // 숫자 추출
+        StringCalculator calculator = new StringCalculator();
+        int result = calculator.calculate(inputStr);
+        System.out.printf("결과 : %d%n", result);
 
 
         // 덧셈 계산
