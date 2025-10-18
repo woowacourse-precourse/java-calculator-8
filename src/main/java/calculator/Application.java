@@ -1,7 +1,7 @@
 package calculator;
 
 import calculator.controller.CalculatorController;
-import calculator.model.StringAddCalculator;
+import calculator.model.core.StringAddCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 

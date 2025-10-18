@@ -1,4 +1,7 @@
-package calculator.model;
+package calculator.model.validator;
+
+import calculator.model.dto.ParsedInput;
+import calculator.model.parser.CustomDelimiterExtractor;
 
 import static calculator.constants.Delimiter.CUSTOM_SEPARATOR_PREFIX;
 import static calculator.constants.Delimiter.DEFAULT_DELIMITER;

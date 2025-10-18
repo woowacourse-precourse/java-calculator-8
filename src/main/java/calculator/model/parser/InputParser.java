@@ -1,4 +1,6 @@
-package calculator.model;
+package calculator.model.parser;
+
+import calculator.model.dto.ParsedInput;
 
 import java.util.ArrayList;
 import java.util.List;

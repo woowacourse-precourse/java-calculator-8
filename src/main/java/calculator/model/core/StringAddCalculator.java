@@ -1,4 +1,7 @@
-package calculator.model;
+package calculator.model.core;
+
+import calculator.model.parser.InputParser;
+import calculator.model.validator.InputValidator;
 
 import java.util.List;
 
