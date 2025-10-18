@@ -20,7 +20,7 @@ public class ExpressionManager {
         if (delimiter.hasCustomDelimiter()) {
             expression = extractExpression(userInput, delimiter);
         }
-        validateExpression(expression, delimiter.getCustomDelimiter());
+        validateExpression(expression, delimiter);
 
         return parseExpressionToNumbers(expression, delimiter.getCustomDelimiter());
     }
@@ -37,10 +37,14 @@ public class ExpressionManager {
     }
 
     private static void validateNumbers(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(num -> num <= 0)) {
+        if (hasNonPositiveInteger(numbers)) {
             String message = "숫자는 양의 정수만 입력할 수 있습니다.";
             throw new IllegalArgumentException(message);
         }
+    }
+
+    private static boolean hasNonPositiveInteger(List<Integer> numbers) {
+        return numbers.stream().anyMatch(num -> num <= 0);
     }
 
     private static List<Integer> parseTokensToNumbers(List<String> tokens) {
@@ -60,10 +64,9 @@ public class ExpressionManager {
         return rawExpression.substring(start);
     }
 
-    private static void validateExpression(String expression, String customDelimiter) {
+    private static void validateExpression(String expression, Delimiter delimiter) {
         if (!expression.matches("^[0-9"
-                + BASE_DELIMITER
-                + customDelimiter
+                + delimiter.getDelimiters()
                 + "]+$")) {
             String message = "수식은 구분자와 아라비아 숫자로만 이루어져야합니다.";
             throw new IllegalArgumentException(message);
