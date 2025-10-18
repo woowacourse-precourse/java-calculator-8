@@ -6,14 +6,7 @@ public class Calculator {
             return 0;
         }
 
-        return sum(StringParser.parse(text));
-    }
-
-    private int sum(String[] stringNumbers) {
-        int total = 0;
-        for (String s : stringNumbers) {
-            total += Integer.parseInt(s);
-        }
-        return total;
+        Numbers numbers = StringParser.parse(text);
+        return numbers.sum();
     }
 }

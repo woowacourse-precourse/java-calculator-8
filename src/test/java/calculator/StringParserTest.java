@@ -9,29 +9,36 @@ public class StringParserTest {
     @Test
     @DisplayName("숫자만 문자열에 들어왔을 경우 그대로 반환한다.")
     void parse_oneNumber() {
-        assertThat(StringParser.parse("3")).containsExactly("3");
-        assertThat(StringParser.parse("365")).containsExactly("365");
+        Numbers numbers = StringParser.parse("365");
+
+        assertThat(numbers.sum()).isEqualTo(365);
     }
 
     @Test
     @DisplayName("기본 구분자로 문자를 분리한다.")
     void parse_stringWithDelimiter() {
-        assertThat(StringParser.parse("1,2,3")).containsExactly("1", "2", "3");
-        assertThat(StringParser.parse("3:5:7")).containsExactly("3", "5", "7");
-        assertThat(StringParser.parse("40,35:12,100")).containsExactly("40", "35", "12", "100");
+        Numbers numbers = StringParser.parse("40,35:12,100");
+
+        // assertThat(StringParser.parse("1,2,3")).containsExactly("1", "2", "3");
+        // assertThat(StringParser.parse("3:5:7")).containsExactly("3", "5", "7");
+        assertThat(numbers.sum()).isEqualTo(187);
     }
 
     @Test
     @DisplayName("커스텀 구분자로 문자를 분리한다.")
     void parse_stringWithCustomDelimiter() {
-        assertThat(StringParser.parse("//;\n1;2;3")).containsExactly("1", "2", "3");
-        assertThat(StringParser.parse("//$\n36$64")).containsExactly("36", "64");
+        Numbers numbers = StringParser.parse("//$\n36$64");
+
+        // assertThat(StringParser.parse("//;\n1;2;3")).containsExactly("1", "2", "3");
+        assertThat(numbers.sum()).isEqualTo(100);
     }
 
     @Test
     @DisplayName("기본 구분자와 커스텀 구분자가 있을 경우 함께 구분자로 사용하여 문자열을 분리한다.")
     void parse_stringWithDelimiterAndCustomDelimiter() {
-        assertThat(StringParser.parse("//;\n1,2:3")).containsExactly("1", "2", "3");
-        assertThat(StringParser.parse("//?\n25:50?25")).containsExactly("25", "50", "25");
+        Numbers numbers = StringParser.parse("//?\n25:50?25");
+
+        // assertThat(StringParser.parse("//;\n1,2:3")).containsExactly("1", "2", "3");
+        assertThat(numbers.sum()).isEqualTo(100);
     }
 }

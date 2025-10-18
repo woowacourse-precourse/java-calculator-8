@@ -3,7 +3,7 @@ package calculator;
 import java.util.regex.Pattern;
 
 public class StringParser {
-    public static String[] parse(String text) {
+    public static Numbers parse(String text) {
 
         String delimiter = "[,:]";
         String numberText = text;
@@ -16,6 +16,6 @@ public class StringParser {
             delimiter += "|" + Pattern.quote(customDelimiter);
         }
 
-        return numberText.split(delimiter);
+        return new Numbers(numberText.split(delimiter));
     }
 }
