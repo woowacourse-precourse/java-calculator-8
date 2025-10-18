@@ -2,9 +2,9 @@ package calculator.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Pattern;
 
-import static calculator.constants.Delimiter.*;
+import static calculator.constants.Delimiter.CUSTOM_SEPARATOR_PREFIX;
+import static calculator.constants.Delimiter.DEFAULT_DELIMITER;
 
 public class InputParser {
 
@@ -13,32 +13,14 @@ public class InputParser {
     }
 
     private List<Integer> parseCustom(String input) {
-        int suffixIndex = findSuffixIndex(input);
-        String delimiter = extractDelimiter(input, suffixIndex);
-        String numbersPart = extractNumbersPart(input, suffixIndex);
-        String quote = Pattern.quote(delimiter);
-
-        return splitAndConvert(numbersPart, quote);
+        ParsedInput parsed = CustomDelimiterExtractor.extract(input);
+        String numbersPart = parsed.numbersPart();
+        String delimiter = parsed.delimiter();
+        return splitAndConvert(numbersPart, delimiter);
     }
 
     private List<Integer> parseDefault(String input) {
         return splitAndConvert(input, DEFAULT_DELIMITER);
-    }
-
-    private int findSuffixIndex(String input) {
-        int idx = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
-        if (idx == -1) idx = input.indexOf("\\n");
-        return idx;
-    }
-
-    private String extractDelimiter(String input, int suffixIndex) {
-        return input.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
-    }
-
-    private String extractNumbersPart(String input, int suffixIndex) {
-        boolean escaped = input.contains("\\n");
-        int suffixLen = escaped ? 2 : CUSTOM_SEPARATOR_SUFFIX.length();
-        return input.substring(suffixIndex + suffixLen);
     }
 
     private List<Integer> splitAndConvert(String numbersPart, String delimiterRegex) {

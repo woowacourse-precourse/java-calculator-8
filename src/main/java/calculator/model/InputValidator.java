@@ -1,8 +1,7 @@
 package calculator.model;
 
-import java.util.regex.Pattern;
-
-import static calculator.constants.Delimiter.*;
+import static calculator.constants.Delimiter.CUSTOM_SEPARATOR_PREFIX;
+import static calculator.constants.Delimiter.DEFAULT_DELIMITER;
 
 public class InputValidator {
 
@@ -39,36 +38,17 @@ public class InputValidator {
     }
 
     private static boolean validateCustomDelimiterFormat(String input) {
-        int suffixIndex = findSuffixIndex(input);
-        if (suffixIndex == -1) return false;
-
-        String delimiter = extractDelimiter(input, suffixIndex);
-        String numbersPart = extractNumbersPart(input, suffixIndex);
-        if (delimiter.isEmpty() || numbersPart.isEmpty()) return false;
-
-        return areAllNumbersValid(numbersPart, Pattern.quote(delimiter));
+        try {
+            ParsedInput parsed = CustomDelimiterExtractor.extract(input);
+            String numbersPart = parsed.numbersPart();
+            String delimiter = parsed.delimiter();
+            if (numbersPart.isEmpty()) return false;
+            return areAllNumbersValid(numbersPart, delimiter);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
-    private static boolean validateDefaultDelimiterFormat(String input) {
-        String regex = String.format(NUMBER_PATTERN, DEFAULT_DELIMITER);
-        return input.matches(regex);
-    }
-
-    private static int findSuffixIndex(String input) {
-        int index = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
-        if (index != -1) return index;
-        return input.indexOf("\\n");
-    }
-
-    private static String extractDelimiter(String input, int suffixIndex) {
-        return input.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
-    }
-
-    private static String extractNumbersPart(String input, int suffixIndex) {
-        boolean escaped = input.contains("\\n");
-        int suffixLen = escaped ? 2 : CUSTOM_SEPARATOR_SUFFIX.length();
-        return input.substring(suffixIndex + suffixLen);
-    }
 
     private static boolean areAllNumbersValid(String numbersPart, String delimiterRegex) {
         String[] tokens = numbersPart.split(delimiterRegex, -1);
@@ -77,5 +57,10 @@ public class InputValidator {
             if (token.isEmpty() || !token.matches("\\d+")) return false;
         }
         return true;
+    }
+
+    private static boolean validateDefaultDelimiterFormat(String input) {
+        String regex = String.format(NUMBER_PATTERN, DEFAULT_DELIMITER);
+        return input.matches(regex);
     }
 }
