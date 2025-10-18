@@ -14,26 +14,22 @@ public class Calculator {
             String customDelimiter = text.substring(2, newLineIndex);
             String numbers = text.substring(newLineIndex + 1);
             String[] stringNumbers = numbers.split(Pattern.quote(customDelimiter));
-            int sum = 0;
-
-            for (String s : stringNumbers) {
-                sum += Integer.parseInt(s);
-            }
-
-            return sum;
+            return sum(stringNumbers);
         }
 
         if (text.contains(",") || text.contains(":")) {
             String[] stringNumbers = text.split("[,:]");
-            int sum = 0;
-
-            for (String s : stringNumbers) {
-                sum += Integer.parseInt(s);
-            }
-
-            return sum;
+            return sum(stringNumbers);
         }
 
         return Integer.parseInt(text);
+    }
+
+    private int sum(String[] stringNumbers) {
+        int total = 0;
+        for (String s : stringNumbers) {
+            total += Integer.parseInt(s);
+        }
+        return total;
     }
 }
