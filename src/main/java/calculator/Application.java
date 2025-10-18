@@ -11,10 +11,11 @@ public class Application {
         int result;
         try {
             result = calculate(input);
+            System.out.println("결과 : " + result);
         } catch (IllegalArgumentException e) {
+            System.err.println("오류 발생 : " + e);
             throw e;
         }
-        System.out.println("결과 : " + result);
     }
 
     public static int calculate(String str) throws IllegalArgumentException {
