@@ -52,6 +52,37 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("커스텀 구분자 - 세미콜론")
+    void custom_delimiter_semicolon() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2;3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자 - 메타문자(*) 및 점(.)")
+    void custom_delimiter_metachar() {
+        assertSimpleTest(() -> {
+            run("//*\\n1*2*3");
+            assertThat(output()).contains("결과 : 6");
+        });
+        assertSimpleTest(() -> {
+            run("//.\\n1.2");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자 - 기본 구분자(,)와 동일해도 정상")
+    void custom_same_as_default() {
+        assertSimpleTest(() -> {
+            run("//,\\n1,2");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
