@@ -65,6 +65,6 @@ public class ParseInput {
                 throw new IllegalArgumentException("Each operand must not exceed the int range.");
             }
         }
-        return new Data(currentInput, currentDelimiter, currentOperand, data.result());
+        return new Data(currentInput, currentDelimiter, currentOperand);
     }
 }

@@ -4,7 +4,7 @@ package calculator;
  * Add calculator for String.
  */
 public class StringCalculator {
-    public static Data run(Data data) {
+    public static int run(Data data) {
         int result = 0;
         try {
             for (String s : data.operands()) {
@@ -14,6 +14,6 @@ public class StringCalculator {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        return new Data(data.input(), data.delimiters(), data.operands(), result);
+        return result;
     }
 }

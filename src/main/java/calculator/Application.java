@@ -9,8 +9,8 @@ public class Application {
     /**
      * main logic run.
      */
-    public static Data run(String userInput) {
-        Data inputData = new Data(userInput, ",:", null, 0);
+    public static int run(String userInput) {
+        Data inputData = new Data(userInput, ",:", null);
 
         // 2. inputData -> parsing... -> parseData
         Data parseData = ParseInput.run(inputData);
@@ -25,8 +25,7 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String userInput = Console.readLine();
-        Data resultData = Application.run(userInput);
-        System.out.println("결과 : " + resultData.result());
+        System.out.println("결과 : " + Application.run(userInput));
 
         // Tester tester = new Tester(); tester.run();
     }
