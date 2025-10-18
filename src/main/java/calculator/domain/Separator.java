@@ -10,9 +10,11 @@ public class Separator {
     private static final String defaultSeparators = ",:";
     private String customSeparator = "";
     private static final String customSeparatorRegex = "//(.*?)(?=\\\\n)";
+    private String inputValue = "";
 
     public Separator(String inputValue) {
         this.customSeparator = getCustomSeparator(inputValue);
+        this.inputValue = inputValue;
     }
 
     public String getCustomSeparator(String inputValue) {
@@ -39,7 +41,7 @@ public class Separator {
         }
     }
 
-    public String[] split(String inputValue) {
+    public String[] split() {
         String splitRegex = getSplitRegex(customSeparator);
         if (customSeparator.isEmpty()) {
             return inputValue.split(splitRegex);

@@ -9,7 +9,7 @@ public class Calculator {
 
     public Calculator(String inputValue) {
         Separator separator = new Separator(inputValue);
-        String[] operands = separator.split(inputValue);
+        String[] operands = separator.split();
         Arrays.stream(operands).forEach(operand -> this.operands.add(new Operand(operand)));
     }
 
