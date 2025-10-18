@@ -9,6 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ApplicationTest extends NsTest {
+    // 기본 제공 케이스 유지
     @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
@@ -168,6 +169,67 @@ class ApplicationTest extends NsTest {
     void custom_space_mismatch() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("// \\n1  2")) // 헤더: 1칸, 본문: 2칸
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    // 예외 케이스 - 구분자/토큰 형식
+    @Test
+    @DisplayName("헤더만 있고 numbers 없음")
+    void header_only_no_numbers() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//***\\n"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("시작/끝/연속 구분자 → 빈 토큰 예외")
+    void delimiter_position_creates_empty_tokens() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1::2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("숫자 아님(문자 포함)")
+    void non_numeric_token() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,/,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,a"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("0 또는 음수 포함 금지")
+    void zero_or_negative_rejected() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("-1,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("0,1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("00,1")) // 값이 0
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
