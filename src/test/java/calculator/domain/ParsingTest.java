@@ -108,4 +108,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("음수는 앞에 구분자 필요");
     }
+
+    @Test
+    void 음수부호_연속사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1,--3");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 연속사용 금지");
+    }
 }
