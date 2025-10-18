@@ -9,7 +9,6 @@ public class ExpressionManager {
     private static final String REGEX_CLOSE_BRACKET = "]";
     private static final String CUSTOM_DELIMITER_COMMAND_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_COMMAND_POSTFIX = "\\n";
-    private static final int CUSTOM_DELIMITER_LENGTH_MAX = 1;
 
     public static List<Integer> parseUserInputToNumbers(String userInput) {
         if (userInput.isBlank()) {
@@ -19,7 +18,7 @@ public class ExpressionManager {
 
         String expression = userInput;
         if (delimiter.hasCustomDelimiter()) {
-            expression = extractExpression(userInput);
+            expression = extractExpression(userInput, delimiter);
         }
         validateExpression(expression, delimiter.getCustomDelimiter());
 
@@ -53,9 +52,9 @@ public class ExpressionManager {
         }
     }
 
-    private static String extractExpression(String rawExpression) {
+    private static String extractExpression(String rawExpression, Delimiter delimiter) {
         int start = CUSTOM_DELIMITER_COMMAND_PREFIX.length() +
-                CUSTOM_DELIMITER_LENGTH_MAX +
+                delimiter.getDelimiters().length() +
                 CUSTOM_DELIMITER_COMMAND_POSTFIX.length();
 
         return rawExpression.substring(start);

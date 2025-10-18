@@ -15,6 +15,10 @@ public class Delimiter {
         this.customDelimiter = "";
     }
 
+    public String getDelimiters() {
+        return DEFAULT_DELIMITERS + customDelimiter;
+    }
+
     public String getCustomDelimiter() {
         return customDelimiter;
     }
@@ -22,4 +26,5 @@ public class Delimiter {
     public boolean hasCustomDelimiter() {
         return !customDelimiter.isEmpty();
     }
+
 }
