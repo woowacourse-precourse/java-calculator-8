@@ -25,7 +25,7 @@ public class ParserTest extends NsTest {
     void 커스텀_구분자_인식_테스트() {
         // given
         Parser parser = new Parser();
-        String input = "//;\n1;2;3";
+        String input = "//;\\n1;2;3";
 
         // when
         List<String> result = parser.getCustomDelimiters(input);
@@ -53,7 +53,7 @@ public class ParserTest extends NsTest {
     void 커스텀_구분자_분리_테스트() {
         // given
         Parser parser = new Parser();
-        String input = "//;\n1;2;3";
+        String input = "//;\\n1;2;3";
 
         // when
         List<String> result = parser.splitTokens(input);

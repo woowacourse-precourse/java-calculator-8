@@ -18,7 +18,7 @@ public class Parser {
                 break;
             }
 
-            int end = input.indexOf("\n", start);
+            int end = input.indexOf("\\n", start);
             if (end == -1) {
                 throw new IllegalArgumentException("커스텀 구분자가 올바르게 마무리되지 않았습니다.");
             }
@@ -37,11 +37,11 @@ public class Parser {
         int start;
 
         while ((start = result.indexOf("//")) != -1) {
-            int end = result.indexOf("\n", start);
+            int end = result.indexOf("\\n", start);
             if (end == -1) {
                 throw new IllegalArgumentException("커스텀 구분자가 올바르게 마무리되지 않았습니다.");
             }
-            result.delete(start, end + 1);
+            result.delete(start, end + 2);
         }
 
         return result.toString();
