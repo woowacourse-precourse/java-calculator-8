@@ -28,7 +28,7 @@ public class InputParser {
 
         String customDelimiter = input.substring(startIndex, endIndex);
         if (customDelimiter.isEmpty()) {
-            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다. 예: //;\\n1;2 형태여야 합니다.");
+            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
         }
 
         return DEFAULT_DELIMITER_PATTERN + "|" + customDelimiter;
@@ -44,7 +44,7 @@ public class InputParser {
     }
 
     private boolean hasNoCustomHeader(String input) {
-        return !input.startsWith(CUSTOM_HEADER_PREFIX);
+        return !hasCustomHeader(input);
     }
 
     private boolean hasCustomHeader(String input) {
