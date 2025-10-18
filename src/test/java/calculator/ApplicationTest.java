@@ -35,6 +35,23 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("기본 구분자(, :) 합산")
+    void default_delimiters_sum() {
+        assertSimpleTest(() -> {
+            run("1,2");
+            assertThat(output()).contains("결과 : 3");
+        });
+        assertSimpleTest(() -> {
+            run("1,2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
