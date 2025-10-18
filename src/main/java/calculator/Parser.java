@@ -20,8 +20,7 @@ public class Parser {
 
             int end = input.indexOf("\n", start);
             if (end == -1) {
-                break;
-                // 예외처리 필요
+                throw new IllegalArgumentException("커스텀 구분자가 올바르게 마무리되지 않았습니다.");
             }
 
             String custom = input.substring(start + 2, end);
@@ -38,11 +37,11 @@ public class Parser {
         int start;
 
         while ((start = result.indexOf("//")) != -1) {
-            int newline = result.indexOf("\n", start);
-            if (newline == -1) {
-                break;
+            int end = result.indexOf("\n", start);
+            if (end == -1) {
+                throw new IllegalArgumentException("커스텀 구분자가 올바르게 마무리되지 않았습니다.");
             }
-            result.delete(start, newline + 1);
+            result.delete(start, end + 1);
         }
 
         return result.toString();
@@ -53,10 +52,17 @@ public class Parser {
     }
 
     List<String> splitTokens(String input) {
+        if (input.isEmpty()) {
+            return List.of();
+        }
         List<String> delimiters = getCustomDelimiters(input);
         String croppedInput = cropInput(input);
         String regex = generateRegex(delimiters);
-        return Arrays.asList(croppedInput.split(regex));
+        List<String> tokens = Arrays.asList(croppedInput.split(regex));
+
+        Validator validator = new Validator();
+        validator.validateTokens(tokens, delimiters, croppedInput);
+        return tokens;
     }
 
 }
