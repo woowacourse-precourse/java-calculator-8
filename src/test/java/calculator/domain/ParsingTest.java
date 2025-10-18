@@ -10,7 +10,7 @@ public class ParsingTest {
     void 빈_문자얼_0으로_변환() {
         Parsing parser = new Parsing("");
         Numbers numbers = parser.parsingString();
-        int sum = numbers.sum();
+        double sum = numbers.sum();
         assertThat(sum).isEqualTo(0);
     }
 
@@ -18,7 +18,7 @@ public class ParsingTest {
     void 입력값이_null일때_0으로_변환() {
         Parsing parser = new Parsing(null);
         Numbers numbers = parser.parsingString();
-        int sum = numbers.sum();
+        double sum = numbers.sum();
         assertThat(sum).isEqualTo(0);
     }
 
