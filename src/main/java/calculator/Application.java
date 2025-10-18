@@ -10,7 +10,8 @@ public class Application {
         String output = validateBlankInput(input);
 
         if (output.startsWith("//")) {
-
+            output = output.substring(2);
+            String[] parse = output.split("\\\\n");
 
         } else {
 
