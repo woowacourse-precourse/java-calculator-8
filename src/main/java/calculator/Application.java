@@ -25,15 +25,16 @@ public class Application {
             Pattern pattern = Pattern.compile("//(.+?)\\\\n(.*)");
             Matcher matcher = pattern.matcher(str);
 
+            String[] nums;
             if (matcher.find()) {
                 String delimiter = matcher.group(1);
                 String numsString = matcher.group(2);
-                String[] nums = numsString.split(Pattern.quote(delimiter));
-                return add(nums);
+                nums = numsString.split(Pattern.quote(delimiter));
             } else {
-                String[] nums = str.split(",|:");
-                return add(nums);
+                nums = str.split(",|:");
             }
+
+            return add(nums);
         }
     }
 
