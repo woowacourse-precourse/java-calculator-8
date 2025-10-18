@@ -5,8 +5,6 @@
 
 3. 커스텀 구분자를 지정할 수 있다.
 
-4. 음수를 전달할 경우 IllegalArgumentException 예외를 발생시킨다.
+4. 음수 및 숫자 이외의 값을 전달할 경우 IllegalArgumentException 예외를 발생시킨다.
 
-5. 숫자가 아닌 값을 전달할 경우 IllegalArgumentException 예외를 발생시킨다.
-
-6. 사용자가 문자열을 입력하고, 최종 결과 값을 출력한다.
+5. 사용자가 문자열을 입력하고, 최종 결과 값을 출력한다.
