@@ -10,7 +10,7 @@ public class Validator {
     }
 
     public static void validateNotBasicDelimiter(char customDelimiter) {
-        if (customDelimiter == BASIC_INPUT_COMMA || customDelimiter == BASIC_INPUT_COLON) {
+        if (isBasicDelimiter(customDelimiter)) {
             throw new IllegalArgumentException(ExceptionMessage.BASIC_DELIMITER_NOT_ALLOWED);
         }
     }
@@ -27,5 +27,9 @@ public class Validator {
                 throw new IllegalArgumentException(ExceptionMessage.INCORRECT_NUMBER_FORMAT);
             }
         }
+    }
+
+    private static boolean isBasicDelimiter(char customDelimiter) {
+        return customDelimiter == BASIC_INPUT_COMMA || customDelimiter == BASIC_INPUT_COLON;
     }
 }
