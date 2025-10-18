@@ -17,9 +17,41 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 예외_테스트() {
+    void 커스텀_구분자_일반_구분자_혼합_사용() {
+        assertSimpleTest(() -> {
+            run("//;\\n1,2:3;4;;5");
+            assertThat(output()).contains("결과 : 15");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_여러기호_사용() {
+        assertSimpleTest(() -> {
+            run("//🍀🌈\\n1🍀🌈2🍀🌈3🍀🌈4🍀🌈5🍀🌈6🍀🌈7");
+            assertThat(output()).contains("결과 : 28");
+        });
+    }
+
+    @Test
+    void 음수_예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("-1,2,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 숫자형식_예외_테스트() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("ㄱ,2,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 정의되지_않은_구분자_예외_테스트() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("2025+25+25"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
