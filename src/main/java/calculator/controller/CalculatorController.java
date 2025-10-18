@@ -1,4 +1,4 @@
-package calculator.Controller;
+package calculator.controller;
 
 import calculator.view.*;
 import calculator.domain.*;

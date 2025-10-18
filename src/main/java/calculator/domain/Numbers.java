@@ -10,7 +10,7 @@ public class Numbers {
         this.numbers = numbers;
     }
 
-    private void validate(List<Double> numbers) throws IllegalArgumentException {
+    private void validate(List<Double> numbers) {
         if (numbers.stream().anyMatch(number -> number < 0.0)) {
             throw new IllegalArgumentException("음수 금지");
         }

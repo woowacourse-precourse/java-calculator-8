@@ -1,9 +1,11 @@
 package calculator.view;
 
 public class OutputView {
+    private static final String OUTPUT_PROMPT = "결과 : ";
+
     public static void printResult(double result) {
         String formattedResult = formatResult(result);
-        System.out.printf("결과 : %s", formattedResult);
+        System.out.println(OUTPUT_PROMPT + formattedResult);
     }
 
     private static String formatResult(double result) {

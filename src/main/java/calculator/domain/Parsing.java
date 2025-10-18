@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class Parsing {
-    private String input;
+    private final String input;
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\n(.*)");
     private static final Pattern STANDARD_NUMBER_PATTERN = Pattern.compile(
             "(-?"
@@ -38,7 +38,7 @@ public class Parsing {
 
         ParsingComponents components = prepareComponents();
 
-        String[] splitString = components.stringToBeConverted.split(components.delimiterRegex,-1);
+        String[] splitString = components.stringToBeConverted.split(components.delimiterRegex, -1);
         List<Double> numbers = validateAndConvertToNumbers(splitString);
         return new Numbers(numbers);
     }
@@ -59,9 +59,9 @@ public class Parsing {
                 .collect(Collectors.toList());
     }
 
-    private ParsingComponents prepareComponents() throws IllegalArgumentException {
-        input=input.replace("\\n","\n");
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
+    private ParsingComponents prepareComponents() {
+        String processedInput = input.replace("\\n", "\n");
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(processedInput);
 
         if (!matcher.find()) {
             return createDefaultComponents();
