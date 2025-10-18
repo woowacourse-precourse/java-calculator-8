@@ -10,9 +10,11 @@ public class NumberFormatParser {
             return data;
         }
         String[] split = data.split(Pattern.quote("\\n"));
+
         if(split.length == 1){
             return "";
         }
-        return split[1];
+
+        return data.substring(data.indexOf("\\n") + 2);
     }
 }
