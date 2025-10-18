@@ -24,4 +24,14 @@ public class InputParser {
         }
         return delimiter;
     }
+
+    public static String extractBody(String input) {
+        Matcher matcher = CUSTOM_PATTERN.matcher(input);
+
+        if (!matcher.matches()){
+            return input;
+        }
+
+        return matcher.group(2);
+    }
 }
