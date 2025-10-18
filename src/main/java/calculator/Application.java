@@ -9,6 +9,13 @@ public class Application {
         String input = Console.readLine();
         String output = validateBlankInput(input);
 
+        if (output.startsWith("//")) {
+
+
+        } else {
+
+        }
+
         System.out.println(output);
     }
 
