@@ -10,13 +10,7 @@ public class Calculator {
             }
             String trimmedNumber = number.trim();
 
-
-            int value;
-            try {
-                value = Integer.parseInt(trimmedNumber);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + trimmedNumber + "'");
-            }
+            final int value = parseIntOrThrow(trimmedNumber);
 
             if (value < 0) {
                 throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
@@ -29,5 +23,13 @@ public class Calculator {
 
     private static boolean isBlankOrNull(String s) {
         return s == null || s.trim().isEmpty();
+    }
+
+    private int parseIntOrThrow(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + s + "'");
+        }
     }
 }
