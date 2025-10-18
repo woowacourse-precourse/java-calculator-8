@@ -4,29 +4,34 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     private static final String DEFAULT_DELIMITER = ",|:";
     
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String inputText = Console.readLine();
-        
-        // 2. 구분자 처리
-        String delimiter = extractDelimiter(inputText);
-        
-        // 3. 문자열 분리 및 숫자 추출
-        String numbersText = extractNumbersText(inputText);
-        int[] numbers = parseNumbers(numbersText, delimiter);
-        
-        // 4. 입력 검증
-        validateInput(inputText, numbers);
-        
-        // 5. 계산
-        int sum = calculateSum(numbers);
-        
-        // 6. 결과 출력
-        System.out.println("결과 : " + sum);
+        try {
+            // TODO: 프로그램 구현
+            System.out.println("덧셈할 문자열을 입력해 주세요.");
+            String inputText = Console.readLine();
+            
+            // 2. 구분자 처리
+            String delimiter = extractDelimiter(inputText);
+            
+            // 3. 문자열 분리 및 숫자 추출
+            String numbersText = extractNumbersText(inputText);
+            int[] numbers = parseNumbers(numbersText, delimiter);
+            
+            // 4. 입력 검증
+            validateInput(inputText, numbers);
+            
+            // 5. 계산
+            int sum = calculateSum(numbers);
+            
+            // 6. 결과 출력
+            System.out.println("결과 : " + sum);
+        } catch (IllegalArgumentException e) {
+            // 7. 예외 처리
+            System.out.println("오류: " + e.getMessage());
+        }
     }
     
     // 커스텀 구분자가 있는지 확인
@@ -41,6 +46,9 @@ public class Application {
         }
         
         int delimiterEndIndex = inputText.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        if (delimiterEndIndex == -1) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
+        }
         
         String customDelimiter = inputText.substring(
             CUSTOM_DELIMITER_PREFIX.length(), 
@@ -58,6 +66,9 @@ public class Application {
         }
         
         int delimiterEndIndex = inputText.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        if (delimiterEndIndex == -1) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
+        }
         
         return inputText.substring(delimiterEndIndex + CUSTOM_DELIMITER_SUFFIX.length());
     }
@@ -72,7 +83,7 @@ public class Application {
         // 구분자를 기준으로 문자열 분리
         String[] numberStrings = numbersText.split(delimiter);
         
-        // 분리된 문자열을 숫자로 변환
+        // 분리된 문자열을 숫자로 변환 (검증은 이미 validateNumberFormat에서 완료)
         int[] numbers = new int[numberStrings.length];
         for (int i = 0; i < numberStrings.length; i++) {
             numbers[i] = Integer.parseInt(numberStrings[i].trim());
@@ -114,9 +125,19 @@ public class Application {
     
     // 숫자 형식 검증
     private static void validateNumberFormat(String inputText) {
-        // parseNumbers에서 NumberFormatException이 발생할 수 있으므로
-        // 여기서는 추가적인 형식 검증이 필요하면 구현
-        // 현재는 parseNumbers의 NumberFormatException에 의존
+        // 커스텀 구분자가 있는 경우 숫자 부분만 추출
+        String numbersText = extractNumbersText(inputText);
+        String delimiter = extractDelimiter(inputText);
+        
+        // 구분자로 분리하여 각 부분이 숫자인지 검증
+        String[] numberStrings = numbersText.split(delimiter);
+        for (String numberString : numberStrings) {
+            try {
+                Integer.parseInt(numberString.trim());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + numberString);
+            }
+        }
     }
     
     // 5. 계산
