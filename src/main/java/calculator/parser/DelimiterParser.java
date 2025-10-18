@@ -10,12 +10,12 @@ public class DelimiterParser {
     private static final String CUSTOM_SUFFIX = "\n";
 
     public DelimiterInfo parse(String input) {
-        if (!input.startsWith(CUSTOM_PREFIX)) {
+        if (isNotCustomDelimiter(input)) {
             return new DelimiterInfo(DEFAULT_DELIMITER, input);
         }
 
         int endIndex = input.indexOf(CUSTOM_SUFFIX);
-        if (endIndex == -1) {
+        if (negativeOf(endIndex)) {
             throw new IllegalArgumentException(INVALID_CUSTOM_FORMAT);
         }
 
@@ -25,10 +25,26 @@ public class DelimiterParser {
         }
 
         char firstPart = part.charAt(0);
-        String delimiter = DEFAULT_DELIMITER + "|" + Pattern.quote(String.valueOf(firstPart));
-        String numbers = input.substring(endIndex + CUSTOM_SUFFIX.length());
+        String delimiter = buildDelimiterPattern(firstPart);
+        String numbers = getNumbersSubstring(input, endIndex);
 
         return new DelimiterInfo(delimiter, numbers);
+    }
+
+    private static String getNumbersSubstring(String input, int endIndex) {
+        return input.substring(endIndex + CUSTOM_SUFFIX.length());
+    }
+
+    private static String buildDelimiterPattern(char firstPart) {
+        return DEFAULT_DELIMITER + "|" + Pattern.quote(String.valueOf(firstPart));
+    }
+
+    private static boolean negativeOf(int endIndex) {
+        return endIndex == -1;
+    }
+
+    private static boolean isNotCustomDelimiter(String input) {
+        return !input.startsWith(CUSTOM_PREFIX);
     }
 
 }
