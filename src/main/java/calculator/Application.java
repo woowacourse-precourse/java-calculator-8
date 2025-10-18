@@ -13,7 +13,9 @@ public class Application {
 
     private static String readInput(){
         System.out.println(INPUT_MESSAGE);
-        return Console.readLine();
+        String inputFirst = Console.readLine();
+
+        return inputFirst;
     }
 
     private static int calculate(String value){
@@ -21,12 +23,18 @@ public class Application {
             return 0;
         }
 
+        int result =0;
         String[] numbers = value.split(",|:");
-        int result = 0;
-        for(String number : numbers){
-            result += Integer.parseInt(number);
-        }
+        result = sumNumber(numbers);
 
         return result;
+    }
+
+    private static int sumNumber(String[] numbers){
+        int sum = 0;
+        for (String number : numbers) {
+            sum += Integer.parseInt(number);
+        }
+        return sum;
     }
 }
