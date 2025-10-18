@@ -3,7 +3,7 @@ package calculator;
 public class InputParser {
     private static final String DEFAULT_DELIMITER_PATTERN = ",|:";
     private static final String CUSTOM_HEADER_PREFIX = "//";
-    private static final String LITERAL_NEWLINE = "\\n";
+    private static final String CUSTOM_HEADER_POSTFIX = "\\n";
 
     public String[] parse(String input) {
         if (input == null) input = "";
@@ -20,7 +20,7 @@ public class InputParser {
         }
 
         int startIndex = CUSTOM_HEADER_PREFIX.length();
-        int endIndex = input.indexOf(LITERAL_NEWLINE, startIndex);
+        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
 
         String customDelimiter = input.substring(startIndex, endIndex);
         return DEFAULT_DELIMITER_PATTERN + "|" + customDelimiter;
@@ -31,7 +31,7 @@ public class InputParser {
             return input;
         }
 
-        int endIndex = input.indexOf(LITERAL_NEWLINE) + LITERAL_NEWLINE.length();
+        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX) + CUSTOM_HEADER_POSTFIX.length();
         return input.substring(endIndex);
     }
 }
