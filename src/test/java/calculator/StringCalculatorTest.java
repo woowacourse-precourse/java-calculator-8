@@ -25,5 +25,11 @@ class StringCalculatorTest {
         assertEquals(3, calc.add("1,2"));
         assertEquals(6, calc.add("1,2,3"));
     }
+
+    @Test
+    void colonSeparated_returnsSum() {
+        assertEquals(3, calc.add("1:2"));
+        assertEquals(6, calc.add("1:2:3"));
+    }
 }
 
