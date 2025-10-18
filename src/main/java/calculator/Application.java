@@ -4,13 +4,12 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     private static final String INPUT_MESSAGE = "덧셈할 문자열을 입력해 주세요.";
-
+    private static final String OUTPUT_MESSAGE = "결과 : ";
     public static void main(String[] args) {
 
         String value = readInput();
         int sum = calculate(value);
-        System.out.println(sum);
-
+        System.out.println(OUTPUT_MESSAGE + sum);
     }
 
     private static String readInput(){
@@ -30,7 +29,7 @@ public class Application {
             return num;
         }
 
-        int result =0;
+        int result = 0;
         if(value.contains("\\n")){
             String[] custom = value.split("\\\\n");
             char customDelimiter = custom[0].charAt(custom[0].length()-1);
