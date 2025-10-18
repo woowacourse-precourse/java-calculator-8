@@ -18,8 +18,7 @@ public class ConsoleController {
     public void run() {
         writer.printPrompt();
         String input = reader.readLine();
-        // TODO: service 구현 후 연결하기
-        long sum = 0;
+        long sum = service.calculate(input);
         writer.printResult(sum);
     }
 }
