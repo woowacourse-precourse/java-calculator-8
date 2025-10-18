@@ -1,16 +1,17 @@
-package calculator.service;
+package calculator.domain;
 
-import camp.nextstep.edu.missionutils.Console;
+import calculator.input.InputHandler;
 
-public class CalculatorService {
+/**
+ * 계산기 클래스
+ * 모든 서브 모듈을 조합하여 하나의 계산기로서 기능을 한다.
+ */
+public class Calculator {
 
-    private String input(){
+    private final InputHandler inputHandler;
 
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
+    public Calculator(InputHandler inputHandler) {
 
-        String input = Console.readLine();
-
-        return input;
+        this.inputHandler = inputHandler;
     }
-
 }
