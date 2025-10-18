@@ -1,9 +1,8 @@
 package calculator;
 
+import camp.nextstep.edu.missionutils.Console;
 import java.util.HashSet;
 import java.util.Set;
-
-import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
@@ -31,10 +30,10 @@ public class Application {
             char customDelimiter = input.charAt(2);
             if (delimiters.contains(customDelimiter)) {
                 throw new IllegalArgumentException("커스텀 구분자는 기본 구분자 외의 문자로 지정해야 합니다. "
-                    + "index: " + 2 + ", value: " + customDelimiter);
+                        + "index: " + 2 + ", value: " + customDelimiter);
             } else if (Character.isDigit(customDelimiter)) {
                 throw new IllegalArgumentException("커스텀 구분자는 숫자로 지정할 수 없습니다. "
-                    + "index: " + 2 + ", value: " + customDelimiter);
+                        + "index: " + 2 + ", value: " + customDelimiter);
             }
 
             // 커스텀 구분자 저장
@@ -52,7 +51,7 @@ public class Application {
             if (delimiters.contains(ch)) {
                 result += currentNumber;
                 currentNumber = 0;
-            } else if (Character.isDigit(ch)){
+            } else if (Character.isDigit(ch)) {
                 if (ch - '0' == 0 && currentNumber == 0) {
                     throw new IllegalArgumentException("숫자는 양수만 입력할 수 있습니다. index: " + i + ", value: " + ch);
                 }
@@ -63,6 +62,6 @@ public class Application {
         }
         result += currentNumber;
 
-        System.out.println("결과: " + result);
+        System.out.println("결과 : " + result);
     }
 }
