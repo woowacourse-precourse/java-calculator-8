@@ -11,15 +11,28 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-        String[] devide = input.split("[,:]+");
-        Pattern pattern = Pattern.compile("//.*\n");
+        String reg = "[,:]";
+        String text = input;
+
+        Pattern pattern = Pattern.compile("//(.*)\\\\n(.*)");
         Matcher matcher = pattern.matcher(input);
+
+        if (matcher.matches()) {
+            String custom = matcher.group(1);
+            text = matcher.group(2);
+
+            reg += "|" + Pattern.quote(custom);
+        }
+
+        String[] devide = text.split(reg);
 
         int sum = 0;
         for (String num : devide) {
-            sum += Integer.parseInt(num);
+            if (!num.trim().isEmpty()) {
+                sum += Integer.parseInt(num);
+            }
         }
 
-        System.out.println(sum);
+        System.out.println("결과 : " + sum);
     }
 }
