@@ -1,6 +1,5 @@
 package calculator.parser;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 // 추가 구분자를 추출
@@ -62,7 +61,7 @@ public class DelimiterParser {
             this.body = body;
         }
 
-        public List<String> getCustom_delimiters() { return delimiters; }
+        public List<String> getCustomDelimiters() { return delimiters; }
         public String getBody() { return body; }
     }
 }

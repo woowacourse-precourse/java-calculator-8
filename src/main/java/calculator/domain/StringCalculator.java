@@ -16,7 +16,7 @@ public class StringCalculator {
         }
 
         DelimiterParser.DelimiterParseResult parseResult = DelimiterParser.parse(expression);
-        List<String> tokens = new ExpressionTokenizer().tokenize(parseResult.getBody(), parseResult.getCustom_delimiters());
+        List<String> tokens = new ExpressionTokenizer().tokenize(parseResult.getBody(), parseResult.getCustomDelimiters());
 
         return tokens.stream()
                 .mapToInt(validator::toInteger).sum();
