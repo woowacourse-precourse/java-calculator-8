@@ -12,9 +12,7 @@ public class Calculator {
 
             final int value = parseIntOrThrow(trimmedNumber);
 
-            if (value < 0) {
-                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
-            }
+            validateNonNegative(value);
 
             sum += value;
         }
@@ -30,6 +28,12 @@ public class Calculator {
             return Integer.parseInt(s);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + s + "'");
+        }
+    }
+
+    private static void validateNonNegative(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
         }
     }
 }
