@@ -5,6 +5,13 @@ public class Calculator {
         if (text == null || text.isEmpty()) {
             return 0;
         }
-        return Integer.parseInt(text);
+
+        String[] stringNumbers = text.split(",|:");
+
+        int sum = 0;
+        for (String s : stringNumbers) {
+            sum += Integer.parseInt(s);
+        }
+        return sum;
     }
 }
