@@ -80,7 +80,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("1[3");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -120,7 +120,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -128,7 +128,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -136,7 +136,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -144,7 +144,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1.93.5");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -152,7 +152,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,9..9");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -160,6 +160,6 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-,.");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+                .hasMessage("음수부호/소수점 사용 오류 or 구분자 정의 X");
     }
 }
