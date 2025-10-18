@@ -23,6 +23,9 @@ public class Application {
         // 입력 문자가 "//"로 시작할 경우, 커스텀 구분자를 저장
         // 문자: 자바의 char 타입으로 표현할 수 있는 값
         if (input.startsWith("//")) {
+            // '\' + 'n'인 문자열을 이스케이프 문자인 '\n'으로 변경
+            input = input.replace("\\n", "\n");
+
             if (input.charAt(3) != '\n') {
                 throw new IllegalArgumentException("커스텀 구분자 지정 형식이 올바르지 않습니다.");
             }
