@@ -1,6 +1,7 @@
 package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import java.util.List;
@@ -20,6 +21,18 @@ public class CalculatorTest extends NsTest {
         // then
         int expected = 6;
         assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 덧셈_오버플로우_예외_테스트() {
+        // given
+        Calculator calculator = new Calculator();
+        List<Integer> numbers = List.of(Integer.MAX_VALUE, 1);
+
+        // when
+        // then
+        assertThatThrownBy(() -> calculator.calculate(numbers))
+                .isInstanceOf(ArithmeticException.class);
     }
 
     @Override
