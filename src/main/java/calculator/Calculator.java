@@ -8,10 +8,10 @@ public class Calculator {
 
         String[] stringNumbers = InputParser.split(text);
 
-        int sum = 0;
-        for (String s : stringNumbers) {
-            sum += Integer.parseInt(s);
-        }
-        return sum;
+        Numbers numbers = new Numbers(stringNumbers);
+
+        Number result = numbers.sum();
+
+        return result.toInt();
     }
 }
