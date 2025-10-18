@@ -6,7 +6,7 @@ public class Calculator {
     private static final String CUSTOM_SUFFIX = "\\n";
     private static final int CUSTOM_HEADER_LENGTH = 5;
     private static final int CUSTOM_DELIMITER_INDEX = 2;
-    private static final int DEFAULT_DELIMITER_INDEX = 1;
+    private static final char REPLACE_DELIMITER = ',';
 
     public int run(String input) {
         String targetInput = input;
@@ -15,14 +15,14 @@ public class Calculator {
             char customDelimiter = extractCustomDelimiter(input);
             Validator.validateNotBasicDelimiter(customDelimiter);
             targetInput = removeCustomDelimiterHeader(input);
-            targetInput = targetInput.replace(customDelimiter, DEFAULT_DELIMITER.charAt(DEFAULT_DELIMITER_INDEX));
+            targetInput = targetInput.replace(customDelimiter, REPLACE_DELIMITER);
             }
 
         Validator.validateCorrectInput(targetInput);
         String[] numbers = targetInput.split(DEFAULT_DELIMITER);
         Validator.validateNumberFormat(numbers);
 
-        return sum(parseToInt(numbers));
+        return sumNumbers(parseToInt(numbers));
     }
 
     private boolean hasCustomDelimiter(String input) {
@@ -48,7 +48,7 @@ public class Calculator {
                 try {
                     intNumbers[i] = Integer.parseInt(numbers[i]);
                 } catch (NumberFormatException e) {
-                    throw new IllegalArgumentException("입력은 int 범위를 초과할 수 없습니다.");
+                    throw new IllegalArgumentException(ExceptionMessage.INPUT_OVERFLOW);
                 }
             }
         }
@@ -56,13 +56,13 @@ public class Calculator {
         return intNumbers;
     }
 
-    private int sum(int[] intNumbers) {
+    private int sumNumbers(int[] intNumbers) {
         int sum = 0;
         for (int number : intNumbers) {
             try{
                 sum = Math.addExact(sum, number);
             } catch (ArithmeticException e) {
-                throw new IllegalArgumentException("합계가 int 범위를 초과하였습니다.");
+                throw new IllegalArgumentException(ExceptionMessage.SUM_OVERFLOW);
             }
         }
 
