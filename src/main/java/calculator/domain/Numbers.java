@@ -10,7 +10,9 @@ public class Numbers {
     private final List<String> numbers;
 
     private Numbers(List<String> numbers) {
-        this.numbers = numbers;
+        this.numbers = numbers.stream()
+                .map(String::strip)
+                .toList();
         validateAllPositive();
     }
 
