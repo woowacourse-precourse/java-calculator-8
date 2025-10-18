@@ -1,1 +1,14 @@
-# java-calculator-precourse
+# 문자열 덧셈 계산기
+
+## 기능 목록
+
+- InputHandler
+  - 콘솔로 입력된 문자열에 대해 구분자를 확인하고 숫자를 분리
+  - 분리한 숫자를 반환
+
+- Calculator
+  - 전달 받은 숫자를 계산하는 기능
+    - 덧셈
+
+- OutputHandler
+  - 계산된 결과를 형식에 맞춰 출력해주는 기능
