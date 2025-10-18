@@ -38,6 +38,10 @@ public class Calculator {
         return result + 1;
     }
 
+    private String[] convert(String delimiterRegex, String numbersInput) {
+        return numbersInput.split(delimiterRegex);
+    }
+
     private void validateNull(String userInput) {
         if (userInput == null) {
             throw new IllegalArgumentException("null은 입력할 수 없습니다.");
