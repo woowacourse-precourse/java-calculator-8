@@ -5,12 +5,29 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static calculator.Application.getDivisors;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ApplicationTest extends NsTest {
+    /**
+     * 입력 및 기능 요구사항 :
+     * - 구분자와 양수로 구성된 문자열
+     * - 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시킨 후 애플리케이션은 종료되어야 한다.
+     *
+     * 분명 구분자와 양수가로 구분된다고 했었는데
+     * 테스트 코드에서 음수 부호가 나오면 -> 잘못된 코드
+     * 입력값이 모두 0일 때도 잘못된 케이스
+     *
+     * 구분자를 양수(0~9)로 생성하지는 않을 것 - 그렇지 않으면 [구분자와 양수] 라는 표현에 문제 발생함
+
+     * 1. 0이 첫번째 자리인지 (01, 001, 0001 등) -> 불가능한 케이스 : 자연수의 형식을 따르지 않음
+     * 2. 0만 나온다든지 (0, 00, 000,,,) -> 0만 있으면 불가능, (0, 1, 2) 등 0이 있어도 합산 양수면 가능
+     * 3. -1처럼 숫자로 변환될 수 있는데 음수로 인식되어 Illegal로 인식할 것인지
+     * 4. -1 / -01 / 0.0001 등 소수, 음수, 0으로 시작하는 숫자 변환 모두 고려 필요
+     * 5. 아예 빈 문자열 입력은 잘못된 입력 형식
+     */
+
     @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
@@ -19,16 +36,6 @@ class ApplicationTest extends NsTest {
         });
     }
 
-    /**
-     * 분명 구분자와 양수로 구분된다고 했었는데
-     * 테스트 코드에서 음수 부호가 나오면 -> 잘못된 코드
-     * 그러면 0이 나올 수도 있는거 -> 0 처리
-     *
-     * 1. 0이 첫번째 자리인지 (01, 001, 0001 등) -> 자연수로 변환 가능하면 가능한 케이스
-     * 2. 0만 나온다든지 (0, 00, 000,,,) -> 0은 가능한 케이스 :: 빈 문자열도 0으로 처리하는 만큼 0은 가능한 결과이기 때문
-     * 3. -1처럼 숫자로 변환될 수 있는데 음수로 인식되어 Illegal로 인식할 것인지
-     * 4. -1 / -01 / 0.0001 등 소수, 음수, 0으로 시작하는 숫자 변환 모두 고려 필요
-     */
     @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
@@ -167,6 +174,130 @@ class ApplicationTest extends NsTest {
             List<String> divisors = List.of(",", ":", ".");
             String[] result = Application.split(input, divisors);
             assertThat(result).isEmpty();
+        });
+    }
+
+    /**********************************************************************************
+     *                                 Final                                          *
+     **********************************************************************************/
+
+    /** 빈 문자열은 입력으로 들어올 수 없음 - 양수 혹은 문자로 이루어져 있음 */
+//    @Test
+//    void final_1_빈_문자열() {
+//        /** 음수가 포함된 입력은 잘못된 형식 - IllegalArgumentException
+//         *
+//         * */
+//
+//        assertSimpleTest(() -> {
+//            assertThatThrownBy(() -> runException(""))
+//                    .isInstanceOf(IllegalArgumentException.class);
+//        });
+//    }
+
+    @Test
+    void final_2_기본_구분자() {
+        /** 기본 구분자(, :)를 사용하여 문자열을 분리하고 합산 */
+
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void final_3_커스텀_구분자_한글자() {
+        /** 커스텀 구분자가 한 글자인 경우 정상적으로 추가되어 계산됨 */
+
+        assertSimpleTest(() -> {
+            run("//;\\n1;2;3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void final_4_커스텀_구분자_여러글자() {
+        /** 커스텀 구분자가 여러 글자인 경우에도 정상적으로 인식되어 계산됨 */
+
+        assertSimpleTest(() -> {
+            run("//;;\\n1;;2,3;;4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+
+    @Test
+    void final_5_음수_입력() {
+        /** 음수가 포함된 입력은 잘못된 형식 - IllegalArgumentException을 발생 */
+
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("-1,2,3"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
+    @Test
+    void final_6_제로_포함() {
+        /**
+         * 숫자 0이 포함되어도 다른 양수가 존재해 총합이 양수라면 정상 합산된다.
+         * 단, 모든 값이 0일 경우 잘못된 형식으로 예외를 발생시켜야 한다.
+         */
+        assertSimpleTest(() -> {
+            // 0이 포함되어 있지만 합이 양수 -> 정상
+            run("0,1,2");
+            assertThat(output()).contains("결과 : 3");
+
+            // 모든 값이 0이면 잘못된 입력
+            assertThatThrownBy(() -> runException("0,0,0"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
+    @Test
+    void final_7_구분자만_존재() {
+        /** 구분자만 존재하고 피연산자가 없는 경우는 잘못된 형식 - IllegalArgumentException */
+
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("//;\\n;;;,"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
+    @Test
+    void final_8_커스텀_및_기본_혼합() {
+        /** 커스텀 구분자와 기본 구분자가 함께 사용된 경우에는 정상 합산 */
+
+        assertSimpleTest(() -> {
+            run("//@\\n1,2@3:4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+
+    @Test
+    void final_9_소수_또는_비정상_입력() {
+        /** 소수점이 포함된 값이나 비정상적인 입력은 형식 오류 - IllegalArgumentException */
+
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("1.5,2"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
+    @Test
+    void final_10_커스텀_음수부호_구분자() {
+        /** 커스텀 구분자가 음수 부호일 시 정상 계산됨 */
+
+        assertSimpleTest(() -> {
+            run("//-\\n-1:2,-3,4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+
+    @Test
+    void final_11_커스텀_소수점_구분자() {
+        /** 커스텀 구분자가 소수점일 시 정상 계산됨 */
+
+        assertSimpleTest(() -> {
+            run("//.\\n1,2.5:4");
+            assertThat(output()).contains("결과 : 12");
         });
     }
 }
