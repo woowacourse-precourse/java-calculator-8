@@ -3,6 +3,7 @@ package calculator.util;
 import calculator.domain.CustomDelimiter;
 import calculator.domain.DefaultDelimiter;
 import calculator.domain.Delimiter;
+import calculator.exception.ErrorCode;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,6 +27,6 @@ public class DelimiterParser {
         if (matcher.matches()) {
             return new DefaultDelimiter(matcher.group(NUMBERS_GROUP_NAME));
         }
-        throw new IllegalArgumentException();
+        throw new IllegalArgumentException(ErrorCode.INVALID_INPUT.getMessage());
     }
 }
