@@ -7,37 +7,44 @@ import static calculator.constants.Delimiter.CUSTOM_SEPARATOR_SUFFIX;
 
 public class CustomDelimiterExtractor {
 
+    private static final String INVALID_CUSTOM_DELIMITER_MESSAGE = "잘못된 커스텀 구분자 형식입니다. 입력: ";
+
     public static ParsedInput extract(String input) {
-        input = input.replace("\\n", "\n");
+        String normalized = normalizeInput(input);
+        ensureValidFormat(normalized);
 
-        int suffixIndex = findSuffixIndex(input);
-        if (suffixIndex == -1) {
-            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다. 입력: " + input);
-        }
+        String delimiter = extractDelimiter(normalized);
+        String numbersPart = extractNumbersPart(normalized);
 
-        String delimiter = extractDelimiter(input, suffixIndex);
-        String numbersPart = extractNumbersPart(input);
-        if (numbersPart.isEmpty()) {
-            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다. 입력: " + input);
-        }
-
-        String quote = Pattern.quote(delimiter);
-        return new ParsedInput(numbersPart, quote);
+        return createParsedInput(delimiter, numbersPart);
     }
 
-    private static int findSuffixIndex(String input) {
-        return input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
+    private static String normalizeInput(String input) {
+        return input.replace("\\n", "\n");
     }
 
-    private static String extractDelimiter(String input, int suffixIndex) {
+    private static void ensureValidFormat(String input) {
+        if (!input.startsWith(CUSTOM_SEPARATOR_PREFIX) || !input.contains(CUSTOM_SEPARATOR_SUFFIX)) {
+            throw new IllegalArgumentException(INVALID_CUSTOM_DELIMITER_MESSAGE + input);
+        }
+    }
+
+    private static String extractDelimiter(String input) {
+        int suffixIndex = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
         return input.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
     }
 
     private static String extractNumbersPart(String input) {
         int suffixIndex = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
-        if (suffixIndex == -1) {
-            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다. 입력: " + input);
+        String numbersPart = input.substring(suffixIndex + CUSTOM_SEPARATOR_SUFFIX.length());
+        if (numbersPart.isEmpty()) {
+            throw new IllegalArgumentException(INVALID_CUSTOM_DELIMITER_MESSAGE + input);
         }
-        return input.substring(suffixIndex + CUSTOM_SEPARATOR_SUFFIX.length());
+        return numbersPart;
+    }
+
+    private static ParsedInput createParsedInput(String delimiter, String numbersPart) {
+        String delimiterRegex = Pattern.quote(delimiter);
+        return new ParsedInput(numbersPart, delimiterRegex);
     }
 }
