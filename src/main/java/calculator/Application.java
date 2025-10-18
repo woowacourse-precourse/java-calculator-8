@@ -12,6 +12,7 @@ public class Application {
 
         calculator.setCalculatorChars('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
         calculator.setDefaultDelimiters(',', ':');
+        calculator.setCustomDelimiterPattern("//", "\\n");
 
         String input = Console.readLine();
 

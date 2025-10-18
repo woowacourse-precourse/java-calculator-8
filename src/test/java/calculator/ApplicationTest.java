@@ -8,29 +8,29 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ApplicationTest extends NsTest {
-    //@Test
-    //void 커스텀_구분자_사용() {
-    //    assertSimpleTest(() -> {
-    //        run("//;\\n1");
-    //        assertThat(output()).contains("결과 : 1");
-    //    });
-    //}
+    @Test
+    void 커스텀_구분자_사용() {
+        assertSimpleTest(() -> {
+            run("//;\\n1");
+            assertThat(output()).contains("결과 : 1");
+        });
+    }
 
-    //@Test
-    //void 커스텀_구분자_사용_1() {
-    //    assertSimpleTest(() -> {
-    //        run("//;a\\n1a1a");
-    //        assertThat(output()).contains("결과 : 2");
-    //    });
-    //}
-    //
-    //@Test
-    //void 커스텀_구분자_사용_2() {
-    //    assertSimpleTest(() -> {
-    //        run("//'a12;a\\n'a12;a1'a12;a1");
-    //        assertThat(output()).contains("결과 : 2");
-    //    });
-    //}
+    @Test
+    void 커스텀_구분자_사용_1() {
+        assertSimpleTest(() -> {
+            run("//;a\\n1a1a");
+            assertThat(output()).contains("결과 : 2");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_사용_2() {
+        assertSimpleTest(() -> {
+            run("//'a12;a\\n'a12;a1'a12;a1");
+            assertThat(output()).contains("결과 : 2");
+        });
+    }
 
     @Test
     void 예외_테스트() {
@@ -40,21 +40,21 @@ class ApplicationTest extends NsTest {
         );
     }
 
-    //@Test
-    //void 예외_테스트_1() {
-    //    assertSimpleTest(() ->
-    //            assertThatThrownBy(() -> runException("//\n1"))
-    //                    .isInstanceOf(IllegalArgumentException.class)
-    //    );
-    //}
+    @Test
+    void 예외_테스트_1() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\n1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 
-    //@Test
-    //void 예외_테스트_2() {
-    //    assertSimpleTest(() ->
-    //            assertThatThrownBy(() -> runException("//\\n1"))
-    //                    .isInstanceOf(IllegalArgumentException.class)
-    //    );
-    //}
+    @Test
+    void 예외_테스트_2() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 
     @Test
     void 제로(){
