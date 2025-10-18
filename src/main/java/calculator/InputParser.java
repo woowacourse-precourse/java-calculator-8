@@ -8,6 +8,10 @@ public class InputParser {
     public String[] parse(String input) {
         if (input == null) input = "";
 
+        if (hasCustomHeader(input)) {
+            validateHeaderClosed(input);
+        }
+
         String delimiterPattern = extractDelimiterPattern(input);
         String numbers = extractNumbersPart(input);
 
@@ -37,6 +41,18 @@ public class InputParser {
 
     private boolean hasNoCustomHeader(String input) {
         return !input.startsWith(CUSTOM_HEADER_PREFIX);
+    }
+
+    private boolean hasCustomHeader(String input) {
+        return input.startsWith(CUSTOM_HEADER_PREFIX);
+    }
+
+    private void validateHeaderClosed(String input) {
+        int startIndex = CUSTOM_HEADER_PREFIX.length();
+        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
+        if (endIndex < 0) {
+            throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.");
+        }
     }
 }
 
