@@ -11,12 +11,21 @@ public class Application {
         String input = readLine();
         String customDelimiter = findCustomDelimiter(input);
         input = input.replaceAll("//.*?\\\\n", "");
-        String[] numbers = splitToNumbers(input, customDelimiter);
+        int[] numbers = splitToNumbers(input, customDelimiter);
 
     }
 
-    public static String[] splitToNumbers(String input, String delimiter) {
-        return input.split("[,:]|" + Pattern.quote(delimiter));
+    public static int[] splitToNumbers(String input, String delimiter) {
+        String[] inputNumbers = input.split("[,:]|" + Pattern.quote(delimiter));
+        int[] numbers = new int[inputNumbers.length];
+        for (int i = 0; i < numbers.length; i++) {
+            try {
+                numbers[i] = Integer.parseInt(inputNumbers[i]);
+            } catch (Exception e) {
+                throw new IllegalArgumentException("잘못된 입력입니다.");
+            }
+        }
+        return numbers;
     }
 
     public static String findCustomDelimiter(String input) {
