@@ -36,5 +36,12 @@ class StringCalculatorTest {
     void mixCommaAndColonSeparated_returnsSum() {
         assertEquals(6, calc.add("1,2:3"));
     }
+
+    @Test
+    void customDelimiter_shouldWork_and_mixWithDefaults() {
+        assertEquals(6,  new StringCalculator().add("//;\n1;2;3"));
+        assertEquals(10, new StringCalculator().add("//;\n1;2,3:4"));
+    }
+
 }
 
