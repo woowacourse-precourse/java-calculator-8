@@ -40,6 +40,15 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 숫자_아닌값_포함_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,a,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+
 
     @Override
     public void runMain() {
