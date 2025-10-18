@@ -6,7 +6,9 @@ public class InputParser {
     private static final String CUSTOM_HEADER_POSTFIX = "\\n";
 
     public String[] parse(String input) {
-        if (input == null) input = "";
+        if (input == null) {
+            return new String[0];
+        }
 
         if (hasCustomHeader(input)) {
             validateHeaderClosed(input);
