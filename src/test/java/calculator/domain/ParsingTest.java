@@ -23,7 +23,7 @@ public class ParsingTest {
     }
 
     @Test
-    void 기본_구분자_파싱() {
+    void 기본_구분자_파싱_정수() {
         Parsing pasrserComma = new Parsing("1,2");
         assertThat(pasrserComma.parsingString().sum()).isEqualTo(3);
 
@@ -61,6 +61,13 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("음수 금지");
     }
+
+    @Test
+    void 파싱_클래스_내_소수_허용_디폴트구분자() {
+        Parsing parser = new Parsing("//;\n1;2,3:4:3.5");
+        assertThat(parser.parsingString().sum()).isEqualTo(13.5);
+    }
+
 
     @Test
     void 정의되지않은_구분자_예외처리() {
