@@ -15,6 +15,11 @@ public class InputParser {
         String customDelimiter = null;
         int number;
 
+        if (input.isEmpty()) {
+            numbers.add(0);
+            return numbers;
+        }
+
         if (hasCustomDelimiter(input)) {
             customDelimiter = extractCustomDelimiter(input);
             input = input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
