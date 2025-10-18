@@ -9,20 +9,19 @@ public class Calculator {
             return 0;
         }
 
+        String delimiter = "[,:]";
+        String numberText = text;
+
         if (text.startsWith("//")) {
             int newLineIndex = text.indexOf("\n");
             String customDelimiter = text.substring(2, newLineIndex);
-            String numbers = text.substring(newLineIndex + 1);
-            String[] stringNumbers = numbers.split(Pattern.quote(customDelimiter));
-            return sum(stringNumbers);
+            numberText = text.substring(newLineIndex + 1);
+
+            delimiter += "|" + Pattern.quote(customDelimiter);
         }
 
-        if (text.contains(",") || text.contains(":")) {
-            String[] stringNumbers = text.split("[,:]");
-            return sum(stringNumbers);
-        }
-
-        return Integer.parseInt(text);
+        String[] stringNumbers = numberText.split(delimiter);
+        return sum(stringNumbers);
     }
 
     private int sum(String[] stringNumbers) {
