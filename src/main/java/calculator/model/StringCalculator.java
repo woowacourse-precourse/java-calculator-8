@@ -6,7 +6,15 @@ public class StringCalculator {
         if (input == null || input.isEmpty())
             return 0;
 
+        input = input.replace("\\n", "\n");
+
         String seperator = "[,:]";
+
+        if (input.startsWith("//")) {
+            int seperatorIndex = input.indexOf("\n");
+            seperator = input.substring(2, seperatorIndex);
+            input = input.substring(seperatorIndex + 1);
+        }
 
         String[] numbers = input.split(seperator);
         int sum = 0;
