@@ -9,14 +9,18 @@ public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         String input = readLine();
+        String customDelimiter = findCustomDelimiter(input);
+        input = input.replaceAll("//.*?\\\\n", "");
+        String[] numbers = splitToNumbers(input, customDelimiter);
+
     }
 
-    public static String[] splitToNumbers(String input) {
-        return input.split("[,|:]");
+    public static String[] splitToNumbers(String input, String delimiter) {
+        return input.split("[,:]|" + Pattern.quote(delimiter));
     }
 
     public static String findCustomDelimiter(String input) {
-        Matcher matcher = Pattern.compile("//(.*?)\\n").matcher(input);
+        Matcher matcher = Pattern.compile("//(.*?)\\\\n").matcher(input);
 
         if (matcher.find()) {
             return matcher.group(1);
