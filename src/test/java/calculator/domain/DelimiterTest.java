@@ -1,0 +1,14 @@
+package calculator.domain;
+
+import calculator.domain.Delimiter;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DelimiterTest {
+    @Test
+    void 기본_구분자_사용() {
+        Delimiter d = Delimiter.of("1,2:3");
+        assertEquals("[,:]", d.regex());
+        assertEquals("1,2:3", d.body());
+    }
+}
