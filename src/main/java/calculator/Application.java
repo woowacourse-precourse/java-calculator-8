@@ -8,30 +8,25 @@ public class Application {
     private static final String DEFAULT_DELIMITER = ",|:";
     
     public static void main(String[] args) {
-        try {
-            // TODO: 프로그램 구현
-            System.out.println("덧셈할 문자열을 입력해 주세요.");
-            String inputText = Console.readLine();
-            
-            // 2. 구분자 처리
-            String delimiter = extractDelimiter(inputText);
-            
-            // 3. 문자열 분리 및 숫자 추출
-            String numbersText = extractNumbersText(inputText);
-            int[] numbers = parseNumbers(numbersText, delimiter);
-            
-            // 4. 입력 검증
-            validateInput(inputText, numbers);
-            
-            // 5. 계산
-            int sum = calculateSum(numbers);
-            
-            // 6. 결과 출력
-            System.out.println("결과 : " + sum);
-        } catch (IllegalArgumentException e) {
-            // 7. 예외 처리
-            System.out.println("오류: " + e.getMessage());
-        }
+        // TODO: 프로그램 구현
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        String inputText = Console.readLine();
+        
+        // 2. 구분자 처리
+        String delimiter = extractDelimiter(inputText);
+        
+        // 3. 문자열 분리 및 숫자 추출
+        String numbersText = extractNumbersText(inputText);
+        int[] numbers = parseNumbers(numbersText, delimiter);
+        
+        // 4. 입력 검증
+        validateInput(inputText, numbers);
+        
+        // 5. 계산
+        int sum = calculateSum(numbers);
+        
+        // 6. 결과 출력
+        System.out.println("결과 : " + sum);
     }
     
     // 커스텀 구분자가 있는지 확인
@@ -83,7 +78,7 @@ public class Application {
         // 구분자를 기준으로 문자열 분리
         String[] numberStrings = numbersText.split(delimiter);
         
-        // 분리된 문자열을 숫자로 변환 (검증은 이미 validateNumberFormat에서 완료)
+        // 분리된 문자열을 숫자로 변환
         int[] numbers = new int[numberStrings.length];
         for (int i = 0; i < numberStrings.length; i++) {
             numbers[i] = Integer.parseInt(numberStrings[i].trim());
