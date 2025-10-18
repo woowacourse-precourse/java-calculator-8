@@ -26,14 +26,23 @@ public class ParsingService {
         if (!input.startsWith("//")) {
             return new ParsedHeader(null, input);
         }
+
         int nl = input.indexOf('\n');
-        if (nl < 0) {
-            String custom = input.substring(2);
-            return new ParsedHeader(stripTrailingCarriageReturn(custom), "");
+        if (nl >= 0) {
+            String rawCustom = input.substring(2, nl);
+            String numbers = input.substring(nl + 1);
+            return new ParsedHeader(stripTrailingCarriageReturn(rawCustom), numbers);
         }
-        String rawCustom = input.substring(2, nl);
-        String numbers = input.substring(nl + 1);
-        return new ParsedHeader(stripTrailingCarriageReturn(rawCustom), numbers);
+
+        int lit = input.indexOf("\\n");
+        if (lit >= 0) {
+            String rawCustom = input.substring(2, lit);
+            String numbers = input.substring(lit + 2); // "\n" 길이 2
+            return new ParsedHeader(stripTrailingCarriageReturn(rawCustom), numbers);
+        }
+
+        String custom = input.substring(2);
+        return new ParsedHeader(stripTrailingCarriageReturn(custom), "");
     }
 
     /**
