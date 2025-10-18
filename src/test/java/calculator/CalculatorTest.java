@@ -54,4 +54,13 @@ class CalculatorTest {
         assertThat(calculator.calculate("2,3:5")).isEqualTo(10);
         assertThat(calculator.calculate("40,35:12,100")).isEqualTo(187);
     }
+
+    @Test
+    @DisplayName("문자열에 커스텀 구분자가 들어가 있을 경우 커스텀 구분자로 문자열을 분리해서 각 숫자의 합을 반환한다.")
+    void calculate_numberWithCustomDelimiter() {
+        Calculator calculator = new Calculator();
+
+        assertThat(calculator.calculate("//;\n1;2;3")).isEqualTo(6);
+        assertThat(calculator.calculate("//$\n36$64")).isEqualTo(100);
+    }
 }
