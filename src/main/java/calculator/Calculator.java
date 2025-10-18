@@ -13,10 +13,11 @@ public class Calculator {
         //만약 커스텀 구분자가 지정되는 경우
         if(input.startsWith("//")){
             int index = input.indexOf("\\n");
-            separate = input.substring(2, index); //"//"와 "\n"사이의 문자를 커스텀 구분자로 지정
+            String custom = input.substring(2, index); //"//"와 "\n"사이의 문자를 커스텀 구분자로 지정
             input = input.substring(index + 2);
             //substring(int startIndex, int endIndex)->startIndex부터 endIndex전까지의 문자열을 잘라서 반환
             //substring(int startIndex)->startIndex부터 마지막까지 문자열을 잘라서 반환
+            input = input.replace(custom, ",");
         }
 
         //구분자 기준으로 숫자 분리
