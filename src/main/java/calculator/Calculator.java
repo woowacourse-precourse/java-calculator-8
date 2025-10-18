@@ -14,10 +14,17 @@ public class Calculator {
         // 받은 입력에서 커스텀 구분자를 구분하기
         String[] separated = separate(userInput);
         // 문자열 구분자로 분리하는 기능
-        String numbersInput = separated[1];
-        String delimiterRegex = separated[0];
-        String[] numberParts = numbersInput.split(delimiterRegex);
+        String[] numberParts = splitInput(separated[0], separated[1]);
         // 분리한 배열에서 수를 추출하는 기능
+        List<Integer> numbers = convert(numberParts);
+        // 추출한 수를 합하여 결과를 계산하는 기능
+        for (int m : numbers) {
+            result += m;
+        }
+        return result + 1;
+    }
+
+    private List<Integer> convert(String[] numberParts) {
         List<Integer> numbers = new ArrayList<>();
         for (String part : numberParts) {
             try {
@@ -31,14 +38,10 @@ public class Calculator {
                 throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
             }
         }
-        // 추출한 수를 합하여 결과를 계산하는 기능
-        for (int m : numbers) {
-            result += m;
-        }
-        return result + 1;
+        return numbers;
     }
 
-    private String[] convert(String delimiterRegex, String numbersInput) {
+    private String[] splitInput(String delimiterRegex, String numbersInput) {
         return numbersInput.split(delimiterRegex);
     }
 
