@@ -12,8 +12,8 @@ public class Application {
         int sum = 0;
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String str = camp.nextstep.edu.missionutils.Console.readLine();
-        if(str.isEmpty()){
-            System.out.println(0);
+        if (str.isEmpty()) {
+            System.out.println("결과 : 0");
             return;
         }
 
@@ -22,21 +22,13 @@ public class Application {
             if (!str.startsWith("//")) {
                 String[] tokens = str.split("[,:]");
 
-                nums = Arrays.stream(tokens)
-                        .filter(token -> !token.trim().isEmpty())
-                        .map(String::trim)
-                        .map(token -> {
-                            int n = Integer.parseInt(token);
-                            if (n < 1) throw new IllegalArgumentException();
-                            return n;
-                        })
-                        .collect(Collectors.toList());
+                nums = getPostiveIntegers(tokens);
 
             } else {
                 int newlineIndex = str.indexOf("\n");
                 int offsetAfterNewline = 1;
 
-                if (newlineIndex < 0){
+                if (newlineIndex < 0) {
                     newlineIndex = str.indexOf("\\n");
                     offsetAfterNewline = 2;
                 }
@@ -50,23 +42,31 @@ public class Application {
 
                 String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
 
-                nums = Arrays.stream(tokens)
-                        .filter(token -> !token.isEmpty())
-                        .map(String::trim)
-                        .map(token -> {
-                            int n = Integer.parseInt(token);
-                            if (n < 1) throw new IllegalArgumentException();
-                            return n;
-                        })
-                        .collect(Collectors.toList());
+                nums = getPostiveIntegers(tokens);
             }
         } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
-        for(var n : nums){
+        for (var n : nums) {
             sum += n;
         }
 
         System.out.println("결과 : " + sum);
+    }
+
+    private static List<Integer> getPostiveIntegers(String[] tokens) {
+        List<Integer> nums;
+        nums = Arrays.stream(tokens)
+                .map(String::trim)
+                .filter(trim -> !trim.isEmpty())
+                .map(token -> {
+                    int n = Integer.parseInt(token);
+                    if (n < 1) {
+                        throw new IllegalArgumentException();
+                    }
+                    return n;
+                })
+                .collect(Collectors.toList());
+        return nums;
     }
 }
