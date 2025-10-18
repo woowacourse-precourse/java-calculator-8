@@ -57,7 +57,7 @@ public class Parsing {
                 .allMatch(string -> STANDARD_NUMBER_PATTERN
                         .matcher(string)
                         .matches()))) {
-            throw new IllegalArgumentException("음수는 앞에 구분자 필요");
+            throw new IllegalArgumentException("음수부호 사용 오류");
         }
 
         return Arrays.stream(splitString)

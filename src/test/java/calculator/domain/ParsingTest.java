@@ -106,7 +106,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수는 앞에 구분자 필요");
+                .hasMessage("음수부호 사용 오류");
     }
 
     @Test
@@ -114,6 +114,6 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 연속사용 금지");
+                .hasMessage("음수부호 사용 오류");
     }
 }
