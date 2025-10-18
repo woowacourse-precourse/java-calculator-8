@@ -6,7 +6,7 @@ import calculator.domain.CustomDelimiter;
 import calculator.domain.DefaultDelimiter;
 import calculator.domain.Delimiter;
 import calculator.domain.Numbers;
-import java.util.Set;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -42,7 +42,7 @@ class DelimiterNumbersParserTest {
         Numbers numbers2 = DelimiterNumbersParser.parseNumbers(input2, delimiter2);
 
         // then
-        assertThat(numbers1).isEqualTo(new Numbers(Set.of(1, 2, 3)));
-        assertThat(numbers2).isEqualTo(new Numbers(Set.of(1, 2, 3)));
+        assertThat(numbers1).isEqualTo(new Numbers(List.of(1, 2, 3)));
+        assertThat(numbers2).isEqualTo(new Numbers(List.of(1, 2, 3)));
     }
 }

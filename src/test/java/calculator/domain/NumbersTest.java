@@ -4,8 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Arrays;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.List;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EmptySource;
@@ -22,13 +21,12 @@ class NumbersTest {
     }, delimiter = '|')
     void sumTest(String input, int expected) {
         // given
-        Set<Integer> numberSet = Arrays.stream(input.split(","))
+        List<Integer> numberSet = Arrays.stream(input.split(","))
                 .map(Integer::parseInt)
-                .collect(Collectors.toSet());
+                .toList();
         Numbers numbers = new Numbers(numberSet);
 
         // when
-
         // then
         assertThat(numbers.sum()).isEqualTo(expected);
     }
@@ -37,11 +35,11 @@ class NumbersTest {
     @NullSource
     @EmptySource
     @NullAndEmptySource
-    void nullEmptyNumbersTest(Set<Integer> set) {
+    void nullEmptyNumbersTest(List<Integer> numbers) {
         // given
         // when
         // then
-        assertThatThrownBy(() -> new Numbers(set)).isExactlyInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new Numbers(numbers)).isExactlyInstanceOf(IllegalArgumentException.class);
     }
 
     @ParameterizedTest
@@ -51,9 +49,9 @@ class NumbersTest {
     })
     void invalidNumbersTest(String input) {
         // given
-        Set<Integer> numberSet = Arrays.stream(input.split(","))
+        List<Integer> numberSet = Arrays.stream(input.split(","))
                 .map(Integer::parseInt)
-                .collect(Collectors.toSet());
+                .toList();
 
         // when
         // then

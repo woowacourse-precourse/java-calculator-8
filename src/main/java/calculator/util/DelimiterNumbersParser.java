@@ -6,16 +6,16 @@ import calculator.domain.Delimiter;
 import calculator.domain.Numbers;
 import calculator.exception.ErrorCode;
 import java.util.Arrays;
-import java.util.Set;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class DelimiterNumbersParser {
 
     private static final String CUSTOM_DELIMITER = "customDelimiter";
     private static final String NUMBERS = "numbers";
-    private static final String CUSTOM_DELIMITER_REGEX = "//(?<%s>\\D+)\\\\n(?<%s>(\\d+\\D+)*\\d+)".formatted(CUSTOM_DELIMITER, NUMBERS);
+    private static final String CUSTOM_DELIMITER_REGEX = "//(?<%s>\\D+)\\\\n(?<%s>(\\d+\\D+)*\\d+)"
+            .formatted(CUSTOM_DELIMITER, NUMBERS);
 
     public static Delimiter parseDelimiter(String input) {
         Pattern pattern = Pattern.compile(CUSTOM_DELIMITER_REGEX);
@@ -33,16 +33,16 @@ public class DelimiterNumbersParser {
         if (matcher.matches()) {
             numbersGroup = matcher.group(NUMBERS);
         }
-        Set<Integer> numbers = splitNumbersWithDelimiter(numbersGroup, delimiter);
+        List<Integer> numbers = splitNumbersWithDelimiter(numbersGroup, delimiter);
         return new Numbers(numbers);
     }
 
-    private static Set<Integer> splitNumbersWithDelimiter(String number, Delimiter delimiter) {
+    private static List<Integer> splitNumbersWithDelimiter(String number, Delimiter delimiter) {
         String[] numbers = number.split(delimiter.getDelimiter());
         try {
             return Arrays.stream(numbers)
                     .map(Integer::parseInt)
-                    .collect(Collectors.toSet());
+                    .toList();
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorCode.INVALID_INPUT.getMessage());
         }

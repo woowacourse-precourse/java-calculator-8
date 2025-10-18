@@ -1,24 +1,24 @@
 package calculator.domain;
 
 import calculator.exception.ErrorCode;
+import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 
 public class Numbers {
 
-    private final Set<Integer> numbers;
+    private final List<Integer> numbers;
 
-    public Numbers(Set<Integer> numbers) {
+    public Numbers(List<Integer> numbers) {
         validateNumbers(numbers);
         this.numbers = numbers;
     }
 
-    private void validateNumbers(Set<Integer> numbers) {
-        if(numbers == null || numbers.isEmpty()) {
+    private void validateNumbers(List<Integer> numbers) {
+        if (numbers == null || numbers.isEmpty()) {
             throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_NUMBERS.getMessage());
         }
-        boolean minus = numbers.stream().anyMatch(number -> number < 1);
-        if(minus) {
+        boolean isNegative = numbers.stream().anyMatch(number -> number < 1);
+        if (isNegative) {
             throw new IllegalArgumentException(ErrorCode.INVALID_NUMBERS.getMessage());
         }
     }
