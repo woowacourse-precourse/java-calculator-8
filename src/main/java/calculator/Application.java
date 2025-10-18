@@ -1,6 +1,9 @@
 package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -9,6 +12,8 @@ public class Application {
         String input = Console.readLine();
 
         String[] devide = input.split("[,:]+");
+        Pattern pattern = Pattern.compile("//.*\n");
+        Matcher matcher = pattern.matcher(input);
 
         int sum = 0;
         for (String num : devide) {
