@@ -1,4 +1,4 @@
-package calculator.delimiter;
+package calculator.input;
 
 import static calculator.constant.ErrorMessage.DELIMITER_NOT_FOUND;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -11,13 +11,13 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-public class DelimiterExtractorTest {
+public class InputParserTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"1,2:3", " ", "1,2", ""})
     void 커스텀_구분자_문법이_없으면_빈_문자열을_반환한다(String input) {
         // Act
-        String delimiter = DelimiterExtractor.extract(input);
+        String delimiter = InputParser.extractDelimiter(input);
 
         // Assert
         assertThat(delimiter).isEqualTo("");
@@ -27,7 +27,7 @@ public class DelimiterExtractorTest {
     @MethodSource("provideValidDelimiterCases")
     void 올바른_커스텀_구분자_문법을_입력한_경우_해당_구분자를_반환한다(String input, String expected) {
         // Act
-        String delimiter = DelimiterExtractor.extract(input);
+        String delimiter = InputParser.extractDelimiter(input);
 
         // Assert
         assertThat(delimiter).isEqualTo(expected);
@@ -52,7 +52,7 @@ public class DelimiterExtractorTest {
         String input = "//\\n1,2,3";
 
         // Act & Assert
-        assertThatThrownBy(() -> DelimiterExtractor.extract(input))
+        assertThatThrownBy(() -> InputParser.extractDelimiter(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(DELIMITER_NOT_FOUND);
     }

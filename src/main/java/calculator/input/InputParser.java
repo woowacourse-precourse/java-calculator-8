@@ -1,17 +1,17 @@
-package calculator.delimiter;
+package calculator.input;
 
 import static calculator.constant.ErrorMessage.DELIMITER_NOT_FOUND;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class DelimiterExtractor {
+public class InputParser {
 
     private static final Pattern CUSTOM_PATTERN = Pattern.compile("^//(.*)\\\\n(.*)$");
 
-    private DelimiterExtractor() {}
+    private InputParser() {}
 
-    public static String extract(String input) {
+    public static String extractDelimiter(String input) {
         Matcher matcher = CUSTOM_PATTERN.matcher(input);
 
         if (!matcher.matches()) {
