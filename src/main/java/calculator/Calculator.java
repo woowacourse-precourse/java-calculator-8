@@ -1,5 +1,8 @@
 package calculator;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Calculator {
     public int calculate(String userInput) {
         int result = -1;
@@ -15,7 +18,19 @@ public class Calculator {
         String delimiterRegex = separated[0];
         String[] numberParts = numbersInput.split(delimiterRegex);
         // 분리한 배열에서 수를 추출하는 기능
+        List<Integer> numbers = new ArrayList<>();
+        for (String part : numberParts) {
+            try {
+                int n = Integer.parseInt(part);
+                if (n < 1) {
+                    throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 0 또는 음의 정수입니다. 양의 정수를 입력해 주세요.");
+                }
+                numbers.add(n);
 
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
+            }
+        }
         // 추출한 수를 합하여 결과를 계산하는 기능
         return result;
     }
@@ -27,7 +42,7 @@ public class Calculator {
     }
 
     private String[] separate(String userInput) {
-        if(userInput.startsWith("//")) {
+        if (userInput.startsWith("//")) {
             String[] result = userInput.split("\\n", 2);
             String custom = result[0].substring(2);
             String tail = result[1];
