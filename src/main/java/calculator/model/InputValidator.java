@@ -23,17 +23,33 @@ public class InputValidator {
     private static boolean isValidInput(String input) {
         if (input.startsWith(CUSTOM_SEPARATOR_PREFIX)) {
             int suffixIndex = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
+
+            boolean escapedNewline = false;
+            if (suffixIndex == -1) {
+                suffixIndex = input.indexOf("\\n");
+                if (suffixIndex != -1) {
+                    escapedNewline = true;
+                }
+            }
             if (suffixIndex == -1) return false;
 
             String customDelimiter = input.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
             if (customDelimiter.isEmpty()) return false;
 
-            String numbersPart = input.substring(suffixIndex + CUSTOM_SEPARATOR_SUFFIX.length());
+            int suffixLen = escapedNewline ? 2 : CUSTOM_SEPARATOR_SUFFIX.length();
+            String numbersPart = input.substring(suffixIndex + suffixLen);
             if (numbersPart.isEmpty()) return false;
 
             String quote = Pattern.quote(customDelimiter);
-            String regexPattern = String.format(NUMBER_PATTERN, quote);
-            return numbersPart.matches(regexPattern);
+            String[] tokens = numbersPart.split(quote, -1);
+            if (tokens.length == 0) return false;
+
+            for (String t : tokens) {
+                if (t.isEmpty() || !t.matches("\\d+")) {
+                    return false;
+                }
+            }
+            return true;
         }
 
         String regexPattern = String.format(NUMBER_PATTERN, DEFAULT_DELIMITER);
