@@ -24,6 +24,9 @@ public class Application {
         
         // 5. 계산
         int sum = calculateSum(numbers);
+        
+        // 6. 결과 출력
+        System.out.println("결과 : " + sum);
     }
     
     // 커스텀 구분자가 있는지 확인
