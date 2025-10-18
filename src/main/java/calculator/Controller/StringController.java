@@ -85,6 +85,10 @@ public class StringController {
             model.setSeparator(AddCustomSeparator(model.getString()));
         }
 
+        if (StringCheck_isSeparatorLength1(model.getString())) {
+            throw new IllegalArgumentException("길이가 1인 문자만 커스텀구분자로 생성할 수 있습니다.");
+        }
+
         if (StringCheck_isDefaultSeparator(model.getSeparator())) {
             throw new IllegalArgumentException("디폴트구분자를 커스텀구분자로 생성할 수 없습니다.");
         }
