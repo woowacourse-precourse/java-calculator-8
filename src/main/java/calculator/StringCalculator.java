@@ -10,21 +10,25 @@ public class StringCalculator {
         if (input.isEmpty()) {
             return 0;
         }
+
         String splitRegex = ",|:";
         String numbersPart = input;
 
         if (numbersPart.startsWith("//")) {
-            int newlineIndex = numbersPart.indexOf("\n");
-            if (newlineIndex == -1) {
-                throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다. 예: //;\\n1;2");
-            }
+            int newlineIndex = numbersPart.indexOf("\\n");
+            //System.out.println(newlineIndex);
+
+            // 커스텀 구분자 추출
             String custom = numbersPart.substring(2, newlineIndex);
+            //System.out.println(custom);
+
             if (custom.isEmpty()) {
                 throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
             }
-            String escapedCustom = escapeForRegex(custom);
-            splitRegex = splitRegex + "|" + escapedCustom;
-            numbersPart = numbersPart.substring(newlineIndex + 1);
+
+            splitRegex = custom; // 기본 구분자 대신 커스텀 구분자만 사용
+            numbersPart = numbersPart.substring(newlineIndex + 2);
+            //System.out.println(numbersPart);
         }
 
         String[] tokens = numbersPart.split(splitRegex, -1);
@@ -41,27 +45,11 @@ public class StringCalculator {
             }catch (NumberFormatException e){
                 throw new IllegalArgumentException();
             }
-            if (num <= 0) {
+            if (num < 0) {
                 throw new IllegalArgumentException("양수만 허용됩니다: " + num);
             }
             sum += num;
         }
         return sum;
-    }
-
-    private static String escapeForRegex(String s) {
-        StringBuilder sb = new StringBuilder();
-        String regexSpecials = "\\.^$|?*+()[]{}";
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (c == '\\') {
-                sb.append("\\\\");
-            } else if (regexSpecials.indexOf(c) != -1) {
-                sb.append('\\').append(c);
-            } else {
-                sb.append(c);
-            }
-        }
-        return sb.toString();
     }
 }
