@@ -1,7 +1,5 @@
 package calculator;
 
-import calculator.*;
-
 public class Application {
     public static void main(String[] args) {
         // InputFromUser 객체 생성
