@@ -45,8 +45,7 @@ public class InputValidator {
             ParsedInput parsed = CustomDelimiterExtractor.extract(input);
             String numbersPart = parsed.numbersPart();
             String delimiter = parsed.delimiter();
-            if (numbersPart.isEmpty()) return false;
-            return areAllNumbersValid(numbersPart, delimiter);
+            return !numbersPart.isEmpty() && areAllNumbersValid(numbersPart, delimiter);
         } catch (IllegalArgumentException e) {
             return false;
         }
