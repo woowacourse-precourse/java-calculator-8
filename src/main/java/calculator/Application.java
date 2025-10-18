@@ -9,6 +9,7 @@ public class Application {
 
         String value = readInput();
         int sum = calculate(value);
+        System.out.println(sum);
 
     }
 
@@ -22,6 +23,11 @@ public class Application {
     private static int calculate(String value){
         if(value.isEmpty()){
             return 0;
+        }
+
+        if(value.matches("\\d+")){
+            int num = Integer.parseInt(value);
+            return num;
         }
 
         int result =0;
