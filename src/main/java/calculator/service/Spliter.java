@@ -20,10 +20,9 @@ public class Spliter {
      * 사용자 입력을 커스텀 및 기본 구분자로 구분한 list을 반환하는 메서드
      *
      * @param userInput
-     * @return List<String> 구분한 문자열 리스트(사용자가 아무것도 입력하지 않으면 "0" 이 담긴 리스트를 반환
+     * @return List<String> 구분한 문자열 리스트
      */
     public List<String> splitUserInput(String userInput) {
-        if (userInput.isEmpty()) return Arrays.asList("0");
         if (containsCustomDelimiter(userInput)) {
             delimiters.add(getValidCustomDelimiter(userInput));
             int customDelimiterEndIndex = userInput.indexOf(CUSTOM_DELIMITER_END) + 2;

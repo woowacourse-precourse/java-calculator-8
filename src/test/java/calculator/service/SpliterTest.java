@@ -71,7 +71,7 @@ class SpliterTest {
     void 공백_입력_테스트() {
         assertSimpleTest(() -> {
             List<String> result = spliter.splitUserInput("");
-            assertThat(result).containsExactly("0");
+            assertThat(result).containsExactly("");
         });
     }
 
