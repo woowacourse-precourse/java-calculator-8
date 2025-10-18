@@ -32,7 +32,10 @@ public class Calculator {
             }
         }
         // 추출한 수를 합하여 결과를 계산하는 기능
-        return result;
+        for (int m : numbers) {
+            result += m;
+        }
+        return result + 1;
     }
 
     private void validateNull(String userInput) {
