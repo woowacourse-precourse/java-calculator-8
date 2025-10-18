@@ -9,6 +9,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         String totalStr = Console.readLine();
         Set<Character> sepSet = new HashSet<>();
         sepSet.add(':');
@@ -23,7 +24,7 @@ public class Application {
         for(Integer num:numbers){
             result += num;
         }
-        System.out.println(result);
+        System.out.println("결과 : "+result);
     }
 
     public static List<Integer> getNumber(String line, Set<Character> separators) throws IllegalArgumentException{
@@ -56,10 +57,10 @@ public class Application {
         if(chs[0] != '/' || chs[1] != '/'){
             return false;
         }
-        if(chs[3] != '\\' && chs[4] != '\n'){
+        if(chs[3] != '\\' && chs[4] != 'n'){
             return false;
         }
-        if(chs[2] >= '0' || chs[2] <= '9') return false;
+        if(chs[2] >= '0' && chs[2] <= '9') return false;
         sepHolder.value = chs[2];
         return true;
     }
