@@ -25,8 +25,7 @@ public class StringAddCalculator {
         if (token.isEmpty()) {
             throw new IllegalArgumentException("구분자 다음에 또 다른 구분자가 올 수 없습니다.");
         }
-        int value = parsePositiveInt(token);
-        return value;
+        return parsePositiveInt(token);
     }
 
     // 커스텀 구분자 추가
