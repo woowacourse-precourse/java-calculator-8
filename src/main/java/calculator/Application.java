@@ -1,6 +1,8 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.regex.Pattern;
 
 public class Application {
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
@@ -51,7 +53,7 @@ public class Application {
         );
         
         // 정규표현식 특수문자를 이스케이프 처리
-        return java.util.regex.Pattern.quote(customDelimiter);
+        return Pattern.quote(customDelimiter);
     }
     
     // 실제 계산할 숫자 문자열 추출
@@ -111,11 +113,10 @@ public class Application {
     
     // 음수 검증
     private static void validateNegativeNumbers(int[] numbers) {
-        for (int number : numbers) {
-            if (number < 0) {
-                throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
-            }
-        }
+        Arrays.stream(numbers)
+            .filter(n -> n < 0)
+            .findFirst()
+            .ifPresent(n -> { throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + n); });
     }
     
     // 숫자 형식 검증
@@ -126,21 +127,18 @@ public class Application {
         
         // 구분자로 분리하여 각 부분이 숫자인지 검증
         String[] numberStrings = numbersText.split(delimiter);
-        for (String numberString : numberStrings) {
-            try {
-                Integer.parseInt(numberString.trim());
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + numberString);
-            }
-        }
+        Arrays.stream(numberStrings)
+            .forEach(numberString -> {
+                try {
+                    Integer.parseInt(numberString.trim());
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + numberString);
+                }
+            });
     }
     
     // 5. 계산
     private static int calculateSum(int[] numbers) {
-        int sum = 0;
-        for (int number : numbers) {
-            sum += number;
-        }
-        return sum;
+        return Arrays.stream(numbers).sum();
     }
 }
