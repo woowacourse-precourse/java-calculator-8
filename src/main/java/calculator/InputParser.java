@@ -10,23 +10,25 @@ public class InputParser {
         }
         
         List<Integer> result = new ArrayList<>();
-        
-        if (input.startsWith("//")) {
-            // 커스텀 구분자 처리
-            String[] parts = input.split("\\\\n");
-            String customDelimiter = parts[0].substring(2);
-            String[] customNumbers = parts[1].split(customDelimiter);
-            for (String number : customNumbers) {
-                result.add(Integer.parseInt(number));
+        try {
+            if (input.startsWith("//")) {
+                // 커스텀 구분자 처리
+                String[] parts = input.split("\\\\n");
+                String customDelimiter = parts[0].substring(2);
+                String[] customNumbers = parts[1].split(customDelimiter);
+                for (String number : customNumbers) {
+                    result.add(Integer.parseInt(number));
+                }
+            } else {
+                // 기본 구분자 처리
+                String[] numbers = input.split("[,;]");
+                for (String number : numbers) {
+                    result.add(Integer.parseInt(number));
+                }
             }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(e.getMessage());
         }
-        else {
-            // 기본 구분자 처리
-            String[] numbers = input.split("[,;]");
-            for (String number : numbers) {
-                result.add(Integer.parseInt(number));
-            }
-        }
-        return result; // 임시
+        return result;
     }
 }
