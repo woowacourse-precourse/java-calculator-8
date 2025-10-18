@@ -48,6 +48,14 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 커스텀_구분자만_정의된_입력은_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\\n"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
 
 
     @Override
