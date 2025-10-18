@@ -39,8 +39,8 @@ public class Application {
                     throw new IllegalArgumentException("음수는 입력할 수 없습니다");
                 }
                 sum += num;
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("잘못된 문자가 왔습니다 : " + number);
             }
         }
 
