@@ -25,12 +25,8 @@ public class Separator {
     }
 
     public List<Integer> getNumbers(String input, String delimiter) {
-        if(delimiter == null) {
-            delimiter = "[,:]";
-        } else {
-            int idxAfterDelimiter = input.indexOf("\\n") + 2;
-            input = input.substring(idxAfterDelimiter);
-        }
+        if(delimiter == null) delimiter = "[,:]";
+        else input = extractNumbersPart(input);
 
         String[] tokens = input.split(delimiter);
         validator.validateTokens(tokens);
@@ -41,7 +37,14 @@ public class Separator {
             validator.validateNumber(num);
             numbers.add(num);
         }
+
         return numbers;
+    }
+
+    // 구분자를 제외한 숫자 부분 추출하는 메서드
+    private String extractNumbersPart(String input) {
+        int idxAfterDelimiter = input.indexOf("\\n") + 2;
+        return input.substring(idxAfterDelimiter);
     }
 
     // 구분자에 특수 문자가 있는 경우 escape 처리
