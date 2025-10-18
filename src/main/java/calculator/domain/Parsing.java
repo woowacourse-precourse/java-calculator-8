@@ -38,7 +38,7 @@ public class Parsing {
 
         ParsingComponents components = prepareComponents();
 
-        String[] splitString = components.stringToBeConverted.split(components.delimiterRegex);
+        String[] splitString = components.stringToBeConverted.split(components.delimiterRegex,-1);
         List<Double> numbers = validateAndConvertToNumbers(splitString);
         return new Numbers(numbers);
     }
