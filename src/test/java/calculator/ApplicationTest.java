@@ -83,6 +83,19 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("커스텀 구분자 - 공백 1칸 / 탭")
+    void custom_delimiter_whitespace_and_tab() {
+        assertSimpleTest(() -> {
+            run("// \\n12 3"); // 스페이스 1칸
+            assertThat(output()).contains("결과 : 15");
+        });
+        assertSimpleTest(() -> {
+            run("//\\t\\n1\t2\t3"); // 탭(리터럴 \t 사용), 실행 입력에는 실제 탭이 포함됨
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});

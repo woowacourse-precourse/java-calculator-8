@@ -31,18 +31,21 @@ public class ParsingService {
         if (nl >= 0) {
             String rawCustom = input.substring(2, nl);
             String numbers = input.substring(nl + 1);
-            return new ParsedHeader(stripTrailingCarriageReturn(rawCustom), numbers);
+            String custom = unescapeCustom(stripTrailingCarriageReturn(rawCustom));
+            return new ParsedHeader(custom, numbers);
         }
 
         int lit = input.indexOf("\\n");
         if (lit >= 0) {
             String rawCustom = input.substring(2, lit);
             String numbers = input.substring(lit + 2); // "\n" 길이 2
-            return new ParsedHeader(stripTrailingCarriageReturn(rawCustom), numbers);
+            String custom = unescapeCustom(stripTrailingCarriageReturn(rawCustom));
+            return new ParsedHeader(custom, numbers);
         }
 
-        String custom = input.substring(2);
-        return new ParsedHeader(stripTrailingCarriageReturn(custom), "");
+        String rawCustom = input.substring(2);
+        String custom = unescapeCustom(stripTrailingCarriageReturn(rawCustom));
+        return new ParsedHeader(custom, "");
     }
 
     /**
@@ -71,5 +74,20 @@ public class ParsingService {
         if (custom == null || custom.isEmpty()) return baseAlt;
         String quotedCustom = RegexUtil.quote(custom); // 공백 포함 커스텀 허용
         return baseAlt + "|" + quotedCustom;
+    }
+
+    private String unescapeCustom(String s) {
+        if (s == null || s.isEmpty()) return s;
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\' && i + 1 < s.length()) {
+                char n = s.charAt(i + 1);
+                if (n == 'n') { sb.append('\n'); i++; continue; }
+                if (n == 't') { sb.append('\t'); i++; continue; }
+            }
+            sb.append(c);
+        }
+        return sb.toString();
     }
 }
