@@ -7,6 +7,19 @@ public class Calculator {
             return 0;
         }
 
+        if (text.startsWith("//")) {
+            String customDelimiter = text.substring(2, 3);
+            String numbers = text.substring(5);
+            String[] stringNumbers = numbers.split(customDelimiter);
+            int sum = 0;
+
+            for (String s : stringNumbers) {
+                sum += Integer.parseInt(s);
+            }
+
+            return sum;
+        }
+
         if (text.contains(",") || text.contains(":")) {
             String[] stringNumbers = text.split("[,:]");
             int sum = 0;
