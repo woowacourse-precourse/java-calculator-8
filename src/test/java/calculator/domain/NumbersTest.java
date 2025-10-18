@@ -18,6 +18,7 @@ public class NumbersTest {
     @Test
     void 음수_입력_예외처리() {
         assertThatThrownBy(() -> new Numbers(List.of(-1, 2, 3)))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수 금지");
     }
 }

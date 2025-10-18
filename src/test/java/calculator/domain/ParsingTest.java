@@ -47,6 +47,22 @@ public class ParsingTest {
     }
 
     @Test
+    void 파싱_클래스_내_음수_허용_디폴트구분자() {
+        Parsing parser = new Parsing("1:2,-3:4");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수 금지");
+    }
+
+    @Test
+    void 파싱_클래스_내_음수_허용_커스텀구분자() {
+        Parsing parser = new Parsing("//;\n1;2,3:4:-5");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수 금지");
+    }
+
+    @Test
     void 정의되지않은_구분자_예외처리() {
         Parsing parser = new Parsing("1[3");
         assertThatThrownBy(() -> parser.parsingString())

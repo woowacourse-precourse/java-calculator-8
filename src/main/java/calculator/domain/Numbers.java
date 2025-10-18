@@ -12,7 +12,7 @@ public class Numbers {
 
     private void validate(List<Integer> numbers) throws IllegalArgumentException {
         if (numbers.stream().anyMatch(number -> number < 0)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("음수 금지");
         }
     }
 
