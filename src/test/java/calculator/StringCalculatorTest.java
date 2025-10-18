@@ -31,5 +31,10 @@ class StringCalculatorTest {
         assertEquals(3, calc.add("1:2"));
         assertEquals(6, calc.add("1:2:3"));
     }
+
+    @Test
+    void mixCommaAndColonSeparated_returnsSum() {
+        assertEquals(6, calc.add("1,2:3"));
+    }
 }
 
