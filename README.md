@@ -1,18 +1,18 @@
 # java-calculator-precourse
 
 ### StringCalculator 클래스 초기 설정
-- [ ] StringCalculator 생성
-- [ ] TestStringCalculator 생성
+- [x] StringCalculator 생성
+- [x] TestStringCalculator 생성
 
 ### 1차 test 케이스 작성
-- [ ] 빈 문자열 입력 시
-- [ ] 음수 입력 시
-- [ ] 숫자가 아닌 값 입력 시 
-- [ ] 숫자 하나 입력 시
-- [ ] 쉼표 구분자 덧셈 시
-- [ ] 콜론 구분자 덧셈 시
-- [ ] 쉼표 콜론 구분자 덧셈 시
-- [ ] 커스텀 구분자 덧셈 시
+- [x] 빈 문자열 입력 시
+- [x] 음수 입력 시
+- [x] 숫자가 아닌 값 입력 시 
+- [x] 숫자 하나 입력 시
+- [x] 쉼표 구분자 덧셈 시
+- [x] 콜론 구분자 덧셈 시
+- [x] 쉼표 콜론 구분자 덧셈 시
+- [x] 커스텀 구분자 덧셈 시
 
 ### 기능 구현
 - [ ] 입력

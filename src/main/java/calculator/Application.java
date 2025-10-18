@@ -1,7 +1,16 @@
 package calculator;
 
+/**
+ * Woowa-pre-course week 1.
+ * Java-calculator-8.
+ */
 public class Application {
-    public static void main(String[] args) {
-        // TODO: 프로그램 구현
-    }
+  /**
+   * 프로그램의 메인 진입.
+   */
+  public static void main(String[] args) {
+    TestStringCalculator tester = new TestStringCalculator();
+    tester.run();
+  }
 }
+
