@@ -39,7 +39,7 @@ public class CustomDelimiterExtractor {
     private static String extractNumbersPart(String input) {
         int suffixIndex = input.indexOf(CUSTOM_SEPARATOR_SUFFIX);
         String numbersPart = input.substring(suffixIndex + CUSTOM_SEPARATOR_SUFFIX.length());
-        if (numbersPart.isEmpty()) {
+        if (numbersPart.isEmpty() || numbersPart.contains("\n")) {
             throw new IllegalArgumentException(INVALID_CUSTOM_DELIMITER_MESSAGE + input);
         }
         return numbersPart;
