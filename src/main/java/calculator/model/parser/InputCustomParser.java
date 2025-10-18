@@ -1,11 +1,11 @@
-package calculator.util;
+package calculator.model.parser;
 
 
-public class InputCustomParse {
+public class InputCustomParser {
     private final String customSeparator;
     private final String content;
 
-    public InputCustomParse(String input) {
+    public InputCustomParser(String input) {
         String[] parse = input.split("\n");
         this.customSeparator = parse[0].substring(2);
         this.content = parse[1].trim();
