@@ -11,13 +11,11 @@ public class OperandProcessor {
     public static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     public static final int CUSTOM_DELIMITER_MAX_LENGTH = 1;
 
-    private String delimiter = DEFAULT_DELIMITER;
-
     public ArrayList<Integer> parseOperands(String userInput) {
-        // 숫자 추출 대상이 되는 문자열 ("//.\n"과 같은 커스텀 구분자 지정용 문자열은 여기에 해당하지 않는다.)
-        String digitTokens = parseDigitTokens(userInput);
-        ArrayList<Integer> operands = new ArrayList<>();
+        String delimiter = parseDelimiter(userInput);
+        String digitTokens = parseDigitTokens(userInput); // 숫자 추출 대상이 되는 문자열 ("//.\n"와 같은 구분자 지정용 문자열 제외)
 
+        ArrayList<Integer> operands = new ArrayList<>();
         StringTokenizer tokenizer = new StringTokenizer(digitTokens, delimiter);
         while (tokenizer.hasMoreTokens()) {
             operands.add(parseToPositiveInt(tokenizer.nextToken()));
@@ -26,13 +24,22 @@ public class OperandProcessor {
         return operands;
     }
 
-    private String parseDigitTokens(String userInput) {
-        // 기본 구분자만 사용하는 경우
-        String digitTokens = userInput;
+    private String parseDelimiter(String userInput) {
+        String delimiter = DEFAULT_DELIMITER;
 
-        // 커스텀 구분자 사용하는 경우
+        // 커스텀 구분자를 사용하는 경우
         if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
             delimiter = extractCustomDelimiter(userInput);
+        }
+
+        return delimiter;
+    }
+
+    private String parseDigitTokens(String userInput) {
+        String digitTokens = userInput;
+
+        // 커스텀 구분자를 사용하는 경우
+        if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
             digitTokens = userInput.substring(userInput.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
         }
 
