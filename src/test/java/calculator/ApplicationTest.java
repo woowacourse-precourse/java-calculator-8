@@ -96,6 +96,24 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("leading zero 허용: 001, 002 → 3")
+    void leading_zero_allowed() {
+        assertSimpleTest(() -> {
+            run("//,\\n01,002");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
+
+    @Test
+    @DisplayName("커스텀 헤더의 리터럴 \\n 과 실제 개행 모두 지원 - 단일 라인 리터럴 테스트")
+    void custom_literal_newline_supported() {
+        assertSimpleTest(() -> {
+            run("//;\\n1");
+            assertThat(output()).contains("결과 : 1");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
