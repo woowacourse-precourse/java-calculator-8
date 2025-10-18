@@ -21,8 +21,15 @@ public class Calculator {
         int sum = 0;
 
         for (String part : parts) {
-            int num = Integer.parseInt(part);
-            sum += num;
+            try {
+                int num = Integer.parseInt(part);
+                if (num < 0) {
+                    throw new IllegalArgumentException();
+                }
+                sum += num;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
+            }
         }
 
         return sum;
