@@ -12,6 +12,9 @@ public class ExpressionManager {
     private static final int CUSTOM_DELIMITER_LENGTH_MAX = 1;
 
     public static List<Integer> parseUserInputToNumbers(String userInput) {
+        if (userInput.isBlank()) {
+            return List.of();
+        }
         Delimiter delimiter = DelimiterParser.inputToDelimiter(userInput);
 
         String expression = userInput;

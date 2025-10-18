@@ -4,11 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Calculator {
-    public Integer operate(String rawExpression) {
-        if (rawExpression.isBlank()) {
-            return 0;
-        }
-        List<Integer> numbers = ExpressionManager.parseUserInputToNumbers(rawExpression);
+    public Integer operate(List<Integer> numbers) {
         return calc(numbers);
     }
 

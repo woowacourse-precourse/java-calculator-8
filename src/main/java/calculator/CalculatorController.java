@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.List;
+
 public class CalculatorController {
     private final Calculator calculator;
     private final InputView inputView;
@@ -14,7 +16,8 @@ public class CalculatorController {
     public void run() {
         String userInput = readExpression();
 
-        Integer result = calculator.operate(userInput);
+        List<Integer> numbers = ExpressionManager.parseUserInputToNumbers(userInput);
+        Integer result = calculator.operate(numbers);
         outputView.printResult(result);
     }
 
