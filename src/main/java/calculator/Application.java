@@ -14,6 +14,10 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         input = Console.readLine();
 
+        if (input == null) {
+            throw new IllegalArgumentException("입력값이 null일 수 없습니다.");
+        }
+
         // 기본 구분자와 커스텀 구분자를 저장하기 위한 자료구조
         // HashSet을 이용하여 탐색 시 O(1)의 시간복잡도
         Set<Character> delimiters = new HashSet<>(Set.of(',', ':'));
