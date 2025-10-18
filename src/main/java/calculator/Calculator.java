@@ -19,13 +19,25 @@ public class Calculator {
             //substring(int startIndex)->startIndex부터 마지막까지 문자열을 잘라서 반환
             input = input.replace(custom, ",");
         }
+        input = input.replace(":", ",");  //구분자 전부 ","로 치환
+
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            if (!(Character.isDigit(ch)) && ch != ',') {  //숫자 또는 쉼표 외의 문자가 들어오면 예외처리
+                throw new IllegalArgumentException("잘못된 구분자입니다.");
+            }
+        }
 
         //구분자 기준으로 숫자 분리
         String[] str = input.split(separate);
 
         //분리된 숫자를 result에 더함
         for (String s : str) {
-            result += Integer.parseInt(s); //(문자열 형태이므로 정수형으로 변환 필요)
+            int num = Integer.parseInt(s); //(문자열 형태이므로 정수형으로 변환 필요)
+            if (num < 0) {  //음수가 들어오면 예외처리
+                throw new IllegalArgumentException("음수는 허용되지 않습니다");
+            }
+            result += num;
         }
 
         return result;
