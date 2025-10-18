@@ -8,7 +8,7 @@ public class Utils {
     }
 
     public static Long convertToLong(String num) {
-        final Pattern NUMERIC_PATTERN = Pattern.compile("-?\\d+");
+        final Pattern NUMERIC_PATTERN = Pattern.compile("\\d+");
         if (num == null || !NUMERIC_PATTERN.matcher(num).matches()) {
             throw new IllegalArgumentException("입력값은 숫자여야 합니다: " + num);
         }
