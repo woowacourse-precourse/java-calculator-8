@@ -29,7 +29,13 @@ public class Number {
     }
 
     public Number add(Number other) {
-        return new Number(this.value + other.toInt());
+        try {
+            // 오버플로우 감지
+            int sum = Math.addExact(this.value, other.toInt());
+            return new Number(sum);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("덧셈 계산 중 오버플로우가 발생했습니다.");
+        }
     }
 
     public int toInt() {
