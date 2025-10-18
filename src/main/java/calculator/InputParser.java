@@ -12,9 +12,19 @@ public class InputParser {
 
     public List<Integer> parseNumbers(String input) {
         List<Integer> numbers = new ArrayList<>();
+        String customDelimiter = null;
+
+        if (hasCustomDelimiter(input)) {
+            customDelimiter = extractCustomDelimiter(input);
+            input = input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
+        }
 
         for (String delimiter : DEFAULT_DELIMITERS) {
             input = input.replace(delimiter, STANDARD_DELIMITER);
+        }
+
+        if (customDelimiter != null) {
+            input = input.replace(customDelimiter, STANDARD_DELIMITER);
         }
 
         String[] tokens = input.split(STANDARD_DELIMITER);
@@ -32,5 +42,9 @@ public class InputParser {
         int end = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
 
         return input.substring(start, end);
+    }
+
+    public boolean hasCustomDelimiter(String input) {
+        return input.startsWith(CUSTOM_DELIMITER_PREFIX) && input.contains(CUSTOM_DELIMITER_SUFFIX);
     }
 }
