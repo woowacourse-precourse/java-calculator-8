@@ -46,6 +46,18 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 커스텀구분자_길이_1인지_검사_테스트1() {
+        boolean isSeparatorLength1 = StringCheck_isSeparatorLength1(";");
+        assertThat(isSeparatorLength1).isEqualTo(true);
+    }
+
+    @Test
+    void 커스텀구분자_길이_1인지_검사_테스트2() {
+        boolean isSeparatorLength1 = StringCheck_isSeparatorLength1(";'");
+        assertThat(isSeparatorLength1).isEqualTo(false);
+    }
+
+    @Test
     void 커스텀구분자가_디폴트구분자인지_검사_테스트1() {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(",");
         assertThat(isDefaultSeparator).isEqualTo(true);
@@ -61,12 +73,6 @@ class ApplicationTest extends NsTest {
     void 커스텀구분자가_디폴트구분자인지_검사_테스트3() {
         boolean isDefaultSeparator = StringCheck_isDefaultSeparator(";");
         assertThat(isDefaultSeparator).isEqualTo(false);
-    }
-
-    @Test
-    void 커스텀구분자_길이_1인지_검사_테스트1() {
-        boolean isSeparatorLength1 = StringCheck_isSeparatorLength1(";");
-        assertThat(isSeparatorLength1).isEqualTo(true);
     }
 
     @Test
