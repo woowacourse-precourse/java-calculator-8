@@ -46,9 +46,9 @@ public class Calculator {
 
     private String[] separate(String userInput) {
         if (userInput.startsWith("//")) {
-            String[] result = userInput.split("\\n", 2);
-            String custom = result[0].substring(2);
-            String tail = result[1];
+            String[] separated = userInput.split("\\\\n", 2);
+            String custom = separated[0].substring(2);
+            String tail = separated[1];
             String delimiterRegex = "[,:" + custom + "]+";
             return new String[]{delimiterRegex, tail};
         }
