@@ -14,6 +14,8 @@ public class Application {
         List<String> delimiters = new ArrayList<>(DEFAULT_DELIMITER);
 
         str = addCustomDelimiter(str, delimiters);
+        int result = handleAddition(str, delimiters);
+        System.out.println("결과 : " + result);
     }
 
     private static String addCustomDelimiter(String str, List<String> delimiters) {
