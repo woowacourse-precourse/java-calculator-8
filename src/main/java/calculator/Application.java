@@ -12,7 +12,7 @@ public class Application {
         String str = Console.readLine();
 
         String[] nums = parse(str);
-        int ans = 0;
+        long ans = 0;
 
         for (String num : nums) {
             ans += toPos(num);
