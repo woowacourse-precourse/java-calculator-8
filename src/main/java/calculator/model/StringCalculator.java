@@ -6,7 +6,7 @@ public class StringCalculator {
         if (input == null || input.isEmpty())
             return 0;
 
-        String seperator = ",|:";
+        String seperator = "[,:]";
 
         String[] numbers = input.split(seperator);
         int sum = 0;
