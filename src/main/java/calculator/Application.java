@@ -45,9 +45,16 @@ public class Application {
     private static int sumNumber(String[] numbers){
         int result = 0;
         for (String number : numbers) {
-            result += Integer.parseInt(number);
+            int num = Integer.parseInt(number);
+            minusCheck(num);
+            result += num;
         }
         return result;
     }
 
+    private static void minusCheck(int number){
+        if(number < 0){
+            throw new IllegalArgumentException("음수 값을 입력했습니다.");
+        }
+    }
 }
