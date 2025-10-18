@@ -34,7 +34,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자_미사용() {
         assertSimpleTest(() -> {
-            run("");
+            run("\n");
             assertThat(output()).contains("결과 : 0");
 
             run(",,,");
