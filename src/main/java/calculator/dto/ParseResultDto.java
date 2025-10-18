@@ -1,5 +1,6 @@
-package calculator.common;
+package calculator.dto;
 
+import calculator.common.Body;
 import java.util.Set;
 
 public class ParseResultDto {

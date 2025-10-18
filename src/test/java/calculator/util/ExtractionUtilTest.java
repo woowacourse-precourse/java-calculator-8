@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import calculator.common.ParseResultDto;
+import calculator.dto.ParseResultDto;
 import calculator.utils.ExtractionUtil;
 import java.util.Set;
 import org.junit.jupiter.api.DisplayName;

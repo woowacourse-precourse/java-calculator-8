@@ -1,7 +1,7 @@
 package calculator.utils;
 
 import calculator.common.Body;
-import calculator.common.ParseResultDto;
+import calculator.dto.ParseResultDto;
 import calculator.model.Delimiters;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
