@@ -9,6 +9,7 @@ public class Delimiter {
 
     private static void identifyDelimiter(String s) {
         System.out.println(s);
+        calcString = s;
         if (s.length() < 2) {
             return;
         }
@@ -26,8 +27,6 @@ public class Delimiter {
 
             identifyDelimiter(s.substring(endI + 2));
         }
-
-        calcString = s;
     }
 
     public static void setDelimiter(String s) {
@@ -35,5 +34,13 @@ public class Delimiter {
         delimiter.add(",");
         delimiter.add(":");
         identifyDelimiter(inputString);
+    }
+
+    public static String getCalcString() {
+        return calcString;
+    }
+
+    public static String[] getDelimiter() {
+        return delimiter.toArray(new String[0]);
     }
 }
