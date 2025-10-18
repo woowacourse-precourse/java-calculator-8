@@ -36,11 +36,11 @@ public class CalculatorController {
 
         // 사용자 구분자 있음
         if (messageList.size() == 2) {
-            calculatorService.splitCustomDelimeter(messageList.get(0));
+            String customDelimeterString=messageList.get(0);
+            calculatorService.splitCustomDelimeter(customDelimeterString);
             numberString = messageList.get(1);
         }
         result=calculatorService.useCalculate(numberString);
-
         printMessage(String.format(Message.PRINT_FINAL_RESULT, result));
     }
 
@@ -71,8 +71,11 @@ public class CalculatorController {
             return convertedMessage;
         }
 
-        convertedMessage.add(inputMessage.substring(0, idx));
-        convertedMessage.add(inputMessage.substring(idx));
+        String customDelimeterString=inputMessage.substring(0, idx);
+        String numberString=inputMessage.substring(idx);
+
+        convertedMessage.add(customDelimeterString);
+        convertedMessage.add(numberString);
         return convertedMessage;
 
     }

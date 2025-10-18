@@ -15,14 +15,11 @@ public class CalculatorService {
     public Integer useCalculate(String inputMessage){
         List<String> numberList=Arrays.asList(calculator.splitNumber(inputMessage));
         try{
-            for (String num:numberList){
-                calculator.updateTotal(Integer.parseInt(num));
-            }
+            repeatTotalUpdate(numberList);
         }catch(NumberFormatException e){
             throw new IllegalArgumentException(ErrorMessage.NOT_NUMBER_ERROR.getMessage());
         }
         return calculator.getTotal();
-
     }
 
     public void splitCustomDelimeter(String inputMessage){
@@ -44,6 +41,12 @@ public class CalculatorService {
         calculator.updateDelimeter(customDelimeter);
     }
 
+    // 숫자 총합 갱신 요청
+    public void repeatTotalUpdate(List<String> numberList) {
+        for (String num : numberList) {
+            calculator.updateTotal(Integer.parseInt(num));
+        }
+    }
 
 
 }
