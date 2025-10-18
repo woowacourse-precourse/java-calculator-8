@@ -18,7 +18,7 @@ public class Application {
     }
 
     public static int[] splitToNumbers(String input, String delimiter) {
-        String regex = "[,:]"; // 기본 구분자
+        String regex = "[,:]";
 
         if (delimiter != null && !delimiter.isEmpty()) {
             regex += "|" + Pattern.quote(delimiter);
@@ -29,6 +29,9 @@ public class Application {
         for (int i = 0; i < numbers.length; i++) {
             try {
                 numbers[i] = Integer.parseInt(inputNumbers[i]);
+                if (numbers[i] < 0) {
+                    throw new IllegalArgumentException("잘못된 입력입니다.");
+                }
             } catch (Exception e) {
                 throw new IllegalArgumentException("잘못된 입력입니다.");
             }
