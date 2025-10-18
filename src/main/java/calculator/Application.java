@@ -26,12 +26,13 @@ public class Application {
         System.out.println(result);
     }
 
-    public static List<Integer> getNumber(String line, Set<Character> separators){
+    public static List<Integer> getNumber(String line, Set<Character> separators) throws IllegalArgumentException{
         List<Integer> numbers = new ArrayList<>();
         int tnsNum = 0;
         boolean lastNumberExists = false;
         for(char c : line.toCharArray()){
             if(separators.contains(c)){
+                if(!lastNumberExists) throw new IllegalArgumentException();
                 numbers.add(Integer.valueOf(tnsNum));
                 tnsNum = 0;
                 lastNumberExists = false;
@@ -39,6 +40,9 @@ public class Application {
             else if(c >= '0' && c <= '9'){
                 tnsNum = tnsNum * 10 + c - '0';
                 lastNumberExists = true;
+            }
+            else{
+                throw new IllegalArgumentException();
             }
         }
         if(lastNumberExists){
@@ -55,6 +59,7 @@ public class Application {
         if(chs[3] != '\\' && chs[4] != '\n'){
             return false;
         }
+        if(chs[2] >= '0' || chs[2] <= '9') return false;
         sepHolder.value = chs[2];
         return true;
     }
