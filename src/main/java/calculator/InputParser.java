@@ -17,6 +17,11 @@ public class InputParser {
         String delimiterPattern = extractDelimiterPattern(input);
         String numbers = extractNumbersPart(input);
 
+        if (!input.isEmpty() && numbers.trim().isEmpty()) {
+            throw new IllegalArgumentException("구분자만 입력되었습니다. 숫자 본문이 없습니다.");
+        }
+
+
         return numbers.split(delimiterPattern);
     }
 
