@@ -5,7 +5,6 @@ import java.util.List;
 
 public class Calculator {
     public int calculate(String userInput) {
-        int result = -1;
         // 받은 입력에서 null 검증하기
         validateNull(userInput);
         if (userInput.isBlank()) {
@@ -18,10 +17,15 @@ public class Calculator {
         // 분리한 배열에서 수를 추출하는 기능
         List<Integer> numbers = convert(numberParts);
         // 추출한 수를 합하여 결과를 계산하는 기능
-        for (int m : numbers) {
-            result += m;
+        return makeSum(numbers);
+    }
+
+    private int makeSum(List<Integer> numbers) {
+        int result = 0;
+        for(int n : numbers) {
+            result += n;
         }
-        return result + 1;
+        return result;
     }
 
     private List<Integer> convert(String[] numberParts) {
