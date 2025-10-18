@@ -64,6 +64,12 @@ public class ParsingTest {
 
     @Test
     void 파싱_클래스_내_소수_허용_디폴트구분자() {
+        Parsing parser = new Parsing("1,2,3:4:3.5");
+        assertThat(parser.parsingString().sum()).isEqualTo(13.5);
+    }
+
+    @Test
+    void 파싱_클래스_내_소수_허용_커스텀구분자() {
         Parsing parser = new Parsing("//;\n1;2,3:4:3.5");
         assertThat(parser.parsingString().sum()).isEqualTo(13.5);
     }
@@ -128,6 +134,30 @@ public class ParsingTest {
     @Test
     void 음수부호_단독사용_예외처리() {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+    }
+
+    @Test
+    void 구분자없는_소수점부호_사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1.93.5");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+    }
+
+    @Test
+    void 소수점부호_연속사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,9..9");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
+    }
+
+    @Test
+    void 소수점부호_단독사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-,.");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
