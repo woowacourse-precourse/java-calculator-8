@@ -10,8 +10,13 @@ public class CalculatorService {
 
     private final Delimiter delimiter;
 
-    public CalculatorService(Delimiter delimiter) {
+    // 외부에서 생성 불가
+    private CalculatorService(Delimiter delimiter) {
         this.delimiter = delimiter;
+    }
+
+    public static CalculatorService of(Delimiter delimiter) {
+        return new CalculatorService(delimiter);
     }
 
     public int calculate(CalculatorRequest calculatorRequest) {

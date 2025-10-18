@@ -17,6 +17,7 @@ public class Delimiter {
                 .toArray();
     }
 
+
     public String extractNumbers(String input) {
         if (input.startsWith("//")) {
             this.value = input.substring(2,3);
@@ -24,4 +25,5 @@ public class Delimiter {
         }
         return input;
     }
+
 }

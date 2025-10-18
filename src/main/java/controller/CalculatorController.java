@@ -13,10 +13,15 @@ public class CalculatorController {
     private final CalculatorService calculatorService;
 
 
-    public CalculatorController(Input input, Output output, CalculatorService calculatorService) {
+    //외부에서 생성 불가
+    private CalculatorController(Input input, Output output, CalculatorService calculatorService) {
         this.input = input;
         this.output = output;
         this.calculatorService = calculatorService;
+    }
+
+    public static CalculatorController of(Input input, Output output, CalculatorService calculatorService) {
+        return new CalculatorController(input, output, calculatorService);
     }
 
     public void run() {
