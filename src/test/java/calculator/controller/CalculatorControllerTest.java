@@ -1,41 +1,57 @@
 package calculator.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import calculator.input.ConsoleInput;
-import calculator.output.ConsoleOutput;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import calculator.domain.Delimiter;
+import calculator.domain.Numbers;
+import calculator.util.DelimiterParser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class CalculatorControllerTest {
 
     @ParameterizedTest
-    @ValueSource(strings = {
-            "",             // 입력값이 공백이거나 없는 경우
-            "1;2;3",        // 커스텀 구분자 지정 없이, 기본 구분자 외의 구분자를 사용한 경우
-            "//;\\n1+2+3",  // 커스텀 구분자 외의 구분자를 사용한 경우
-            "/;\\n1;2;3",   // 잘못된 커스텀 구분자 지정 양식을 사용한 경우
-            "//\\n1;2;3",   // 커스텀 구분자가 없는 경우
-            "!,2,3",        // 피연산자가 숫자가 아닌 문자인 경우
-            "-1,2,3"        // 피연산자가 양수가 아닌 경우
-    })
-    @DisplayName("입력값 예외 테스트")
-    void exceptionsTest(String input) throws NoSuchMethodException, IllegalAccessException {
+    @CsvSource(value = {
+            "1=1",
+            "1,2,3=6",
+            "1:2:3=6",
+            "1,2:3=6",
+            "//;\\n1;2;3=6",
+            "//가\\n1가2가3=6"
+    }, delimiter = '=')
+    @DisplayName("입력값 합 계산 성공")
+    void addictionTest(String input, int expected) {
         // given
-        CalculatorController calculatorController = new CalculatorController(new ConsoleInput(), new ConsoleOutput());
-        Method method = calculatorController.getClass().getDeclaredMethod("calculate", String.class);
-        method.setAccessible(true);
+        Delimiter delimiter = DelimiterParser.parseDelimiter(input);
+        Numbers numbers = delimiter.parseNumbers();
 
         // when
-        try {
-            method.invoke(calculatorController, input);
-        } catch (InvocationTargetException e) {
+        int sum = numbers.sum();
 
-            // then
-            assertThat(e.getTargetException()).isExactlyInstanceOf(IllegalArgumentException.class);
-        }
+        // then
+        assertThat(sum).isEqualTo(expected);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "",                 // 입력값이 공백이거나 없는 경우
+            "1;2;3",            // 커스텀 구분자 지정 없이, 기본 구분자 외의 구분자를 사용한 경우
+            "//;\\n1+2+3",      // 커스텀 구분자 외의 구분자를 사용한 경우
+            "/;\\n1;2;3",       // 잘못된 커스텀 구분자 지정 양식을 사용한 경우
+            "//;;\\n1;;2;;3",   // 커스텀 구분자의 길이가 2 이상인 경우
+            "//\\n1;2;3",       // 커스텀 구분자가 없는 경우
+            "!,2,3",            // 피연산자가 숫자가 아닌 문자인 경우
+            "-1,2,3",           // 피연산자가 음수인 경우
+            "1,0,2"             // 피연산자가 0인 경우
+    })
+    @DisplayName("입력값 예외 처리")
+    void exceptionTest(String input) {
+        assertThatThrownBy(() -> {
+            Delimiter delimiter = DelimiterParser.parseDelimiter(input);
+            delimiter.parseNumbers();
+        }).isExactlyInstanceOf(IllegalArgumentException.class);
     }
 }
