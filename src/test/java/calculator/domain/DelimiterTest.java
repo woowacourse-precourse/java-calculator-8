@@ -11,4 +11,11 @@ public class DelimiterTest {
         assertEquals("[,:]", d.regex());
         assertEquals("1,2:3", d.body());
     }
+
+    @Test
+    void 커스텀_구분자_사용() {
+        Delimiter d = Delimiter.of("//;\n1;2;3");
+        assertEquals(";", d.regex());
+        assertEquals("1;2;3", d.body());
+    }
 }
