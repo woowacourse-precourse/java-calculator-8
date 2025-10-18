@@ -19,7 +19,8 @@ public class Application {
         
         System.out.println(allDelimiters);
 
-        // TODO: 입력된 문자열의 유효성 검사
+        // 입력 유효성 검사 (음수, 구분자 외 문자 등)
+        Util.validateInput(input, allDelimiters);
 
         // TODO: 이후 allDelimiters를 사용해 분리/합산
     }
