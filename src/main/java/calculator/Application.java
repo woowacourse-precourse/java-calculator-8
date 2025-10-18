@@ -11,21 +11,24 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String str = Console.readLine();
 
-        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(str);
-        String[] nums;
+        String[] nums = parse(str);
         int ans = 0;
-        if (matcher.find()) {
-            String delim = matcher.group(1);
-            nums = matcher.group(2).split(delim);
-        } else {
-            nums = str.split("[,:]");
-        }
 
         for (String num : nums) {
             ans += toPos(num);
         }
 
         System.out.println("결과 : " + ans);
+    }
+
+    private static String[] parse(String str) {
+        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(str);
+        if (matcher.find()) {
+            String delim = matcher.group(1);
+            return matcher.group(2).split(delim);
+        }
+
+        return str.split("[,:]");
     }
 
     private static int toPos(String str) {
