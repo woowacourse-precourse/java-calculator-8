@@ -17,13 +17,8 @@ public class CalculatorController {
     }
 
     public void run() {
-        // 사용자 문자열 입력 받기
         String input = inputView.inputString();
-
-        // TODO 계산기 기능 구현
         int result = calculator.calculate(input);
-
-        // 결과 출력
         outputView.printResultMessage(result);
     }
 }
