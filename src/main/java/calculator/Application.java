@@ -13,7 +13,11 @@ public class Application {
             output = output.substring(2);
             String[] parse = output.split("\\\\n");
 
+            String customDelimiter = parse[0];
+            String[] values = parse[1].split(customDelimiter);
+
         } else {
+            String[] values = input.split("[,:]");
 
         }
 
