@@ -27,9 +27,20 @@ public class Application {
         String[] devide = text.split(reg);
 
         int sum = 0;
-        for (String num : devide) {
-            if (!num.trim().isEmpty()) {
-                sum += Integer.parseInt(num);
+        for (String number : devide) {
+            if (number.trim().isEmpty()) {
+                continue;
+            }
+
+            try {
+                int num = Integer.parseInt(number);
+
+                if (num < 0) {
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다");
+                }
+                sum += num;
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
         }
 
