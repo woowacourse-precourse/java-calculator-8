@@ -15,19 +15,10 @@ public class Parsing {
     private static class ParsingComponents {
         final String stringToBeConverted;
         final String delimiterRegex;
-        final Pattern invalidPattern;
 
-        ParsingComponents(String stringToBeConverted, String delimiterRegex, Pattern invalidPattern) {
+        ParsingComponents(String stringToBeConverted, String delimiterRegex) {
             this.stringToBeConverted = stringToBeConverted;
             this.delimiterRegex = delimiterRegex;
-            this.invalidPattern = invalidPattern;
-        }
-
-        void validate() throws IllegalArgumentException {
-            Matcher matcher = invalidPattern.matcher(stringToBeConverted);
-            if (matcher.find()) {
-                throw new IllegalArgumentException();
-            }
         }
     }
 
@@ -42,8 +33,6 @@ public class Parsing {
 
         ParsingComponents components = prepareComponents();
 
-        components.validate();
-
         String[] splitString = components.stringToBeConverted.split(components.delimiterRegex);
         List<Integer> numbers = validateAndConvertToNumbers(splitString);
         return new Numbers(numbers);
@@ -57,7 +46,7 @@ public class Parsing {
                 .allMatch(string -> STANDARD_NUMBER_PATTERN
                         .matcher(string)
                         .matches()))) {
-            throw new IllegalArgumentException("음수부호 사용 오류");
+            throw new IllegalArgumentException("음수부호 사용 오류 or 구분자 정의 X");
         }
 
         return Arrays.stream(splitString)
@@ -89,9 +78,7 @@ public class Parsing {
 
     private ParsingComponents createDefaultComponents() {
         String delimiterRegex = "[,:]";
-        String invalidRegex = "[^-0-9,:]";
-        Pattern invalidPattern = Pattern.compile(invalidRegex);
-        return new ParsingComponents(input, delimiterRegex, invalidPattern);
+        return new ParsingComponents(input, delimiterRegex);
     }
 
     private ParsingComponents createCustomComponents(Matcher matcher) {
@@ -101,13 +88,7 @@ public class Parsing {
         validateCustomDelimiter(customDelimiter);
 
         String delimiterRegex = "[,:" + customDelimiter + "]";
-        String invalidRegex = "[^-0-9,:" + customDelimiter + "]";
 
-        if (customDelimiter.equals("-")) {
-            invalidRegex = "[^0-9,:" + customDelimiter + "]";
-        }
-
-        Pattern invalidPattern = Pattern.compile(invalidRegex);
-        return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
+        return new ParsingComponents(parsableString, delimiterRegex);
     }
 }

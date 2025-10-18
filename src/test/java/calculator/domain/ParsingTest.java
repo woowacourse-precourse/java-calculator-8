@@ -66,7 +66,8 @@ public class ParsingTest {
     void 정의되지않은_구분자_예외처리() {
         Parsing parser = new Parsing("1[3");
         assertThatThrownBy(() -> parser.parsingString())
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -106,7 +107,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류");
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -114,7 +115,7 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 사용 오류");
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
     }
 
     @Test
@@ -122,6 +123,6 @@ public class ParsingTest {
         Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-");
         assertThatThrownBy(() -> parser.parsingString())
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("음수부호 단독 사용");
+                .hasMessage("음수부호 사용 오류 or 구분자 정의 X");
     }
 }
