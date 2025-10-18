@@ -11,11 +11,11 @@ public class CalculatorTest extends NsTest {
     @Test
     void 계산기_덧셈_테스트() {
         // given
-        List<Integer> convertedNums = List.of(1, 2, 3);
+        List<Integer> numbers = List.of(1, 2, 3);
         Calculator calculator = new Calculator();
 
         // when
-        int result = calculator.calculate(convertedNums);
+        int result = calculator.calculate(numbers);
 
         // then
         int expected = 6;
