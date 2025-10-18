@@ -11,7 +11,8 @@ public class StringCalculator {
     private static final int DEFAULT_VALUE = 0;
 
     public void run() {
-        OutputView.printResult(sum(InputView.inputValue()));
+        int result = sum(InputView.inputValue());
+        OutputView.printResult(result);
     }
 
     public int sum(String inputValue) {
