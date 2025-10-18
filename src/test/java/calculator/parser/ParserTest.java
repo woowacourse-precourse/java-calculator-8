@@ -1,18 +1,12 @@
-package calculator.controller;
+package calculator.parser;
 
-import calculator.parser.CustomParser;
-import calculator.parser.DefaultParser;
-import calculator.parser.Parser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class CalculatorControllerTest {
-
-    private final CalculatorController controller = new CalculatorController();
-
+class ParserTest {
     @Test
     @DisplayName("[SUCCESS] 입력값이 숫자로 시작하는 경우, 기본 구분자로 정상 파싱한다")
     void input_start_with_number() {
@@ -20,7 +14,7 @@ class CalculatorControllerTest {
         String input = "1:23,345";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(DefaultParser.class);
@@ -34,7 +28,7 @@ class CalculatorControllerTest {
         String input = "";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(DefaultParser.class);
@@ -47,7 +41,7 @@ class CalculatorControllerTest {
         String input = ":1:23,345";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(DefaultParser.class);
@@ -60,7 +54,7 @@ class CalculatorControllerTest {
         String input = "//^\\n12:41,85^7";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(CustomParser.class);
@@ -73,7 +67,7 @@ class CalculatorControllerTest {
         String input = ">12:41,85^7";
 
         // when & then
-        assertThatThrownBy(() -> controller.createParser(input))
+        assertThatThrownBy(() -> Parser.of(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR] 입력 형식에 맞지 않습니다.");
     }
@@ -86,7 +80,7 @@ class CalculatorControllerTest {
         String input = "// \\n12 41 85 7";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(CustomParser.class);
@@ -100,7 +94,7 @@ class CalculatorControllerTest {
         String input = "//,\\n124,12:75,92";
 
         // when
-        Parser parser = controller.createParser(input);
+        Parser parser = Parser.of(input);
 
         // then
         assertThat(parser).isInstanceOf(CustomParser.class);

@@ -45,3 +45,7 @@
   - 합계 계산 로직(sum())을 별도 SumOperator 객체로 이동
 - [x] OutputView 분리
   - 결과 출력(System.out.println)을 OutputView 클래스로 이동
+
+
+## Class Diagram
+![class-diagram](images/class-diagram.png)
