@@ -21,7 +21,7 @@ public class CalculatorService {
         String[] tokens = numberPart.split(delimiterRegex);
         int sum = 0;
         for (String token : tokens) {
-            sum += Integer.parseInt(token);
+            sum += parseAndValidate(token);
         }
 
         return sum;
@@ -35,5 +35,17 @@ public class CalculatorService {
             }
         }
         return null;
+    }
+
+    private int parseAndValidate(String token) {
+        try {
+            int num = Integer.parseInt(token);
+            if (num < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
+            return num;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다.");
+        }
     }
 }
