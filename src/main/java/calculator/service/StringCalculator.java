@@ -1,6 +1,6 @@
 package calculator.service;
 
-import java.util.stream.Stream;
+import java.util.regex.Pattern;
 
 public class StringCalculator {
 
@@ -9,8 +9,21 @@ public class StringCalculator {
             return 0;
         }
 
-        String[] parts = input.split("[,:]");
+        // 1. 기본 구분자
+        String delimiter = "[,:]";
+        String nums = input;
 
+        // 2. 커스텀 구분자 지정
+        input = input.replace("\\n", "\n"); // \로 개행문자 입력할 경우 변환
+
+        if (input.startsWith("//")) {
+            int numsIndex = input.indexOf("\n");
+            delimiter = Pattern.quote(input.substring(2, numsIndex));
+            nums = input.substring(numsIndex + 1);
+        }
+
+        // 문자열 파싱
+        String[] parts = nums.split(delimiter);
         int total = 0;
         for (String p : parts) {
             String token = p.strip();
