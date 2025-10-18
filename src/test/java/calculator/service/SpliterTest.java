@@ -71,7 +71,15 @@ class SpliterTest {
     void 공백_입력_테스트() {
         assertSimpleTest(() -> {
             List<String> result = spliter.splitUserInput("");
-            assertThat(result).containsExactly("");
+            assertThat(result).isEmpty();
+        });
+    }
+
+    @Test
+    void 공백_입력_테스트2() {
+        assertSimpleTest(() -> {
+            List<String> result = spliter.splitUserInput(" ");
+            assertThat(result).containsExactly(" ");
         });
     }
 

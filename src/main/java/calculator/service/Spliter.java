@@ -1,9 +1,6 @@
 package calculator.service;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -18,11 +15,12 @@ public class Spliter {
 
     /**
      * 사용자 입력을 커스텀 및 기본 구분자로 구분한 list을 반환하는 메서드
-     *
+     * 아무것도 입력하지 않은 경우 빈 리스트 반환
      * @param userInput
      * @return List<String> 구분한 문자열 리스트
      */
     public List<String> splitUserInput(String userInput) {
+        if(userInput.isEmpty()) return new ArrayList<>();
         if (containsCustomDelimiter(userInput)) {
             delimiters.add(getValidCustomDelimiter(userInput));
             int customDelimiterEndIndex = userInput.indexOf(CUSTOM_DELIMITER_END) + 2;
