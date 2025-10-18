@@ -15,7 +15,7 @@ class ParserTest {
     @Test
     void 기본_파싱_테스트() {
         assertSimpleTest(() -> {
-            List<Long> result = parser.getParsedNumbers(Arrays.asList("1","2","3"));
+            List<Long> result = parser.getParsedNumbers(Arrays.asList("1", "2", "3"));
             assertThat(result).containsExactly(1L, 2L, 3L);
         });
     }
@@ -24,7 +24,7 @@ class ParserTest {
     void 양의_정수_이외의_값이_포함된_경우_오류_발생_테스트1() {
         assertSimpleTest(() -> {
             assertThatThrownBy(() -> {
-              parser.getParsedNumbers(Arrays.asList("-1","2","3"));
+                parser.getParsedNumbers(Arrays.asList("-1", "2", "3"));
             }).isInstanceOf(IllegalArgumentException.class);
         });
     }
@@ -33,7 +33,7 @@ class ParserTest {
     void 양의_정수_이외의_값이_포함된_경우_오류_발생_테스트2() {
         assertSimpleTest(() -> {
             assertThatThrownBy(() -> {
-                parser.getParsedNumbers(Arrays.asList("0","2","3"));
+                parser.getParsedNumbers(Arrays.asList("0", "2", "3"));
             }).isInstanceOf(IllegalArgumentException.class);
         });
     }
@@ -42,7 +42,7 @@ class ParserTest {
     void 양의_정수_이외의_값이_포함된_경우_오류_발생_테스트3() {
         assertSimpleTest(() -> {
             assertThatThrownBy(() -> {
-                parser.getParsedNumbers(Arrays.asList("","2","3"));
+                parser.getParsedNumbers(Arrays.asList("", "2", "3"));
             }).isInstanceOf(IllegalArgumentException.class);
         });
     }
@@ -51,7 +51,7 @@ class ParserTest {
     void 양의_정수_이외의_값이_포함된_경우_오류_발생_테스트4() {
         assertSimpleTest(() -> {
             assertThatThrownBy(() -> {
-                parser.getParsedNumbers(Arrays.asList("1.1","2","3"));
+                parser.getParsedNumbers(Arrays.asList("1.1", "2", "3"));
             }).isInstanceOf(IllegalArgumentException.class);
         });
     }
@@ -60,7 +60,7 @@ class ParserTest {
     void 양의_정수_이외의_값이_포함된_경우_오류_발생_테스트5() {
         assertSimpleTest(() -> {
             assertThatThrownBy(() -> {
-                parser.getParsedNumbers(Arrays.asList("a","2","3"));
+                parser.getParsedNumbers(Arrays.asList("a", "2", "3"));
             }).isInstanceOf(IllegalArgumentException.class);
         });
     }
