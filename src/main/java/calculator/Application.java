@@ -2,6 +2,8 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.regex.Pattern;
+
 public class Application {
     public static void main(String[] args) {
 
@@ -15,21 +17,30 @@ public class Application {
             String[] parse = output.split("\\\\n");
 
             String customDelimiter = parse[0];
-            values = parse[1].split(customDelimiter);
+            values = parse[1].split("[,:" + Pattern.quote(customDelimiter) + "]");
         } else {
             values = input.split("[,:]");
         }
 
         output = String.valueOf(sum(values));
-        System.out.println(output);
+        System.out.println("결과 : " + output);
     }
 
     private static int sum(String[] values) {
         int sum = 0;
         for (String value : values) {
-            sum += Integer.parseInt(value);
+            int valueInt = Integer.parseInt(value);
+
+            validatePositive(valueInt);
+            sum += valueInt;
         }
         return sum;
+    }
+
+    private static void validatePositive(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
     }
 
     private static String validateBlankInput(String input) {
