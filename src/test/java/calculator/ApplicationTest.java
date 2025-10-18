@@ -114,6 +114,64 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    // 예외 케이스 - 공백 정책
+    @Test
+    @DisplayName("선행/후행 공백 금지")
+    void reject_leading_trailing_whitespace() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(" 1,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,2 "))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//***\\n1*** 2***3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("공백만 입력 금지")
+    void reject_only_whitespace() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(" \t"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("구분자 양옆 공백 불허")
+    void reject_spaces_around_delimiter() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1 , 2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1 : 2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("공백은 기본 구분자가 아님")
+    void whitespace_is_not_default_delimiter() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("12 3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("커스텀: 헤더 1칸 vs 본문 2칸(불일치)")
+    void custom_space_mismatch() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("// \\n1  2")) // 헤더: 1칸, 본문: 2칸
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
