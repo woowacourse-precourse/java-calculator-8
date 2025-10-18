@@ -30,6 +30,33 @@ public class StringAddCalculatorTest {
         assertThat(calc.add("//.\n1.2.3")).isEqualTo(6);
         assertThat(calc.add("//|\n1|2|3")).isEqualTo(6);
     }
+    @Test
+    @DisplayName("F04: 기본 구분자에서 빈 토큰이면 예외 (예: 1,,2)")
+    void 기본구분자_빈토큰_예외() {
+        assertThatThrownBy(() -> calc.add("1,,2"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("F04: 기본 구분자에서 숫자 아님이면 예외 (예: 1,a,3)")
+    void 기본구분자_숫자아님_예외() {
+        assertThatThrownBy(() -> calc.add("1,a,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("F04: 커스텀 구분자에서 빈 토큰이면 예외 (예: //;\\n1;;2)")
+    void 커스텀구분자_빈토큰_예외() {
+        assertThatThrownBy(() -> calc.add("//;\n1;;2"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("F04: 커스텀 구분자에서 숫자 아님이면 예외 (예: //|\\n1|x|3)")
+    void 커스텀구분자_숫자아님_예외() {
+        assertThatThrownBy(() -> calc.add("//|\n1|x|3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
 
 
