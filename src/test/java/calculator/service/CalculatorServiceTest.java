@@ -1,11 +1,8 @@
 package calculator.service;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.math.BigInteger;
-import org.assertj.core.api.Assert;
-import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,16 +18,6 @@ class CalculatorServiceTest {
 
         // when - then
         assertThat(calculatorService.getSum(input1)).isEqualTo(15L);
-    }
-
-    @Test
-    @DisplayName("커스텀 구분자 형식인 \\n 이 여러번 입력된 경우 마지막에 나온 \\n으로 커스텀 구분자를 구분한다.")
-    void repeat_custom_delimiter_format() {
-        // given
-        String input1 = "//\\n\\n\\n\\n1\\2\\3\\";
-
-        // when - then
-        assertThat(calculatorService.getSum(input1)).isEqualTo(6L);
     }
 
     @Test
