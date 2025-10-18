@@ -27,6 +27,10 @@ public class InputParser {
         int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
 
         String customDelimiter = input.substring(startIndex, endIndex);
+        if (customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다. 예: //;\\n1;2 형태여야 합니다.");
+        }
+
         return DEFAULT_DELIMITER_PATTERN + "|" + customDelimiter;
     }
 
