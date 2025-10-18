@@ -17,7 +17,7 @@ public class Calculator {
     public void on() {
         String userInput = viewer.getUserInput();
         ArrayList<Integer> operands = operandProcessor.parseOperands(userInput);
-        int result = operator.add(operands);
+        int result = operator.execute(operands);
         viewer.printResult(result);
     }
 
