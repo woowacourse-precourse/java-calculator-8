@@ -4,7 +4,8 @@ public class Application {
     public static void main(String[] args) {
         Calculator calculator = new Calculator();
         Input input = new Input();
+        Output output = new Output();
 
-        calculator.calculate(input.readInput());
+        output.print(calculator.calculate(input.readInput()));
     }
 }
