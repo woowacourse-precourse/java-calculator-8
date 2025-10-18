@@ -20,22 +20,22 @@
    - "", "1,2", "1,2,3", "1,2:3"에 대한 예시 테스트 추가
 
 ## 프로그램 실행 흐름(MVC 구조)
-Application
-↓
-CalculatorController
-↓
-View(inputString)
-↓
-Service(StringCalculator)
-↓
+Application  
+↓  
+CalculatorController  
+↓  
+View(inputString)  
+↓  
+Service(StringCalculator)  
+↓  
 View(printResult)
 
 ## 디렉토리 구조
-calculator
-┣ controller
-┃ ┗ CalculatorController.java
-┣ service
-┃ ┗ StringCalculator.java
-┣ view
-┃ ┗  StringView.java
+calculator  
+┣ controller  
+┃ ┗ CalculatorController.java  
+┣ service  
+┃ ┗ StringCalculator.java  
+┣ view  
+┃ ┗  StringView.java  
 ┗  Application.java
