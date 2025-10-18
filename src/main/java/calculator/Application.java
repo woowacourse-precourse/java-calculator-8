@@ -1,7 +1,8 @@
 package calculator;
 
-import camp.nextstep.edu.missionutils.*;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 public class Application {
     public static void main(String[] args) {
@@ -27,5 +28,17 @@ public class Application {
             numbers.add(Integer.valueOf(tnsNum));
         }
         return numbers;
+    }
+
+    public static boolean getSeparator(String line, Character sep){
+        char[] chs = line.trim().toCharArray();
+        if(chs[0] != '\\'){
+            return false;
+        }
+        if(chs[2] != '\n'){
+            return false;
+        }
+        sep = new Charcter(chs[1]);
+        return true;
     }
 }
