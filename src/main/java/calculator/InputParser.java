@@ -8,7 +8,7 @@ public class InputParser {
     private final static List<String> DEFAULT_DELIMITERS = List.of(":", ",");
     private final static String STANDARD_DELIMITER = DEFAULT_DELIMITERS.get(0);
     private final static String CUSTOM_DELIMITER_PREFIX = "//";
-    private final static String CUSTOM_DELIMITER_SUFFIX = "/n";
+    private final static String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public List<Integer> parseNumbers(String input) {
         List<Integer> numbers = new ArrayList<>();
