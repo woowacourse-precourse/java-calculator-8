@@ -4,22 +4,16 @@ import calculator.domain.entity.ParsedHeader;
 import calculator.domain.entity.Tokens;
 import calculator.global.config.Delimiter;
 import calculator.global.util.RegexUtil;
-import calculator.global.util.Strings;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
 
 public class ParsingService {
-    private final RegexUtil regex;
 
-    public ParsingService(RegexUtil regex) {
-        this.regex = regex;
-    }
-
-    public String preprocess(String input) {
-        return input == null ? "" : input;
-    }
+//    public String preprocess(String input) {
+//        return input == null ? "" : input;
+//    }
 
     /**
      * 헤더 파싱: //{custom}\n{numbers}
