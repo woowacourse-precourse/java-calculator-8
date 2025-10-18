@@ -10,9 +10,9 @@ public class DelimiterParser {
 
     private static final String CUSTOM_DELIMITER_GROUP_NAME = "customDelimiter";
     private static final String NUMBERS_GROUP_NAME = "numbers";
-    private static final String CUSTOM_DELIMITER_REGEX = "//(?<%s>\\D+)\\\\n(?<%s>(\\d+\\D+)*\\d+)"
+    private static final String CUSTOM_DELIMITER_REGEX = "//(?<%s>\\D)\\\\n(?<%s>(\\d+\\D+)*\\d+)"
             .formatted(CUSTOM_DELIMITER_GROUP_NAME, NUMBERS_GROUP_NAME);
-    private static final String DEFAULT_DELIMITER_REGEX = "(?<%s>(\\d+\\D+)*\\d+)"
+    private static final String DEFAULT_DELIMITER_REGEX = "(?<%s>(\\d+[,:])*\\d+)"
             .formatted(NUMBERS_GROUP_NAME);
 
     public static Delimiter parseDelimiter(String input) {

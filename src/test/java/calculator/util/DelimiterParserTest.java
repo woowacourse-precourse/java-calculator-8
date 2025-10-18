@@ -15,7 +15,6 @@ class DelimiterParserTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "//;\\n1;2;3",
-            "//;;;\\n1;;;2;;;3",
             "//;\\n1",
             "//가\\n1가2가3"
     })
@@ -48,9 +47,10 @@ class DelimiterParserTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "/;\\n1;2;3",
+            "",
             "1;2;3",
-            ""
+            "/;\\n1;2;3",
+            "//;;;\\n1;;;2;;;3"
     })
     @DisplayName("구분자 파싱 실패")
     void parseDelimiterFailTest(String input) {
