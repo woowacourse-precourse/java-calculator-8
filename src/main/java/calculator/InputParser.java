@@ -12,22 +12,15 @@ public class InputParser {
         StringBuilder delimiterPattern = new StringBuilder(DEFAULT_DELIMITER_PATTERN);
 
         // 커스텀 구분자 처리
-        int findIndex = input.indexOf(CUSTOM_HEADER_PREFIX);
-        while (findIndex >= 0) {
-            int startIndex = findIndex + 2;
+        if(input.startsWith(CUSTOM_HEADER_PREFIX)){
+            int startIndex = input.indexOf(CUSTOM_HEADER_PREFIX) + 2;
             int endIndex = input.indexOf(LITERAL_NEWLINE, startIndex);
-
             delimiterPattern.append("|");
-            delimiterPattern.append(input, startIndex, endIndex);
+            delimiterPattern.append(input,startIndex,endIndex);
 
-            findIndex = input.indexOf(CUSTOM_HEADER_PREFIX, endIndex + 1);
+            input=input.substring(endIndex+2);
         }
 
-        int last = input.lastIndexOf(LITERAL_NEWLINE);
-        String numbersPart = input;
-        if(last >= 0) {
-            numbersPart = input.substring(last + 2);
-        }
-        return numbersPart.split(delimiterPattern.toString());
+        return input.split(delimiterPattern.toString());
     }
 }
