@@ -46,14 +46,15 @@ public class Separator {
 
     // 구분자에 특수 문자가 있는 경우 escape 처리
     public String escapeIfSpecialChar(String delimiter) {
+        StringBuilder escaped = new StringBuilder();
         String regexSpecialChars = ".^$|?*+()[]{}\\";
-
         for (char c : delimiter.toCharArray()) {
             if (regexSpecialChars.indexOf(c) != -1) {
-                return "\\" + delimiter;
+                escaped.append("\\");
             }
+            escaped.append(c);
         }
-        return delimiter;
+        return escaped.toString();
     }
 
 }
