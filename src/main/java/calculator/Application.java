@@ -12,7 +12,7 @@ public class Application {
         String customDelimiter = findCustomDelimiter(input);
         input = input.replaceAll("//.*?\\\\n", "");
         int[] numbers = splitToNumbers(input, customDelimiter);
-
+        int sum = calculate(numbers);
     }
 
     public static int[] splitToNumbers(String input, String delimiter) {
@@ -37,5 +37,12 @@ public class Application {
         return "";
     }
 
+    public static int calculate(int[] numbers) {
+        int sum = 0;
+        for (int number : numbers) {
+            sum += number;
+        }
+        return sum;
+    }
 
 }
