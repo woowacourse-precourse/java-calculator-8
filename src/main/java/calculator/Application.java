@@ -52,13 +52,13 @@ public class Application {
         for (String number : numbers) {
             DigitCheck(number);
             int num = Integer.parseInt(number);
-            minusCheck(num);
+            checkNegative(num);
             result += num;
         }
         return result;
     }
 
-    private static void minusCheck(int number){
+    private static void checkNegative(int number){
         if(number < 0){
             throw new IllegalArgumentException("음수 값을 입력했습니다.");
         }
