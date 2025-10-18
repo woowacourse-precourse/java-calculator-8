@@ -6,6 +6,17 @@ public class StringCalculator {
             return 0;
         }
         String trimmed = input.trim();
+
+        if (trimmed.contains(",")){
+            String[] tokens = trimmed.split(",");
+            int sum = 0;
+            for (String t : tokens) {
+                sum += Integer.parseInt(t.trim());
+            }
+            return sum;
+        }
+
+
         try{
             return Integer.parseInt(trimmed);
         } catch (NumberFormatException e){
