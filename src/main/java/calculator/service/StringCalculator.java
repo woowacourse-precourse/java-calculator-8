@@ -18,6 +18,12 @@ public class StringCalculator {
 
         if (input.startsWith("//")) {
             int numsIndex = input.indexOf("\n");
+
+            // 에러 처리
+            if (numsIndex < 0) {
+                throw new IllegalArgumentException("[ERROR] 잘못된 커스텀 구분자 형식입니다.");
+            }
+
             delimiter = Pattern.quote(input.substring(2, numsIndex));
             nums = input.substring(numsIndex + 1);
         }
@@ -29,8 +35,16 @@ public class StringCalculator {
             String token = p.strip();
             if (token.isEmpty()) continue;
 
-            int n = Integer.parseInt(token);
-            total += n;
+            // 에러 처리
+            try {
+                int n = Integer.parseInt(token);
+                if (n <= 0) {
+                    throw new IllegalArgumentException();
+                }
+                total += n;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
+            }
         }
         return total;
     }
