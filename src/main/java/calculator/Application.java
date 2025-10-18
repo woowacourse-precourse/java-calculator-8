@@ -18,6 +18,9 @@ public class Application {
         // 3. 문자열 분리 및 숫자 추출
         String numbersText = extractNumbersText(inputText);
         int[] numbers = parseNumbers(numbersText, delimiter);
+        
+        // 4. 입력 검증
+        validateInput(inputText, numbers);
     }
     
     // 커스텀 구분자가 있는지 확인
@@ -70,5 +73,43 @@ public class Application {
         }
         
         return numbers;
+    }
+    
+    // 4. 입력 검증
+    private static void validateInput(String inputText, int[] numbers) {
+        // 잘못된 형식 검증
+        validateCustomDelimiterFormat(inputText);
+        
+        // 음수 입력 검증
+        validateNegativeNumbers(numbers);
+        
+        // 숫자가 아닌 값 검증
+        validateNumberFormat(inputText);
+    }
+    
+    // 커스텀 구분자 형식 검증
+    private static void validateCustomDelimiterFormat(String inputText) {
+        if (hasCustomDelimiter(inputText)) {
+            int delimiterEndIndex = inputText.indexOf(CUSTOM_DELIMITER_SUFFIX);
+            if (delimiterEndIndex == -1) {
+                throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
+            }
+        }
+    }
+    
+    // 음수 검증
+    private static void validateNegativeNumbers(int[] numbers) {
+        for (int number : numbers) {
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
+            }
+        }
+    }
+    
+    // 숫자 형식 검증
+    private static void validateNumberFormat(String inputText) {
+        // parseNumbers에서 NumberFormatException이 발생할 수 있으므로
+        // 여기서는 추가적인 형식 검증이 필요하면 구현
+        // 현재는 parseNumbers의 NumberFormatException에 의존
     }
 }
