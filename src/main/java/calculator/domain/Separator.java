@@ -3,54 +3,54 @@ package calculator.domain;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static calculator.exception.CustomInputExceptionMessage.CUSTOM_SEPARATOR_DUPLICATE_DEFAULT;
-import static calculator.exception.CustomInputExceptionMessage.CUSTOM_SEPARATOR_NOT_SINGLE_CHARACTER;
+import static calculator.exception.CustomInputExceptionMessage.CUSTOM_DELIMITER_DUPLICATE_DEFAULT;
+import static calculator.exception.CustomInputExceptionMessage.CUSTOM_DELIMITER_NOT_SINGLE_CHARACTER;
 
 public class Separator {
-    private static final String defaultSeparators = ",:";
-    private String customSeparator = "";
-    private static final String customSeparatorRegex = "//(.*?)(?=\\\\n)";
+    private static final String defaultDelimiters = ",:";
+    private String customDelimiter = "";
+    private static final String customDelimiterRegex = "//(.*?)(?=\\\\n)";
     private String inputValue = "";
 
     public Separator(String inputValue) {
-        this.customSeparator = getCustomSeparator(inputValue);
+        this.customDelimiter = getCustomDelimiter(inputValue);
         this.inputValue = inputValue;
     }
 
-    public String getCustomSeparator(String inputValue) {
-        Pattern pattern = Pattern.compile(customSeparatorRegex);
+    public String getCustomDelimiter(String inputValue) {
+        Pattern pattern = Pattern.compile(customDelimiterRegex);
         Matcher matcher = pattern.matcher(inputValue);
         if (matcher.find()) {
-            String separator = matcher.group(1);
-            validateSingleCharacter(separator);
-            validateNotDefaultSeparator(separator);
-            return separator;
+            String delimiter = matcher.group(1);
+            validateSingleCharacter(delimiter);
+            validateNotDefaultDelimiters(delimiter);
+            return delimiter;
         }
         return "";
     }
 
-    private static void validateSingleCharacter(String separator) {
-        if (separator.length() > 1) {
-            throw new IllegalArgumentException(CUSTOM_SEPARATOR_NOT_SINGLE_CHARACTER.getMessage());
+    private static void validateSingleCharacter(String delimiter) {
+        if (delimiter.length() > 1) {
+            throw new IllegalArgumentException(CUSTOM_DELIMITER_NOT_SINGLE_CHARACTER.getMessage());
         }
     }
 
-    private static void validateNotDefaultSeparator(String separator) {
-        if (defaultSeparators.contains(separator)) {
-            throw new IllegalArgumentException(CUSTOM_SEPARATOR_DUPLICATE_DEFAULT.getMessage());
+    private static void validateNotDefaultDelimiters(String delimiter) {
+        if (defaultDelimiters.contains(delimiter)) {
+            throw new IllegalArgumentException(CUSTOM_DELIMITER_DUPLICATE_DEFAULT.getMessage());
         }
     }
 
     public String[] split() {
-        String splitRegex = getSplitRegex(customSeparator);
-        if (customSeparator.isEmpty()) {
+        String splitRegex = getSplitRegex(customDelimiter);
+        if (customDelimiter.isEmpty()) {
             return inputValue.split(splitRegex);
         } else {
             return inputValue.substring(5).split(splitRegex);
         }
     }
 
-    private static String getSplitRegex(String customSeparator) {
-        return "[" + defaultSeparators + customSeparator + "]";
+    private static String getSplitRegex(String customDelimiter) {
+        return "[" + defaultDelimiters + customDelimiter + "]";
     }
 }
