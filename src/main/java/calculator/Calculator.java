@@ -1,9 +1,10 @@
 package calculator;
 
 public class Calculator {
+    private static final int ZERO = 0;
 
     public int calculateSum(String[] numberStrings) {
-        int sum = 0;
+        int sum = ZERO;
         for (String number : numberStrings) {
             if (isBlankOrNull(number)) {
                 continue;
@@ -32,7 +33,7 @@ public class Calculator {
     }
 
     private static void validateNonNegative(int value) {
-        if (value < 0) {
+        if (value < ZERO) {
             throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
         }
     }
