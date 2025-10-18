@@ -82,7 +82,7 @@ public class Parsing {
 
     private ParsingComponents createDefaultComponents() {
         String delimiterRegex = "[,:]";
-        String invalidRegex = "[^0-9,:]";
+        String invalidRegex = "[^-0-9,:]";
         Pattern invalidPattern = Pattern.compile(invalidRegex);
         return new ParsingComponents(input, delimiterRegex, invalidPattern);
     }
@@ -94,7 +94,12 @@ public class Parsing {
         validateCustomDelimiter(customDelimiter);
 
         String delimiterRegex = "[,:" + customDelimiter + "]";
-        String invalidRegex = "[^0-9,:" + customDelimiter + "]";
+        String invalidRegex = "[^-0-9,:" + customDelimiter + "]";
+
+        if(customDelimiter.equals("-")){
+        invalidRegex="[^0-9,:" + customDelimiter + "]";
+        }
+
         Pattern invalidPattern = Pattern.compile(invalidRegex);
         return new ParsingComponents(parsableString, delimiterRegex, invalidPattern);
     }
