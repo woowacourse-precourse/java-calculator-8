@@ -1,4 +1,4 @@
 package calculator.model;
 
-public record ParsedInput(String delimiter, String numbersPart) {
+public record ParsedInput(String numbersPart, String delimiter) {
 }

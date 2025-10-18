@@ -49,7 +49,6 @@ public class InputValidator {
         }
     }
 
-
     private static boolean areAllNumbersValid(String numbersPart, String delimiterRegex) {
         String[] tokens = numbersPart.split(delimiterRegex, -1);
         if (tokens.length == 0) return false;
