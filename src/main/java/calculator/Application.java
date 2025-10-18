@@ -22,16 +22,21 @@ public class Application {
         }
 
         for (String num : nums) {
-            if (num.isBlank()) {
-                continue;
-            }
-            int pos = Integer.parseInt(num);
-            if (pos <= 0) {
-                throw new IllegalArgumentException();
-            }
-            ans += pos;
+            ans += toPos(num);
         }
 
         System.out.println("결과 : " + ans);
+    }
+
+    private static int toPos(String str) {
+        if (str.isBlank()) {
+            return 0;
+        }
+
+        int pos = Integer.parseInt(str);
+        if (pos <= 0) {
+            throw new IllegalArgumentException();
+        }
+        return pos;
     }
 }
