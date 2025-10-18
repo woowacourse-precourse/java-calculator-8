@@ -13,6 +13,12 @@ public class InputParser {
         
         if (input.startsWith("//")) {
             // 커스텀 구분자 처리
+            String[] parts = input.split("\\\\n");
+            String customDelimiter = parts[0].substring(2);
+            String[] customNumbers = parts[1].split(customDelimiter);
+            for (String number : customNumbers) {
+                result.add(Integer.parseInt(number));
+            }
         }
         else {
             // 기본 구분자 처리
