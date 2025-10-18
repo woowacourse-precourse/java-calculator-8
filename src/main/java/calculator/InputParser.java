@@ -11,52 +11,23 @@ public class InputParser {
     private final static String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public List<Integer> parseNumbers(String input) {
-        List<Integer> numbers = new ArrayList<>();
         String customDelimiter = null;
-        int number;
 
         if (input.isEmpty()) {
-            numbers.add(0);
-            return numbers;
+            return List.of();
         }
 
         if (hasCustomDelimiter(input)) {
             customDelimiter = extractCustomDelimiter(input);
-            input = input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
+            input = removeCustomDelimiterFormat(input);
         }
 
-        for (String delimiter : DEFAULT_DELIMITERS) {
-            input = input.replace(delimiter, STANDARD_DELIMITER);
-        }
+        input = integrateDelimiters(input, customDelimiter);
 
-        if (customDelimiter != null) {
-            input = input.replace(customDelimiter, STANDARD_DELIMITER);
-        }
-
-        String[] tokens = input.split(STANDARD_DELIMITER);
-
-        for (String token : tokens) {
-            if (token.isBlank()) {
-                throw new IllegalArgumentException("잘못된 입력 형식입니다.");
-            }
-
-            try {
-                number = Integer.parseInt(token);
-            } catch (NumberFormatException exception) {
-                throw new IllegalArgumentException("숫자 형식이 잘못되었습니다.");
-            }
-
-            if (number < 1) {
-                throw new IllegalArgumentException("입력된 수가 양수가 아닙니다.");
-            }
-
-            numbers.add(number);
-        }
-
-        return numbers;
+        return convertToNumbers(input);
     }
 
-    public String extractCustomDelimiter(String input) {
+    private String extractCustomDelimiter(String input) {
         int start = CUSTOM_DELIMITER_PREFIX.length();
         int end = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
         String customDelimiter = input.substring(start, end);
@@ -68,7 +39,49 @@ public class InputParser {
         return input.substring(start, end);
     }
 
-    public boolean hasCustomDelimiter(String input) {
+    private boolean hasCustomDelimiter(String input) {
         return input.startsWith(CUSTOM_DELIMITER_PREFIX) && input.contains(CUSTOM_DELIMITER_SUFFIX);
+    }
+
+    private String integrateDelimiters(String input, String customDelimiter) {
+        for (String delimiter : DEFAULT_DELIMITERS) {
+            input = input.replace(delimiter, STANDARD_DELIMITER);
+        }
+
+        if (customDelimiter != null) {
+            input = input.replace(customDelimiter, STANDARD_DELIMITER);
+        }
+
+        return input;
+    }
+
+    private List<Integer> convertToNumbers(String input) {
+        List<Integer> numbers = new ArrayList<>();
+        String[] tokens = input.split(STANDARD_DELIMITER);
+
+        for (String token : tokens) {
+            if (token.isBlank()) {
+                throw new IllegalArgumentException("잘못된 입력 형식입니다.");
+            }
+            numbers.add(convertPositiveNumber(token));
+        }
+
+        return numbers;
+    }
+
+    private int convertPositiveNumber(String number) {
+        try {
+            int convertedNumber = Integer.parseInt(number);
+            if (convertedNumber < 1) {
+                throw new IllegalArgumentException("입력된 수가 양수가 아닙니다.");
+            }
+            return convertedNumber;
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("숫자 형식이 잘못되었습니다.");
+        }
+    }
+
+    private String removeCustomDelimiterFormat(String input) {
+        return input.substring(input.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
     }
 }
