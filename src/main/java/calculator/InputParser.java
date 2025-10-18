@@ -15,7 +15,7 @@ public class InputParser {
     }
 
     private String extractDelimiterPattern(String input) {
-        if (!hasCustomHeader(input)) {
+        if (hasNoCustomHeader(input)) {
             return DEFAULT_DELIMITER_PATTERN;
         }
 
@@ -27,7 +27,7 @@ public class InputParser {
     }
 
     private String extractNumbersPart(String input) {
-        if (!hasCustomHeader(input)) {
+        if (hasNoCustomHeader(input)) {
             return input;
         }
 
@@ -35,7 +35,9 @@ public class InputParser {
         return input.substring(endIndex);
     }
 
-    private boolean hasCustomHeader(String input) {
+    private boolean hasNoCustomHeader(String input) {
         return input.startsWith(CUSTOM_HEADER_PREFIX);
     }
 }
+
+
