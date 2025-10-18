@@ -3,11 +3,17 @@ package calculator;
 import java.util.HashSet;
 import java.util.Set;
 
+import camp.nextstep.edu.missionutils.Console;
+
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
 
-        String input = "//\\\n12\\2\\3";
+        String input;
+
+        // 입력 기능
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        input = Console.readLine();
 
         // 기본 구분자와 커스텀 구분자를 저장하기 위한 자료구조
         // HashSet을 이용하여 탐색 시 O(1)의 시간복잡도
