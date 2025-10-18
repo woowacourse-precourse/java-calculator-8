@@ -14,5 +14,7 @@ public class Application {
         for (String num : devide) {
             sum += Integer.parseInt(num);
         }
+
+        System.out.println(sum);
     }
 }
