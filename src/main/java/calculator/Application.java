@@ -31,9 +31,12 @@ public class Application {
             String[] customNumbers = custom[1].split(String.valueOf(customDelimiter));
             result = sumNumber(customNumbers);
         }
-        else {
+        else if(value.contains(",") || value.contains(":")){
             String[] numbers = value.split(",|:");
             result = sumNumber(numbers);
+        }
+        else{
+            throw new IllegalArgumentException("잘못된 값을 입력했습니다.");
         }
 
         return result;
@@ -46,4 +49,5 @@ public class Application {
         }
         return result;
     }
+
 }
