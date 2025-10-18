@@ -1,9 +1,10 @@
 package calculator.extractor;
 
+import static calculator.parser.NumberFormatParser.getNumberFormat;
+
 import calculator.domain.Delimiter;
 import java.util.Arrays;
 import java.util.List;
-import java.util.regex.Pattern;
 
 public class NumberExtractor {
 
@@ -14,7 +15,7 @@ public class NumberExtractor {
     }
 
     public List<Long> parseNumber(List<Delimiter> delimiters, String data) {
-        String splitData = getSplitData(data);
+        String splitData = getNumberFormat(data);
         String[] numbers = splitNumber(delimiters, splitData);
         return convertToNumbers(numbers);
     }
@@ -35,13 +36,5 @@ public class NumberExtractor {
                     }
                 })
                 .toList();
-    }
-
-    private String getSplitData(String data){
-        String[] split = data.split(Pattern.quote("\\n"));
-        if(!data.startsWith("//")){
-            return split[0];
-        }
-        return split[1];
     }
 }
