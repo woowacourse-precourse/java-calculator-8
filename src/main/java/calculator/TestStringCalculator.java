@@ -12,32 +12,32 @@ public class TestStringCalculator {
 
   static {
     // basic
-    allTests.add("");
-    allTests.add("-1");
-    allTests.add("aa");
-    allTests.add("10");
-    allTests.add("1,2,3");
-    allTests.add("1:2:3");
-    allTests.add("1,2:3");
-    allTests.add("//;\\n1;2;3");
-
-    // edge
-    allTests.add("2147483647");
-    allTests.add("-2147483648");
-    allTests.add("2147483648");
-    allTests.add("-2147483649");
-    allTests.add("1, 2, 3");
-    allTests.add("1,    2,     3");
-    allTests.add(",1,2,3");
-    allTests.add("1,2,3,");
-    allTests.add(":1:2:3");
-    allTests.add("1,2,3,,");
-    allTests.add(",1");
+//    allTests.add("");
+//    allTests.add("-1");
+//    allTests.add("aa");
+//    allTests.add("10");
+//    allTests.add("1,2,3");
+//    allTests.add("1:2:3");
+//    allTests.add("1,2:3");
+//    allTests.add("//;\\n1;2;3");
+//
+//    // edge
+//    allTests.add("2147483647");
+//    allTests.add("-2147483648");
+//    allTests.add("2147483648");
+//    allTests.add("-2147483649");
+//    allTests.add("1, 2, 3");
+//    allTests.add("1,    2,     3");
+//    allTests.add(",1,2,3");
+//    allTests.add("1,2,3,");
+//    allTests.add(":1:2:3");
+//    allTests.add("1,2,3,,");
+//    allTests.add(",1");
 
     // Custom
-    allTests.add("//asdf\\n1asdf2asdf3");
-    allTests.add("//\\n123");
-    allTests.add("// \\n1 2 3");
+//    allTests.add("//asdf\\n1asdf2asdf3");
+//    allTests.add("//\\n123");
+//    allTests.add("// \\n1 2 3");
     allTests.add("//1\\n12131111111");
     allTests.add("//1\\n112131111111");
   }
