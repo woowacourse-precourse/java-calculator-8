@@ -23,7 +23,7 @@ public class Calculator {
         return s == null || s.trim().isEmpty();
     }
 
-    private int parseIntOrThrow(String s) {
+    private static int parseIntOrThrow(String s) {
         try {
             return Integer.parseInt(s);
         } catch (NumberFormatException e) {
