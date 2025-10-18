@@ -1,8 +1,14 @@
 package calculator.delimiter;
 
+import static calculator.constant.ErrorMessage.DELIMITER_NOT_FOUND;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class DelimiterExtractorTest {
@@ -15,5 +21,39 @@ public class DelimiterExtractorTest {
 
         // Assert
         assertThat(delimiter).isEqualTo("");
+    }
+
+    @ParameterizedTest
+    @MethodSource("provideValidDelimiterCases")
+    void 올바른_커스텀_구분자_문법을_입력한_경우_해당_구분자를_반환한다(String input, String expected) {
+        // Act
+        String delimiter = DelimiterExtractor.extract(input);
+
+        // Assert
+        assertThat(delimiter).isEqualTo(expected);
+    }
+
+    private static Stream<Arguments> provideValidDelimiterCases() {
+        return Stream.of(
+                Arguments.of("//;\\n1;2;3", ";"),
+                Arguments.of("//,\\n1,2", ","),
+                Arguments.of("//:\\n1:2:3", ":"),
+                Arguments.of("//|\\n1|2|3", "|"),
+                Arguments.of("//.\\n1.2.3", "."),
+                Arguments.of("// \\n1 2 3", " "),
+                Arguments.of("//!\\n1!2!3", "!"),
+                Arguments.of("//#\\n1#2#3", "#")
+        );
+    }
+
+    @Test
+    void 커스텀_구분자가_비어있으면_예외가_발생한다() {
+        // Arrange
+        String input = "//\\n1,2,3";
+
+        // Act & Assert
+        assertThatThrownBy(() -> DelimiterExtractor.extract(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(DELIMITER_NOT_FOUND);
     }
 }
