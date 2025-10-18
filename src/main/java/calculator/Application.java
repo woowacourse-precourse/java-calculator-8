@@ -15,7 +15,7 @@ public class Application {
         long ans = 0;
 
         for (String num : nums) {
-            ans += toPos(num);
+            ans += toPositive(num);
         }
 
         System.out.println("결과 : " + ans);
@@ -31,7 +31,7 @@ public class Application {
         return str.split("[,:]");
     }
 
-    private static int toPos(String str) {
+    private static int toPositive(String str) {
         if (str.isBlank()) {
             return 0;
         }
