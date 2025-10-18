@@ -14,6 +14,10 @@ public final class Util {
      */
     static List<String> extractCustomDelimiters(String input) {
         List<String> delimiters = new ArrayList<>();
+        // 입력 정규화: CRLF -> LF, 리터럴 "\n" -> 실제 개행
+        if (input != null) {
+            input = input.replace("\r\n", "\n").replace("\\n", "\n");
+        }
         if (input == null || input.isEmpty()) {
             return delimiters;
         }
@@ -37,14 +41,18 @@ public final class Util {
     }
 
     /**
-     * 입력 문자열을 검사해 문제가 있으면 IllegalArgumentException을 던진다.
-     * - 공백은 제거 후 검사한다.
-     * - 음수 숫자 포함 시 예외.
-     * - 숫자가 아닌 문자가 등장했을 때, 해당 문자가 제공된 구분자 목록에 없다면 예외.
+     * 입력을 검증하고 숫자 리스트로 파싱해 반환한다.
+     * - 공백 제거 후 검사/파싱
+     * - 음수 또는 구분자 외 문자가 있으면 IllegalArgumentException
      */
-    static void validateInput(String input, List<String> delimiters) {
+    static List<Integer> parseNumbers(String input, List<String> delimiters) {
+        List<Integer> numbers = new ArrayList<>();
+        // 입력 정규화: CRLF -> LF, 리터럴 "\n" -> 실제 개행
+        if (input != null) {
+            input = input.replace("\r\n", "\n").replace("\\n", "\n");
+        }
         if (input == null || input.isEmpty()) {
-            return;
+            return numbers;
         }
 
         // 헤더(//...\n ...) 제거: 형식 검증은 하지 않음 (존재 시 스킵만 수행)
@@ -53,14 +61,14 @@ public final class Util {
             int newlineIndex = input.indexOf('\n', index + 2);
             if (newlineIndex < 0) {
                 // 헤더가 끝나지 않은 경우, 본문이 없다고 간주하고 종료
-                return;
+                return numbers;
             }
             index = newlineIndex + 1; // 다음 라인으로 이동
         }
 
         String content = input.substring(index);
         if (content.isEmpty()) {
-            return;
+            return numbers;
         }
 
         // 모든 공백 제거 후 검사 수행
@@ -88,6 +96,30 @@ public final class Util {
                 throw new IllegalArgumentException("허용되지 않은 문자: " + ch);
             }
         }
+        // 분리 및 파싱
+        String splitRegex = buildSplitRegex(delimiters);
+        String[] tokens = content.split(splitRegex);
+        for (String token : tokens) {
+            if (token == null || token.isEmpty()) {
+                continue;
+            }
+            numbers.add(Integer.parseInt(token));
+        }
+        return numbers;
+    }
+
+    private static String buildSplitRegex(List<String> delimiters) {
+        List<String> quoted = new ArrayList<>();
+        for (String d : delimiters) {
+            if (d == null || d.isEmpty()) {
+                continue;
+            }
+            quoted.add(Pattern.quote(d));
+        }
+        if (quoted.isEmpty()) {
+            return ",|:";
+        }
+        return String.join("|", quoted);
     }
 }
 
