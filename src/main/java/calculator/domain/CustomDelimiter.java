@@ -1,15 +1,8 @@
 package calculator.domain;
 
-public class CustomDelimiter implements Delimiter {
+public class CustomDelimiter extends Delimiter {
 
-    private final String delimiter;
-
-    public CustomDelimiter(String delimiter) {
-        this.delimiter = delimiter;
-    }
-
-    @Override
-    public String getDelimiter() {
-        return delimiter;
+    public CustomDelimiter(String delimiter, String numbers) {
+        super(delimiter, numbers);
     }
 }

@@ -1,6 +1,28 @@
 package calculator.domain;
 
-public interface Delimiter {
+import calculator.exception.ErrorCode;
+import java.util.Arrays;
+import java.util.List;
 
-    String getDelimiter();
+public abstract class Delimiter {
+
+    private final String delimiter;
+    private final String numbers;
+
+    public Delimiter(String delimiter, String numbers) {
+        this.delimiter = delimiter;
+        this.numbers = numbers;
+    }
+
+    public Numbers parseNumbers() {
+        try {
+            String[] split = numbers.split(delimiter);
+            List<Integer> numberList = Arrays.stream(split)
+                    .map(Integer::parseInt)
+                    .toList();
+            return new Numbers(numberList);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_INPUT.getMessage());
+        }
+    }
 }

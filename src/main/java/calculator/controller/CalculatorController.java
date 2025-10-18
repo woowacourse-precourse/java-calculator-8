@@ -4,7 +4,7 @@ import calculator.domain.Delimiter;
 import calculator.domain.Numbers;
 import calculator.input.ConsoleInput;
 import calculator.output.ConsoleOutput;
-import calculator.util.DelimiterNumbersParser;
+import calculator.util.DelimiterParser;
 
 public class CalculatorController {
 
@@ -30,8 +30,8 @@ public class CalculatorController {
     }
 
     private int calculate(String input) {
-        Delimiter delimiter = DelimiterNumbersParser.parseDelimiter(input);
-        Numbers numbers = DelimiterNumbersParser.parseNumbers(input, delimiter);
+        Delimiter delimiter = DelimiterParser.parseDelimiter(input);
+        Numbers numbers = delimiter.parseNumbers();
         return numbers.sum();
     }
 }

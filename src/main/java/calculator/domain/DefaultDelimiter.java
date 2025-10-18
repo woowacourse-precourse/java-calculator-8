@@ -1,11 +1,10 @@
 package calculator.domain;
 
-public class DefaultDelimiter implements Delimiter {
+public class DefaultDelimiter extends Delimiter {
 
     private static final String DEFAULT_DELIMITERS = "[,:]";
 
-    @Override
-    public String getDelimiter() {
-        return DEFAULT_DELIMITERS;
+    public DefaultDelimiter(String numbers) {
+        super(DEFAULT_DELIMITERS, numbers);
     }
 }
