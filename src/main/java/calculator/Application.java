@@ -45,6 +45,7 @@ public class Application {
     private static int sumNumber(String[] numbers){
         int result = 0;
         for (String number : numbers) {
+            DigitCheck(number);
             int num = Integer.parseInt(number);
             minusCheck(num);
             result += num;
@@ -56,5 +57,11 @@ public class Application {
         if(number < 0){
             throw new IllegalArgumentException("음수 값을 입력했습니다.");
         }
+    }
+
+    private static void DigitCheck(String value){
+        if(!value.matches("[+-]?\\d+")){
+            throw new IllegalArgumentException("숫자가 아닌 값을 입력했습니다.");
+            }
     }
 }
