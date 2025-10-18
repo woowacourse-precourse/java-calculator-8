@@ -7,8 +7,8 @@ public class StringCalculator {
         }
         String trimmed = input.trim();
 
-        if (trimmed.contains(",")){
-            String[] tokens = trimmed.split(",");
+        if (trimmed.contains(",") ||  trimmed.contains(":")) {
+            String[] tokens = trimmed.split("[,:]");
             int sum = 0;
             for (String t : tokens) {
                 sum += Integer.parseInt(t.trim());
