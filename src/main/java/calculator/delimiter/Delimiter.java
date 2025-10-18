@@ -13,6 +13,10 @@ public class Delimiter {
         this.delimiter = delimiter;
     }
 
+    public String getDelimiter() {
+        return delimiter;
+    }
+
     private void validate(String delimiter) {
         if (isNumber(delimiter)) {
             throw new IllegalArgumentException(DELIMITER_CANNOT_BE_NUMBER);
