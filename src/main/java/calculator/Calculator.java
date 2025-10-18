@@ -6,7 +6,7 @@ public class Calculator {
             return 0;
         }
 
-        String[] stringNumbers = text.split(",|:");
+        String[] stringNumbers = InputParser.split(text);
 
         int sum = 0;
         for (String s : stringNumbers) {
