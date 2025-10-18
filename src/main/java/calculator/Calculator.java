@@ -8,8 +8,9 @@ public class Calculator {
         }
 
         if (text.startsWith("//")) {
-            String customDelimiter = text.substring(2, 3);
-            String numbers = text.substring(5);
+            int newLineIndex = text.indexOf("\n");
+            String customDelimiter = text.substring(2, newLineIndex);
+            String numbers = text.substring(newLineIndex + 1);
             String[] stringNumbers = numbers.split(customDelimiter);
             int sum = 0;
 
