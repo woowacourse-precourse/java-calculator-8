@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 public class Parsing {
     private final String input;
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\n(.*)");
+    private static final Pattern STANDARD_NUMBER_PATTERN = Pattern.compile("(-?[1-9][0-9]*|0)");
 
     private static class ParsingComponents {
         final String stringToBeConverted;
@@ -51,6 +52,12 @@ public class Parsing {
     private List<Integer> validateAndConvertToNumbers(String[] splitString) {
         if (Arrays.stream(splitString).anyMatch(String::isEmpty)) {
             throw new IllegalArgumentException("구분자는 연속으로 불가");
+        }
+        if (!(Arrays.stream(splitString)
+                .allMatch(string -> STANDARD_NUMBER_PATTERN
+                        .matcher(string)
+                        .matches()))) {
+            throw new IllegalArgumentException("음수는 앞에 구분자 필요");
         }
 
         return Arrays.stream(splitString)
@@ -96,8 +103,8 @@ public class Parsing {
         String delimiterRegex = "[,:" + customDelimiter + "]";
         String invalidRegex = "[^-0-9,:" + customDelimiter + "]";
 
-        if(customDelimiter.equals("-")){
-        invalidRegex="[^0-9,:" + customDelimiter + "]";
+        if (customDelimiter.equals("-")) {
+            invalidRegex = "[^0-9,:" + customDelimiter + "]";
         }
 
         Pattern invalidPattern = Pattern.compile(invalidRegex);
