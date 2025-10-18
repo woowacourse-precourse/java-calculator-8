@@ -5,16 +5,13 @@ public class Calculator {
     public int calculateSum(String[] numberStrings) {
         int sum = 0;
         for (String number : numberStrings) {
-            if (number == null) {
+            if (isBlankOrNull(number)) {
                 continue;
             }
             String trimmedNumber = number.trim();
-            if (trimmedNumber.isEmpty()){
-                continue;
-            }
+
 
             int value;
-
             try {
                 value = Integer.parseInt(trimmedNumber);
             } catch (NumberFormatException e) {
@@ -28,5 +25,9 @@ public class Calculator {
             sum += value;
         }
         return sum;
+    }
+
+    private static boolean isBlankOrNull(String s) {
+        return s == null || s.trim().isEmpty();
     }
 }
