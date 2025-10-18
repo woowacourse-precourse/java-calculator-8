@@ -10,8 +10,9 @@ public class Application {
 
         String[] devide = input.split("[,:]+");
 
-        for (String s : devide) {
-            System.out.println(s);
+        int sum = 0;
+        for (String num : devide) {
+            sum += Integer.parseInt(num);
         }
     }
 }
