@@ -1,10 +1,9 @@
 package io;
 
 import calculator.DigitSum;
-import java.util.Scanner;
+import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleInputHandler implements InputHandler {
-    public static final Scanner SCANNER = new Scanner(System.in);
     private final DigitSum digitSum;
 
     public ConsoleInputHandler(DigitSum digitSum) {
@@ -13,7 +12,7 @@ public class ConsoleInputHandler implements InputHandler {
 
     @Override
     public String getInput() {
-        String userInput = SCANNER.nextLine();
+        String userInput = Console.readLine();
         String replace = userInput.replace("\\n", " \n");
 
         int sum = digitSum.sum(replace);
