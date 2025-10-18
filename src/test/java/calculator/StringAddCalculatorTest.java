@@ -14,4 +14,6 @@ public class StringAddCalculatorTest {
         assertThat(calc.add(null)).isEqualTo(0);
     }
 
+
+
 }
