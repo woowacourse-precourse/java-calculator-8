@@ -36,6 +36,13 @@ public class CalculatorTest {
         assertThat(result).isEqualTo(expected);
     }
 
+    @Test
+    void 커스텀_구분자로_숫자를_지정() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("//4\\n1,2,345");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
     @DisplayName("커스텀 구분자가 없는 기본 형태")
     @Test
     void 커스텀_지정자가_없을때_문자열_구별() {
@@ -43,5 +50,34 @@ public class CalculatorTest {
         int expected = 6;
 
         assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 음수_입력에_대해서_예외_발생() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("1,-2:3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 입력0에_대해서_예외_발생() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("0,2:3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 연속된_구분자_입력() {
+        int result = calculatorTest.calculate("1,,,:2:::3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 문자_입력() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("1,ㅁ,,:2:::3");
+        }).isInstanceOf(IllegalArgumentException.class);
     }
 }
