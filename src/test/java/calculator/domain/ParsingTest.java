@@ -116,4 +116,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("음수부호 사용 오류");
     }
+
+    @Test
+    void 음수부호_단독사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1,--3,-");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수부호 단독 사용");
+    }
 }
