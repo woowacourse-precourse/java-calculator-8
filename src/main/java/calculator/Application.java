@@ -16,17 +16,28 @@ public class Application {
         }
 
         int num = 0;
+        boolean readingNumber = false;
         for (int i = 0; i < str.length(); i++) {
             if (str.charAt(i) >= '0' && str.charAt(i) <= '9') {
-                num = str.charAt(i) - '0';
-            }
-            if (str.charAt(i) == ',' || str.charAt(i) == ':') {
-                sum += num;
+                readingNumber = true;
+                num = num * 10 + (str.charAt(i) - '0');
+            } else if (str.charAt(i) == ',' || str.charAt(i) == ':') {
+                if (!readingNumber) {
+                    throw new IllegalArgumentException("문자로 시작할 수 없습니다.");
+                } else {
+                    sum += num;
+                    num = 0;
+                    readingNumber = false;
+                }
+            } else if (!Character.isWhitespace(str.charAt(i))) {
+                throw new IllegalArgumentException("숫자나 구분자 외의 문자가 포함되어 있습니다.");
             }
         }
-        if (str.charAt(str.length() - 1) >= 0 && str.charAt(str.length() - 1) <= '9') {
-            sum += str.charAt(str.length() - 1) - '0';
+
+        if (readingNumber) {
+            sum += num;
         }
+
         System.out.println("결과 : " + sum);
     }
 }
