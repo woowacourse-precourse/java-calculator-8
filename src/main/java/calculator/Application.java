@@ -11,15 +11,15 @@ public class Application {
    * 프로그램의 메인 진입.
    */
   public static void main(String[] args) {
-    System.out.println("덧셈할 문자열을 입력해 주세요.");
-    String input = Console.readLine();
-
-    StringCalculator cal = new StringCalculator();
+//    System.out.println("덧셈할 문자열을 입력해 주세요.");
+//    String input = Console.readLine();
+//
+//    StringCalculator cal = new StringCalculator();
 //    int output = cal.run();
-    System.out.println("결과 : " + input);
+//    System.out.println("결과 : " + input);
 
-//    TestStringCalculator tester = new TestStringCalculator();
-//    tester.run();
+    TestStringCalculator tester = new TestStringCalculator();
+    tester.run();
   }
 }
 

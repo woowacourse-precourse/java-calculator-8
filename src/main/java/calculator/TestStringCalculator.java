@@ -43,7 +43,7 @@ public class TestStringCalculator {
   }
 
   void run() {
-    // StringCalculator cal = new StringCalculator(); // for testing
+      // for testing
 
     System.out.println("Test Start...");
 
@@ -52,11 +52,11 @@ public class TestStringCalculator {
       String output = "";
 
       System.out.println("TEST_" + i + ":");
-      System.out.println("     INPUT : " + input);
+      System.out.println("     INPUT : \"" + input + "\"");
       i++;
       try {
-        System.out.println("     OUTPUT: " + ANSI_GREEN + output + ANSI_RESET);
-        // output = cal.run(input);
+        StringCalculator cal = new StringCalculator(input);
+        System.out.println("     OUTPUT: " + ANSI_GREEN + cal.run() + ANSI_RESET);
       } catch (Exception e) {
         System.out.println("     OUTPUT: " + ANSI_RED + e.getMessage() + ANSI_RESET);
       }
