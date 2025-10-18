@@ -19,8 +19,12 @@ public class CalculatorService {
         }
 
         String[] tokens = numberPart.split(delimiterRegex);
+        int sum = 0;
+        for (String token : tokens) {
+            sum += Integer.parseInt(token);
+        }
 
-        return 0;
+        return sum;
     }
 
     private String findCustomDelimiter(String inputString) {
