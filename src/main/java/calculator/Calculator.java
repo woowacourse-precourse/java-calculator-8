@@ -33,14 +33,15 @@ public class Calculator {
         for (String number : numbers) {
             if (number.isEmpty()) continue;
 
-            char c = number.charAt(0);
-            if (c < '0' || c > '9') {
-                throw new IllegalArgumentException("잘못된 숫자 형식");
+            for(char c : number.toCharArray()) {
+                if (c < '0' || c > '9') {
+                    throw new IllegalArgumentException("잘못된 숫자 형식 " + number);
+                }
             }
 
             int parsedNumber = Integer.parseInt(number);
             if (parsedNumber < 0) {
-                throw new IllegalArgumentException("음수 불가능");
+                throw new IllegalArgumentException("음수 불가능 " + parsedNumber);
             }
 
             sum += parsedNumber;
