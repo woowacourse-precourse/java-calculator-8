@@ -17,9 +17,9 @@ public class Application {
             input = input.substring(index2 + 2);
         }
 
-        input.replace(",", " ");
-        input.replace(":", " ");
-        if (customDelimiter != null) input.replace(customDelimiter, " ");
+        input = input.replace(",", " ");
+        input = input.replace(":", " ");
+        if (customDelimiter != null) input = input.replace(customDelimiter, " ");
         String[] splits = input.split(" ");
         Validator.validatePositiveNumber(splits);
         System.out.println("결과 : " + Calculator.calculate(splits));
@@ -29,6 +29,7 @@ public class Application {
         static int[] convert(String[] splits) {
             int[] nums = new int[splits.length];
             for (int i = 0; i < splits.length; i++) {
+                if (splits[i].isEmpty()) continue;
                 nums[i] = Integer.parseInt(splits[i]);
             }
             return nums;
@@ -54,6 +55,7 @@ public class Application {
 
         static void validatePositiveNumber(String[] splits) {
             for (String s : splits) {
+                if (s.isEmpty()) continue;
                 try {
                     int num = Integer.parseInt(s);
                     if (num < 0) throw new IllegalArgumentException();
