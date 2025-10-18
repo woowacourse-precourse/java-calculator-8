@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public class Calculator {
 
     public int calculate(String text) {
@@ -11,7 +13,7 @@ public class Calculator {
             int newLineIndex = text.indexOf("\n");
             String customDelimiter = text.substring(2, newLineIndex);
             String numbers = text.substring(newLineIndex + 1);
-            String[] stringNumbers = numbers.split(customDelimiter);
+            String[] stringNumbers = numbers.split(Pattern.quote(customDelimiter));
             int sum = 0;
 
             for (String s : stringNumbers) {
