@@ -9,6 +9,7 @@ public class Application {
 
         String value = readInput();
         int sum = calculate(value);
+
     }
 
     private static String readInput(){
@@ -24,17 +25,25 @@ public class Application {
         }
 
         int result =0;
-        String[] numbers = value.split(",|:");
-        result = sumNumber(numbers);
+        if(value.contains("\\n")){
+            String[] custom = value.split("\\\\n");
+            char customDelimiter = custom[0].charAt(custom[0].length()-1);
+            String[] customNumbers = custom[1].split(String.valueOf(customDelimiter));
+            result = sumNumber(customNumbers);
+        }
+        else {
+            String[] numbers = value.split(",|:");
+            result = sumNumber(numbers);
+        }
 
         return result;
     }
 
     private static int sumNumber(String[] numbers){
-        int sum = 0;
+        int result = 0;
         for (String number : numbers) {
-            sum += Integer.parseInt(number);
+            result += Integer.parseInt(number);
         }
-        return sum;
+        return result;
     }
 }
