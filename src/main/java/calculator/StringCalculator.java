@@ -15,9 +15,13 @@ public class StringCalculator {
 
         if (numbersPart.startsWith("//")) {
             int newlineIndex = numbersPart.indexOf("\n");
-
+            if (newlineIndex == -1) {
+                throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다. 예: //;\\n1;2");
+            }
             String custom = numbersPart.substring(2, newlineIndex);
-
+            if (custom.isEmpty()) {
+                throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
+            }
             String escapedCustom = escapeForRegex(custom);
             splitRegex = splitRegex + "|" + escapedCustom;
             numbersPart = numbersPart.substring(newlineIndex + 1);
@@ -27,11 +31,16 @@ public class StringCalculator {
 
         int sum = 0;
         for (String token : tokens) {
-
+            if (token == null || token.trim().isEmpty()) {
+                throw new IllegalArgumentException("잘못된 입력: 빈 토큰이 존재합니다.");
+            }
             String t = token.trim();
             int num;
-            num = Integer.parseInt(t);
-
+            try {
+                num = Integer.parseInt(t);
+            }catch (NumberFormatException e){
+                throw new IllegalArgumentException();
+            }
             if (num <= 0) {
                 throw new IllegalArgumentException("양수만 허용됩니다: " + num);
             }
