@@ -32,6 +32,14 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 커스텀_헤더_미종료_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;1,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
 
     @Override
     public void runMain() {
