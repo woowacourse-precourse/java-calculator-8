@@ -4,20 +4,20 @@ import java.util.ArrayList;
 
 public class Calculator {
 
-    private final InputProcessor inputProcessor;
-    private final Operator operator;
     private final Viewer viewer;
+    private final Operator operator;
+    private final OperandProcessor operandProcessor;
 
     public Calculator() {
-        this.operator = new Operator();
-        this.inputProcessor = new InputProcessor();
         this.viewer = new Viewer();
+        this.operator = new Operator();
+        this.operandProcessor = new OperandProcessor();
     }
 
     public void on() {
         String userInput = viewer.getUserInput();
-        ArrayList<Integer> digits = inputProcessor.extractDigits(userInput);
-        int result = operator.add(digits);
+        ArrayList<Integer> operands = operandProcessor.parseOperands(userInput);
+        int result = operator.add(operands);
         viewer.printResult(result);
     }
 
