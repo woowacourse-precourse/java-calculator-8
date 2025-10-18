@@ -36,7 +36,7 @@ public class InputParser {
     }
 
     private boolean hasNoCustomHeader(String input) {
-        return input.startsWith(CUSTOM_HEADER_PREFIX);
+        return !input.startsWith(CUSTOM_HEADER_PREFIX);
     }
 }
 
