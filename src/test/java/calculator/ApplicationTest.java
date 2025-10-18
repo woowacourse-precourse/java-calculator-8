@@ -15,6 +15,7 @@ class ApplicationTest extends NsTest {
             assertThat(output()).contains("결과 : 1");
         });
     }
+
     @Test
     void
     다양한_커스텀_구분자_사용() {
@@ -49,7 +50,7 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 커스텀_지정_형식이_올바르지_않은_사용자_입력() {
+    void 커스텀_지정_형식이_올바르지_않은_사용자_입력_예외_발생() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//@#\\t1@3#4"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -57,7 +58,7 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 지정되지_않은_구분자_사용_사용자_입력() {
+    void 지정되지_않은_구분자_사용_사용자_입력_예외_발생() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//:\\n1!2@3"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -65,7 +66,7 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 지정되지_않은_구분자만_연속해_나타나는_사용자_입력() {
+    void 지정되지_않은_구분자만_연속해_나타나는_사용자_입력_예외_발생() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("------------"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -73,10 +74,29 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 숫자를_커스텀_구분자로_사용한_사용자_입력() {
+    void 숫자를_커스텀_구분자로_사용한_사용자_입력_예외_발생() {
         assertSimpleTest(() -> {
-            assertThatThrownBy(() -> runException("//123\n4152637"))
-                    .isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> runException("//123\\n4152637"))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage("구분자에는 숫자가 들어갈수 없습니다.");
+        });
+    }
+
+    @Test
+    void 숫자_0이_단독으로_입력된_경우_예외_발생() {
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("0"))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage("양수만 입력 하세요.");
+        });
+    }
+
+    @Test
+    void 숫자_0으로만_이루어진_문자열이_입력된_경우_예외_발생() {
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException("0000,000,000"))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage("양수만 입력 하세요.");
         });
     }
 
