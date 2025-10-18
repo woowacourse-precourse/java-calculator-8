@@ -100,4 +100,12 @@ public class ParsingTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("구분자는 문자만");
     }
+
+    @Test
+    void 구분자없는_음수부호_사용_예외처리() {
+        Parsing parser = new Parsing("//;\n1,3;3-2:1");
+        assertThatThrownBy(() -> parser.parsingString())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("음수는 앞에 구분자 필요");
+    }
 }
