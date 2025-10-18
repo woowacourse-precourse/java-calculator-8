@@ -42,7 +42,7 @@ public class Separator {
     }
 
     public String[] split() {
-        String splitRegex = getSplitRegex(customDelimiter);
+        String splitRegex = getSplitRegex();
         if (customDelimiter.isEmpty()) {
             return inputValue.split(splitRegex);
         } else {
@@ -50,7 +50,7 @@ public class Separator {
         }
     }
 
-    private static String getSplitRegex(String customDelimiter) {
+    private String getSplitRegex() {
         return "[" + defaultDelimiters + customDelimiter + "]";
     }
 }
