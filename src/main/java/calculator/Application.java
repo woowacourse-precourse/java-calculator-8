@@ -1,12 +1,12 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+//import camp.nextstep.edu.missionutils;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        // Console data = new Console();
+        // data.readLine();
     }
 
     public static List<Integer> getNumber(String line, Set<Character> separators){
@@ -30,7 +30,7 @@ public class Application {
         return numbers;
     }
 
-    public static boolean getSeparator(String line, Character sep){
+    public static boolean getSeparator(String line, CharHolder sepHolder){
         char[] chs = line.trim().toCharArray();
         if(chs[0] != '\\'){
             return false;
@@ -38,7 +38,11 @@ public class Application {
         if(chs[2] != '\n'){
             return false;
         }
-        sep = new Charcter(chs[1]);
+        sepHolder.value = chs[1];
         return true;
     }
+}
+
+class CharHolder {
+    Character value;
 }
