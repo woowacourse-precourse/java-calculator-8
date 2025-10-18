@@ -1,7 +1,9 @@
-package calculator.delimiter;
+package calculator.domain.delimiter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import calculator.domain.delimiter.Delimiter;
+import calculator.domain.delimiter.Delimiters;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 

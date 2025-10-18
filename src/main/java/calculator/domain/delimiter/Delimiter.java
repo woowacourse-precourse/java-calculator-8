@@ -1,4 +1,4 @@
-package calculator.delimiter;
+package calculator.domain.delimiter;
 
 import static calculator.constant.ErrorMessage.DELIMITER_CANNOT_BE_NUMBER;
 import static calculator.constant.ErrorMessage.INVALID_DELIMITER_LENGTH;

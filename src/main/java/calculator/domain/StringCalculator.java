@@ -1,7 +1,7 @@
 package calculator.domain;
 
-import calculator.delimiter.Delimiter;
-import calculator.delimiter.Delimiters;
+import calculator.domain.delimiter.Delimiter;
+import calculator.domain.delimiter.Delimiters;
 import calculator.input.InputParser;
 
 public class StringCalculator {

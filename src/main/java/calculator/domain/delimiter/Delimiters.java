@@ -1,4 +1,4 @@
-package calculator.delimiter;
+package calculator.domain.delimiter;
 
 public class Delimiters {
 

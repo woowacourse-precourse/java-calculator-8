@@ -1,9 +1,10 @@
-package calculator.delimiter;
+package calculator.domain.delimiter;
 
 import static calculator.constant.ErrorMessage.DELIMITER_CANNOT_BE_NUMBER;
 import static calculator.constant.ErrorMessage.INVALID_DELIMITER_LENGTH;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
+import calculator.domain.delimiter.Delimiter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
