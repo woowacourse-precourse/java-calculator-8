@@ -20,5 +20,10 @@ class StringCalculatorTest {
         assertEquals(12, calc.add("  12  ")); // 공백 허용
     }
 
+    @Test
+    void commaSeparated_returnsSum() {
+        assertEquals(3, calc.add("1,2"));
+        assertEquals(6, calc.add("1,2,3"));
+    }
 }
 
