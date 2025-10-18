@@ -6,29 +6,23 @@ public class Calculator {
     private static final String CUSTOM_SUFFIX = "\\n";
     private static final int CUSTOM_HEADER_LENGTH = 5;
     private static final int CUSTOM_DELIMITER_INDEX = 2;
+    private static final int DEFAULT_DELIMITER_INDEX = 1;
 
     public int run(String input) {
-        String delimiter = DEFAULT_DELIMITER;
         String targetInput = input;
 
         if (hasCustomDelimiter(input)) {
             char customDelimiter = extractCustomDelimiter(input);
             Validator.validateNotBasicDelimiter(customDelimiter);
-            delimiter = buildDelimiterPattern(customDelimiter);
             targetInput = removeCustomDelimiterHeader(input);
-            Validator.validateCorrectInput(targetInput, customDelimiter);
-        } else {
-            Validator.validateCorrectInput(targetInput);
-        }
+            targetInput = targetInput.replace(customDelimiter, DEFAULT_DELIMITER.charAt(DEFAULT_DELIMITER_INDEX));
+            }
 
-        String[] numbers = targetInput.split(delimiter);
+        Validator.validateCorrectInput(targetInput);
+        String[] numbers = targetInput.split(DEFAULT_DELIMITER);
         Validator.validateNumberFormat(numbers);
 
         return sum(parseToInt(numbers));
-    }
-
-    private char extractCustomDelimiter(String input) {
-        return input.charAt(CUSTOM_DELIMITER_INDEX);
     }
 
     private boolean hasCustomDelimiter(String input) {
@@ -39,8 +33,8 @@ public class Calculator {
         return header.startsWith(CUSTOM_PREFIX) && header.endsWith(CUSTOM_SUFFIX);
     }
 
-    private String buildDelimiterPattern(char customDelimiter) {
-        return DEFAULT_DELIMITER + "|" + customDelimiter;
+    private char extractCustomDelimiter(String input) {
+        return input.charAt(CUSTOM_DELIMITER_INDEX);
     }
 
     private String removeCustomDelimiterHeader(String input) {
