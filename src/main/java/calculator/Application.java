@@ -21,6 +21,9 @@ public class Application {
         
         // 4. 입력 검증
         validateInput(inputText, numbers);
+        
+        // 5. 계산
+        int sum = calculateSum(numbers);
     }
     
     // 커스텀 구분자가 있는지 확인
@@ -111,5 +114,14 @@ public class Application {
         // parseNumbers에서 NumberFormatException이 발생할 수 있으므로
         // 여기서는 추가적인 형식 검증이 필요하면 구현
         // 현재는 parseNumbers의 NumberFormatException에 의존
+    }
+    
+    // 5. 계산
+    private static int calculateSum(int[] numbers) {
+        int sum = 0;
+        for (int number : numbers) {
+            sum += number;
+        }
+        return sum;
     }
 }
