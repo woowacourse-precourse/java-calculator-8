@@ -6,6 +6,8 @@ import java.util.Objects;
 
 public class Numbers {
 
+    private static final int ZERO = 0;
+
     private final List<Integer> numbers;
 
     public Numbers(List<Integer> numbers) {
@@ -17,7 +19,7 @@ public class Numbers {
         if (numbers == null || numbers.isEmpty()) {
             throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_NUMBERS.getMessage());
         }
-        boolean isNegative = numbers.stream().anyMatch(number -> number < 1);
+        boolean isNegative = numbers.stream().anyMatch(number -> number <= ZERO);
         if (isNegative) {
             throw new IllegalArgumentException(ErrorCode.INVALID_NUMBERS.getMessage());
         }
