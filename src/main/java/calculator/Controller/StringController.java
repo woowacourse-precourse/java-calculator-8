@@ -23,6 +23,10 @@ public class StringController {
         return str.equals(",") || str.equals(":");
     }
 
+    public static boolean StringCheck_isSeparatorLength1(String str) {
+        return str.length() == 1;
+    }
+
     public static String[] SplitString(String str, String sep) {
         int index = str.indexOf("n");
         str = str.substring(index + 1);
