@@ -28,7 +28,7 @@ public class ParserTest extends NsTest {
         String input = "//;\n1;2;3";
 
         // when
-        List<String> result = parser.getCustomDelimiter(input);
+        List<String> result = parser.getCustomDelimiters(input);
 
         // then
         List<String> expected = List.of(",", ":", ";");
