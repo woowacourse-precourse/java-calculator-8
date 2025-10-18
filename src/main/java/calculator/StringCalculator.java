@@ -6,27 +6,25 @@ import java.util.List;
 
 /** Add calculator for String. */
 public class StringCalculator {
-  private String input;
-  private String delimiter;
-  private List<String> operands;
-  private int result;
-
-  public StringCalculator (String str) {
-    this.input = str;
-    this.delimiter = ",:";
-    this.operands = new ArrayList<>();
-  }
-
-  int run() {
-    // string add
-    for (String s : this.operands) {
-      result += Integer.parseInt(s);
+  public static Data run(Data data) {
+    int result = -1;
+    try {
+      for (String s : data.operands()) {
+        result += Integer.parseInt(s);
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
     }
+    return new Data(
+        data.input(),
+        data.delimiters(),
+        data.operands(),
+        result
+    );
 
     // log
-    System.out.println("     INPUT : \"" + this.input + "\"");
-    System.out.println("     DELIM : \"" + this.delimiter + "\"");
+//    System.out.println("     INPUT : \"" + this.input + "\"");
+//    System.out.println("     DELIM : \"" + this.delimiter + "\"");
 
-    return this.result;
   }
 }

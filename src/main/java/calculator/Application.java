@@ -7,26 +7,53 @@ import camp.nextstep.edu.missionutils.Console;
  * Java-calculator-8.
  */
 public class Application {
-  /**
-   * 프로그램의 메인 진입.
-   */
-
-  public static void main(String[] args) {
-    System.out.println("덧셈할 문자열을 입력해 주세요.");
-    String input = Console.readLine();
+  /** test_run. */
+  public static Data run(String userInput) {
     try {
-      ParseInput parser = new ParseInput(input);
-      parser.run();
+      Data inputData = new Data(userInput, ",:", null, 0);
+
+      // 2. inputData -> parsing... -> parseData
+      Data parseData = ParseInput.run(inputData);
+
+      // 3. parseData -> calculating... -> return
+      return StringCalculator.run(parseData);
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
-
-    StringCalculator cal = new StringCalculator(input);
-    int output = cal.run();
-    System.out.println("결과 : " + input);
-
-//    TestStringCalculator tester = new TestStringCalculator();
-//    tester.run();
   }
-}
+  public static void main(String[] args) {
+    Tester tester = new Tester();
+    tester.run();
+  }
 
+//  public static void main(String[] args) {
+//    System.out.println("덧셈할 문자열을 입력해 주세요.");
+//    try {
+//      String userInput = Console.readLine();
+//      Data resultData = Application.run(userInput);
+//      System.out.println("결과 : " + resultData.result());
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
+//  }
+
+  /** main. */
+//  public static void main(String[] args) {
+//    try {
+//      System.out.println("덧셈할 문자열을 입력해 주세요.");
+//
+//      // 1. readline -> inputData
+//      String userInput = Console.readLine();
+//      Data inputData = new Data(userInput, ",:", null, 0);
+//
+//      // 2. inputData -> parsing... -> parseData
+//      Data parseData = ParseInput.run(inputData);
+//
+//      // 3. parseData -> calculating... -> calData
+//      Data calData = StringCalculator.run(parseData);
+//      System.out.println("결과 : " + calData.result());
+//    } catch (Exception e) {
+//      throw new RuntimeException(e);
+//    }
+//  }
+}

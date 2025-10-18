@@ -21,7 +21,7 @@
 - [x] `parsing by delimiter "," and ":"`: 기본 구분자 파싱
 - [x] `parsing by custom delimiter`: 커스텀 구분자 파싱
 - [x] `string add`: 문자열 덧셈 기능
-- [ ] `check custom delimiter`: 커스텀 구분자 조건 검사 (인지, 아닌지)
+- [x] `check custom delimiter`: 커스텀 구분자 조건 검사 (인지, 아닌지)
 ### 예외처리
 - 입력/파싱
   - [x] "" 검사
@@ -30,6 +30,9 @@
   - [x] int 오버플로우 검사 -> integer.parseInt 의 예외처리
 - 커스텀 구분자
   - [x] 커스텀 구분자 판별
+### 리팩토링
+- [x] 파싱과 계산 클래스 기능 구분
+- [x] DTO 클래스 도입
 
 ## 고민거리
 - 입력

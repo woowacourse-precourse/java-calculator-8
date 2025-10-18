@@ -1,5 +1,13 @@
 package calculator;
 
-public class Data {
-  private
+import java.util.List;
+
+/** DTO for java-calculator. */
+public record Data(
+    String input,
+    String delimiters,
+    List<String> operands,
+    int result
+) {
 }
+

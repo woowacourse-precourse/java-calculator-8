@@ -2,34 +2,26 @@ package calculator;
 
 import java.lang.Integer;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ParseInput {
-  private String input;
-  private String delimiter;
-  private ArrayList<String> operands;
 
-  public ParseInput(String input) {
-    this.input = input;
-    this.delimiter = ",:";
-    this.operands = new ArrayList<>();
-  }
-
-  boolean checkCustomDelimiter() {
-    if (this.input.length() < 6) {
+  static boolean checkCustomDelimiter(Data data) {
+    if (data.input().length() < 5) {
       return false; // it doesn't custom delimiter
     }
 
     // have to check -> is custom?
-    if (this.input.charAt(0) != '/' &&
-        this.input.charAt(1) == '/' &&
-        this.input.charAt(3) == '\\' &&
-        this.input.charAt(4) == 'n') {
-        return true; // it has custom delimiter
+    if (data.input().charAt(0) != '/' &&
+        data.input().charAt(1) == '/' &&
+        data.input().charAt(3) == '\\' &&
+        data.input().charAt(4) == 'n') {
+      return true; // it has custom delimiter
     }
     return false; // it doesn't custom delimiter
   }
 
-  boolean checkStringsIsDigit(String s) {
+  static boolean checkStringsIsDigit(String s) {
     for (int i = 0; i < s.length(); i++) {
       char c = s.charAt(i);
       if (!Character.isDigit(c)) { return false; }
@@ -37,32 +29,43 @@ public class ParseInput {
     return true;
   }
 
-  void run() {
+  public static Data run(Data data) {
     // 1. check ""
-    if (this.input == null) {
+    if (data.input() == null) {
       throw new IllegalArgumentException("Input cannot be null");
     }
 
-    // 2. check custom delimiter
-    if (checkCustomDelimiter()) {
+    // 2. set local vals for updating DTO
+    String currentInput = data.input();
+    String currentDelimiter = data.delimiters();
+    List<String> currentOperand = new ArrayList<>();
+
+    // 3. check custom delimiter
+    if (checkCustomDelimiter(data)) {
       // it has custom delimiter
-      this.input = this.input.substring(5);
-      this.delimiter += this.input.charAt(2);
+      currentDelimiter += currentInput.charAt(2);
+      currentInput = currentInput.substring(5);
     }
 
-    // 3. split by delimiters
-    String[] tmp = this.input.split("[" + this.delimiter + "]");
+    // 4. split by delimiters
+    String[] tmp = currentInput.split("[" + currentDelimiter + "]");
     for (String s : tmp) {
       if (!s.isEmpty()) {
-        this.operands.add(s);
+        currentOperand.add(s);
       }
     }
 
     // 4. check non-digit: operand
-    for (String s : this.operands) {
+    for (String s : currentOperand) {
       if (!checkStringsIsDigit(s)) {
         throw new IllegalArgumentException("can only contain numbers");
       }
     }
+    return new Data(
+        currentInput,
+        currentDelimiter,
+        currentOperand,
+        data.result()
+    );
   }
 }
