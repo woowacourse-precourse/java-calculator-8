@@ -64,6 +64,12 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 커스텀구분자_길이_1인지_검사_테스트1() {
+        boolean isSeparatorLength1 = StringCheck_isSeparatorLength1(";");
+        assertThat(isSeparatorLength1).isEqualTo(true);
+    }
+
+    @Test
     void 문자열_분리_테스트1() {
         String[] splitstring = SplitString("1,2,3", "");
         assertThat(splitstring[0]).isEqualTo("1");
