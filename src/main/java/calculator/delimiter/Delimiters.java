@@ -14,8 +14,7 @@ public class Delimiters {
             patternBuilder.append(d.getDelimiter());
         }
         patternBuilder.append("\\E]");
-
-        return body.split(patternBuilder.toString());
+        return body.split(patternBuilder.toString(), -1);
     }
 
 }
