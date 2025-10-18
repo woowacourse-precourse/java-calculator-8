@@ -1,6 +1,6 @@
 package calculator.view;
 
-public class outputView {
+public class OutputView {
     public static void printResult(double result) {
         String formattedResult = formatResult(result);
         System.out.printf("결과 : %s", formattedResult);

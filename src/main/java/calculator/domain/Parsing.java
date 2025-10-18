@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class Parsing {
-    private final String input;
+    private String input;
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\n(.*)");
     private static final Pattern STANDARD_NUMBER_PATTERN = Pattern.compile(
             "(-?"
@@ -60,6 +60,7 @@ public class Parsing {
     }
 
     private ParsingComponents prepareComponents() throws IllegalArgumentException {
+        input=input.replace("\\n","\n");
         Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
 
         if (!matcher.find()) {
