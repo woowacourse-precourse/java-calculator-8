@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public class InputParser {
     private static final String DEFAULT_DELIMITER_PATTERN = ",|:";
     private static final String CUSTOM_HEADER_PREFIX = "//";
@@ -38,7 +40,8 @@ public class InputParser {
             throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
         }
 
-        return DEFAULT_DELIMITER_PATTERN + "|" + customDelimiter;
+        String safeDelimiter = escapeDelimiter(customDelimiter);
+        return DEFAULT_DELIMITER_PATTERN + "|" + safeDelimiter;
     }
 
     private String extractNumbersPart(String input) {
@@ -64,6 +67,10 @@ public class InputParser {
         if (endIndex < 0) {
             throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.");
         }
+    }
+
+    private String escapeDelimiter(String delimiter) {
+        return Pattern.quote(delimiter);
     }
 }
 
