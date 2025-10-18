@@ -8,6 +8,13 @@ public class StringCalculator {
             return 0;
         }
 
-        return Integer.parseInt(input);
+        String[] numbers = input.split(",");
+
+        int sum = 0;
+        for (String numberStr : numbers) {
+            sum += Integer.parseInt(numberStr);
+        }
+
+        return sum;
     }
 }
