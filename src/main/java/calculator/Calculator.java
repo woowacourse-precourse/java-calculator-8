@@ -7,7 +7,9 @@ public class Calculator {
     private final Parser parser = new Parser();
 
     public BigInteger add(String input) {
-        if (input == null) return BigInteger.ZERO;
+        if (input == null) {
+            throw new IllegalArgumentException();
+        }
 
         String s = input.trim();
         if (s.isEmpty()) return BigInteger.ZERO;
@@ -16,21 +18,9 @@ public class Calculator {
 
         BigInteger sum = BigInteger.ZERO;
         for (String raw : tokens) {
-            String token = raw.trim();
-
-            if (token.isEmpty()) throw new IllegalArgumentException();
-            if (token.charAt(0) == '-') throw new IllegalArgumentException();
-            if (!isDigits(token)) throw new IllegalArgumentException();
-
-            sum = sum.add(new BigInteger(token));
+            BigInteger value = Validator.validate(raw);
+            sum = sum.add(value);
         }
         return sum;
-    }
-
-    private boolean isDigits(String s) {
-        for (int i = 0; i < s.length(); i++) {
-            if (!Character.isDigit(s.charAt(i))) return false;
-        }
-        return true;
     }
 }
