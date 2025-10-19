@@ -13,7 +13,7 @@ public class TextParser {
     }
 
     public String[] parseNumbers() {
-        parseCustomDelimiter();
+        extractCustomDelimiter();
         String[] splitedInputTexts = splitByDelimiter();
         return splitedInputTexts;
     }
@@ -24,7 +24,7 @@ public class TextParser {
         return this.inputText.split(re);
     }
 
-    private void parseCustomDelimiter() {
+    private void extractCustomDelimiter() {
         if (!(this.inputText.startsWith("//")) || !(this.inputText.indexOf("\\n") == 3)){
             return;
         }
