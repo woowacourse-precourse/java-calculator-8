@@ -16,6 +16,7 @@ public class Application {
         init();
         getInput();
         getCustomSeparator();
+        parseString();
     }
 
     // 기본 구분자 세팅 및 변수 설정
@@ -39,5 +40,32 @@ public class Application {
             separator.add(str.charAt(2));
             str = str.substring(5);
         }
+    }
+
+    //문자열 파싱
+    private static void parseString() {
+        for (int i = 0; i < str.length(); i++) {
+            boolean isDigit = isValid(str.charAt(i));
+
+            if (!isDigit) {
+                answer += Integer.parseInt(str.substring(previous, i));
+                previous = i + 1;
+            }
+        }
+
+        if (previous < str.length()) {
+            answer += Integer.parseInt(str.substring(previous));
+        }
+    }
+
+    //숫자, 구분자인지 검사; 이외 문자일 시 exception 발생
+    private static Boolean isValid(char c) {
+        if (Character.isDigit(c)) {
+            return true;
+        } else if (separator.contains(c)) {
+            return false;
+        }
+
+        throw new IllegalArgumentException("잘못된 입력입니다.");
     }
 }
