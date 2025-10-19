@@ -1,6 +1,9 @@
 package calculator.model.service;
 
+import calculator.model.domain.Delimiters;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class CalculatorService {
@@ -10,7 +13,11 @@ public class CalculatorService {
             return 0;
         }
 
-        List<String> numbers = parseNumbers(input);
+        Delimiters delimiters = new Delimiters();
+        String numberString = delimiters.extractCustomDelimiter(input);
+        
+        List<String> numbers = parseNumbers(numberString, delimiters.getDelimiterPattern());
+        
         return 0;
     }
 
@@ -18,25 +25,12 @@ public class CalculatorService {
         return str == null || str.isEmpty();
     }
 
-    private List<String> parseNumbers(String input) {
+    private List<String> parseNumbers(String input, String delimiterPattern) {
         List<String> numbers = new ArrayList<>();
-        StringBuilder currentNumber = new StringBuilder();
+        String[] tokens = input.split(delimiterPattern);
 
-        for (char ch : input.toCharArray()) {
-            if (ch == ',' || ch == ':') {
-                if (!currentNumber.isEmpty()) {
-                    numbers.add(currentNumber.toString());
-                    currentNumber.setLength(0);
-                }
-            } else {
-                currentNumber.append(ch);
-            }
-        }
-
-        if (!currentNumber.isEmpty()) {
-            numbers.add(currentNumber.toString());
-        }
-
+        numbers.addAll(Arrays.asList(tokens));
+        
         return numbers;
     }
 }
