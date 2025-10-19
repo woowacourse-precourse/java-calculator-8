@@ -3,7 +3,6 @@ package calculator.application.service;
 import calculator.application.port.inbound.NumericDataMapperUseCase;
 import calculator.interfaces.adapter.outbound.ErrorMessages;
 
-import java.math.BigInteger;
 import java.util.List;
 
 public class NumericDataMapperService implements NumericDataMapperUseCase {
@@ -17,7 +16,6 @@ public class NumericDataMapperService implements NumericDataMapperUseCase {
     }
     private Long toLong(String data) {
         try {
-            new BigInteger(data);
             return Long.parseLong(data);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessages.DELIMITER_ERROR.getMessage());
