@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -11,7 +12,6 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요. ");
         String input = Console.readLine();
 
-        System.out.println(input);
         // 커스텀 구분자 확인하기
         String regex = "^//(.+)\\\\n([\\s\\S]*)";
         Matcher matcher = Pattern.compile(regex).matcher(input);
@@ -21,7 +21,17 @@ public class Application {
                 throw new IllegalArgumentException();
             }
             String[] tokens = matcher.group(2).split(",|:|" + customDelimeter);
-            System.out.println("tokens = " + Arrays.stream(tokens).toList());
+
+            // 잘못된 값 검증 & 숫자로 변환
+            ArrayList numbers = new ArrayList();
+            for (String token : tokens) {
+                try {
+                    Integer number = Integer.parseInt(token);
+                    numbers.add(number);
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException();
+                }
+            }
         }
     }
 }
