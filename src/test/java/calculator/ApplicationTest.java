@@ -24,6 +24,29 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 다양한_커스텀_구분자_사용_성공() {
+        String[] testCases = {
+                "///\\n1/2:3,4",
+                "//\\\\n1,2:3\\4",
+                "//^\\n1,2:3^4",
+                "//[\\n1,2:3[4",
+                "//]\\n1,2:3]4",
+                "//|\\n1,2:3|4",
+                "//-\\n1,2:3-4"
+        };
+
+        for (int i=0; i<testCases.length; i++) {
+            String testCase = testCases[i];
+            int num = i+1;
+            assertSimpleTest(() -> {
+                System.out.println("테스트 케이스 " + num  + " = " + testCase);
+                run(testCase);
+                assertThat(output()).contains("결과 : 10");
+            });
+        }
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
