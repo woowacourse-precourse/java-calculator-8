@@ -23,8 +23,24 @@ public class StringCalculator {
 
     private static ParseResult parse(String input) {
         List<String> delimiters = new ArrayList<>(List.of(",", ":"));
+        String numbers = input;
 
-        return new ParseResult(delimiters, input);
+        if (input.startsWith("//")) {
+            int idx = input.indexOf("\\n");
+            if (idx < 0) {
+                throw new IllegalArgumentException("커스텀 구분자 형식 오류(\\n 필요)");
+            }
+
+            String custom = input.substring(2, idx);
+            if (custom.isEmpty()) {
+                throw new IllegalArgumentException("구분자 비어 있음");
+            }
+
+            delimiters.add(custom);
+            numbers = input.substring(idx + 2);
+        }
+
+        return new ParseResult(delimiters, numbers);
     }
 
     private static String joinAsRegex(List<String> delimiters) {
