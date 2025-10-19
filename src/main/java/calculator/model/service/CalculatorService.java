@@ -1,5 +1,6 @@
 package calculator.model.service;
 
+import calculator.model.domain.Calculator;
 import calculator.model.domain.Delimiters;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CalculatorService {
+    private final Calculator calculator = new Calculator();
 
     public int calculate(String input) {
         if (isNullOrEmpty(input)) {
@@ -18,7 +20,7 @@ public class CalculatorService {
         
         List<String> numbers = parseNumbers(numberString, delimiters.getDelimiterPattern());
         
-        return 0;
+        return calculator.sum(numbers);
     }
 
     private boolean isNullOrEmpty(String str) {
