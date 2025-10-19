@@ -33,7 +33,7 @@
 - 구분자를 기준으로 분리된 각 숫자를 정수로 변환한다.
 - 변환된 모든 숫자를 더하여 최종 결과를 반환한다.
 
-### 4. 예외 처리
+### 4. 예외 처리 (Complete, Add and run tests for invalid input validation, then remove them.)
 - 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시킨다.
 - 예외 케이스:
   - 숫자가 아닌 값 입력
