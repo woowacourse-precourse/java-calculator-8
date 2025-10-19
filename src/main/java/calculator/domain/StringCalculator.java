@@ -3,6 +3,7 @@ package calculator.domain;
 public class StringCalculator implements Calculator {
 
     private final DelimiterExtractor delimiterExtractor = new DelimiterExtractor();
+    private final ExpressionTokenizer tokenizer = new ExpressionTokenizer();
 
     @Override
     public int add(String input) {
@@ -11,13 +12,10 @@ public class StringCalculator implements Calculator {
         }
 
         DelimiterExtraction extraction = delimiterExtractor.extract(input);
-        String expression = extraction.expression();
         DelimiterRule rule = extraction.rule();
-
-        String[] tokens = expression.split(rule.splitRegex(), -1);
+        ExpressionTokens tokens = tokenizer.tokenize(extraction.expression(), rule);
         int sum = 0;
-        for (String raw : tokens) {
-            String token = raw.trim();
+        for (String token : tokens.values()) {
 
             if (token.isEmpty()) {
                 throw new IllegalArgumentException("숫자 토큰이 비어있습니다.");
