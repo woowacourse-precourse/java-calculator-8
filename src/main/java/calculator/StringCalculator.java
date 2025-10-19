@@ -43,4 +43,9 @@ public class StringCalculator {
         duplicationFilter.addAll(customDividerList);
         dividerList = new ArrayList<>(duplicationFilter);
     }
+
+    public void removeDividerSettings() {
+        this.noBlankInput = this.noBlankInput.replaceAll("//(.+)\\\\n", "");
+        this.noBlankInput = this.noBlankInput.replaceAll("//\\\\n", "");
+    }
 }
