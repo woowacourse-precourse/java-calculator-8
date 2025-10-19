@@ -3,7 +3,6 @@ package calculator.service;
 import calculator.domain.Calculator;
 import calculator.exception.ErrorMessage;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
