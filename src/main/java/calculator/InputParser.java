@@ -51,14 +51,7 @@ public class InputParser {
         return input.substring(afterHeaderIndex(endIndex));
     }
 
-    private void validateCustomDelimiter(String customDelimiter) {
-        if (CUSTOM_HEADER_POSTFIX.equals(customDelimiter)) {
-            throw new IllegalArgumentException("\\n은 구분자로 사용할 수 없습니다.");
-        }
-        if (customDelimiter == null || customDelimiter.isEmpty()) {
-            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
-        }
-    }
+
 
     private boolean hasNoCustomHeader(String input) {
         return !hasCustomHeader(input);
@@ -76,6 +69,15 @@ public class InputParser {
         int endIndex = findHeaderEndIndex(input);
         if (endIndex < 0) {
             throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.");
+        }
+    }
+
+    private void validateCustomDelimiter(String customDelimiter) {
+        if (CUSTOM_HEADER_POSTFIX.equals(customDelimiter)) {
+            throw new IllegalArgumentException("\\n은 구분자로 사용할 수 없습니다.");
+        }
+        if (customDelimiter == null || customDelimiter.isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
         }
     }
 
