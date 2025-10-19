@@ -9,7 +9,7 @@ public class Calculator {
             Number num = Number.of(number);
             sum = sum.add(num);
         }
-        return sum.intValue();
+        return sum.toInt();
     }
     
 }
