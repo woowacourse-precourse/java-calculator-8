@@ -19,7 +19,7 @@ public class Application {
             return;
         }
 
-        // 4) 커스텀 구분자 처리 (기본 구분자는 4단계에서)
+        // 4) 커스텀 구분자 처리
         if (input.startsWith("//")) {
             int nl = input.indexOf('\n');
             if (nl < 0) {
@@ -35,14 +35,25 @@ public class Application {
             return;
         }
 
-        // 5) (임시) 기본 구분자는 다음 단게에서 처리
-        //    지금은 확인용으로 입력 그대로 출력만 유지
-        System.out.println(input);
+        // 5) 기본 구분자 처리 (쉼표, 콜론)
+        int sum = sumByDefaultDelimiters(input);
+        System.out.println("결과 : " + sum);
     }
 
     // 단일 구분자 기준 분리/검증/합산 (양수만 허용)
-    private static int sumBySingleDelimiter(String body, String delimiter)  {
-        String[] tokens = body.split(Pattern.quote(delimiter), -1); // 빈 토큰도 잡아 검증
+    private static int sumBySingleDelimiter(String body, String delimiter) {
+        String[] tokens = body.split(Pattern.quote(delimiter), -1); // 쉼표 또는 콜론, 빈 토큰 유지
+        return sumValidated(tokens);
+    }
+
+    //기본 구분자(쉼표, 콜론) 기준 분리/검증/합산
+    private static int sumByDefaultDelimiters(String body) {
+        String[] tokens = body.split("[,:]", -1); // 쉼표 또는 콜론, 빈 토큰 유지
+        return sumValidated(tokens);
+    }
+
+    // 공통 검증/합산: 빈 토큰, 숫자 여부, 양수 조건 체크
+    private static int sumValidated(String[] tokens) {
         int sum = 0;
         for (String t : tokens) {
             if (t.isEmpty()) {
