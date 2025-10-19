@@ -20,6 +20,7 @@ public class StringCalculator {
     List<String> dividerList;
     String regexString;
     List<Integer> intNumbers;
+    int sum = 0;
 
     public void getUserInput() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -74,6 +75,12 @@ public class StringCalculator {
                 throw new IllegalArgumentException();
             }
             intNumbers.add(Integer.parseInt(stringNumber));
+        }
+    }
+
+    public void sum() {
+        for (int number : intNumbers) {
+            sum = sum + number;
         }
     }
 }
