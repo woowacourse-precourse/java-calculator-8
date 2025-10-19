@@ -34,8 +34,7 @@ public class StringParser {
             int number = convertPositiveInt(token);
             array.add(number);
         }
-
-        System.out.println(array);
+        
         return array;
     }
 
