@@ -5,27 +5,33 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 class Parser {
-    private static final String DEFAULT_CLASS = ",:"; // 기본 구분자
+    private static final String DEFAULT_DELIMITERS = ",:";
+    private static final String CUSTOM_PREFIX = "//";
     private static final char NEWLINE = '\n';
+    private static final String DEFAULT_REGEX = "[" + DEFAULT_DELIMITERS + "]";
 
     List<String> parse(String input) {
-        if (input != null && input.startsWith("//")) {
-            int nl = input.indexOf(NEWLINE);
-            if (nl < 0) throw new IllegalArgumentException();
+        if (input == null) throw new IllegalArgumentException();
 
-            String delimiterPart = input.substring(2, nl);
+        if (input.startsWith(CUSTOM_PREFIX)) {
+            int newlineIndex = input.indexOf(NEWLINE);
+            if (newlineIndex == -1) throw new IllegalArgumentException();
+
+            String delimiterPart = input.substring(CUSTOM_PREFIX.length(), newlineIndex);
             if (delimiterPart.length() != 1) throw new IllegalArgumentException();
 
             char custom = delimiterPart.charAt(0);
             if (Character.isISOControl(custom)) throw new IllegalArgumentException();
 
-            String body = input.substring(nl + 1);
+            // 커스텀 구분자 이후의 본문
+            String body = input.substring(newlineIndex + 1);
             if (body.isEmpty()) throw new IllegalArgumentException();
 
-            String regex = "(?:[" + DEFAULT_CLASS + "]|" + Pattern.quote(String.valueOf(custom)) + ")";
+            // 정규식: 기본(, :) + 커스텀 구분자
+            String regex = "(?:" + DEFAULT_REGEX + "|" + Pattern.quote(String.valueOf(custom)) + ")";
             return Arrays.asList(body.split(regex, -1));
         }
 
-        return Arrays.asList(input.split("[" + DEFAULT_CLASS + "]", -1));
+        return Arrays.asList(input.split(DEFAULT_REGEX, -1));
     }
 }
