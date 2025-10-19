@@ -11,7 +11,7 @@ public class Application {
 
         //출력
         try {
-            int result = Calculator.add(input); // 1~7단계 모두 내부에서 처리
+            int result = Calculator.add(input);
             System.out.println("결과 : " + result);
         } catch (IllegalArgumentException e) {
         }

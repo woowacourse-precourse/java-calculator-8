@@ -14,13 +14,11 @@ public class Calculator {
 	public Calculator(){}
 
 	public static int add(String input){
+		if (input == null || input.isEmpty()) return 0;
 
-		// 빈 문자열
-		if (input == null || input.isEmpty()) {
-			return 0;
-		}
+		// 👇 콘솔에서 입력한 "\n"을 실제 줄바꿈으로 바꿔줌
+		input = input.replace("\\n", "\n");
 
-		// 커스텀 구분자 판별
 		String[] tokens;
 		Matcher m = CUSTOM.matcher(input);
 		if (m.matches()) {
@@ -31,7 +29,6 @@ public class Calculator {
 			tokens = splitOrThrow(input, "[,:]");
 		}
 
-		// 유효성 검사, 합
 		long sum = 0;
 		for (String t : tokens) {
 			if (!POSITIVE_INT.matcher(t).matches()) {
@@ -40,7 +37,6 @@ public class Calculator {
 			sum += Integer.parseInt(t);
 		}
 		return (int) sum;
-
 	}
 
 	//문자열 분리
