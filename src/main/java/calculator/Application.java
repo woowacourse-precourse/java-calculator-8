@@ -3,6 +3,8 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
     public static void main(String[] args) {
@@ -21,6 +23,16 @@ public class Application {
     }
 
     private static String[] splitNumbers(String text) {
+        Matcher matcher = Pattern.compile("//(.*)(?:\\\\n|\n)(.*)").matcher(text);
+        if (matcher.matches()) {
+            String delimiter = matcher.group(1);
+            String numbersText = matcher.group(2);
+
+            if (numbersText.isEmpty()) {
+                return new String[0];
+            }
+            return numbersText.split(Pattern.quote(delimiter));
+        }
         return text.split("[,:]");
     }
 
