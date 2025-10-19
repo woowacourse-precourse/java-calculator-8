@@ -18,17 +18,17 @@ public class StringCalculator {
             int start = trimmed.indexOf("//"); // 일반적으론 0
             int end = trimmed.indexOf("\\n", start + 2); // 리터럴 변환/정규화 후 실제 개행 기준
 
-            if (start != 0 || end <= 2) {
-                throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
-            }
+            // if (start != 0 || end <= 2) {
+            // throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
+            // }
 
             String custom = trimmed.substring(start + 2, end).trim();
-            if (custom.length() != 1) {
-                throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
-            }
+            // if (custom.length() != 1) {
+            // throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
+            // }
 
             // Pattern.quote()로 커스텀 구분자 정규식 안전하게 조합
-            delimiterPattern = Pattern.quote(custom) + "|[,:]";
+            delimiterPattern = Pattern.quote(custom) + "| [, :]";
 
             // 숫자 영역 추출
             trimmed = trimmed.substring(end + 2).trim(); // \n 이후부터 잘라내기
@@ -40,8 +40,11 @@ public class StringCalculator {
 
         for (String raw : tokens) {
             String t = raw.trim();
+            // if (t.isEmpty()) {
+            //     throw new IllegalArgumentException("빈 숫자가 존재합니다.");
+            // }
             if (t.isEmpty()) {
-                throw new IllegalArgumentException("빈 숫자가 존재합니다.");
+                continue; // 빈 문자열은 무시
             }
             ensureDigits(t);
             int n = Integer.parseInt(t);
