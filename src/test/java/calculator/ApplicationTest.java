@@ -25,6 +25,46 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 기본_구분자_쉼표_테스트() {
+        assertSimpleTest(() -> {
+            run("1,2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 기본_구분자_콜론_테스트() {
+        assertSimpleTest(() -> {
+            run("1:2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 기본_구분자_혼합_테스트() {
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_테스트() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2;3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_특수문자_테스트() {
+        assertSimpleTest(() -> {
+            run("//|\\n1|2|3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
     void 커스텀구분자를_올바르게_작성하지_않으면_예외_발생() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//."))
