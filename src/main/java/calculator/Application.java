@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 /**
  * Woowa-pre-course week 1. Java-calculator-8.
@@ -10,12 +11,16 @@ public class Application {
      * main logic run.
      */
     public static int run(String userInput) {
-        Data inputData = new Data(userInput, ",:", null);
+        Data initData = new Data(
+                new InputString(userInput),
+                new DelimiterString(",:"),
+                new OperandList(List.of())
+        );
 
-        // 2. inputData -> parsing... -> parseData
-        Data parseData = ParseInput.run(inputData);
+        // 1. inputData -> parsing... -> parseData
+        Data parseData = ParseInput.run(initData);
 
-        // 3. parseData -> calculating... -> return
+        // 2. parseData -> calculating... -> return result
         return StringCalculator.run(parseData);
     }
 
@@ -26,7 +31,5 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String userInput = Console.readLine();
         System.out.println("결과 : " + Application.run(userInput));
-
-        // Tester tester = new Tester(); tester.run();
     }
 }
