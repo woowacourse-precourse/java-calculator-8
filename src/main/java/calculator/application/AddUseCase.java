@@ -1,11 +1,11 @@
 package calculator.application;
 
-import calculator.domain.StringCalculator;
+import calculator.domain.Calculator;
 
 public class AddUseCase {
-    private final StringCalculator calculator;
+    private final Calculator calculator;
 
-    public AddUseCase(StringCalculator calculator) {
+    public AddUseCase(Calculator calculator) {
         this.calculator = calculator;
     }
 

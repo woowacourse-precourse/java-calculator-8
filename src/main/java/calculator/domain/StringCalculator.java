@@ -3,10 +3,11 @@ package calculator.domain;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class StringCalculator {
+public class StringCalculator implements Calculator {
 
     private static final Pattern CUSTOM_HEADER = Pattern.compile("^//(.)\\n(.*)$", Pattern.DOTALL);
 
+    @Override
     public int add(String input) {
         if (input == null || input.trim().isEmpty()) {
             return 0;
