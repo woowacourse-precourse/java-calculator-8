@@ -5,7 +5,7 @@ import calculator.io.ConsoleOutputHandler;
 
 public class StringCalculator {
 
-    public void run(){
+    public void run() throws Exception {
         ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
         ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
 
@@ -15,7 +15,79 @@ public class StringCalculator {
 
         // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자 / 잘못된 구분자
         Seperator type = extractValidSeperator(userString);
-        System.out.println(type);
+
+        try {
+            int result = calculateBySeperator(type, userString);
+            System.out.println(result);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException();
+        }
+
+    }
+
+    private static int calculateBySeperator(Seperator type, String userString) throws Exception {
+        int sum = 0;
+
+        if(type == Seperator.COLON){
+            String[] seperatedStr = userString.split(":");
+            for (String s : seperatedStr) {
+                sum += Integer.parseInt(s);
+            }
+            return sum;
+        }
+
+        if(type == Seperator.COMMA){
+            String[] seperatedStr = userString.split(",");
+            for (String s : seperatedStr) {
+                sum += Integer.parseInt(s);
+            }
+            return sum;
+        }
+
+        if(type == Seperator.CUSTOM){
+            char[] userStringArr = userString.toCharArray();
+
+            // 커스텀 문자 설정 뒤 Target 문자열 구하기
+            int integerStartIndex = 0;
+            for(int i = 2; i < userStringArr.length-1; i++){
+                if(userStringArr[i] == '\\' && userStringArr[i+1] == 'n'){
+                    integerStartIndex = i+2;
+                    break;
+                }
+            }
+
+            int integerLength = userStringArr.length - integerStartIndex;
+            char[] seperatorCharArray = new char[integerLength];
+
+            for (int i = integerStartIndex; i < userStringArr.length; i++) {
+                seperatorCharArray[i - integerStartIndex] = userStringArr[i];
+            }
+
+            String seperatorStringArray = new String(seperatorCharArray);
+
+
+            // 커스텀 문자 속 구분자 문자열 구하기
+            int sepratorLength = integerStartIndex -4;
+            char[] seperatorArray = new char[sepratorLength];
+            for (int i = 0; i < seperatorArray.length; i++) {
+                seperatorArray[i] = userStringArr[i + 2];
+            }
+            String seperator = new String(seperatorArray);
+
+
+            // Target 문자열을 커스텀 구분자로 추출 후 값 반d
+            String[] seperatedStr = seperatorStringArray.split(seperator);
+            for (int j = 0; j < seperatedStr.length; j++) {
+                sum += Integer.parseInt(seperatedStr[j]);
+            }
+            return sum;
+        }
+
+        if(type == Seperator.WRONG_SEPERATOR){
+            throw new IllegalArgumentException();
+        }
+
+        return sum;
     }
 
 
