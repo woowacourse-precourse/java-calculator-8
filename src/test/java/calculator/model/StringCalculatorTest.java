@@ -3,6 +3,7 @@ package calculator.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,11 +26,13 @@ class StringCalculatorTest {
             "'1:2:3', 6",
             "'1,2:3', 6",
             "'5', 5",
-            "'1000000,2000000,3000000', 6000000"
+            "'1000000,2000000,3000000', 6000000",
+            "'1.5,2.5,3', 7.0",
+            "'1.1:2.2:3.3', 6.6"
     })
     @DisplayName("기본 구분자로 구성된 문자열을 제공하면 합을 게산한다")
-    void calculateWithDefaultDelimiters(String expression, long expected) {
-        long result = calculator.calculate(expression, null);
+    void calculateWithDefaultDelimiters(String expression, String expected) {
+        BigDecimal result = calculator.calculate(expression, null);
 
         assertThat(result).isEqualTo(expected);
     }
@@ -43,21 +46,23 @@ class StringCalculatorTest {
             "' ', '7 8 9', 24",
             "'.', '7.8.9', 24",
             "'\\', '7\\8\\9', 24",
-            "'.', '7,8,9', 24"
+            "'.', '7,8,9', 24",
+            "';', '1.5;2.5;3.0', 7.0",
+            "'#', '1.1#2.2#3.3', 6.6"
     })
     @DisplayName("커스텀 구분자로 구성된 문자열을 제공하면 합을 게산한다")
-    void calculateWithCustomDelimiter(String delimiter, String expression, long expected) {
-        long result = calculator.calculate(expression, delimiter);
+    void calculateWithCustomDelimiter(String delimiter, String expression, String expected) {
+        BigDecimal result = calculator.calculate(expression, delimiter);
 
-        assertThat(result).isEqualTo(expected);
+        assertThat(result).isEqualTo(new BigDecimal(expected));
     }
 
     @Test
     @DisplayName("기본,커스텀 구분자로 구성된 문자열을 제공하면 합을 게산한다")
     void calculateWithCustomAndDefaultDelimiters() {
-        long result = calculator.calculate("1;2,3:4", ";");
+        BigDecimal result = calculator.calculate("1;2,3:4", ";");
 
-        assertThat(result).isEqualTo(10);
+        assertThat(result).isEqualTo(new BigDecimal("10"));
     }
 
     @Test
@@ -88,13 +93,4 @@ class StringCalculatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("커스텀 구분자는 단일 문자만 가능합니다");
     }
-
-    @Test
-    @DisplayName("계산 결과가 long의 범위를 벗어나는 경우 예외를 던진다")
-    void throwExceptionWhenOverflow() {
-        assertThatThrownBy(() -> calculator.calculate("9223372036854775807,1", null))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("숫자가 너무 큽니다");
-    }
-
 }
