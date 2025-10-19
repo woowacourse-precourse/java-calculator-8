@@ -24,9 +24,6 @@ public class StringCalculator {
         return sumNumbers(numbers);
     }
 
-    private String[] splitByDefaultDelimiters(String input) {
-        return input.split("[,:]");
-    }
 
     private String getDelimiter(String input) {
         if (input.startsWith("//")) {
@@ -48,9 +45,17 @@ public class StringCalculator {
         int sum = 0;
         for (String number : numbers) {
             if (!number.isEmpty()) {
-                sum += Integer.parseInt(number.trim());
+                int num = Integer.parseInt(number.trim());
+                validatePositiveNumber(num);
+                sum += num;
             }
         }
         return sum;
+    }
+
+    private void validatePositiveNumber(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
     }
 }
