@@ -5,6 +5,7 @@ import camp.nextstep.edu.missionutils.Console;
 public class Calculator {
 
     private String targetString;
+    private String delimiter = "[,:]";
 
     public void run() {
         getUserInput();
@@ -19,6 +20,22 @@ public class Calculator {
     }
 
     private void findDelimiter() {
+        if (hasCustomDelimiter()) {
+            delimiter = getCustomDelimiter();
+            cutDelimiter();
+        }
+    }
+
+    private boolean hasCustomDelimiter() {
+        return targetString.indexOf("//") == 0 && targetString.indexOf("\\n") == 3;
+    }
+
+    private String getCustomDelimiter() {
+        return targetString.substring(2, 3);
+    }
+
+    private void cutDelimiter() {
+        targetString = targetString.substring(5);
     }
 
     private void sum() {
