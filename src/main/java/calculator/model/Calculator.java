@@ -1,5 +1,7 @@
 package calculator.model;
 
+import java.util.regex.Pattern;
+
 public class Calculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
 
@@ -7,11 +9,28 @@ public class Calculator {
         if (input == null || input.isEmpty()) {
             return 0;
         }
+        if(isCustomDelimiter(input)){
+            return sum(splitByCustomDelimiter(input));
+        }
         return sum(splitByDefaultDelimiter(input));
     }
 
     private String[] splitByDefaultDelimiter(String input) {
         return input.split(DEFAULT_DELIMITER);
+    }
+
+    private boolean isCustomDelimiter(String input) {
+        return input.startsWith("//");
+    }
+
+    private String[] splitByCustomDelimiter(String input) {
+        String[] parts = input.split("\\\\n", 2);
+        if (parts.length < 2) {
+            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
+        }
+        String delimiter = parts[0].substring(2);
+        String numbers = parts[1];
+        return numbers.split(Pattern.quote(delimiter));
     }
 
     private int sum(String[] numbers) {
