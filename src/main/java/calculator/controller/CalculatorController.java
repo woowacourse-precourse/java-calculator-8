@@ -12,6 +12,8 @@ public class CalculatorController {
 
             String delimiter = Delimiter.extract(input);
             int result = Calculator.calculate(delimiter, input);
+
+            OutputView.printResult(result);
         } catch (IllegalArgumentException e) {
             OutputView.printError(e.getMessage());
         }
