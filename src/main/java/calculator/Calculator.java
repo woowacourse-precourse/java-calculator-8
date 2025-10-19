@@ -14,10 +14,15 @@ public class Calculator {
             String[] parts = text.split("\\\\n", 2);
 
             if(parts[0].length() != 3){
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("커스텀 문자는 한 글자여야 합니다.");
             }
 
             char prefix = parts[0].charAt(2);
+
+            if (Character.isDigit(prefix)){
+                throw new IllegalArgumentException("숫자를 구분자로 사용할 수 없습니다.");
+            }
+
             delimiterFactory.saveDelimiter(prefix);
 
             text = parts[1];
@@ -31,7 +36,7 @@ public class Calculator {
 
         for (char component : operation.toCharArray()) {
             if (!Character.isDigit(component) && !delimiterFactory.isDelimiter(component)) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("유효하지 않은 수식입니다.");
             }
 
             if (delimiterFactory.isDelimiter(component)) {
