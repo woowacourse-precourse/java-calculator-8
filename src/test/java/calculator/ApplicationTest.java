@@ -93,6 +93,31 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 숫자_아닌_값을_입력하면_실패() {
+        String[] testCases = {
+                "///\\n1/안녕:3,4",
+                "//\\\\n1,2:하세요\\4",
+                "//^\\n1,이진원:3^4",
+                "//[\\n1,2:입니다.[4",
+                "//]\\n1,반가워요:3]4",
+                "//|\\n1,2:3프리코스|4",
+                "//-\\n1,화이팅:3-4"
+        };
+
+
+        for (int i=0; i<testCases.length; i++) {
+            String testCase = testCases[i];
+            int num = i+1;
+            assertSimpleTest(() -> {
+                System.out.println("테스트 케이스 " + num  + " = " + testCase);
+                assertThatThrownBy(() -> runException(testCase))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage(NOT_NUMBER_ERROR.getMessage());
+            });
+        }
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
