@@ -1,21 +1,44 @@
 package calculator;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public final class StringCalculator {
     private static final String DEFAULT_DELIMITERS_REGEX = ",|:";
+    private static final String CUSTOM_PREFIX = "//";
+    private static final String CUSTOM_END_MARK = "\\n"; // 리터럴 '\', 'n'
 
     private StringCalculator() {}
 
-    public static int add(String input) {
-        if (input == null || input.isBlank()) {
+    public static int add(String rawInput) {
+        if (rawInput == null || rawInput.isBlank()) {
             return 0;
         }
-        String normalized = input.trim();
-        String[] tokens = normalized.split(DEFAULT_DELIMITERS_REGEX, -1); // 빈 토큰 보존
+        String input = rawInput.trim();
+
+        ParseResult parsed = parse(input);
+
+        String[] tokens = parsed.numbers.split(parsed.delimitersRegex, -1);
         return Arrays.stream(tokens)
-                .map(StringCalculator::toPositiveInt)  // 다음 단계에서 검증 강화
+                .map(StringCalculator::toPositiveInt)
                 .reduce(0, Integer::sum);
+    }
+
+    private static ParseResult parse(String input) {
+        if (input.startsWith(CUSTOM_PREFIX)) {
+            int end = input.indexOf(CUSTOM_END_MARK, CUSTOM_PREFIX.length());
+            if (end == -1) {
+                throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다. 예) //;\\n1;2;3");
+            }
+            String delimiterPart = input.substring(CUSTOM_PREFIX.length(), end);
+            if (delimiterPart.length() != 1) {
+                throw new IllegalArgumentException("커스텀 구분자는 단일 문자만 허용됩니다.");
+            }
+            String numbers = input.substring(end + CUSTOM_END_MARK.length());
+            String customRegex = java.util.regex.Pattern.quote(delimiterPart);
+            return new ParseResult(customRegex, numbers, true);
+        }
+        return new ParseResult(DEFAULT_DELIMITERS_REGEX, input, false);
     }
 
     private static int toPositiveInt(String token) {
@@ -27,6 +50,13 @@ public final class StringCalculator {
             return Integer.parseInt(t);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + t);
+        }
+    }
+
+    private record ParseResult(String delimitersRegex, String numbers, boolean isCustom) {
+        private ParseResult {
+            Objects.requireNonNull(delimitersRegex);
+            Objects.requireNonNull(numbers);
         }
     }
 }
