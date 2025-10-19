@@ -7,11 +7,16 @@ public class CustomCommand {
     private String cmd = "";
 
     public String findCommand(String line){
-        Pattern pattern = Pattern.compile("//(.*?)\\\\n"); // //와 \n 사이 문자열 캡처
-        Matcher matcher = pattern.matcher(line);
-        if (matcher.find()) {
-            this.cmd = matcher.group(1); // → command123, test
+        if(line.startsWith("//\\n")){
+            throw new IllegalArgumentException("입력된 커스텀 구분자가 없습니다.");
         }
+        Pattern pattern = Pattern.compile("//(.*?)\\\\n");
+        Matcher matcher = pattern.matcher(line);
+        if(matcher.find() && matcher.group(1).equals(".")){
+            throw new IllegalArgumentException("소수점(.)은 구분자로 사용할 수 없습니다");
+        }
+        this.cmd = matcher.group(1);
+        System.out.println(cmd);
         return cmd;
     }
 

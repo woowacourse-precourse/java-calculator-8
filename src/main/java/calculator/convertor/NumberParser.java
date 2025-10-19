@@ -30,6 +30,7 @@ public class NumberParser {
         for (String p : parts) {
             tokens.add(p.trim());
         }
+
         return tokens;
     }
 
@@ -40,9 +41,18 @@ public class NumberParser {
             String lastString = line.substring(4+cmd.length());
             numberList = this.splitByDelims(lastString,Delims);
         }
-        else if(Character.isDigit(line.charAt(0))){
+        else{
             numberList = this.splitByDelims(line,Delims);
         }
+
+        if (numberList.size() == 1) {
+            String only = numberList.get(0).trim();
+            if (!only.matches("-?\\d+")) {
+                throw new IllegalArgumentException("구분자에 의해 분리되지 않았습니다: " + line);
+            }
+            return new BigInteger[]{ new BigInteger(only) };
+        }
+
 
         this.bigintNumbers = new BigInteger[numberList.size()];
         for(int i = 0; i< numberList.size(); i++){

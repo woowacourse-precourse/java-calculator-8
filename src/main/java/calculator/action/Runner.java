@@ -22,7 +22,7 @@ public class Runner {
         String s = this.in.readLine();
 
         if(s.isEmpty()){
-            this.out.println("0");
+            throw new IllegalArgumentException("값이 입력되지 않았습니다.");
         }
         else{
             BigInteger[] numbers = this.np.parser(s);
