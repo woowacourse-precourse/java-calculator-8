@@ -4,7 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 // 커스텀 구분자 추출 및 헤더 제거 클래스.
-public class DelimiterExtracter {
+public class DelimiterExtractor {
     private static final String HEADER_PREFIX = "//";
     private static final String HEADER_SUFFIX = "\\n";
     private String custom = "";
