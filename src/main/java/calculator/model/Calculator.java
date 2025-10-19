@@ -2,38 +2,76 @@ package calculator.model;
 
 public class Calculator {
     public int add(String input){
-        // 합 기본 값
-        int sum = 0;
+        if(input.isEmpty()) return 0; // 문자열 입력을 하지 않았을 경우
 
-        // 기본 구분자
+        String separator = findSeparator(input);
+        String text = removeSeparatorInfo(input);
+        String[] parts = splitBySeparator(text, separator);
+        int[] numbers = toNumbers(parts);
+        return getSum(numbers);
+    }
+
+    private boolean hasCustomSeparator(String input) {
+        return input.contains("//") && input.contains("\\n");
+    }
+
+    // 구분자 찾기
+    private String findSeparator(String input) {
         String separator = ",:";
 
-        if(input.isEmpty()) sum = 0; // 문자열 입력을 하지 않았을 경우
-        else{
-            // 커스텀 구분자
-            if(input.contains("//") && input.contains("\\n")){
-                int start = input.indexOf("//") + 2;
-                int end = input.indexOf("\\n");
-                String customSeparator = input.substring(start, end);
-                separator += customSeparator;
-                input = input.replace("//" + customSeparator + "\\n", "");
-            }
-            // 기본 구분자(쉼표, 콜론)로 문자열 분리
-            String[] stringNumbers = input.split("["+ separator + "]");
-            int[] numbers = new int[stringNumbers.length];
+        if (hasCustomSeparator(input)) {
+            separator += getCustomSeparator(input);
+        }
+        return separator;
+    }
 
-            for(int i = 0; i < stringNumbers.length; i++){
-                if (stringNumbers[i].matches("\\d+")) {  // 음수 허용 X
-                    numbers[i] = Integer.parseInt(stringNumbers[i]);
-                } else {
-                    throw new IllegalArgumentException("숫자가 아닙니다: " + stringNumbers[i]);
-                }
-            }
+    private String getCustomSeparator(String input) {
+        int start = input.indexOf("//") + 2;
+        int end = input.indexOf("\\n");
+        return input.substring(start, end);
+    }
 
-            for(int number : numbers){
-                sum += number;
-            }
+    // 커스텀 구분자 부분 제거
+    private String removeSeparatorInfo(String input) {
+        if (!hasCustomSeparator(input)) return input;
 
+        String custom = getCustomSeparator(input);
+        return input.replace("//" + custom + "\\n", "");
+    }
+
+
+    // 구분자로 분리
+    private String[] splitBySeparator(String text, String separator) {
+        return text.split("[" + separator + "]");
+    }
+
+    // 숫자로 변환
+    private int[] toNumbers(String[] parts) {
+        int[] result = new int[parts.length];
+
+        for (int i = 0; i < parts.length; i++) {
+            String value = parts[i];
+
+            // 숫자 형식 검사
+            if (!value.matches("-?\\d+")) {
+                throw new IllegalArgumentException("숫자가 아닙니다: " + value);
+            }
+            int number = Integer.parseInt(value);
+
+            // 음수 검사
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + number);
+            }
+            result[i] = number;
+        }
+        return result;
+    }
+
+
+    private int getSum(int[] numbers) {
+        int sum = 0;
+        for (int number : numbers) {
+            sum += number;
         }
         return sum;
     }
