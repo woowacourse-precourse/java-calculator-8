@@ -98,6 +98,16 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("더하기 결과가 범위를 초과할 경우 예외 반환")
+    void resultIsLargeNumber() {
+        assertSimpleTest(() -> {
+            Exception exception = assertThrows(IllegalArgumentException.class,
+                    () -> run("999999999:999999999,999999999,999999999,999999999"));
+            assertThat(exception.getMessage()).contains("더하기 결과가 범위를 초과했습니다.");
+        });
+    }
+
 
     @Override
     public void runMain() {
