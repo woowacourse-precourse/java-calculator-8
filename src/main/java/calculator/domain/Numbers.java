@@ -1,0 +1,30 @@
+package calculator.domain;
+
+import java.util.List;
+import java.util.ArrayList;
+
+public class Numbers {
+    private final List<Integer> values;
+
+    private Numbers(List<Integer> numbers) {
+        this.values = numbers;
+    }
+
+    public static Numbers from(List<String> tokens) {
+
+    }
+
+    //문자열 정수 변환
+    private static int parseIntStrict(String s) {
+
+    }
+
+    // 음수가없는지 검증
+    private void validateNoNegative() {
+
+    }
+
+    public int sum() {
+
+    }
+}
