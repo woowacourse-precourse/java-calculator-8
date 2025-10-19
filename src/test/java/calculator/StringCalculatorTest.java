@@ -26,4 +26,18 @@ class StringCalculatorTest {
 
         assertThat(result).isEqualTo(6);
     }
+
+    @Test
+    void 콜론으로_구분된_숫자를_합산한다() {
+        int result = StringCalculator.calculate("1:2:3");
+
+        assertThat(result).isEqualTo(6);
+    }
+
+    @Test
+    void 쉼표와_콜론을_혼합해_숫자를_합산한다() {
+        int result = StringCalculator.calculate("1,2:3");
+
+        assertThat(result).isEqualTo(6);
+    }
 }

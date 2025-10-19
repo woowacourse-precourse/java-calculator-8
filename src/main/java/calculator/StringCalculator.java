@@ -9,11 +9,12 @@ public final class StringCalculator {
             return 0;
         }
 
-        if (!input.contains(",")) {
+        if (!input.contains(",") && !input.contains(":")) {
             return Integer.parseInt(input);
         }
 
-        String[] tokens = input.split(",");
+        String delimiterRegex = "[,:]";
+        String[] tokens = input.split(delimiterRegex);
         int sum = 0;
         for (String token : tokens) {
             sum += Integer.parseInt(token);
