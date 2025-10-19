@@ -6,8 +6,8 @@ import java.util.List;
 public class StringCalculator {
     private final InputParser parser;
 
-    public StringCalculator() {
-        this.parser = new InputParser();
+    public StringCalculator(InputParser parser) {
+        this.parser = parser;
     }
 
     // 입력 문자열을 계산하여 결과를 반환
