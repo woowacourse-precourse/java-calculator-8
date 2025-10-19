@@ -3,6 +3,7 @@ package calculator.extractor;
 import static calculator.parser.NumberFormatParser.getNumberFormat;
 
 import calculator.domain.Delimiter;
+
 import java.util.Arrays;
 import java.util.List;
 

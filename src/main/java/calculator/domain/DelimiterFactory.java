@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import calculator.extractor.CustomDelimiterExtractor;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
