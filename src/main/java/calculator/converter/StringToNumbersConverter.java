@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static java.util.stream.Collectors.toList;
+
 public class StringToNumbersConverter {
 
     public List<Long> convert(String input) {
@@ -31,10 +33,14 @@ public class StringToNumbersConverter {
         try {
             return Arrays.stream(input.split(regex))
                     .map(Long::valueOf)
+                    .filter(num -> {
+                        if (num < 0) throw new IllegalArgumentException("양수만 입력받을 수 있습니다.");
+                        return true;
+                    })
                     .toList();
 
         } catch (NumberFormatException ex) {
-            throw new IllegalStateException("숫자가 아닌 값은 더할 수 없습니다.", ex);
+            throw new IllegalArgumentException("숫자가 아닌 값은 더할 수 없습니다.", ex);
         }
     }
 

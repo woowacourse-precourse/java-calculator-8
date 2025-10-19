@@ -18,13 +18,9 @@ public class Application {
         CalculatorService calculatorService = new CalculatorService();
         CalculatorController calculatorController = new CalculatorController(calculatorService);
 
-        try {
-            String input = consoleInputHandler.getInput();
-            List<Long> numbers = stringToNumbersConverter.convert(input);
-            Long result = calculatorController.getCalculateResult(numbers);
-            consoleOutputHandler.response("결과 : " + result);
-        } catch (IllegalArgumentException ex) {
-            System.out.println(ex.getMessage());
-        }
+        String input = consoleInputHandler.getInput();
+        List<Long> numbers = stringToNumbersConverter.convert(input);
+        Long result = calculatorController.getCalculateResult(numbers);
+        consoleOutputHandler.response("결과 : " + result);
     }
 }

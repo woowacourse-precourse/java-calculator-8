@@ -9,7 +9,7 @@ public class CalculatorService {
 
         for (Long number : numbers) {
             if (isOverflow(total, number)) {
-                throw new IllegalStateException("가능 계산 결과 범위를 초과했습니다.");
+                throw new IllegalArgumentException("가능 계산 결과 범위를 초과했습니다.");
             }
             total += number;
         }

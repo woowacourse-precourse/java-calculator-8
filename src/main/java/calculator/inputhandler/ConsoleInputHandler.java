@@ -13,7 +13,7 @@ public class ConsoleInputHandler {
 
     private String isBlankInput(String input, String message) {
         if (input == null || input.isBlank()) {
-            throw new IllegalStateException(message);
+            throw new IllegalArgumentException(message);
         }
         return input;
     }
