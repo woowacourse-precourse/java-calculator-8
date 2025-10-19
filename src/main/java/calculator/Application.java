@@ -17,6 +17,7 @@ public class Application {
         getInput();
         getCustomSeparator();
         parseString();
+        printAnswer();
     }
 
     // 기본 구분자 세팅 및 변수 설정
@@ -67,5 +68,9 @@ public class Application {
         }
 
         throw new IllegalArgumentException("잘못된 입력입니다.");
+    }
+
+    private static void printAnswer() {
+        System.out.println("결과 : " + answer);
     }
 }
