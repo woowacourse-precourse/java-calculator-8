@@ -18,7 +18,7 @@ class DelimiterTest {
         final Delimiter delimiter = new Delimiter(input);
 
         // then
-        assertThat(delimiter.getPattern()).isEqualTo("[\\Q,:\\E]");
+        assertThat(delimiter.getPattern()).isEqualTo("\\Q,\\E|\\Q:\\E");
         assertThat(delimiter.getCalculation()).isEqualTo(input);
     }
 
@@ -31,11 +31,14 @@ class DelimiterTest {
         final Delimiter delimiter = new Delimiter(input);
 
         // then
-        assertThat(delimiter.getPattern()).isEqualTo("[\\Q,:;\\E]");
+        assertThat(delimiter.getPattern()).isEqualTo("\\Q,\\E|\\Q:\\E|\\Q;\\E");
         assertThat(delimiter.getCalculation()).isEqualTo("1;2;3");
     }
 
-    @ValueSource(strings = {"1,2,3", "1:2:3", "1,2:3", "//;\\n1;2;3", "//;\\n1,2;3", "//;\\n1:2;3", "//;\\n1,2:3"})
+    @ValueSource(strings = {
+            "1,2,3", "1:2:3", "1,2:3",
+            "//;\\n1;2;3", "//;\\n1,2;3", "//;\\n1:2;3", "//;\\n1,2:3", "//[\\n1[2[3", "//aa\\n1aa2aa3"
+    })
     @ParameterizedTest(name = "입력: {0}")
     void 입력_값에서_계산_대상_분리(final String input) {
         // given

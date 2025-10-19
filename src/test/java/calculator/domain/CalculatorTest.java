@@ -9,7 +9,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 class CalculatorTest {
 
     @ValueSource(strings = {
-            "1,2,3", "1:2:3", "1,2:3", "//;\\n1;2;3", "//;\\n1,2;3", "//;\\n1:2;3", "//;\\n1,2:3", "//[\\n1[2[3"
+            "1,2,3", "1:2:3", "1,2:3",
+            "//;\\n1;2;3", "//;\\n1,2;3", "//;\\n1:2;3", "//;\\n1,2:3", "//[\\n1[2[3", "//aa\\n1aa2aa3"
     })
     @ParameterizedTest(name = "입력: {0}")
     void 계산기_덧셈_확인(final String input) {

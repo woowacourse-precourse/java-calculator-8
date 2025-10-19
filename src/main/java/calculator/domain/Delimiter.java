@@ -1,7 +1,10 @@
 package calculator.domain;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Delimiter {
 
@@ -23,7 +26,7 @@ public class Delimiter {
             return;
         }
 
-        this.pattern = getDelimiterPattern(DEFAULT_DELIMITERS);
+        this.pattern = getDelimiterPattern();
         this.calculation = input;
     }
 
@@ -74,7 +77,9 @@ public class Delimiter {
                 CUSTOM_DELIMITER_PREFIX.length(), input.indexOf(CUSTOM_DELIMITER_SUFFIX)
         );
 
-        return getDelimiterPattern(DEFAULT_DELIMITERS + customDelimiter);
+        return Stream.concat(Arrays.stream(DEFAULT_DELIMITERS.split("")), Stream.of(customDelimiter))
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|"));
     }
 
     private String parseCustomCalculation(final String input) {
@@ -89,8 +94,9 @@ public class Delimiter {
         return calculation;
     }
 
-    private String getDelimiterPattern(final String delimiter) {
-        final String escapedDelimiter = Pattern.quote(delimiter);
-        return String.format("[%s]", escapedDelimiter);
+    private String getDelimiterPattern() {
+        return Arrays.stream(DEFAULT_DELIMITERS.split(""))
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|"));
     }
 }
