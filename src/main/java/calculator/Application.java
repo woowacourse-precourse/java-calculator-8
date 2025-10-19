@@ -17,7 +17,7 @@ public class Application {
             // 3. 연산 수행
             double result = calculator.add(input);
             // 4. 결과 출력
-            System.out.println("결과: " + result);
+            System.out.println("결과 : " + result);
         }
         catch (Exception e) {
             // 임시 오류 처리
