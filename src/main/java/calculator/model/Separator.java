@@ -20,6 +20,7 @@ public class Separator {
 
     public String[] separateInput(String input) {
         input = findCustomDelimiters(input);
+        String [] values = separateWithAllDelimiters(input);
     }
 
     private String findCustomDelimiters (String input) {
@@ -40,6 +41,16 @@ public class Separator {
         }
 
         return input;
+    }
+
+    private String[] separateWithAllDelimiters(String input) {
+        StringBuilder delimiterRegExp = new StringBuilder(BASIC_DELIMITERS);
+
+        for (Character custom : customDelimiters) {
+            delimiterRegExp.append("|").append(Pattern.quote(String.valueOf(custom)));
+        }
+
+        return input.split(delimiterRegExp.toString());
     }
 
 }
