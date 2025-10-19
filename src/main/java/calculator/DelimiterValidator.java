@@ -43,4 +43,19 @@ public class DelimiterValidator {
             return delimiter;
         }
     }
+
+    public void checkPositive(String text, String delimiter) {
+        String[] tokens = text.split(delimiter);
+        for (String token : tokens) {
+            int num;
+            try {
+                num = Integer.parseInt(token);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("NumberFormat error");
+            }
+            if (num <= 0) {
+                throw new IllegalArgumentException("0 and negative number not permitted");
+            }
+        }
+    }
 }

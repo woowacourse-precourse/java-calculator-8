@@ -42,4 +42,31 @@ public class DelimiterValidatorTest {
         assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\n1,2,3"));
         assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\n1;a;3"));
     }
+
+    @Test
+    void testCheckPositiveValidNumbers() {
+        assertDoesNotThrow(() -> validator.checkPositive("4:5:6", ":"));
+        assertDoesNotThrow(() -> validator.checkPositive("10;20;30", Pattern.quote(";")));
+    }
+
+    @Test
+    void testCheckPositiveZeroNumber() {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> validator.checkPositive("1,0,3", ","));
+        assertEquals("0 and negative number not permitted", ex.getMessage());
+    }
+
+    @Test
+    void testCheckPositiveNegativeNumber() {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> validator.checkPositive("1,-2,3", ","));
+        assertEquals("0 and negative number not permitted", ex.getMessage());
+    }
+
+    @Test
+    void testCheckPositiveInvalidNumberFormat() {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> validator.checkPositive("1,a,3", ","));
+        assertEquals("NumberFormat error", ex.getMessage());
+    }
 }
