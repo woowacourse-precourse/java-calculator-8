@@ -1,6 +1,7 @@
 package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -9,6 +10,7 @@ public class Application {
         String intput = Console.readLine();
 
         InputParser parser = new InputParser();
+//        List<Integer> numList = parser.extractNumList();
 
 //        System.out.println("결과 : {}", new Calculator().sum(parser.extractNumList()));
     }
