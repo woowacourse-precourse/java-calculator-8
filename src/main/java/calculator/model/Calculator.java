@@ -5,7 +5,9 @@ import java.util.regex.Pattern;
 public class Calculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final int CUSTOM_DELIMITER_PREFIX_LENGTH = 2;
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\\\n";
+    private static final int CUSTOM_DELIMITER_PART_COUNT = 2;
 
     private final NumberValidator numberValidator;
 
@@ -32,11 +34,11 @@ public class Calculator {
     }
 
     private String[] splitByCustomDelimiter(String input) {
-        String[] parts = input.split(CUSTOM_DELIMITER_SUFFIX, CUSTOM_DELIMITER_SUFFIX.length());
-        if (parts.length < 2) {
+        String[] parts = input.split(CUSTOM_DELIMITER_SUFFIX, CUSTOM_DELIMITER_PART_COUNT);
+        if (parts.length < CUSTOM_DELIMITER_PART_COUNT) {
             throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
         }
-        String delimiter = parts[0].substring(CUSTOM_DELIMITER_PREFIX.length());
+        String delimiter = parts[0].substring(CUSTOM_DELIMITER_PREFIX_LENGTH);
         String numbers = parts[1];
         return numbers.split(Pattern.quote(delimiter));
     }
