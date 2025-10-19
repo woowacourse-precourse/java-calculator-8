@@ -1,6 +1,6 @@
 package calculator.controller;
 
-import calculator.domain.Calculator;
+import calculator.domain.StringCalculator;
 import calculator.domain.Parser;
 import calculator.resolver.ParserResolver;
 import calculator.view.InputView;
@@ -23,7 +23,7 @@ public class CalculatorController {
 
         Parser parser = parserResolver.resolve(input);
 
-        Calculator calculator = new Calculator(parser);
+        StringCalculator calculator = new StringCalculator(parser);
 
         int result = calculator.calculate(input);
 

@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class CalculatorTest {
+class StringCalculatorTest {
     private Parser parser;
-    private Calculator calculator;
+    private StringCalculator calculator;
 
     @BeforeEach
     void setUp(){
         parser = new DefaultParser();
-        calculator = new Calculator(parser);
+        calculator = new StringCalculator(parser);
     }
 
     @Test

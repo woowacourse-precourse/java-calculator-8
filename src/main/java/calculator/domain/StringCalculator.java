@@ -2,10 +2,10 @@ package calculator.domain;
 
 import java.util.List;
 
-public class Calculator {
-    private final Parser parser;
+public class StringCalculator {
+    private final Parser parser; // 문자열 계산기는 parser가 필요함
 
-    public Calculator(Parser parser) { // 입력에 맞는 파서를 주입받음
+    public StringCalculator(Parser parser) { // 입력에 맞는 파서를 주입받음
         this.parser = parser;
     }
 
