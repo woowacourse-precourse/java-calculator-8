@@ -50,5 +50,5 @@
 ## Class Diagram
 ![class-diagram](images/class-diagram.png)
 
-### MVC 아키텍처 기반 Class Diagram
+### MVC 아키텍처 기반 시스템 흐름도
 ![mvc-class-diagram](images/mvc-class-diagram.png)
