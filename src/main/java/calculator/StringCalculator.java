@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public final class StringCalculator {
 
     private StringCalculator() {}
@@ -9,12 +11,18 @@ public final class StringCalculator {
             return 0;
         }
 
-        if (!input.contains(",") && !input.contains(":")) {
-            return Integer.parseInt(input);
+        InputParser.ParsedInput parsedInput = InputParser.parse(input);
+        String numbers = parsedInput.numbers();
+
+        if (numbers.isEmpty()) {
+            return 0;
         }
 
-        String delimiterRegex = "[,:]";
-        String[] tokens = input.split(delimiterRegex);
+        String delimiterRegex = parsedInput.hasCustomDelimiter()
+            ? Pattern.quote(parsedInput.customDelimiter())
+            : "[,:]";
+
+        String[] tokens = numbers.split(delimiterRegex);
         int sum = 0;
         for (String token : tokens) {
             sum += Integer.parseInt(token);
