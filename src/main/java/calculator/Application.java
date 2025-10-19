@@ -1,7 +1,11 @@
 package calculator;
 
+import calculator.controller.ParsedInputController;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        ParsedInputController parsedInputController = new ParsedInputController();
+
+        parsedInputController.run();
     }
 }
