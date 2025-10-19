@@ -18,7 +18,7 @@ public class Operands {
     }
 
     private void validateNull(String operands) {
-        if(operands.isBlank()) {
+        if(operands == null || operands.isBlank()) {
             throw new IllegalArgumentException("문자열은 한 글자 이상 작성해야 해요.");
         }
     }
