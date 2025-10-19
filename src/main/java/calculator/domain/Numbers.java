@@ -11,7 +11,14 @@ public class Numbers {
     }
 
     public static Numbers from(List<String> tokens) {
-
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : tokens) {
+            int n = parseIntStrict(token);
+            numbers.add(n);
+        }
+        Numbers num = new Numbers(numbers);
+        num.validateNoNegative();
+        return num;
     }
 
     //문자열 정수 변환
