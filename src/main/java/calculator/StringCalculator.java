@@ -7,7 +7,7 @@ public class StringCalculator {
             return 0;
         }
 
-        String[] numbers = text.split(","); // , 기준으로 문자열 자르기
+        String[] numbers = text.split(",:"); // , or : 기준으로 문자열 자르기
         int sum = 0;    // 합게를 저장할 변수.
 
         for (String number : numbers) {
