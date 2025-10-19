@@ -16,33 +16,24 @@ public class StringCalculator {
         // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자 / 잘못된 구분자
         Seperator type = extractValidSeperator(userString);
 
-        try {
-            int result = calculateBySeperator(type, userString);
-            System.out.println(result);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException();
-        }
+
+        int result = calculateBySeperator(type, userString);
+        System.out.println("결과 : " + result);
 
     }
 
+    // 음수 처리
     private static int calculateBySeperator(Seperator type, String userString) throws Exception {
         int sum = 0;
 
-        if(type == Seperator.COLON){
-            String[] seperatedStr = userString.split(":");
+        if(type == Seperator.NORMAL){
+            String[] seperatedStr = userString.split("[,:]");
             for (String s : seperatedStr) {
                 sum += Integer.parseInt(s);
             }
             return sum;
         }
 
-        if(type == Seperator.COMMA){
-            String[] seperatedStr = userString.split(",");
-            for (String s : seperatedStr) {
-                sum += Integer.parseInt(s);
-            }
-            return sum;
-        }
 
         if(type == Seperator.CUSTOM){
             char[] userStringArr = userString.toCharArray();
@@ -93,16 +84,11 @@ public class StringCalculator {
 
     // 사용자가 입력한 문자열이 어떤 Seprator를 가지고 있는지 확인
     private Seperator extractValidSeperator(String userString) {
-        boolean isComma = isNormalSeperator(userString, ",");
-        boolean isColon = isNormalSeperator(userString, ":");
+        boolean isNormal = isNormalSeperator(userString, "[,:]");
         boolean isCustom = isCustomSeperator(userString);
 
-        if (isComma) {
-            return Seperator.COMMA;
-        }
-
-        if (isColon) {
-            return Seperator.COLON;
+        if (isNormal) {
+            return Seperator.NORMAL;
         }
 
         if (isCustom) {

@@ -1,8 +1,7 @@
 package calculator;
 
 public enum Seperator {
-    COMMA,
-    COLON,
+    NORMAL,
     CUSTOM,
     WRONG_SEPERATOR,;
 
