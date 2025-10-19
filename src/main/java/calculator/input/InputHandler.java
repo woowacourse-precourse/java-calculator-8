@@ -17,11 +17,16 @@ public class InputHandler {
         // "덧셈할 문자열을 입력해 주세요."를 출력한다.
         System.out.println(CalculatorConfig.ADDITION_INPUT_PROMPT);
 
-        // 문자열을 입력 받는다.
-        String input = Console.readLine();
-
-        // 입력받은 문자열을 반환한다.
-        return input;
+        try {
+            // 문자열을 입력 받는다.
+            String input = Console.readLine();
+            
+            // 입력받은 문자열을 반환한다.
+            return input != null ? input : "";
+        } catch (Exception e) {
+            // 입력 오류 시 빈 문자열을 반환한다.
+            return "";
+        }
     }
 }
 
