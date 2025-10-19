@@ -35,7 +35,7 @@ public class ValidatorUtil {
 
     public static void validateNumeric(final String token, final boolean dotIsDelimiter) {
         if (isBlank(token)) {
-            throw new IllegalArgumentException(ErrorMessage.NON_BLANK_SPACE.getMessage());
+            return;
         }
 
         final String intPattern = "-?\\d+";
