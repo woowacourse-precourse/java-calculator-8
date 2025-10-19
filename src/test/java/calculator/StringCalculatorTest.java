@@ -47,4 +47,22 @@ class StringCalculatorTest {
                 assertThat(StringCalculator.sum(key)).isEqualTo(vel)
         );
     }
+    @Test
+    @DisplayName("커스텀 구분자 형식 검증: (\\)헤더가 존재하면 반드시 문자 1개 + \n 만족.")
+    void supportsCustomHeader() {
+
+
+    }
+    @Test
+    @DisplayName("통합 구분자 정규식: 기본 구분자에 커스텀 1문자 추가 및 이스케이프 처리.")
+    void supportsMixedDelimiters() {
+//통합 구분자 정규식: 기본[,:] + 커스텀(특수문자 이스케이프)
+
+    }
+    @Test
+    @DisplayName("본문 분리: 본문 문자열을 통합 구분자 패턴으로 split.")
+    void splitsTokensWithMixedDelimiters() {
+
+
+    }
 }
