@@ -9,7 +9,7 @@ public class Delimiter {
     private String value;
 
     public Delimiter(String value) {
-        this.value = value.equals("[,:]") ? value : Pattern.quote(value);
+        this.value = value;
     }
 
     public int[] splitToInts(String numberPart) {
@@ -21,7 +21,7 @@ public class Delimiter {
 
     public String extractNumbers(String input) {
         if (input.startsWith("//")) {
-            this.value = input.substring(2,3);
+            this.value = Pattern.quote(input.substring(2,3));
             return input.substring(5);
         }
         System.out.println(input);
