@@ -15,8 +15,8 @@ public class Number {
         this(new BigDecimal(value));
     }
 
-    public BigDecimal addTo(BigDecimal acc) {
-        return acc.add(value);
+    public BigDecimal addTo(BigDecimal total) {
+        return total.add(value);
     }
 
     private void validate(BigDecimal value) {
