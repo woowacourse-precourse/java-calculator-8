@@ -11,12 +11,8 @@ public class Application {
         input = input.replace("\\n", "\n");
 
         //출력
-        try {
-            int result = Calculator.add(input);
-            System.out.println("결과 : " + result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        int result = Calculator.add(input);
+        System.out.println("결과 : " + result);
 
     }
 }
