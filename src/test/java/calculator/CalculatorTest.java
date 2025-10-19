@@ -43,6 +43,58 @@ public class CalculatorTest {
         }).isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    void 커스텀_구분자로_기본구분자_지정() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("//,\\n1,2,3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 커스텀_구분자로_여러자리_입력() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("//!!\\n1,2!3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 커스텀_구분자로_빈칸_입력() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("//\\n1,23");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 커스텀_구분자로_공백_입력() {
+        assertThatThrownBy(() -> {
+            calculatorTest.calculate("// \\n1 2 3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력1() {
+        int result = calculatorTest.calculate("//[\\n1[2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력2() {
+        int result = calculatorTest.calculate("//]\\n1:2]3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력3() {
+        int result = calculatorTest.calculate("//\\\\n1\\2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
     @DisplayName("커스텀 구분자가 없는 기본 형태")
     @Test
     void 커스텀_지정자가_없을때_문자열_구별() {
