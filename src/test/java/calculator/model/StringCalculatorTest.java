@@ -93,4 +93,28 @@ class StringCalculatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("커스텀 구분자는 단일 문자만 가능합니다");
     }
+
+    @Test
+    @DisplayName("공백이 포함된 숫자를 계산한다")
+    void calculateWithWhitespace() {
+        BigDecimal result = calculator.calculate(" 1 , 2 , 3 ", null);
+
+        assertThat(result).isEqualTo("6");
+    }
+
+    @Test
+    @DisplayName("빈 문자열을 무시하고 계산한다")
+    void calculateWithEmptyStrings() {
+        BigDecimal result = calculator.calculate("1,,2,,3", null);
+
+        assertThat(result).isEqualTo("6");
+    }
+
+    @Test
+    @DisplayName("연속된 구분자와 공백을 처리하여 계산한다")
+    void calculateWithConsecutiveDelimitersAndWhitespace() {
+        BigDecimal result = calculator.calculate(" 1 ,, 2 : : 3 ", null);
+
+        assertThat(result).isEqualTo("6");
+    }
 }

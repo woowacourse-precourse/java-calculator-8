@@ -28,6 +28,14 @@ class ExpressionTokenizerTest {
         );
     }
 
+    static Stream<Arguments> provideWhitespaceAndEmptyTestCases() {
+        return Stream.of(
+                Arguments.of(",", " 1 , 2 , 3 ", new String[]{"1", "2", "3"}),
+                Arguments.of(",", "1,,2,,3", new String[]{"1", "2", "3"}),
+                Arguments.of(",:", " 1 ,, 2 : : 3 ", new String[]{"1", "2", "3"})
+        );
+    }
+
     @BeforeEach
     void setUp() {
         tokenizer = new ExpressionTokenizer();
@@ -46,6 +54,15 @@ class ExpressionTokenizerTest {
     @MethodSource("provideRegexDelimiterTestCases")
     @DisplayName("정규식 키워드에 포함된 문자로 문자열을 분리한다")
     void splitByRegexDelimiters(String operators, String expression, String[] expected) {
+        String[] result = tokenizer.getOperands(expression, operators);
+
+        assertThat(result).containsExactly(expected);
+    }
+
+    @ParameterizedTest
+    @MethodSource("provideWhitespaceAndEmptyTestCases")
+    @DisplayName("공백을 제거하고 빈 문자열을 무시하여 분리한다")
+    void splitWithWhitespaceAndEmpty(String operators, String expression, String[] expected) {
         String[] result = tokenizer.getOperands(expression, operators);
 
         assertThat(result).containsExactly(expected);
