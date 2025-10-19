@@ -9,19 +9,14 @@ public class Application {
         // 기능 2: 기본 연산, 입력 문자열 처리
         StringCalculator calculator = new StringCalculator();
         // 기능 1: I/O
-        try {
-            // 1. 입력 안내
-            System.out.println("덧셈할 문자열을 입력해주세요");
-            // 2. 사용자 입력
-            String input = Console.readLine();
-            // 3. 연산 수행
-            double result = calculator.add(input);
-            // 4. 결과 출력
-            System.out.println("결과 : " + result);
-        }
-        catch (Exception e) {
-            // 임시 오류 처리
-            System.err.println("error - progroam end");
-        }
+        // 1-1. 입력 안내
+        System.out.println("덧셈할 문자열을 입력해주세요");
+        // 1-2. 사용자 입력
+        String input = Console.readLine();
+        // 1-3. 연산 수행
+        double result = calculator.add(input);
+        // 1-4. 결과 출력
+        System.out.println("결과 : " + result);
+
     }
 }

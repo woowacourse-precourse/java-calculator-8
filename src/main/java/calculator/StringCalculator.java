@@ -16,7 +16,7 @@ public class StringCalculator {
             return 0.0;
         }
 
-        // 2-2. 기본 구분자(, :)로 분리 -> delimiter 정의로 수정
+        // 2-2. 기본 구분자(, :)로 분리 -> 3. delimiter 정의로 수정
         String delimiter = "[,:]";
         String numberText = text;
 
@@ -30,11 +30,29 @@ public class StringCalculator {
         // 3-2. 구분자 기준 문자열 분리
         String[] numbers = numberText.split(Pattern.quote(delimiter));
 
-        // 2-3. 분리된 문자열(숫자) 합산 -> delimiter에 따라 분기
+        // 2-3. 분리된 문자열(숫자) 합산 -> 3. delimiter에 따라 분기
+        // -> 4. 예외 처리
         double sum = 0.0;
         for (String numStr : numbers){
-            if (!numStr.trim().isEmpty()) {
-                sum += Double.parseDouble(numStr.trim());
+            // 4-1. 빈 문자열은 건너뜀
+            if (numStr.trim().isEmpty()) {
+                continue;
+                //sum += Double.parseDouble(numStr.trim());
+            }
+
+            // 4-2. 비어있지 않은 경우만
+            try{
+                double number = Double.parseDouble(numStr.trim());
+                // 4-3. 음수인지 검사
+                if (number<0){
+                    throw  new IllegalArgumentException("음수 입력 불가");
+                }
+                sum += number;
+
+            } catch (NumberFormatException e){
+                // 4-4. 숫자 변환 불가
+                throw new IllegalArgumentException("숫자가 아닌 값 입력 불가");
+
             }
         }
 
