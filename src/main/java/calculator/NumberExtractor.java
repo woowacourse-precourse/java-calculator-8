@@ -14,9 +14,9 @@ public class NumberExtractor {
 		String numberString = extractedResult.getNumberString();
 		Set<String> delimiters = extractedResult.getDelimiters();
 
-		numberValidator.validate(numberString);
-
 		String delimiterRegex = makeDelimiterRegex(delimiters);
+
+		numberValidator.validate(numberString, delimiterRegex);
 
 		return splitNumbers(numberString, delimiterRegex);
 	}
@@ -32,7 +32,7 @@ public class NumberExtractor {
 
 	private static List<Integer> splitNumbers(String numberString, String delimiterRegex) {
 		return Arrays.stream(numberString.split(delimiterRegex))
-			.map(Integer::valueOf)
+			.map(s -> s.isEmpty() ? 0 : Integer.parseInt(s))
 			.toList();
 	}
 }
