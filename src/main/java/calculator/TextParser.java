@@ -5,20 +5,20 @@ import java.util.Arrays;
 
 public class TextParser {
     private String inputText;
-    private ArrayList<String> separators = new ArrayList<>(Arrays.asList(",", ":"));
+    private ArrayList<String> delimiters = new ArrayList<>(Arrays.asList(",", ":"));
 
     public TextParser(String inputText) {
         this.inputText = inputText;
     }
 
     public String[] parseNumbers() {
-        String[] splitedInputTexts = splitBySeparator();
+        String[] splitedInputTexts = splitByDelimiter();
         return splitedInputTexts;
     }
 
-    private String[] splitBySeparator() {
+    private String[] splitByDelimiter() {
         // Split 위한 정규 표현식
-        String re = String.join("|", separators);
+        String re = String.join("|", delimiters);
         return this.inputText.split(re);
     }
 }
