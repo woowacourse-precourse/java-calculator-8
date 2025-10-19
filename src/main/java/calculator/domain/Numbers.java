@@ -21,6 +21,7 @@ public class Numbers {
         }
 
         String delimiter = "[,:]";
+        validateStratCharCustomDelimiter(input);
 
         if (input.startsWith("//")) {
             int newlineIndex = input.indexOf("\\n");
@@ -28,7 +29,7 @@ public class Numbers {
             String customDelimiter = input.substring(2, newlineIndex);
             validateCustomDelimiter(customDelimiter);
 
-            delimiter += "|" + Pattern.quote(customDelimiter);
+            delimiter = Pattern.quote(customDelimiter);
 
             input = input.substring(newlineIndex + 2);
         }
@@ -38,6 +39,12 @@ public class Numbers {
                         .map(Number::from)
                         .collect(Collectors.toList())
         );
+    }
+
+    private static void validateStratCharCustomDelimiter(String input) {
+        if (input.startsWith("/") && !input.startsWith("//")) {
+            throw new IllegalArgumentException(INVALID_CUSTOM_DELIMITER_SYNTAX);
+        }
     }
 
     private static void validateCustomDelimiter(String customDelimiter) {
