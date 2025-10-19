@@ -3,9 +3,11 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -17,6 +19,7 @@ public class StringCalculator {
     String customDivider;
     List<String> dividerList;
     String regexString;
+    List<Integer> intNumbers;
 
     public void getUserInput() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -52,5 +55,25 @@ public class StringCalculator {
 
     public void makeStringForToken() {
         regexString = String.join("", dividerList);
+    }
+
+    public void extractNumbers() {
+        StringTokenizer st = new StringTokenizer(noBlankInput, regexString);
+        List<String> stringNumbers = new ArrayList<>();
+
+        while (st.hasMoreTokens()) {
+            String token = st.nextToken();
+            stringNumbers.add(token);
+        }
+
+        Collections.replaceAll(stringNumbers, "", "0");
+
+        intNumbers = new ArrayList<>();
+        for (String stringNumber : stringNumbers) {
+            if (stringNumber.matches("(.*)[^\\d](.*)")) {
+                throw new IllegalArgumentException();
+            }
+            intNumbers.add(Integer.parseInt(stringNumber));
+        }
     }
 }
