@@ -10,4 +10,11 @@ class StringParserTest {
         assertThat(parser.parse("")).isEmpty();
         assertThat(parser.parse("   ")).isEmpty();
     }
+
+    @Test
+    void comma_and_colon_as_default_delimiters() {
+        var parser = new StringParser();
+        assertThat(parser.parse("1,2:3")).containsExactly(1, 2, 3);
+        assertThat(parser.parse("0,10:20")).containsExactly(0, 10, 20);
+    }
 }
