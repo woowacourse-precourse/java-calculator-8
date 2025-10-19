@@ -3,6 +3,7 @@ package calculator.controller;
 import calculator.model.Calculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
+import java.math.BigInteger;
 
 public class CalculatorController {
     private final InputView inputView;
@@ -17,7 +18,7 @@ public class CalculatorController {
 
     public void run() {
         String input = inputView.readStringInput();
-        int result = calculator.calculateSum(input);
+        BigInteger result = calculator.calculateSum(input);
         outputView.printResult(result);
     }
 }
