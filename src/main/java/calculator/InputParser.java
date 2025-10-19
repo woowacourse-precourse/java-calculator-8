@@ -47,9 +47,8 @@ public class InputParser {
         if (hasNoCustomHeader(input)) {
             return input;
         }
-
         int endIndex = findHeaderEndIndex(input);
-        return input.substring(endIndex + CUSTOM_HEADER_POSTFIX.length());
+        return input.substring(afterHeaderIndex(endIndex));
     }
 
     private void validateCustomDelimiter(String customDelimiter) {
@@ -67,6 +66,10 @@ public class InputParser {
 
     private boolean hasCustomHeader(String input) {
         return input.startsWith(CUSTOM_HEADER_PREFIX);
+    }
+
+    private int afterHeaderIndex(int headerEndIndex) {
+        return headerEndIndex + CUSTOM_HEADER_POSTFIX.length();
     }
 
     private void validateHeaderClosed(String input) {
