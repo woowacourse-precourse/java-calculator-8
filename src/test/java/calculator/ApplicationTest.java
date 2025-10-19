@@ -23,9 +23,24 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 구분자_찾기(){
+
+        // 커스텀 구분자일 경우
+        String st = "//?\n1?2?3";
+        String separator = Calculator.separator(st);
+        assertThat(separator).isEqualTo("?");
+
+        // 기본 구분자일 경우
+        String st2 = "1,2:3";
+        String separator2 = Calculator.separator(st2);
+        assertThat(separator2).isEqualTo("[,:]");
+
+    }
+
+    @Test
     void 기본_구분자_사용() {
         assertSimpleTest(() -> {
-            run("1;2,3");
+            run("1:2,3");
             assertThat(output()).contains("결과 : 6");
         });
     }
