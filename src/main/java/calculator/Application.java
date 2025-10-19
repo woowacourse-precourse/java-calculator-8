@@ -37,6 +37,9 @@ public class Application {
             for (Integer number : numbers) {
                 sum += number;
             }
+
+            // 결과 출력하기
+            System.out.println("결과 : " + sum);
         }
     }
 }
