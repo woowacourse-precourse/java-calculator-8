@@ -11,7 +11,6 @@ public class Application {
 
         // 2) 사용자 입력 받기
         String input = Console.readLine();
-        input = input.replace("\\n", "\n");  // 로컬 수동 테스트용
 
         // 3) 빈 입력 처리
         if (input == null || input.isEmpty()) {
