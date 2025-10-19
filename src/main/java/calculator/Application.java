@@ -3,8 +3,10 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
@@ -37,8 +39,27 @@ public class Application {
     }
 
     private static int sumNumbers(String[] numbers) {
-        return Arrays.stream(numbers)
-                .mapToInt(Integer::parseInt)
+        // 1. 파싱
+        List<Integer> parsedNumbers = Arrays.stream(numbers)
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+
+        // 2. 음수 검사
+        checkNegative(parsedNumbers);
+
+        // 3. 합계
+        return parsedNumbers.stream()
+                .mapToInt(Integer::intValue)
                 .sum();
+    }
+
+    private static void checkNegative(List<Integer> numbers) {
+        List<Integer> negatives = numbers.stream()
+                .filter(n -> n < 0)
+                .toList();
+
+        if (!negatives.isEmpty()) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + negatives);
+        }
     }
 }
