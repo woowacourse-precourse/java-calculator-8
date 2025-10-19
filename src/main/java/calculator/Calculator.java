@@ -17,11 +17,7 @@ public class Calculator implements CalculateRunnable {
     @Override
     public void run() {
         outputHandler.showStartMessage();
-        try {
-            String result = inputHandler.getInput();
-            outputHandler.showResult(result);
-        } catch (IllegalArgumentException e) {
-            outputHandler.showErrorMessage(e.getMessage());
-        }
+        String result = inputHandler.getInput();
+        outputHandler.showResult(result);
     }
 }
