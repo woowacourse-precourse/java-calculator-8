@@ -1,7 +1,7 @@
 package calculator.controller;
 
-import calculator.domain.NumbersParser;
 import calculator.domain.Numbers;
+import calculator.domain.NumbersParser;
 import calculator.input.ConsoleInput;
 import calculator.output.ConsoleOutput;
 import calculator.util.NumbersParserGenerator;

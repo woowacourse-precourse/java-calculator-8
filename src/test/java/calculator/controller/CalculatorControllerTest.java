@@ -3,8 +3,8 @@ package calculator.controller;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import calculator.domain.NumbersParser;
 import calculator.domain.Numbers;
+import calculator.domain.NumbersParser;
 import calculator.util.NumbersParserGenerator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;

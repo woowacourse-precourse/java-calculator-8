@@ -54,6 +54,7 @@ class NumbersParserGeneratorTest {
     })
     @DisplayName("구분자 파싱 실패")
     void parseDelimiterFailTest(String input) {
-        assertThatThrownBy(() -> NumbersParserGenerator.generate(input)).isExactlyInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> NumbersParserGenerator.generate(input))
+                .isExactlyInstanceOf(IllegalArgumentException.class);
     }
 }

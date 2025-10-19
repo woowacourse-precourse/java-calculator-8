@@ -20,13 +20,18 @@ public class NumbersParserGenerator {
         Pattern customDelimiterPattern = Pattern.compile(CUSTOM_DELIMITER_REGEX);
         Matcher matcher = customDelimiterPattern.matcher(input);
         if (matcher.matches()) {
-            return new CustomNumbersParser(matcher.group(CUSTOM_DELIMITER_GROUP_NAME), matcher.group(NUMBERS_GROUP_NAME));
+            return new CustomNumbersParser(
+                    matcher.group(CUSTOM_DELIMITER_GROUP_NAME),
+                    matcher.group(NUMBERS_GROUP_NAME)
+            );
         }
+
         Pattern defaultDelimiterPattern = Pattern.compile(DEFAULT_DELIMITER_REGEX);
         matcher = defaultDelimiterPattern.matcher(input);
         if (matcher.matches()) {
             return new DefaultNumbersParser(matcher.group(NUMBERS_GROUP_NAME));
         }
+
         throw new IllegalArgumentException(ErrorCode.INVALID_INPUT.getMessage());
     }
 }
