@@ -24,7 +24,7 @@ public class Parser {
 
         String delimiter = ",|:";
 
-        Pattern pattern = Pattern.compile("//(.*?)\\n");
+        Pattern pattern = Pattern.compile("//(.*?)\\\\n");
         Matcher matcher = pattern.matcher(input);
         if (matcher.find()) {
             delimiter += '|' + matcher.group(1);
@@ -42,11 +42,11 @@ public class Parser {
             try {
                 result[i] = Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("잘못된 숫자가 입력되었습니다: " + number);
+                throw new IllegalArgumentException("잘못된 숫자가 입력되었습니다.");
             }
 
             if (result[i] < 0) {
-                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + result[i]);
+                throw new IllegalArgumentException("음수는 허용되지 않습니다");
             }
         }
 
