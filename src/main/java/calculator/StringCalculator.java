@@ -41,4 +41,19 @@ public class StringCalculator {
 
         return sum;
     }
+
+    private static int parsePositiveInt(String s) {
+        int value;
+        try {
+            value = Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+
+        if (value < 0) {
+            throw new IllegalArgumentException();
+        }
+        return value;
+    }
 }
+
