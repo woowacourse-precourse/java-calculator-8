@@ -2,12 +2,15 @@ package calculator.view;
 
 public class OutputView {
 
-    public static void printResult(int result) {
-        System.out.println("ê²°ê³¼ : " + result);
+    public void displayInputPrompt() {
+        System.out.println("µ¡¼ÀÇÒ ¹®ÀÚ¿­À» ÀÔ·ÂÇØ ÁÖ¼¼¿ä.");
     }
 
-    public static void printError(String errorMsg) {
-        System.out.println("ì—ëŸ¬ : " + errorMsg);
+    public void displayResult(int result) {
+        System.out.println("°á°ú : " + result);
     }
 
+    public void displayErrorMessage(String message) {
+        System.out.println("[ERROR] " + message);
+    }
 }
