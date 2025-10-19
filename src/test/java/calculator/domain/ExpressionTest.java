@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import calculator.domain.vo.Expression;
+
 class ExpressionTest {
 
     @Test

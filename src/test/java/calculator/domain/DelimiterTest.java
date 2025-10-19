@@ -6,6 +6,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import calculator.domain.vo.Delimiter;
+import calculator.domain.vo.Expression;
+
 class DelimiterTest {
 
     @Test

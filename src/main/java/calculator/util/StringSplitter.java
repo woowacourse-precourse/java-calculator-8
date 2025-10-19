@@ -16,22 +16,12 @@ public class StringSplitter {
         }
 
         String targetString = extractTargetString(expression);
-        validateDelimiterPosition(targetString);
+        delimiter.validateTextFormat(targetString);
 
         String[] tokens = targetString.split(delimiter.getPattern());
 
         validateTokens(tokens);
         return tokens;
-    }
-
-    private static void validateDelimiterPosition(final String targetString) {
-        if (targetString.endsWith(",") || targetString.endsWith(":")) {
-            throw new IllegalArgumentException("구분자로 끝날 수 없습니다.");
-        }
-        if (targetString.contains(",,") || targetString.contains("::") || targetString.contains(",:")
-                || targetString.contains(":,")) {
-            throw new IllegalArgumentException("연속된 구분자는 사용할 수 없습니다.");
-        }
     }
 
     private static String extractTargetString(final Expression expression) {

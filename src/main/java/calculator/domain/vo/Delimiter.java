@@ -5,6 +5,8 @@ import static calculator.domain.DelimiterConstants.CUSTOM_DELIMITER_SUFFIX;
 
 public class Delimiter {
     private static final String DEFAULT_DELIMITER_PATTERN = "[,:]";
+    private static final String COMMA = ",";
+    private static final String COLON = ":";
     private static final int MINIMUM_CUSTOM_DELIMITER_LENGTH = 4;
 
     private final String pattern;
@@ -49,5 +51,33 @@ public class Delimiter {
 
     public String getPattern() {
         return pattern;
+    }
+
+    public void validateTextFormat(final String text) {
+        if (isDefaultDelimiter()) {
+            validateDefaultDelimiterFormat(text);
+        }
+    }
+
+    private boolean isDefaultDelimiter() {
+        return DEFAULT_DELIMITER_PATTERN.equals(pattern);
+    }
+
+    private void validateDefaultDelimiterFormat(final String text) {
+        validateDelimiterAtEnd(text);
+        validateConsecutiveDelimiters(text);
+    }
+
+    private void validateDelimiterAtEnd(final String text) {
+        if (text.endsWith(COMMA) || text.endsWith(COLON)) {
+            throw new IllegalArgumentException("구분자로 끝날 수 없습니다.");
+        }
+    }
+
+    private void validateConsecutiveDelimiters(final String text) {
+        if (text.contains(COMMA + COMMA) || text.contains(COLON + COLON)
+                || text.contains(COMMA + COLON) || text.contains(COLON + COMMA)) {
+            throw new IllegalArgumentException("연속된 구분자는 사용할 수 없습니다.");
+        }
     }
 }

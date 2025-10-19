@@ -1,7 +1,7 @@
 package calculator.util;
 
-import calculator.domain.Delimiter;
-import calculator.domain.Expression;
+import calculator.domain.vo.Delimiter;
+import calculator.domain.vo.Expression;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
