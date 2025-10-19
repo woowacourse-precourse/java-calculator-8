@@ -24,14 +24,14 @@ public class Number {
 
     Number add(Number other) {
         if (other == null) {
-            throw new IllegalArgumentException("더할 값이 null입니다.");
+            throw new IllegalArgumentException("더할 값이 null입니다");
         }
         return new Number(this.value + other.value);
     }
 
     private static void validateNonNegative(int value) {
         if (value < ZERO_INT) {
-            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
+            throw new IllegalArgumentException("음수는 허용되지 않습니다");
         }
     }
 
@@ -39,7 +39,7 @@ public class Number {
         try {
             return Integer.parseInt(s.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + s + "'");
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다");
         }
     }
 
