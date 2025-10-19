@@ -65,6 +65,9 @@ public class InputView {
     }
 
     public List<Integer> getNumbers(String input, String regex) {
+        if (input.isEmpty()) {
+            return null;
+        }
         return Arrays.stream(input.split(regex))
                 .map(Integer::parseInt).collect(Collectors.toList());
     }
@@ -86,7 +89,7 @@ public class InputView {
     }
 
     public void validateInput(String input) {
-        if (input == null || input.isBlank()) {
+        if (!input.isEmpty() && input.isBlank()) {
             throw new IllegalArgumentException(EXCEPTION_NOT_BLANK);
         }
     }

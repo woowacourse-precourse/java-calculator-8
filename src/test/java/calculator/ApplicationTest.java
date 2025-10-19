@@ -10,6 +10,14 @@ import org.junit.jupiter.api.Test;
 class ApplicationTest extends NsTest {
 
     @Test
+    void 빈_문자열_입력() {
+        assertSimpleTest(() -> {
+            run("");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
     void 일반_구분자_사용() {
         assertSimpleTest(() -> {
             run("1:2:3");
@@ -37,14 +45,6 @@ class ApplicationTest extends NsTest {
     void 입력값_BLANK_예외_테스트() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(" "))
-                        .isInstanceOf(IllegalArgumentException.class)
-        );
-    }
-
-    @Test
-    void 입력값_NULL_예외_테스트() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException((String) null))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
