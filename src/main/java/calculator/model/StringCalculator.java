@@ -1,11 +1,8 @@
 package calculator.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 // 핵심 로직 클래스.
 public class StringCalculator {
-    private final DelimiterExtracter extracter = new DelimiterExtracter();
+    private final DelimiterExtractor extractor = new DelimiterExtractor();
     private String input = "";
 
     public StringCalculator(String input) {
@@ -17,17 +14,20 @@ public class StringCalculator {
 
         if (input != null && !input.isBlank()){
 //            System.out.println("input is not empty.");
-            List<String> delimiters = new ArrayList<>(List.of(",", ":"));   // 구분자 리스트.
 
-            if (extracter.hasCustomDelimiter(input)){
+            if (extractor.hasCustomDelimiter(input)){
                 String customDelimiter = "";
 
-                customDelimiter = extracter.getCustomDelimiter(input);
+                customDelimiter = extractor.getCustomDelimiter(input);
                 System.out.println(customDelimiter);
 
-                input = extracter.stripCustomDelimiterHeader(input);
+                input = extractor.stripCustomDelimiterHeader(input);
                 System.out.println(input);
 
+                strArr = extractor.splitByDelimiters(input);
+                for (String s : strArr){
+                    System.out.println(s);
+                }
             } else {
                 System.out.println("there isn't any custom delimiter");
             }
