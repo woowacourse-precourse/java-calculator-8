@@ -26,7 +26,11 @@ public class Numbers {
 
     // 음수가없는지 검증
     private void validateNoNegative() {
-
+        for (Integer value : values) {
+            if (value < 0) {
+                throw new IllegalArgumentException();
+            }
+        }
     }
 
     public int sum() {
