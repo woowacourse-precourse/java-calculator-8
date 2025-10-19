@@ -20,11 +20,11 @@ class DelimiterStrategyFactoryTest {
     }
 
     @Test
-    @DisplayName("기본 전략 리스트에 3개의 전략이 포함된다")
+    @DisplayName("기본 전략 리스트에 4개의 전략이 포함된다")
     void 기본_전략_개수_테스트() {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
-        assertThat(strategies).hasSize(3);
+        assertThat(strategies).hasSize(4);
     }
 
     @Test
@@ -44,19 +44,19 @@ class DelimiterStrategyFactoryTest {
     }
 
     @Test
-    @DisplayName("DelimiterExtractor가 첫 번째 전략이다")
-    void DelimiterExtractor_첫_번째_테스트() {
+    @DisplayName("DelimiterExtractor가 세 번째 전략이다")
+    void DelimiterExtractor_세_번째_테스트() {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
-        assertThat(strategies.get(0)).isInstanceOf(DelimiterExtractor.class);
+        assertThat(strategies.get(2)).isInstanceOf(DelimiterExtractor.class);
     }
 
     @Test
-    @DisplayName("JsonDelimiterStrategy가 두 번째 전략이다")
-    void JsonDelimiterStrategy_두_번째_테스트() {
+    @DisplayName("JsonDelimiterStrategy가 네 번째 전략이다")
+    void JsonDelimiterStrategy_네_번째_테스트() {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
-        assertThat(strategies.get(1)).isInstanceOf(JsonDelimiterStrategy.class);
+        assertThat(strategies.get(3)).isInstanceOf(JsonDelimiterStrategy.class);
     }
 
     @Test
@@ -68,11 +68,27 @@ class DelimiterStrategyFactoryTest {
     }
 
     @Test
-    @DisplayName("CsvDelimiterStrategy가 세 번째 전략이다")
-    void CsvDelimiterStrategy_세_번째_테스트() {
+    @DisplayName("기본 전략 리스트에 JsonFileDelimiterStrategy가 포함된다")
+    void JsonFileDelimiterStrategy_포함_테스트() {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
-        assertThat(strategies.get(2)).isInstanceOf(CsvDelimiterStrategy.class);
+        assertThat(strategies).anyMatch(s -> s instanceof JsonFileDelimiterStrategy);
+    }
+
+    @Test
+    @DisplayName("CsvDelimiterStrategy가 첫 번째 전략이다")
+    void CsvDelimiterStrategy_첫_번째_테스트() {
+        List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
+
+        assertThat(strategies.get(0)).isInstanceOf(CsvDelimiterStrategy.class);
+    }
+
+    @Test
+    @DisplayName("JsonFileDelimiterStrategy가 두 번째 전략이다")
+    void JsonFileDelimiterStrategy_두_번째_테스트() {
+        List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
+
+        assertThat(strategies.get(1)).isInstanceOf(JsonFileDelimiterStrategy.class);
     }
 
     @Test

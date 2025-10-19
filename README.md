@@ -88,6 +88,18 @@ CSV 파일(`number.csv`)이나 JSON 입력 등 다양한 입력 형태를 지원
 * CSV 파일 내부가 단순 쉼표 구분 구조(`1,2,3,4`)인 경우 그대로 처리됨
   * `RegexFactory.getCustomRegex(",")` 사용
 
+#### JsonFileDelimiterStrategy
+
+* `.json` 확장자로 끝나는 입력을 감지 (`numbers.json`)
+* `FileLoader`를 통해 파일 내용을 로드한 후 `JsonDelimiterStrategy`를 재사용해 파싱 처리
+* 클래스패스와 파일 시스템 모두 지원
+
+#### FileLoader
+
+* 파일 읽기 공통 유틸 클래스
+* 클래스패스 및 파일 시스템에서 파일을 읽어 문자열로 반환
+* 해당 파일을 찾을 수 없을 경우 `IllegalArgumentException`발생
+
 #### `CompositeDelimiterStrategy`
 
 * 여러 `DelimiterStrategy`를 리스트로 관리하여 체인 형태로 실행
@@ -121,7 +133,8 @@ CSV 파일(`number.csv`)이나 JSON 입력 등 다양한 입력 형태를 지원
 * 잘못된 숫자 형식 → `"유효하지 않은 숫자입니다: ..."`
 * 빈 입력 → `0` 반환
 * 음수 입력 → `"음수는 입력할 수 없습니다: ..."`
-* 존재하지 않는 CSV 파일 입력 → `"CSV 파일을 읽을 수 없습니다: ..."`
+* 존재하지 않는 CSV 파일 입력 → `"파일을 읽을 수 없습니다: ..."`
+* 존재하지 않는 JSON 파일 입력 → `"파일을 읽을 수 없습니다: ..."`
 
 ---
 
@@ -161,4 +174,9 @@ numbers.csv
 덧셈할 문자열을 입력해 주세요.
 1,-2,3
 Exception in thread "main" java.lang.IllegalArgumentException: 음수는 입력할 수 없습니다: -2
+```
+```md
+덧셈할 문자열을 입력해 주세요.
+numbers.json
+결과 : 15
 ```

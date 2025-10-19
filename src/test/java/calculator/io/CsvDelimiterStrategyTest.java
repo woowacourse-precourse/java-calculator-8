@@ -75,7 +75,7 @@ class CsvDelimiterStrategyTest {
 
         assertThatThrownBy(() -> strategy.parse(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("CSV 파일을 읽을 수 없습니다");
+                .hasMessageContaining("파일을 읽을 수 없습니다");
     }
 
     @Test
