@@ -10,7 +10,10 @@ public class CustomDelimiterExtractor {
 	public Set<String> extract(String s) {
 		customDelimiterValidator.validate(s);
 
-		String customDelimiter = s.substring(2, 3);
+		int prefixDelimiterIndex = s.indexOf("//");
+		int suffixDelimiterIndex = s.indexOf("\n");
+		String customDelimiter = s.substring(prefixDelimiterIndex, suffixDelimiterIndex);
+
 		delimiters.add(customDelimiter);
 
 		return delimiters;
