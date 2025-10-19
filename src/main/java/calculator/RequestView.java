@@ -9,4 +9,8 @@ public class RequestView {
         System.out.print("결과 : ");
         System.out.println(result);
     }
+
+    public void printMessage(String message) {
+        
+    }
 }
