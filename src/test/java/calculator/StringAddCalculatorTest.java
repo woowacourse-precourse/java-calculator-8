@@ -57,6 +57,24 @@ public class StringAddCalculatorTest {
         assertThatThrownBy(() -> calc.add("//|\n1|x|3"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+    @Test
+    @DisplayName("F05: 기본 구문자에서 음수면 예외")
+    void 기본구문자_음수_예외(){
+        assertThatThrownBy(() -> calc.add("-1,2,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+    @Test
+    @DisplayName("F05:커스텀 구분자에서 음수면 예외")
+    void 커스텀구분자_음수_예외(){
+        assertThatThrownBy(() -> calc.add("\\;\n1;-2;3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+    @Test
+    @DisplayName("F05:공백 포함 음수도 예외")
+    void 공백포함_음수_예외() {
+        assertThatThrownBy(()->calc.add("1,-2,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
 
 
