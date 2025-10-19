@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public class CustomDelimiterParser {
 
-    private static final String LINE_BREAK_PATTERN = "\\\\n";
+    private static final String LINE_BREAK_PATTERN = "\n";
     private static final String CUSTOM_PREFIX = "//";
 
     public ParsedInput parse(String input) {
@@ -38,7 +38,6 @@ public class CustomDelimiterParser {
     }
 
     public static class ParsedInput {
-
         private final String delimiter;
         private final String body;
 

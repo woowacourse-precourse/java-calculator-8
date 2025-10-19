@@ -20,6 +20,11 @@ public class StringCalculatorController {
         String input = InputView.readLine();
 
         try {
+            if (input == null || input.isBlank()) {
+                OutputView.printResult(0);
+                return;
+            }
+
             inputValidator.validate(input);
 
             int result;
