@@ -6,6 +6,7 @@ public class Calculator {
 
     private String targetString;
     private String delimiter = "[,:]";
+    private int result = 0;
 
     public void run() {
         getUserInput();
@@ -39,6 +40,28 @@ public class Calculator {
     }
 
     private void sum() {
+        String[] values = extractValues();
+        try {
+            for (String value : values) {
+
+                int parsedInt = Integer.parseInt(value);
+
+                if (parsedInt < 0) {
+                    throw new IllegalArgumentException();
+                }
+
+                result += parsedInt;
+            }
+        } catch (Exception e) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private String[] extractValues() {
+        if (targetString.isEmpty()) {
+            return new String[0];
+        }
+        return targetString.split(delimiter);
     }
 
     private void printResult() {
