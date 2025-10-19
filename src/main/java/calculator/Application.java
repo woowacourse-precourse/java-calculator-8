@@ -15,6 +15,7 @@ public class Application {
         if (output.startsWith("//")) {
             output = output.substring(2);
             String[] parse = output.split("\\\\n");
+            validateCustomDelimiterFormat(parse);
 
             String customDelimiter = parse[0];
             values = parse[1].split("[,:" + Pattern.quote(customDelimiter) + "]");
@@ -29,12 +30,20 @@ public class Application {
     private static int sum(String[] values) {
         int sum = 0;
         for (String value : values) {
-            int valueInt = Integer.parseInt(value);
+            int valueInt = parseToInteger(value);
 
             validatePositive(valueInt);
             sum += valueInt;
         }
         return sum;
+    }
+
+    private static int parseToInteger(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
     }
 
     private static void validatePositive(int value) {
@@ -48,6 +57,12 @@ public class Application {
             return "0";
         }
         return input;
+    }
+
+    private static void validateCustomDelimiterFormat(String[] parse) {
+        if (parse.length != 2) {
+            throw new IllegalArgumentException();
+        }
     }
 
 }

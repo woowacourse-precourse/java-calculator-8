@@ -19,8 +19,8 @@
 
 ### 4. 예외 처리
 - [x] 음수 입력 시 IllegalArgumentException 발생
-- [ ] 숫자로 변환할 수 없는 값 입력 시 IllegalArgumentException 발생
-- [ ] 잘못된 형식의 커스텀 구분자 입력 시 IllegalArgumentException 발생
+- [x] 숫자로 변환할 수 없는 값 입력 시 IllegalArgumentException 발생
+- [x] 잘못된 형식의 커스텀 구분자 입력 시 IllegalArgumentException 발생
 
 ### 5. 결과 출력
 - [ ] 계산 결과를 "결과 : {합계}" 형식으로 출력
