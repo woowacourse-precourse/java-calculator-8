@@ -17,7 +17,6 @@ public class Calculator {
      * @throws IllegalArgumentException 음수 입력, 잘못된 형식, 정수 범위 초과 시
      */
     public int calculate(String input) {
-
         String delimiter;
         boolean isCustomDelimiter = false;
 
@@ -30,10 +29,8 @@ public class Calculator {
 
             if (endOfCustomIdx != -1) { // 커스텀 구분자 형식인 경우
                 delimiter = input.substring(2, endOfCustomIdx);
-
                 input = input.substring(endOfCustomIdx + 2);
                 isCustomDelimiter = true;
-
             } else { // 커스텀 구분자 형식이 아닌 경우
                 throw new IllegalArgumentException("유효하지 않은 커스텀 구분자 형식입니다. " +
                         "\\n이 존재하지 않거나 잘못된 문자열이 포함되어 있습니다.");
@@ -46,10 +43,8 @@ public class Calculator {
         if (isCustomDelimiter) {
             // 커스텀 구분자가 정규표현식 특수 문자로 인식되는 것을 방지
             tokenArr = input.split(Pattern.quote(delimiter));
-
         } else {
             tokenArr = input.split(delimiter);
-
         }
 
         int sumOfTokens = 0;

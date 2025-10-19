@@ -104,7 +104,6 @@ public class CalculatorTest {
     void 커스텀_구분자_사용하여_공백이_포함된_빈_토큰_처리() {
         // when & then
         assertThat(calculator.calculate("//;\\n1;     ;3")).isEqualTo(4);
-
     }
 
     // -- 4. 잘못된 입력 예외 처리
@@ -127,7 +126,6 @@ public class CalculatorTest {
         // when & then
         assertThatThrownBy(() -> calculator.calculate("1,123456789012345,3"))
                 .isInstanceOf(IllegalArgumentException.class);
-
     }
 
     @Test
