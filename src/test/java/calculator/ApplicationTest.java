@@ -47,6 +47,30 @@ class ApplicationTest extends NsTest {
         }
     }
 
+    @Test
+    void 구분자로_2글자_이상_입력_실패() {
+        String[] testCases = {
+                "////\\n1/2:3,4",
+                "//\\\\\\n1,2:3\\4",
+                "//^^^\\n1,2:3^4",
+                "//[[[\\n1,2:3[4",
+                "//]]]]\\n1,2:3]4",
+                "//|||||||\\n1,2:3|4",
+                "//--\\n1,2:3-4"
+        };
+
+        for (int i=0; i<testCases.length; i++) {
+            String testCase = testCases[i];
+            int num = i+1;
+            assertSimpleTest(() -> {
+                System.out.println("테스트 케이스 " + num  + " = " + testCase);
+                assertThatThrownBy(() -> runException(testCase))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage("커스텀 구분자는 문자(한 글자)여야 합니다.");
+            });
+        }
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
