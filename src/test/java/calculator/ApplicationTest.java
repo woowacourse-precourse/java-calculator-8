@@ -34,6 +34,15 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("콜론 구분자를 가지는 문자열을 숫자의 합으로 반환")
+    void inputIsColon() {
+        assertSimpleTest(() -> {
+            run("1:2");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
