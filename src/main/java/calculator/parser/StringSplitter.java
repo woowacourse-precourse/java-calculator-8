@@ -14,8 +14,6 @@ public class StringSplitter {
         }
 
         String delimiterRegex = buildDelimiterRegex(delimiters);
-
-        validateOnlyAllowedCharacters(input, delimiters);
         String[] tokens = input.split(delimiterRegex, -1);
         validateTokens(tokens);
         return tokens;
@@ -25,20 +23,6 @@ public class StringSplitter {
         return delimiters.stream()
                 .map(Pattern::quote) // 특수문자 안전하게 처리
                 .collect(Collectors.joining("|"));
-    }
-
-    // 입력 문자열 내 모든 문자가 허용된 구분자 혹은 숫자인지 검증
-    private static void validateOnlyAllowedCharacters(String input, Set<String> delimiters) {
-        for (String delimiter : delimiters) {
-            // 다중 문자 구분자가 포함된 경우 제외
-            input = input.replace(delimiter, "");
-        }
-
-        for (char ch : input.toCharArray()) {
-            if (!Character.isDigit(ch)) {
-                throw new IllegalArgumentException("잘못된 구분자 사용: 등록되지 않은 구분자가 포함되어 있습니다.");
-            }
-        }
     }
 
     // 연속 구분자, 구분자로 끝나는 입력 방지

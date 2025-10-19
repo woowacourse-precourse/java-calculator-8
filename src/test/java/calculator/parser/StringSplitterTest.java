@@ -68,16 +68,6 @@ class StringSplitterTest {
     }
 
     @Test
-    void 등록되지_않은_구분자가_있으면_예외를_던진다() {
-        String input = "1@2,3";
-        Set<String> delimiters = Set.of(",", ":");
-
-        assertThatThrownBy(() -> StringSplitter.split(input, delimiters))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("등록되지 않은 구분자");
-    }
-
-    @Test
     void 등록된_커스텀_구분자는_예외를_던지지_않는다() {
         String input = "1;2;3";
         Set<String> delimiters = Set.of(",", ":", ";");
@@ -94,5 +84,16 @@ class StringSplitterTest {
         String[] result = StringSplitter.split(input, delimiters);
 
         assertThat(result).containsExactly("1", "2", "3");
+    }
+
+    // 💡 추가: 숫자 형식 관련 입력은 Splitter가 검사하지 않는다.
+    @Test
+    void 숫자가_아니거나_음수가_포함되어도_예외를_던지지_않는다() {
+        // 실제 검증은 PositiveNumber가 처리하므로 Splitter에서는 통과해야 함
+        String input = "1,-1,a,2";
+        Set<String> delimiters = Set.of(",", ":");
+
+        assertThatCode(() -> StringSplitter.split(input, delimiters))
+                .doesNotThrowAnyException();
     }
 }
