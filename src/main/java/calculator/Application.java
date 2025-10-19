@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
@@ -15,6 +17,12 @@ public class Application {
         }
 
         String delimiter = "[,;]";
+
+        if (line.startsWith("//")){
+            char custom = line.charAt(2);
+            delimiter = "[,:]|" + Pattern.quote(String.valueOf(custom));
+            line = line.substring(5);
+        }
 
         String [] lineparts = line.split(delimiter);
 
