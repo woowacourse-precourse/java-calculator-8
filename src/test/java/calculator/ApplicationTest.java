@@ -17,6 +17,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 안내_문구를_먼저_출력한다() {
+        assertSimpleTest(() -> {
+            run("1,2,3");
+            assertThat(output()).startsWith("덧셈할 문자열을 입력해 주세요.");
+        });
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("-1,2,3"))
