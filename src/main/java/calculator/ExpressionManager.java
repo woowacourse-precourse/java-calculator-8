@@ -51,7 +51,7 @@ public class ExpressionManager {
 
     private static String extractExpression(String rawExpression, Delimiter delimiter) {
         int start = CUSTOM_DELIMITER_COMMAND_PREFIX.length() +
-                delimiter.getDelimiters().length() +
+                delimiter.getCustomDelimiter().length() +
                 CUSTOM_DELIMITER_COMMAND_POSTFIX.length();
 
         return rawExpression.substring(start);
