@@ -4,7 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 class StringCalculatorTest {
 
@@ -31,5 +32,19 @@ class StringCalculatorTest {
             assertThatThrownBy(() -> StringCalculator.sum(in))
                     .isInstanceOf(IllegalArgumentException.class);
         }
+    }
+    @Test
+    @DisplayName("기본 구분자(, :)로 토큰 분리 후 합산.")
+    void sumWithDelimiters() {
+
+        // given
+        Map<String, Integer> inputs = new LinkedHashMap<>();
+        inputs.put("1,2",    3);
+        inputs.put("1:2:3",  6);
+        inputs.put("1,2:3",  6);
+
+        inputs.forEach((key, vel) ->
+                assertThat(StringCalculator.sum(key)).isEqualTo(vel)
+        );
     }
 }
