@@ -22,7 +22,7 @@ public class CalculatorModel {
         // 문자 하나씩 구분자 리스트에 추가
         for (int i = 2; i < index; i++) {
             String newDelimiter = userInput.substring(i, i + 1);
-            delimiterList.add(newDelimiter);
+            addDelimiterList(newDelimiter);
         }
 
         return userInput.substring(index + 2);
@@ -31,5 +31,16 @@ public class CalculatorModel {
     public String delimiterToRegex() {
         String delimiters = String.join("", delimiterList);
         return "[" + delimiters + "]";
+    }
+
+    private void addDelimiterList(String newDelimiter) {
+        String escapeCharacters = "^-[]\\";
+
+        // 정규 표현식 생성 시 다른 의미를 가질 수 있는 것들에 대해 이스케이프 처리
+        if (escapeCharacters.contains(newDelimiter)) {
+            delimiterList.add("\\" + newDelimiter);
+        } else {
+            delimiterList.add(newDelimiter);
+        }
     }
 }
