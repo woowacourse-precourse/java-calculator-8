@@ -25,12 +25,9 @@ public class Calculator {
     }
 
     private static int parseIntOrThrow(String s) {
-        try {
-            return Integer.parseInt(s);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + s + "'");
-        }
+        return Number.of(s).intValue();
     }
+
 
     private static void validateNonNegative(int value) {
         if (value < ZERO) {
