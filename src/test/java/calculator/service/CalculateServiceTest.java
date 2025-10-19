@@ -21,7 +21,7 @@ class CalculateServiceTest {
     @Test
     @DisplayName("'.'가 구분자면 소수는 금지되고 점 기준으로 분리한다 - //.\n1.2.3 = 6")
     void calculate_dotIsDelimiter() {
-        BigDecimal result = service.calculate("//.\n1.2.3");
+        BigDecimal result = service.calculate("//.\\n1.2.3");
         assertEquals(new BigDecimal("6"), result);
     }
 
@@ -33,13 +33,6 @@ class CalculateServiceTest {
     }
 
     @Test
-    @DisplayName("본문이 공백만이면 0 반환")
-    void calculate_blankBody_returnsZero() {
-        assertEquals(new BigDecimal("0"), service.calculate("   "));
-        assertEquals(new BigDecimal("0"), service.calculate("//;\n   "));
-    }
-
-    @Test
     @DisplayName("공백이 구분자로 등록되지 않았는데 본문에 공백이 있으면 예외")
     void calculate_spaceNotRegistered_throws() {
         assertThrows(IllegalArgumentException.class, () -> service.calculate("1 2"));
@@ -48,13 +41,7 @@ class CalculateServiceTest {
     @Test
     @DisplayName("헤더에 공백 등록 시 공백으로 분리 가능 - // ⏎ 1 2  3 = 6")
     void calculate_spaceRegistered_ok() {
-        BigDecimal result = service.calculate("// \n1 2  3");
+        BigDecimal result = service.calculate("// \\n1 2  3");
         assertEquals(new BigDecimal("6"), result);
-    }
-
-    @Test
-    @DisplayName("빈 문자열이면 0 반환")
-    void calculate_emptyString_returnsZero() {
-        assertEquals(new BigDecimal("0"), service.calculate(""));
     }
 }

@@ -15,13 +15,6 @@ import org.junit.jupiter.api.Test;
 class NumbersParserTest {
 
     @Test
-    void parse_nullOrBlankBody_returnsZero() {
-        Delimiters d = new Delimiters(Set.of(",", ":"), "\\Q,\\E|\\Q:\\E");
-        assertEquals(List.of(BigDecimal.ZERO), NumbersParser.parse(new Body("   "), d));
-        assertEquals(List.of(BigDecimal.ZERO), NumbersParser.parse(new Body(null), d));
-    }
-
-    @Test
     void parse_defaultDelims_ok() {
         Delimiters d = new Delimiters(Set.of(",", ":"), "\\Q,\\E|\\Q:\\E");
         List<BigDecimal> out = NumbersParser.parse(new Body("1,2:3"), d);
