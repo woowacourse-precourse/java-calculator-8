@@ -7,10 +7,12 @@ import java.util.regex.Pattern;
 public class DelimiterExtractor {
     private static final String HEADER_PREFIX = "//";
     private static final String HEADER_SUFFIX = "\\n";
-    private String custom = "";
+    private String customDelimiter = "";
 
     public boolean hasCustomDelimiter(String input){
+
         return input.startsWith(HEADER_PREFIX);
+
     }
 
     public String getCustomDelimiter(String input){
@@ -19,10 +21,10 @@ public class DelimiterExtractor {
         Matcher matcher = pattern.matcher(input);
 
         if (matcher.find()){
-            custom = matcher.group(1);
+            customDelimiter = matcher.group(1);
         }
 
-        return custom;
+        return customDelimiter;
     }
 
     public String stripCustomDelimiterHeader(String input){
@@ -32,11 +34,7 @@ public class DelimiterExtractor {
         return input;
     }
 
-    public String[] splitByDelimiters(String input){
-        String[] strArr;
-
-        strArr = input.split(",|:|" + custom);
-
-        return strArr;
+    public String getCustomDelimiter(){
+        return customDelimiter;
     }
 }
