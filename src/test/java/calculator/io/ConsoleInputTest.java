@@ -1,0 +1,28 @@
+package calculator.io;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+class ConsoleInputTest {
+    private final java.io.InputStream originalIn = System.in;
+
+    @AfterEach
+    void tearDown() {
+        System.setIn(originalIn);
+    }
+
+    @Test
+    void 입력_테스트() {
+        String input = "   1,2:3   \n";
+        System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
+
+        Input view = new ConsoleInput();
+        String line = view.readLine();
+
+        assertEquals("   1,2:3   ", line);
+    }
+}
