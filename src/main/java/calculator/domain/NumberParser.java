@@ -56,7 +56,8 @@ public class NumberParser {
         String numbersPart = matcher.group(2);
         validateCustomNumbers(numbersPart, delimiter);
 
-        String[] tokens = numbersPart.split(Pattern.quote(delimiter));
+        String combinedDelimiter = "[,:" + Pattern.quote(delimiter) + "]";
+        String[] tokens = numbersPart.split(combinedDelimiter);
         return convertTokensToNumbers(tokens);
     }
 
@@ -64,7 +65,7 @@ public class NumberParser {
     private void validateCustomNumbers(String numbersPart, String delimiter) {
 //        Pattern.quote()을 사용하는 이유와 기능, 정규표현식에서 특수문자를 안전하게 그대로 취급하기 위해 사용
 //        delimiter의 값이 정규표현식에서 특수한 의미를 가진 문자일 가능성 때문에 사용
-        String allowed = "^[0-9" + Pattern.quote(delimiter) + "]+$";
+        String allowed = "^[0-9,:" + Pattern.quote(delimiter) + "]+$";
         if (!numbersPart.matches(allowed)) {
             throw new IllegalArgumentException("잘못된 값: 커스텀 구분자 외의 문자가 포함됨");
         }

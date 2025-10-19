@@ -55,6 +55,18 @@ public class NumberParserTest {
         assertThat(result).containsExactly(1, 2, 3);
     }
 
+    @Test
+    void 커스텀_구분자_여는_대괄호_사용() {
+        List<Integer> result = parser.parse("//[\n1[2[3");
+        assertThat(result).containsExactly(1, 2, 3);
+    }
+
+    @Test
+    void 커스텀구분자_기본구분자혼용() {
+        List<Integer> result = parser.parse("//[\n1,2:3[4");
+        assertThat(result).containsExactly(1, 2, 3, 4);
+    }
+
 //    음수는 -로 표현해야하는데 이미 구분자 외에 다른 문자가 포함되면 오류가 발생
 //    음수 자체가 안나옴
 //    @Test
@@ -87,13 +99,6 @@ public class NumberParserTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("커스텀 구분자 외의 문자가 포함됨");
     }
-
-    @Test
-    void 커스텀_구분자_여는_대괄호_사용() {
-        List<Integer> result = parser.parse("//[\n1[2[3");
-        assertThat(result).containsExactly(1, 2, 3);
-    }
-
 
 }
 
