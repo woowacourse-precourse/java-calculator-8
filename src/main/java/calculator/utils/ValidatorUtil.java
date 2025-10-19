@@ -1,8 +1,11 @@
 package calculator.utils;
 
 import calculator.common.ErrorMessage;
+import java.util.Set;
 
 public class ValidatorUtil {
+
+    private static final String BLANK_SPACE = " ";
 
     private ValidatorUtil() {
     }
@@ -29,6 +32,34 @@ public class ValidatorUtil {
         }
     }
 
+    public static void validateNumeric(final String token, final boolean dotIsDelimiter) {
+        if (isBlank(token)) {
+            throw new IllegalArgumentException("빈 문자열은 숫자가 될 수 없습니다.");
+        }
+
+        final String intPattern = "-?\\d+";
+        final String decPattern = "-?\\d+(?:\\.\\d+)?";
+        final String pattern = dotIsDelimiter ? intPattern : decPattern;
+
+        if (!token.matches(pattern)) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_NUMBER_TOKEN.getMessage());
+        }
+    }
+
+    public static void validateSpaceUsage(final String text, final Set<String> delimiters) {
+
+        if (text == null || text.isBlank()) {
+            return;
+        }
+
+        final boolean hasPlainSpace = text.contains(BLANK_SPACE);
+        final boolean spaceRegistered = delimiters.contains(BLANK_SPACE);
+
+        if (hasPlainSpace && !spaceRegistered) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_NUMBER_TOKEN.getMessage());
+        }
+    }
+
     private static boolean isNull(final String input) {
         return input == null;
     }
@@ -44,4 +75,5 @@ public class ValidatorUtil {
     private static boolean containsDigit(final String text) {
         return text.chars().anyMatch(Character::isDigit);
     }
+
 }
