@@ -138,6 +138,61 @@ CSV 파일(`number.csv`)이나 JSON 입력 등 다양한 입력 형태를 지원
 
 ---
 
+### 7. 메타데이터 (Metadata)
+
+* 입력 문자열 끝에 `;meta(...)` 구문을 추가하면, 연산자(`op`)나 출력 형식(`format`)을 지정할 수 있습니다.  
+* 이를 통해 동일한 입력 구조를 유지하면서도 다양한 연산 및 출력 포맷을 동적으로 제어할 수 있습니다.
+
+#### 문법
+```md
+<입력 문자열> ;meta(op=<연산자>, format=<출력형식>)
+```
+
+#### 지원 항목
+| 키 | 설명 | 기본값 | 예시 |
+|----|------|---------|------|
+| `op` | 연산자 (`+`, `-`, `*`, `/`) | `+` | `;meta(op=-)` |
+| `format` | 출력 형식 (`default`, `json` 등) | `default` | `;meta(format=json)` |
+
+#### 동작 예시
+| 입력 | 결과 |
+|------|------|
+| `1,2,3` | `결과 : 6` |
+| `1,2,3 ;meta(op=-)` | `결과 : -4` |
+| `2,3,4 ;meta(op=*)` | `결과 : 24` |
+| `8,2,2 ;meta(op=/)` | `결과 : 2` |
+| `numbers.csv ;meta(op=-, format=json)` | `{ "결과": -8 }` |
+
+#### 내부 동작 방식
+1. **`MetadataExtractor`**
+  - 입력 문자열 끝의 `;meta(...)`를 정규식으로 감지하고 `InputMetadata`로 변환
+  - `op`, `format` 키를 파싱하며 누락된 경우 기본값(`+`, `default`) 적용
+  - 원본 입력에서 메타데이터를 제거하여 다음 파서 단계로 전달
+2. **`InputDevice`**
+  - `MetadataExtractor`를 통해 `InputMetadata`를 추출하고,  
+    `ParseContext`에 함께 주입하여 전체 파이프라인으로 전달
+3. **`InputParser`**
+  - `InputMetadata.operator` 값을 기반으로 사칙연산 수행 (`+`, `-`, `*`, `/`)
+4. **`OutputDevice`**
+  - `InputMetadata.format` 값(`default`, `json`, …)에 따라 다른 `ResultFormatter`를 실행
+
+---
+
+### 8. 출력 포맷터 (Formatter)
+
+#### `PlainTextFormatter`
+- 기본 포맷(`default`) 혹은 포맷 미지정 시 사용
+- 출력 예시: `결과 : 6`
+
+#### `JsonResultFormatter`
+- JSON 포맷(`format=json`) 지정 시 사용
+- 출력 예시: `{ "결과": 6 }`
+
+#### `FormatterRegistry`
+- 등록된 포맷터 목록에서 `supports(format)`이 참인 구현체를 선택
+- 신규 포맷터를 추가하려면 `ResultFormatter`를 구현하고  
+  `FormatterFactory.defaultFormatters()`에 등록만 하면 자동 반영됩니다!
+
 ## 실행 예시
 
 ```md
@@ -179,4 +234,16 @@ Exception in thread "main" java.lang.IllegalArgumentException: 음수는 입력�
 덧셈할 문자열을 입력해 주세요.
 numbers.json
 결과 : 15
+```
+
+```md
+덧셈할 문자열을 입력해 주세요.
+1,2,3 ;meta(op=-)
+결과 : -4
+```
+
+```md
+덧셈할 문자열을 입력해 주세요.
+numbers.csv ;meta(op=-, format=json)
+{ "결과": -8 }
 ```

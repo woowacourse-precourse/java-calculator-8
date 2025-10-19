@@ -1,5 +1,6 @@
 package calculator.io;
 
+import calculator.parsing.InputMetadata;
 import calculator.parsing.InputRecord;
 import calculator.parsing.ParseContext;
 import camp.nextstep.edu.missionutils.Console;
@@ -18,10 +19,17 @@ public class InputDevice {
 
         String input = Console.readLine();
 
-        if (delimiterStrategy.hasCustomDelimiter(input)) {
-            return delimiterStrategy.parse(input);
+        InputMetadata metadata = MetadataExtractor.extract(input);
+        String cleaned = MetadataExtractor.strip(input);
+
+        ParseContext context;
+
+        if (delimiterStrategy.hasCustomDelimiter(cleaned)) {
+            context = delimiterStrategy.parse(cleaned);
+            return new ParseContext( context.inputRecord(), context.regexRecord(), metadata );
         }
 
-        return new ParseContext(new InputRecord(input));
+        context = new ParseContext(new InputRecord(cleaned));
+        return new ParseContext( context.inputRecord(), context.regexRecord(), metadata );
     }
 }
