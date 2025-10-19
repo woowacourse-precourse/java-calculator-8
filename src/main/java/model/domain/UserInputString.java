@@ -4,8 +4,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class UserInputString {
+    private Character customDelimiter;
     private final String inputString;
-    private static Character customDelimiter;
     private static final int CUSTOM_DELIMITER_INDEX = 2;
     private static final Pattern CUSTOM_DELIMITER_FORMAT_REGEX = Pattern.compile("^//(.)\\\\n");
     private static final Pattern BAD_DECIMAL_POINT_USAGE = Pattern.compile(
@@ -24,13 +24,12 @@ public class UserInputString {
         this.inputString = inputString;
     }
 
-    // 올바른 커스텀 구분자인지 검증하는 메서드
     private void validate(String userInputString) {
         if (userInputString == null) {
             throw new IllegalArgumentException("비어있는 문자열입니다.");
         }
 
-        if (isValidDecimalPointUsage(userInputString)) {
+        if (!isValidDecimalPointUsage(userInputString)) {
             throw new IllegalArgumentException("올바른 소수점 형태를 사용해주세요.");
         }
 
@@ -43,8 +42,6 @@ public class UserInputString {
                 throw new IllegalArgumentException("허용되지 않는 커스텀구분자 입니다.");
             }
 
-            validateChars(userInputString, customDelimiter);
-            return;
         }
 
         validateChars(userInputString, customDelimiter);
