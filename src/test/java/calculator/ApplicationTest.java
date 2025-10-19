@@ -3,6 +3,7 @@ package calculator;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.DisplayName;
@@ -72,10 +73,19 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("파싱된 문자열이 빈 문자열일 경우 0 반환")
-    void inputIsNull() {
+    void parsedStringIsEmpty() {
         assertSimpleTest(() -> {
             run(",");
             assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
+    @DisplayName("구분자 이외의 문자가 문자열에 존재하는 경우 예외 반환")
+    void inputContainsNonDelimiter() {
+        assertSimpleTest(() -> {
+            Exception exception = assertThrows(IllegalArgumentException.class, () -> run("1:2#3"));
+            assertThat(exception.getMessage()).contains("문자열에 설정하지 않은 구분자 문자가 존재합니다.");
         });
     }
 

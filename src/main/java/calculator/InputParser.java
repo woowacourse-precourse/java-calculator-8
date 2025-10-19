@@ -21,6 +21,10 @@ public class InputParser {
                 result[i] = 0;
                 continue;
             }
+
+            if (!tokens[i].matches("\\d+")) {
+                throw new IllegalArgumentException("문자열에 설정하지 않은 구분자 문자가 존재합니다.");
+            }
             result[i] = Integer.parseInt(tokens[i]);
         }
         return result;
