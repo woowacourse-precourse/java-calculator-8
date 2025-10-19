@@ -1,12 +1,11 @@
 package calculator.util;
 
-import calculator.domain.Delimiter;
-import calculator.domain.Expression;
+import calculator.domain.vo.Delimiter;
+import calculator.domain.vo.Expression;
 
-import java.util.Arrays;
+import static calculator.domain.DelimiterConstants.CUSTOM_DELIMITER_SUFFIX;
 
 public class StringSplitter {
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
 
     private StringSplitter() {
     }

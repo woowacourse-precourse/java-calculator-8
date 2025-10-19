@@ -1,9 +1,8 @@
-package calculator.domain;
+package calculator.domain.vo;
+
+import static calculator.domain.DelimiterConstants.CUSTOM_DELIMITER_PREFIX;
 
 public class Expression {
-    private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
-
     private final String value;
 
     public Expression(final String value) {

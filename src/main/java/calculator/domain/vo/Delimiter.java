@@ -1,10 +1,10 @@
-package calculator.domain;
+package calculator.domain.vo;
+
+import static calculator.domain.DelimiterConstants.CUSTOM_DELIMITER_START_INDEX;
+import static calculator.domain.DelimiterConstants.CUSTOM_DELIMITER_SUFFIX;
 
 public class Delimiter {
     private static final String DEFAULT_DELIMITER_PATTERN = "[,:]";
-    private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
-    private static final int CUSTOM_DELIMITER_START_INDEX = 2;
     private static final int MINIMUM_CUSTOM_DELIMITER_LENGTH = 4;
 
     private final String pattern;
