@@ -4,20 +4,15 @@ public class Calculator {
     private static final int ZERO = 0;
 
     public int calculateSum(String[] numberStrings) {
-        int sum = ZERO;
+        Number sum = Number.ZERO;
         for (String number : numberStrings) {
             if (isBlankOrNull(number)) {
                 continue;
             }
-            String trimmedNumber = number.trim();
-
-            final int value = parseIntOrThrow(trimmedNumber);
-
-            validateNonNegative(value);
-
-            sum += value;
+            Number num = Number.of(number);
+            sum = sum.add(num);
         }
-        return sum;
+        return sum.intValue();
     }
 
     private static boolean isBlankOrNull(String s) {
