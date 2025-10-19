@@ -36,6 +36,10 @@ public class InputParser {
         int endIndex = findHeaderEndIndex(input);
 
         String customDelimiter = input.substring(startIndex, endIndex);
+        if (CUSTOM_HEADER_POSTFIX.equals(customDelimiter)) {
+            throw new IllegalArgumentException("\\n은 구분자로 사용할 수 없습니다.");
+        }
+
         if (customDelimiter.isEmpty()) {
             throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
         }
