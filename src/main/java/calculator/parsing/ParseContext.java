@@ -1,5 +1,7 @@
 package calculator.parsing;
 
+import calculator.input.metadata.InputMetadata;
+
 public record ParseContext(InputRecord inputRecord, RegexRecord regexRecord, InputMetadata inputMetadata) {
 
     public ParseContext(InputRecord inputRecord) {
