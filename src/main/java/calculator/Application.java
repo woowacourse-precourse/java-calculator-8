@@ -27,6 +27,7 @@ class StringCalculator {
         text = text.replace("\\n", "\n");
 
         String[] numbers;
+        String numberString = text;
 
         if (text.startsWith("//")) {
             // 줄바꿈 문자 인덱스 번호
@@ -37,23 +38,28 @@ class StringCalculator {
                 throw new IllegalArgumentException("Custom separator format is invalid.");
             }
             String customSeparator = text.substring(2, newLineIndex);
-            String numberString = text.substring(newLineIndex + 1); // 줄바꿈 문자 다음 인덱스부터 문자열 반환
+            numberString = text.substring(newLineIndex + 1); // 줄바꿈 문자 다음 인덱스부터 문자열 반환
 
             // String의 split() 메소드가 구분자를 단순한 글자가 아닌 정규표현식으로 인식 -> Pattern.quote()로 해결
             numbers = numberString.split(Pattern.quote(customSeparator));
         } else { // 쉼표(,) 또는 콜론(:)을 구분자로 가지는 경우
             // 기본 구분자 통일
             String basicSeperator = text.replace(':', ','); // 기본 구분자 통일
+            basicSeperator = basicSeperator.replace('\n', ',');
             numbers = basicSeperator.split(",");
+
+            // 예외 케이스: 입력이 1\n2:3 인 경우
         }
         int sum = 0;
         for (String s : numbers) {
-            if (s.isEmpty()) continue;
+            if (s.isEmpty()) {
+                continue;
+            }
 
             int number;
             // 예외 처리 구문
             try {
-                number = Integer.parseInt(s);
+                number = Integer.parseInt(s.trim());
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("숫자만 입력 가능합니다.");
             }
