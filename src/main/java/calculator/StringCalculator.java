@@ -29,12 +29,18 @@ public class StringCalculator {
     }
 
     private String getDelimiter(String input) {
-        // 일단 기본 구분자만
+        if (input.startsWith("//")) {
+            int delimiterEndIndex = input.indexOf('\n');
+            String customDelimiter = input.substring(2, delimiterEndIndex);
+            return "[" + customDelimiter + ",:]";
+        }
         return "[.:]";
     }
 
     private String getNumbersText(String input) {
-        // 일단 입력값 그대로 반환
+        if (input.startsWith("//")) {
+            return input.substring(input.indexOf('\n') + 1);
+        }
         return input;
     }
 
