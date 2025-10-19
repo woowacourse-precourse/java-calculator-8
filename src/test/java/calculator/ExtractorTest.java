@@ -24,15 +24,6 @@ class ExtractorTest {
         assertEquals("-", delimiter.getCustomDelimiter());
     }
 
-    @Test
-    void 구분자가_없을_때_구분자를_추출하려고하면_예외를_던진다() throws Exception {
-        String input = "1,2,3";
-        Extractor extractor = new Extractor();
-
-        assertThrows(IllegalArgumentException.class, () -> extractor.extractDelimiter(input));
-    }
-
-
     @ParameterizedTest
     @ValueSource(strings = {"//--\\n1", "//11\\n1", "//+=\\n"})
     void 커스텀_구분자의_길이는_1이다(String input) throws Exception {

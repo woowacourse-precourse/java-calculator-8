@@ -9,14 +9,17 @@ public class Extractor {
     private final Pattern delimiterPattern = Pattern.compile("(//[^\\da-zA-Z가-힣]\\\\n).*");
 
     public Delimiter extractDelimiter(String input) {
-        validate(input);
-        char delimiter = input.charAt(2);
-        return new Delimiter(String.valueOf(delimiter));
+        if (input.startsWith("//")) {
+            return findCustomDelimiter(input);
+        }
+        return new Delimiter();
     }
 
-    // TODO: 숫자 패턴 확인
-    public List<Integer> extractNumbers(String numbers, Delimiter delimiter) {
+    public List<Integer> extractNumbers(String input, Delimiter delimiter) {
         String delimiterRegex = delimiter.getDelimiterRegex();
+        validateInputPattern(input, delimiterRegex);
+
+        String numbers = extractPartOfNumbers(input);
         String[] splitNumbers = numbers.split(delimiterRegex);
 
         return Arrays.stream(splitNumbers)
@@ -24,7 +27,32 @@ public class Extractor {
                 .toList();
     }
 
-    private void validate(String input) {
+    // 커스텀 구분자: 0..1
+    // 기본 숫자   : 1..n
+    // 구분자와 숫자: 0..n
+    // TODO: 공백 입력 가능하지 확인하기 (^, $)
+    private String extractPartOfNumbers(String input) {
+        if (input.startsWith("//")) {
+            return input.substring(5);
+        }
+        return input;
+    }
+
+    private Delimiter findCustomDelimiter(String input) {
+        validateCustomDelimiter(input);
+        char delimiter = input.charAt(2);
+        return new Delimiter(String.valueOf(delimiter));
+    }
+
+    private void validateInputPattern(String input, String delimiterRegex) {
+        Pattern inputPattern = Pattern.compile("(//[^\\da-zA-Z가-힣]\\\\n)?[0-9]+(" + delimiterRegex + "[0-9]+)*");
+        if (inputPattern.matcher(input).matches()) {
+            return;
+        }
+        throw new IllegalArgumentException();
+    }
+
+    private void validateCustomDelimiter(String input) {
         if (delimiterPattern.matcher(input).matches()) {
             return;
         }
