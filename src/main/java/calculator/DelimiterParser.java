@@ -55,7 +55,7 @@ public class DelimiterParser {
         if (numbers.isEmpty()) {
             return new String[]{"0"};
         }
-            
+
         // Mixed use of custom and default delimiters is possible
         String delimiterPattern = "[" + Pattern.quote(customDelimiter) + DEFAULT_DELIMITERS + "]";
         String[] result = numbers.split(delimiterPattern);
