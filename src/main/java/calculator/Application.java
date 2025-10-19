@@ -12,6 +12,7 @@ public class Application {
         // 문자열 입력 받기
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         input = sc.nextLine();
+        String delimiter = getDelimiter();
     }
 
     // 구분자 구하기
@@ -22,7 +23,10 @@ public class Application {
         // 커스텀 구분자 확인
         String regex = "//(.+)\\\\n(.*)";
         Matcher matcher = Pattern.compile(regex).matcher(input);
-
+        if (matcher.matches()) {
+            delimiter += "|" + Pattern.quote(matcher.group(1));
+            input = matcher.group(2);
+        }
         return delimiter;
     }
 }
