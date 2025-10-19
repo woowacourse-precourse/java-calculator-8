@@ -31,18 +31,7 @@ public class StringToNumbersConverter {
         String regex = makeRegex(delimiters);
 
         return Arrays.stream(input.split(regex))
-                .map(str -> {
-                    try {
-                        return Long.parseLong(str);
-                    } catch (NumberFormatException ex) {
-                        boolean numericLike = !str.isEmpty() && Character.isDigit(str.charAt(str.startsWith("-") ? 1 : 0));
-                        if (numericLike && str.chars().allMatch(ch -> ch == '-' || Character.isDigit(ch))) {
-                            throw new IllegalArgumentException(OVERR_FLOW_ERROR.getMessage());
-                        } else {
-                            throw new IllegalArgumentException(NOT_NUMBER_ERROR.getMessage());
-                        }
-                    }
-                })
+                .map(this::safeParseLong)
                 .filter(num -> {
                     if (num < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
                     return true;
@@ -60,8 +49,17 @@ public class StringToNumbersConverter {
         return regex.toString();
     }
 
-    private void IsOverflow(String input) {
 
+    private long safeParseLong(String str) {
+        try {
+            return Long.parseLong(str);
+        } catch (NumberFormatException e) {
+            if (str.matches("-?\\d+")) {
+                throw new IllegalArgumentException(OVERR_FLOW_ERROR.getMessage());
+            }else {
+                throw new IllegalArgumentException(NOT_NUMBER_ERROR.getMessage());
+            }
+        }
     }
 }
 
