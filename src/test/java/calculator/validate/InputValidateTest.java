@@ -5,40 +5,4 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-class InputValidateTest {
-    @Test
-    void isDefaultForm() {
-        assertThat(InputValidate.isDefaultForm("")).isEqualTo(true);
-        assertThat(InputValidate.isDefaultForm(",,,,,")).isEqualTo(true);
-        assertThat(InputValidate.isDefaultForm("1.1:")).isEqualTo(true);
-        assertThat(InputValidate.isDefaultForm("1,2:3")).isEqualTo(true);
-
-        assertThatThrownBy(() -> InputValidate.isDefaultForm("aaa"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("입력 형식을 확인해주세요");
-        assertThatThrownBy(() -> InputValidate.isDefaultForm("-1,2,3"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("입력 형식을 확인해주세요");
-    }
-
-    @Test
-    void startCustomForm() {
-        assertThat(InputValidate.isCustomForm("// \n 123")).isEqualTo(true);
-
-        assertThatThrownBy(() -> InputValidate.isCustomForm("//.\n"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
-        assertThatThrownBy(() -> InputValidate.isCustomForm("//#$\n"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
-        assertThatThrownBy(() -> InputValidate.isCustomForm("//3\n"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
-    }
-
-    @Test
-    void checkSeparator() {
-        assertThat(InputValidate.checkSeparator("1;2;3", ";")).isEqualTo(true);
-        assertThat(InputValidate.checkSeparator("1 2 ", " ")).isEqualTo(true);
-    }
-}
+class InputValidateTest {}

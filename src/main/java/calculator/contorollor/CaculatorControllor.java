@@ -2,7 +2,6 @@ package calculator.contorollor;
 
 import calculator.constant.CalculatorConstants;
 import calculator.model.CalculatorModel;
-import calculator.model.parser.InputCustomParser;
 import calculator.util.CalculatorUtil;
 import calculator.validate.InputValidate;
 import calculator.view.CalculatorView;
@@ -13,23 +12,36 @@ import java.util.List;
 public class CaculatorControllor {
     public void run() {
         CalculatorView calculatorView = new CalculatorView();
+        InputValidate validate = new InputValidate();
         CalculatorModel calculatorModel = new CalculatorModel();
-
-        String input = calculatorView.input().trim();
         List<BigDecimal> numbers = new ArrayList<>(0);
 
-        if (InputValidate.isDefaultForm(input)) {
-            numbers = getNumbers(input, CalculatorConstants.DEFAULT_SEPARATOR);
+        try {
+            String input = calculatorView.input().trim();
+
+            if (input.isEmpty()) {
+                calculatorView.output(BigDecimal.ZERO);
+                return;
+            }
+
+            if (!validate.isCustomForm(input)) {
+                if (!validate.isDefaultForm(input)) {
+                    throw new IllegalArgumentException("입력 형식을 확인해 주세요.");
+                }
+                if (!validate.isCorrectSeparator(input, CalculatorConstants.DEFAULT_SEPARATOR)) {
+                    throw new IllegalArgumentException("구분자를 확인해 주세요.");
+                }
+            }
+
+            if (!validate.isCorrectCustom(input)) {
+                throw new IllegalArgumentException("커스텀 구분자를 확인해주세요.");
+            }
+
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            throw e;
         }
-
-        if (InputValidate.isCustomForm(input)) {
-            InputCustomParser inputCustomParse = new InputCustomParser(input);
-            numbers = inputCustomParse.toBigDecimalNumbers();
-        }
-
-        BigDecimal result = calculatorModel.add(numbers);
-
-        calculatorView.output(result);
     }
 
     public List<BigDecimal> getNumbers(String input, String separator) {

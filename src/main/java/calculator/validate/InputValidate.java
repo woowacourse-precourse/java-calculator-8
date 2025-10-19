@@ -3,26 +3,26 @@ package calculator.validate;
 import calculator.constant.CalculatorConstants;
 import calculator.model.parser.InputCustomParser;
 
+
 public class InputValidate {
-    public static boolean isDefaultForm(String input) {
-        if (checkSeparator(input, CalculatorConstants.DEFAULT_SEPARATOR)) {
-            return true;
-        }
-        throw new IllegalArgumentException("입력 형식을 확인해주세요");
+    public boolean isCorrectCustom(String input) {
+        InputCustomParser parser = new InputCustomParser(input);
+        String separator = parser.getCustomSeparator();
+        String content = parser.getContent();
+
+        return isCorrectSeparator(content, separator);
     }
 
-    public static boolean isCustomForm(String input) {
-        if (input.matches(CalculatorConstants.CUSTOM_DEFINE_REGEX)) {
-            InputCustomParser inputCustomParse = new InputCustomParser(input);
-            if (checkSeparator(inputCustomParse.getContent(), inputCustomParse.getCustomSeparator())) {
-                return true;
-            }
-        }
-        throw new IllegalArgumentException("커스텀 구분자 형식을 확인해 주세요.");
+    public boolean isDefaultForm(String input) {
+        return isCorrectSeparator(input, CalculatorConstants.DEFAULT_SEPARATOR);
     }
 
-    private static boolean checkSeparator(String input, String separator) {
-        String regex = "^[" + separator + "0-9.]*$";
+    public boolean isCustomForm(String input) {
+        return input.matches(CalculatorConstants.CUSTOM_REGEX);
+    }
+
+    public boolean isCorrectSeparator(String input, String separator) {
+        String regex = "^[" + separator + "0-9.]+$";
         return input.matches(regex);
     }
 }
