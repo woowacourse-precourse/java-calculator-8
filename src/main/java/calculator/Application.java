@@ -13,6 +13,9 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         input = sc.nextLine();
         String delimiter = getDelimiter();
+        int sum = add(delimiter);
+
+        System.out.println("결과 : " + sum);
     }
 
     // 구분자 구하기
@@ -37,6 +40,9 @@ public class Application {
 
         // 덧셈
         int sum = 0;
+        for (String num : numbers) {
+            sum += Integer.parseInt(num);
+        }
         return sum;
     }
 }
