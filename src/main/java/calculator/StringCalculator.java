@@ -28,7 +28,13 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int total = 0;
         for (String number : numbers) {
-            total += Integer.parseInt(number);
+            int parseNumber = Integer.parseInt(number); // 먼저 숫자로 변환
+
+            // 음수인지 확인하기
+            if (parseNumber < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
+            total += parseNumber; // 음수아니면 더하기.
         }
         return total;
     }
