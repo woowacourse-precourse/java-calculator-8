@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 public class Operands {
 
-
     private final List<Integer> operands;
 
     public Operands(String operands) {
