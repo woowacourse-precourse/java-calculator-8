@@ -7,7 +7,7 @@ import java.util.StringTokenizer;
 public class InputHandler {
 
     private static final String PREFIX = "//";
-    private static final String SUFFIX = "\n";
+    private static final String SUFFIX = "\\n";
     private static final String DEFAULT_DELIMITER = ",:";
 
     public List<Integer> handleInput(String input) {
@@ -15,7 +15,7 @@ public class InputHandler {
 
         if(hasCustomDelimiter(input)) {
             delimiter = findCustomDelimiter(input);
-            input = input.substring(input.indexOf(SUFFIX) + 1);
+            input = input.substring(input.lastIndexOf(SUFFIX) + SUFFIX.length());
         }
 
         StringTokenizer st = new StringTokenizer(input, delimiter);
@@ -30,6 +30,7 @@ public class InputHandler {
                 throw new IllegalArgumentException();
             }
         }
+        validateNegativeNumbers(numbers);
         return numbers;
     }
 
@@ -40,5 +41,11 @@ public class InputHandler {
 
     private String findCustomDelimiter(String input) {
         return input.substring(PREFIX.length(), input.lastIndexOf(SUFFIX));
+    }
+
+    private void validateNegativeNumbers(List<Integer> numbers) {
+        if (numbers.stream().anyMatch(number -> number <= 0)) {
+            throw new IllegalArgumentException();
+        }
     }
 }
