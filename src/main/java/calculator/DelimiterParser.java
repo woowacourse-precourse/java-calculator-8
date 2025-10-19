@@ -55,7 +55,10 @@ class DelimiterParser {
      */
     public static List<BigInteger> parse(String line) {
         return getCustomDelimiters(line)
-                .map(d -> parseWithDelimiter(removeCustomDelimiterPattern(line), d))
+                .map(d -> {
+                    if (d.isEmpty()) throw new IllegalArgumentException("커스텀 구분자가 비어있습니다.");
+                    return parseWithDelimiter(removeCustomDelimiterPattern(line), d);
+                })
                 .orElseGet(() -> parseWithDelimiter(line, DEFAULT_DELIMITERS));
     }
 
