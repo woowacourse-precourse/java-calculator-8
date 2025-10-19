@@ -20,7 +20,7 @@ public class InputParser {
         String numbers = extractNumbersPart(input);
 
         if (!input.isEmpty() && numbers.trim().isEmpty()) {
-            throw new IllegalArgumentException("구분자만 입력되었습니다. 숫자 본문이 없습니다.");
+            throw new IllegalArgumentException("구분자만 입력되었습니다. 숫자 본문이 없습니다");
         }
 
 
@@ -68,16 +68,16 @@ public class InputParser {
     private void validateHeaderClosed(String input) {
         int endIndex = findHeaderEndIndex(input);
         if (endIndex < 0) {
-            throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.");
+            throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다");
         }
     }
 
     private void validateCustomDelimiter(String customDelimiter) {
         if (CUSTOM_HEADER_POSTFIX.equals(customDelimiter)) {
-            throw new IllegalArgumentException("\\n은 구분자로 사용할 수 없습니다.");
+            throw new IllegalArgumentException("\\n은 구분자로 사용할 수 없습니다");
         }
         if (customDelimiter.isEmpty()) {
-            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
+            throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다");
         }
     }
 
