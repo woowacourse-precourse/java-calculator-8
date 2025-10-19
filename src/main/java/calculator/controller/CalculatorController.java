@@ -11,10 +11,12 @@ public class CalculatorController {
     }
 
     public void calculate(){
+
         String input = inputHandler.getInput();
 
         StringCalculator stringCalculator = new StringCalculator(input);
 
-        stringCalculator.calculate();
+        System.out.println(stringCalculator.calculate());
+
     }
 }
