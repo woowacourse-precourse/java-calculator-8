@@ -11,5 +11,5 @@
 - [x] 커스텀 구분자 처리
 - [x] 음수 입력 시 `IllegalArgumentException` 발생
 - [x] 숫자가 아닌 문자 입력 시 `IllegalArgumentException` 발생
-- [ ] `Console.readLine()` 사용하여 입력 받기
+- [x] `Console.readLine()` 사용하여 입력 받기
 - [ ] 덧셈 결과를 출력하는 `main` 메서드 구현
