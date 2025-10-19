@@ -1,6 +1,7 @@
 package calculator.domain;
 
-import java.util.List;
+import calculator.exception.Validator;
+
 import java.util.regex.Pattern;
 
 public class Calculator {
@@ -19,6 +20,7 @@ public class Calculator {
 
     // 누적 총합 갱신
     public void updateTotal(Integer num){
+        Validator.checkPositiveNumber(num);
         total=total+num;
     }
 

@@ -26,5 +26,12 @@ public class Validator {
 
     }
 
+    // 입력값이 양수가 아니면 에러처리
+    public static void checkPositiveNumber(Integer number){
+        if (number<=0){
+            throw new IllegalArgumentException(ErrorMessage.NOT_POSITIVE_NUMBER.getMessage());
+        }
+    }
+
 
 }
