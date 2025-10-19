@@ -10,10 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 public class DelimiterValidatorTest {
 
     private DelimiterValidator validator;
+    private StringCalculator calculator;
 
     @BeforeEach
     void setUp() {
         validator = new DelimiterValidator();
+        calculator = new StringCalculator();
     }
 
     @Test
@@ -97,5 +99,32 @@ public class DelimiterValidatorTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> validator.validate("1;2;3"));
+    }
+
+    @Test
+    void testEmptyString() {
+        assertEquals(0, calculator.add(""));
+    }
+
+    @Test
+    void testBasicDelimiterSum() {
+        assertEquals(6, calculator.add("1,2:3"));
+    }
+
+    @Test
+    void testCustomDelimiterSum() {
+        assertEquals(6, calculator.add("//;\n1;2;3"));
+    }
+
+    @Test
+    void testInvalidInput() {
+        assertThrows(IllegalArgumentException.class,
+                () -> calculator.add("1;2,3"));
+    }
+
+    @Test
+    void testNegativeNumber() {
+        assertThrows(IllegalArgumentException.class,
+                () -> calculator.add("1,-2,3"));
     }
 }
