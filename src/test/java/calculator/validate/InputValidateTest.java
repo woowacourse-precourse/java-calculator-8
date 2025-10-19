@@ -15,25 +15,25 @@ class InputValidateTest {
 
         assertThatThrownBy(() -> InputValidate.isDefaultForm("aaa"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("입력형식을 확인해주세요");
+                .hasMessage("입력 형식을 확인해주세요");
         assertThatThrownBy(() -> InputValidate.isDefaultForm("-1,2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("입력형식을 확인해주세요");
+                .hasMessage("입력 형식을 확인해주세요");
     }
 
     @Test
     void startCustomForm() {
-        assertThat(InputValidate.startCustomForm("// \n 123")).isEqualTo(true);
+        assertThat(InputValidate.isCustomForm("// \n 123")).isEqualTo(true);
 
-        assertThatThrownBy(() -> InputValidate.startCustomForm("//.\n"))
+        assertThatThrownBy(() -> InputValidate.isCustomForm("//.\n"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자 정의가 잘못 되었습니다.");
-        assertThatThrownBy(() -> InputValidate.startCustomForm("//#$\n"))
+                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
+        assertThatThrownBy(() -> InputValidate.isCustomForm("//#$\n"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자 정의가 잘못 되었습니다.");
-        assertThatThrownBy(() -> InputValidate.startCustomForm("//3\n"))
+                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
+        assertThatThrownBy(() -> InputValidate.isCustomForm("//3\n"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자 정의가 잘못 되었습니다.");
+                .hasMessage("커스텀 구분자 형식을 확인해 주세요.");
     }
 
     @Test
