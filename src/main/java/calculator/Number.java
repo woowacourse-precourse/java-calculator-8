@@ -11,7 +11,7 @@ public class Number {
         this.value = value;
     }
 
-    static Number of(String raw) {
+    public static Number of(String raw) {
         if (isBlankOrNull(raw)) {
             return ZERO;
         }
@@ -19,7 +19,7 @@ public class Number {
         return new Number(v);
     }
 
-    int intValue() {
+    public int intValue() {
         return value;
     }
 
