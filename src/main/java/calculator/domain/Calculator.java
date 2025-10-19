@@ -25,4 +25,20 @@ public class Calculator {
         this.calculationProcessor = new CalculationProcessor();
         this.outputHandler = new OutputHandler();
     }
+
+    /**
+     * 전체 실행 흐름을 조율한다.
+     * 6. run() 메소드 구현
+     */
+    public void run() {
+        String input = inputHandler.inputForAddition();
+        validator.validate(input);
+
+        String[] separators = separatorExtractor.extractSeparators(input);
+        String numbers = separatorExtractor.extractContent(input);
+
+        int result = calculationProcessor.calculate(numbers, separators);
+
+        outputHandler.print(result);
+    }
 }
