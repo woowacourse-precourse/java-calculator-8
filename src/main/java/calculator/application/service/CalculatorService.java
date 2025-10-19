@@ -6,9 +6,9 @@ import java.util.List;
 
 public class CalculatorService implements CalculateUseCase {
     @Override
-    public int sum(List<Integer> data) {
+    public long sum(List<Long> data) {
         return data.stream()
-                .mapToInt(x -> x)
+                .mapToLong(x -> x)
                 .sum();
     }
 }

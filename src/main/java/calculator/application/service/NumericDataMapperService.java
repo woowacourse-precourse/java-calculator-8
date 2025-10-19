@@ -3,29 +3,28 @@ package calculator.application.service;
 import calculator.application.port.inbound.NumericDataMapperUseCase;
 import calculator.interfaces.adapter.outbound.ErrorMessages;
 
+import java.math.BigInteger;
 import java.util.List;
 
 public class NumericDataMapperService implements NumericDataMapperUseCase {
     @Override
-    public List<Integer> toNumericData(List<String> data) {
+    public List<Long> toNumericData(List<String> data) {
         return data.stream()
-                .map(this::toInteger)
-                .peek(this::positiveIntegerValidate)
+                .map(this::toLong)
+                .peek(this::positiveNumberValidate)
                 .toList();
 
     }
-    private Integer toInteger(String data) {
-        if (data.isEmpty()) {
-            return 0;
-        }
+    private Long toLong(String data) {
         try {
-            return Integer.parseInt(data);
+            new BigInteger(data);
+            return Long.parseLong(data);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessages.DELIMITER_ERROR.getMessage());
         }
     }
-    private void positiveIntegerValidate(int data) {
-        if (data <= 0) {
+    private void positiveNumberValidate(long data) {
+        if (data <= 0L) {
             throw new IllegalArgumentException(ErrorMessages.POSITIVE_ERROR.getMessage());
         }
     }

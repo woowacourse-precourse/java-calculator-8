@@ -25,8 +25,8 @@ public class CalculatorController {
     public void run() {
         String prompt = reader.prompt();
         List<String> delimiterParseData = delimiterParserUseCase.toParse(prompt);
-        List<Integer> numericData = numericDataMapperUseCase.toNumericData(delimiterParseData);
-        int result = calculateUseCase.sum(numericData);
+        List<Long> numericData = numericDataMapperUseCase.toNumericData(delimiterParseData);
+        long result = calculateUseCase.sum(numericData);
         view.display(result);
     }
 }
