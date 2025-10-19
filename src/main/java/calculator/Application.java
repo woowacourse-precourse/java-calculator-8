@@ -6,9 +6,16 @@ import java.math.BigInteger;
 public class Application {
     public static void main(String[] args) {
         Calculator calculator = new Calculator();
+
         System.out.print("덧셈할 문자열을 입력해 주세요.\n");
         String input = Console.readLine();
-        BigInteger result = calculator.add(input);
-        System.out.println("결과 : " + result);
+
+        try {
+            BigInteger result = calculator.add(input);
+            System.out.println("결과 : " + result);
+        } catch (IllegalArgumentException e) {
+
+            return;
+        }
     }
 }
