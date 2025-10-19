@@ -117,4 +117,20 @@ class StringCalculatorTest {
 
         assertThat(result).isEqualTo("6");
     }
+
+    @Test
+    @DisplayName("표현식이 null인 경우 예외를 던진다")
+    void throwExceptionWhenExpressionIsNull() {
+        assertThatThrownBy(() -> calculator.calculate(null, null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("표현식은 필수입니다");
+    }
+
+    @Test
+    @DisplayName("표현식이 빈 문자열인 경우 예외를 던진다")
+    void throwExceptionWhenExpressionIsEmpty() {
+        assertThatThrownBy(() -> calculator.calculate("", null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("표현식은 필수입니다");
+    }
 }

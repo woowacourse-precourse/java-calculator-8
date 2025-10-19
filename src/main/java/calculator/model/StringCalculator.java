@@ -17,6 +17,7 @@ public class StringCalculator {
     }
 
     public BigDecimal calculate(String expression, String customDelimiter) {
+        validateExpression(expression);
         String validatedDelimiter = validateAndGetCustomDelimiter(customDelimiter);
 
         String[] operands = expressionTokenizer.getOperands(expression, DEFAULT_DELIMITER + validatedDelimiter);
@@ -24,6 +25,12 @@ public class StringCalculator {
         validateNumbers(numbers);
 
         return addAllNumbers(numbers);
+    }
+
+    private void validateExpression(String expression) {
+        if (expression == null || expression.isEmpty()) {
+            throw new IllegalArgumentException("표현식은 필수입니다.");
+        }
     }
 
     private String validateAndGetCustomDelimiter(String customDelimiter) {
