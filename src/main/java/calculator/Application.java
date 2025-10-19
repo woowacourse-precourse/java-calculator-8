@@ -16,7 +16,7 @@ public class Application {
             return;
         }
 
-        String delimiter = "[,;]";
+        String delimiter = "[,:]";
 
         if (line.startsWith("//")){
             char custom = line.charAt(2);
@@ -38,6 +38,6 @@ public class Application {
             }
             sum += num;
         }
-        System.out.print("결과 : "+sum);
+        System.out.println("결과 : "+sum);
         }
     }
