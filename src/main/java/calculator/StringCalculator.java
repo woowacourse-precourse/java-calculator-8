@@ -17,13 +17,25 @@ public class StringCalculator {
             return 0;
         }
 
-        // 기본 구분자 처리
-        String[] numbers = splitByDefaultDelimiters(input);
+        String delimiter = getDelimiter(input);
+        String numbersText = getNumbersText(input);
+        String[] numbers = numbersText.split(delimiter);
+
         return sumNumbers(numbers);
     }
 
     private String[] splitByDefaultDelimiters(String input) {
         return input.split("[,:]");
+    }
+
+    private String getDelimiter(String input) {
+        // 일단 기본 구분자만
+        return "[.:]";
+    }
+
+    private String getNumbersText(String input) {
+        // 일단 입력값 그대로 반환
+        return input;
     }
 
     private int sumNumbers(String[] numbers) {
