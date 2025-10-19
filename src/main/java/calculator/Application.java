@@ -2,7 +2,6 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -23,7 +22,7 @@ public class Application {
             String[] tokens = matcher.group(2).split(",|:|" + customDelimeter);
 
             // 잘못된 값 검증 & 숫자로 변환
-            ArrayList numbers = new ArrayList();
+            ArrayList<Integer> numbers = new ArrayList();
             for (String token : tokens) {
                 try {
                     Integer number = Integer.parseInt(token);
@@ -31,6 +30,12 @@ public class Application {
                 } catch (NumberFormatException e) {
                     throw new IllegalArgumentException();
                 }
+            }
+
+            // 합 계산하기
+            Integer sum = 0;
+            for (Integer number : numbers) {
+                sum += number;
             }
         }
     }
