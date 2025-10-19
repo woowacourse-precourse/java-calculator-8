@@ -32,13 +32,11 @@ public class StringAddCalculator {
             String spec;
             String numbers;
             if (splitPos == -1) {
-                // 개행이 전혀 없으면: 구분자만 있고 숫자 본문이 비었다고 간주
-                // (스펙상 허용하지 않는다면 여기서 예외로 바꿔도 됨)
-                spec = input.substring(2);  // //;  혹은 //[***][#] 만 들어온 상황
-                numbers = "";               // 본문 없음 → 아래 로직에서 0 처리
+                spec = input.substring(2);
+                numbers = "";
             } else {
-                spec = input.substring(2, splitPos);        // 예: ";" 또는 "[***][#]"
-                numbers = input.substring(splitPos + step); // 개행 이후 본문
+                spec = input.substring(2, splitPos);
+                numbers = input.substring(splitPos + step);
             }
 
             // 3) 단일/복수/가변 길이 구분자 모두 지원
