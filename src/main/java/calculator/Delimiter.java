@@ -1,5 +1,9 @@
 package calculator;
 
+import java.util.Arrays;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
 public class Delimiter {
 
     private static final String DEFAULT1 = ",";
@@ -8,6 +12,10 @@ public class Delimiter {
 
     private final String[] delimiter;
 
+    public Delimiter() {
+        this.delimiter = new String[]{DEFAULT1, DEFAULT2};
+    }
+
     public Delimiter(String delimiter) {
         validate(delimiter);
         this.delimiter = new String[]{DEFAULT1, DEFAULT2, delimiter};
@@ -15,6 +23,12 @@ public class Delimiter {
 
     public String getCustomDelimiter() {
         return this.delimiter[CUSTOM_DELIMITER_INDEX];
+    }
+
+    public String getDelimiterRegex() {
+        return Arrays.stream(delimiter)
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|", "(", ")"));
     }
 
     private void validate(String delimiter) {
