@@ -13,9 +13,10 @@ public class StringCalculator {
     }
 
     public int calculate(){
+        String[] strArr;
+
         if (input != null && !input.isBlank()){
 //            System.out.println("input is not empty.");
-            List<String> delimiters = new ArrayList<>(List.of(",", ":"));   // 구분자 리스트.
 
             if (extracter.hasCustomDelimiter(input)){
                 String customDelimiter = "";
@@ -26,6 +27,10 @@ public class StringCalculator {
                 input = extracter.stripCustomDelimiterHeader(input);
                 System.out.println(input);
 
+                strArr = extracter.splitByDelimiters(input);
+                for (String s : strArr){
+                    System.out.println(s);
+                }
             } else {
                 System.out.println("there isn't any custom delimiter");
             }

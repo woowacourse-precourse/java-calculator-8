@@ -7,13 +7,13 @@ import java.util.regex.Pattern;
 public class DelimiterExtracter {
     private static final String HEADER_PREFIX = "//";
     private static final String HEADER_SUFFIX = "\\n";
+    private String custom = "";
 
     public boolean hasCustomDelimiter(String input){
         return input.startsWith(HEADER_PREFIX);
     }
 
     public String getCustomDelimiter(String input){
-        String custom = "";
         String regex = "\\//(.*?)\\\\n";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(input);
@@ -30,5 +30,13 @@ public class DelimiterExtracter {
         input = input.replace(HEADER_SUFFIX, "");
 
         return input;
+    }
+
+    public String[] splitByDelimiters(String input){
+        String[] strArr;
+
+        strArr = input.split(",|:|" + custom);
+
+        return strArr;
     }
 }
