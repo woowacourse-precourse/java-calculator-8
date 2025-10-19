@@ -65,6 +65,7 @@ public class Calculator {
     }
 
     private void printResult() {
+        System.out.println("결과 : " + result);
     }
 
 }
