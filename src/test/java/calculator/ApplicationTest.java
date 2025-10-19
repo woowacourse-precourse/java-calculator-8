@@ -108,7 +108,7 @@ class ApplicationTest extends NsTest {
     void 숫자가_아닌_값_입력시_예외_발생() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("1,a,3"))
-                        .isInstanceOf(NumberFormatException.class)
+                        .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
