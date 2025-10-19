@@ -7,8 +7,12 @@ import java.util.regex.Pattern;
 
 public class DelimiterParser {
 
-    private static final Set<String> DEFAULT_DELIMITERS = Set.of(",", ":");
-    private static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.+)\r?\n(.*)");
+    private static final Set<String> DEFAULT_DELIMITERS = new LinkedHashSet<>();
+    static {
+        DEFAULT_DELIMITERS.add(",");
+        DEFAULT_DELIMITERS.add(":");
+    }
+    private static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.+)\\\\n(.*)");
 
     public static Set<String> extractDelimiters(String input) {
         if (input == null || input.isBlank()) {
@@ -33,6 +37,7 @@ public class DelimiterParser {
 
     public static String removeDelimiterSection(String input) {
         if (input == null || input.isBlank()) return "";
+
         Matcher matcher = CUSTOM_PATTERN.matcher(input);
         if (matcher.matches()) {
             return matcher.group(2);
