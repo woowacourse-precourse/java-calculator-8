@@ -25,7 +25,6 @@ public class InputValidatorTest {
     @ValueSource(strings = {"", "1", "1,2", "1,2,3", "1:2", "1,2:3", "//;\\n1;2;3", "//|\\n4|5|6"})
     void 입력이_null이_아닌_경우_예외가_발생하지_않는다(String input) {
         // Act & Assert
-        System.out.println(input);
         assertThatCode(() -> InputValidator.validateNotNull(input))
                 .doesNotThrowAnyException();
     }
