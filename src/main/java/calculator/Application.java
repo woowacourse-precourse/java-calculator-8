@@ -3,6 +3,7 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -18,6 +19,8 @@ public class Application {
         if (!isValid(s, delimiters)) {
             throw new IllegalArgumentException("잘못된 입력입니다.");
         }
+
+        System.out.println("결과 : " + calculateSum(s, delimiters));
     }
     private static String checkDelimiters(String s, List<String> delimiters) {
         if (s == null) {
@@ -36,11 +39,11 @@ public class Application {
         if (s.isEmpty()) {
             return true;
         }
-        String joined = delimitersToRegex(delimiters);
-        String pattern  = "^(" + joined + "|\\d+)+$";
+        String joined = buildRegex(delimiters);
+        String pattern  = "^(?:0|[1-9]\\d*)(?:(?:" + joined + ")(?:0|[1-9]\\d*))*$";
         return s.matches(pattern);
     }
-    private static String delimitersToRegex(List<String> delimiters) {
+    private static String buildRegex(List<String> delimiters) {
         return delimiters.stream()
                 .map(Pattern::quote)
                 .collect(Collectors.joining("|"));
