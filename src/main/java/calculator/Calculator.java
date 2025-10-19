@@ -9,9 +9,11 @@ public class Calculator {
 
         // 빈 문자열이면 0 반환
         if(input == null || input.isBlank()) return 0;
+        input = input.replace("\\n", "\n"); // 이스케이프 삭제
+        int[] numbers = split(filterNumbers(input), separator(input));
+        valid(numbers);
 
-
-        return 1;
+        return Arrays.stream(numbers).sum();
     }
 
     // 숫자만 걸러내기
