@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public class AdditionCalculator {
 
     private static final String USE_DEFAULT_SEPARATOR = "USE_DEFAULT_SEPARATOR";   // 기본 구분자를 사용함을 의미
@@ -67,5 +69,50 @@ public class AdditionCalculator {
         }
 
         return customSeparator;
+    }
+
+    private static String getNumbers(String expression, String separator) {
+        if (!separator.equals(USE_DEFAULT_SEPARATOR)) {
+            int numberStartIndex = expression.indexOf(CUSTOM_SEPARATOR_SUFFIX) + 1;
+            return expression.substring(numberStartIndex);
+        }
+        return expression;
+    }
+
+    private static int sum(String numbers, String separator) {
+        String[] tokens = splitBySeparator(numbers, separator);
+
+        int total = 0;
+        for (String token : tokens) {
+            int number = parseNumber(token);
+            isNumberPositive(number);
+            total += number;
+        }
+
+        return total;
+    }
+
+    private static String[] splitBySeparator(String numbers, String separator) {
+        // 기본 구분자
+        if (separator.equals(USE_DEFAULT_SEPARATOR)) {
+            return numbers.split("[" + DEFAULT_SEPARATORS + "]");
+        }
+
+        // 커스텀 구분자(정규식 특수문자 이스케이프)
+        return numbers.split(Pattern.quote(separator));
+    }
+
+    private static int parseNumber(String token) {
+        try {
+            return Integer.parseInt(token.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("정수가 아닌 값이 포함되어 있습니다: " + token);
+        }
+    }
+
+    private static void isNumberPositive(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("음의 정수는 입력 불가능합니다: " + number);
+        }
     }
 }
