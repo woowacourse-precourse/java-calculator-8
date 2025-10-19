@@ -61,6 +61,15 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("커스텀 구분자를 가지는 문자열을 숫자의 합으로 반환")
+    void inputHasCustomDelimiterAndDefault() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2:3,4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+
 
     @Override
     public void runMain() {
