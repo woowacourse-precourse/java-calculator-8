@@ -18,7 +18,11 @@ public class CalculatorController {
 
     public void run() {
         String input = inputView.read();
-        int result = calculator.add(input);
-        outputView.display(result);
+        try {
+            int result = calculator.add(input);
+            outputView.display(result);
+        } catch (IllegalArgumentException e) {
+            System.out.println("잘못된 입력입니다: " + e.getMessage());
+        }
     }
 }
