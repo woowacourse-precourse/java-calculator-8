@@ -1,7 +1,11 @@
 package calculator;
 
+import calculator.global.ApplicationRunner;
+import calculator.global.config.ApplicationFactory;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        ApplicationRunner applicationRunner = ApplicationFactory.createApplicationRunner();
+        applicationRunner.run();
     }
 }
