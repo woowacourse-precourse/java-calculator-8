@@ -9,7 +9,7 @@ public class StringCalculator {
         String input = Console.readLine();
 
         int result = calculate(input);
-        System.out.println("결과: " + result);
+        System.out.println("결과 : " + result);
     }
 
     public int calculate(String input) {
@@ -27,7 +27,10 @@ public class StringCalculator {
 
     private String getDelimiter(String input) {
         if (input.startsWith("//")) {
-            int delimiterEndIndex = input.indexOf('\n');
+            int delimiterEndIndex = input.indexOf("\\n");
+            if (delimiterEndIndex == -1) {
+                delimiterEndIndex = input.indexOf('\n');
+            }
             String customDelimiter = input.substring(2, delimiterEndIndex);
             return "[" + customDelimiter + ",:]";
         }
@@ -36,7 +39,11 @@ public class StringCalculator {
 
     private String getNumbersText(String input) {
         if (input.startsWith("//")) {
-            return input.substring(input.indexOf('\n') + 1);
+            int delimiterEndIndex = input.indexOf("\\n");
+            if (delimiterEndIndex == -1) {
+                delimiterEndIndex = input.indexOf('\n');
+            }
+            return input.substring(delimiterEndIndex + 2);
         }
         return input;
     }
