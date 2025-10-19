@@ -25,6 +25,10 @@ public class InputParser {
             if (!tokens[i].matches("\\d+")) {
                 throw new IllegalArgumentException("문자열에 설정하지 않은 구분자 문자가 존재합니다.");
             }
+
+            if (tokens[i].length() > 9) {
+                throw new IllegalArgumentException("더하기에 사용될 숫자는 9자리 이내로 입력해주세요.");
+            }
             result[i] = Integer.parseInt(tokens[i]);
         }
         return result;

@@ -89,6 +89,15 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("더하기에 사용될 숫자가 범위를 초과할 경우 예외 반환")
+    void inputContainsLargeNumber() {
+        assertSimpleTest(() -> {
+            Exception exception = assertThrows(IllegalArgumentException.class, () -> run("1000000000:2"));
+            assertThat(exception.getMessage()).contains("더하기에 사용될 숫자는 9자리 이내로 입력해주세요.");
+        });
+    }
+
 
     @Override
     public void runMain() {
