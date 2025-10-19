@@ -188,4 +188,28 @@ public class CalculatorTest {
             calculatorTest.calculate("1,ㅁ,,:2:::3");
         }).isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 공백_입력() {
+        int result = calculatorTest.calculate("");
+        int expected = 0;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 띄어쓰기_입력() {
+        int result = calculatorTest.calculate(" ");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 숫자문자열_사이에_공백_입력() {
+        int result = calculatorTest.calculate(" 1 , 2 ; 3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
 }
