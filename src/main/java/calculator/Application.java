@@ -36,8 +36,14 @@ class calculate{
         //;, 구분 분자로 구분된 숫자를 결과값이랑 합함
         result += num;
     }
+    //결과 실행
+    public void run(){
+        input_and_calcuate();
+        System.out.println("결과 : " + result);
+    }
 }
 public class Application {
     public static void main(String[] args) {
+        new calculate().run();
     }
 }
