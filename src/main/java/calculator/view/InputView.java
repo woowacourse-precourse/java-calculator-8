@@ -41,8 +41,7 @@ public class InputView {
         boolean isContainBeforeCustomSeparator = input.contains(SEPARATOR_BEFORE_CUSTOM);
         boolean isContainAfterCustomSeparator = input.contains(SEPARATOR_AFTER_CUSTOM);
 
-        if (!isContainBeforeCustomSeparator & isContainAfterCustomSeparator
-                || isContainBeforeCustomSeparator & !isContainAfterCustomSeparator) {
+        if (isContainBeforeCustomSeparator ^ isContainAfterCustomSeparator) {
             throw new IllegalArgumentException(EXCEPTION_SINGLE_CUSTOM_SEPARATOR);
         }
         return isContainBeforeCustomSeparator & isContainAfterCustomSeparator;
@@ -59,8 +58,8 @@ public class InputView {
 
     public String getRegexString(String customSeparator) {
         String base = REST_SEPARATOR + "|" + COLON_SEPARATOR;
-        if (!customSeparator.isBlank()) { // TODO: 조건이 긍정이 아닌 부정이다!
-            base += customSeparator;
+        if (!customSeparator.isBlank()) {
+            base += "|" + customSeparator;
         }
         return base;
     }
