@@ -24,8 +24,8 @@ public class Application {
         }
 
         StringCalculator calculator = new StringCalculator();
-        int result = calculator.
+        int result = calculator.calculate(parsed);
 
-
+        System.out.println("결과 : " + result);
     }
 }
