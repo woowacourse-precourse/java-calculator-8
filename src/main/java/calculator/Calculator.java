@@ -50,5 +50,30 @@ public class Calculator {
     }
 
     public static int sum(String numbers, String delimiter) {
+        if (numbers.isEmpty()) {
+            return 0;
+        }
+
+        String[] parts = numbers.split(delimiter);
+
+        int total = 0;
+        for (String part : parts) {
+            if (part.isEmpty()) {
+                throw new IllegalArgumentException(); // 빈공간
+            }
+
+            int n;
+            try {
+                n = Integer.parseInt(part);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(); // 숫자가 아닌 값
+            }
+
+            if (n < 0) {
+                throw new IllegalArgumentException(); // 음수X
+            }
+            total += n;
+        }
+        return total;
     }
 }
