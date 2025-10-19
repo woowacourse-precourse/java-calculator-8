@@ -7,7 +7,13 @@ public class UserInputString {
     private final String inputString;
     private static Character customDelimiter;
     private static final int CUSTOM_DELIMITER_INDEX = 2;
-    private static final String CUSTOM_DELIMITER_REGEX = "^//(.)\\\\n";
+    private static final Pattern CUSTOM_DELIMITER_FORMAT_REGEX = Pattern.compile("^//(.)\\\\n");
+    private static final Pattern BAD_DECIMAL_POINT_USAGE = Pattern.compile(
+            "(?<!\\d)\\.(?=\\d)"
+                    + "|(?<=\\d)\\.(?!\\d)"
+                    + "|(?<!\\d)\\d+(?:\\.\\d+){2,}(?!\\d)"
+                    + "|(?<=\\d)\\.\\.(?=\\d)"
+    );
 
     public static UserInputString from(String inputString) {
         return new UserInputString(inputString);
@@ -24,12 +30,16 @@ public class UserInputString {
             throw new IllegalArgumentException("비어있는 문자열입니다.");
         }
 
+        if (isValidDecimalPointUsage(userInputString)) {
+            throw new IllegalArgumentException("올바른 소수점 형태를 사용해주세요.");
+        }
+
         if (startsWithCustomDelimiter(userInputString)) {
             customDelimiter = userInputString.charAt(CUSTOM_DELIMITER_INDEX);
 
             userInputString = userInputString.substring(5);
 
-            if (isAllowed(customDelimiter)) {
+            if (isAllowed(customDelimiter) || customDelimiter == ' ') {
                 throw new IllegalArgumentException("허용되지 않는 커스텀구분자 입니다.");
             }
 
@@ -40,8 +50,12 @@ public class UserInputString {
         validateChars(userInputString, customDelimiter);
     }
 
+    private static boolean isValidDecimalPointUsage(String inputString) {
+        return !BAD_DECIMAL_POINT_USAGE.matcher(inputString).find();
+    }
+
     private static boolean startsWithCustomDelimiter(String userInputString) {
-        return Pattern.compile(CUSTOM_DELIMITER_REGEX).matcher(userInputString).lookingAt();
+        return CUSTOM_DELIMITER_FORMAT_REGEX.matcher(userInputString).lookingAt();
     }
 
     private static boolean isAllowed(char c) {
