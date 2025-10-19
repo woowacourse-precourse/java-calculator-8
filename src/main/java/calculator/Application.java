@@ -15,8 +15,13 @@ public class Application {
         CalculateService calculateService = new CalculateService();
 
         CalculatorController controller =
-                new CalculatorController(inputView, outputView, exceptionView, calculateService);
+                new CalculatorController(inputView, outputView, calculateService);
 
-        controller.run();
+        try {
+            controller.run();
+        } catch (IllegalArgumentException e) {
+            exceptionView.printExceptionOutput(e.getMessage());
+            throw e;
+        }
     }
 }
