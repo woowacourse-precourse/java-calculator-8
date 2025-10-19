@@ -16,7 +16,6 @@ public class Calculator {
         }
 
         if (input.startsWith("//")) { // 커스텀 구분자 인식 시작
-            // 끝나는 지점 인식 필요
 
             int endOfCustomIdx = input.indexOf("\\n"); // "\n"의 인덱스 번호를 가져옴.
 
@@ -26,7 +25,8 @@ public class Calculator {
                 isCustomDelimiter = true;
 
             } else { // 커스텀 구분자 형식이 아닌 경우
-                delimiter = ",|:";
+                throw new IllegalArgumentException("유효하지 않는 커스텀 구분자 형식입니다." +
+                        "\\n이 존재하지 않거나 잘못된 문자열이 포함되어 있습니다.");
             }
         } else { // 기본 구분자: 쉼표 또는 콜론으로 토큰 추출
             delimiter = ",|:";
@@ -45,16 +45,25 @@ public class Calculator {
 
         int sumOfTokens = 0;
         for (String token : tokenArr) {
+
             token = token.trim();
             if (token.isEmpty()) { // 숫자가 아닐 경우 패스
                 continue;
             }
-            sumOfTokens += Integer.parseInt(token);
-            // System.out.println(sumOfTokens);
-        }
 
-        // for logging
-        // System.out.println("final sum: " + sumOfTokens + "\n");
+            int value;
+            try { // 파싱된 토큰이 숫자가 아닌 상황 or 정수 범위 초과 상황을 예외 처리
+                value = Integer.parseInt(token);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("파싱된 토큰이 숫자가 아닌 문자이거나," +
+                        "정수 범위를 초과하였습니다. 토큰 원본: " + token);
+            }
+
+            if (value < 0) { // 음수 토큰의 경우 예외 처리
+                throw new IllegalArgumentException("입력된 숫자에 음수가 포함되어 있습니다: " + value);
+            }
+            sumOfTokens += value;
+        }
 
         // 토큰 값의 합 반환
         return sumOfTokens; // 덧셈 결과

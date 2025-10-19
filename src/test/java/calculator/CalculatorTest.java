@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CalculatorTest {
 
@@ -105,4 +106,35 @@ public class CalculatorTest {
         assertThat(calculator.calculate("//;\\n1;     ;3")).isEqualTo(4);
 
     }
+
+    // -- 4. 잘못된 입력 예외 처리
+    @Test
+    void 음수_입력() {
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate("1,2,-3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 구분자로_파싱된_토큰이_숫자가_아님() {
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate("1,b,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 정수_범위_초과() {
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate("1,123456789012345,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+
+    }
+
+    @Test
+    void 잘못된_커스텀_구분자_형식() {
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate("//;1;2;3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 }
