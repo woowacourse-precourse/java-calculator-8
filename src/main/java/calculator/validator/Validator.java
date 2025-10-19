@@ -18,4 +18,12 @@ public class Validator {
         }
     }
 
+    // 리스트 내 음수가 포함되어있는지 검증
+    public static void validateNegativeNumbers(List<Integer> numbers) {
+        for (Integer number : numbers) {
+            if (number < 0) {
+                throw new IllegalArgumentException("음수인 숫자가 포함되어있습니다.");
+            }
+        }
+    }
 }
