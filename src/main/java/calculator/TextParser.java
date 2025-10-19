@@ -6,16 +6,23 @@ import java.util.Arrays;
 public class TextParser {
     private String inputText;
     // 기본 구분자(쉼표, 콜론) list
-    private ArrayList<String> delimiters = new ArrayList<>(Arrays.asList(",", ":"));
+    private final ArrayList<String> delimiters = new ArrayList<>(Arrays.asList(",", ":"));
 
     public TextParser(String inputText) {
         this.inputText = inputText;
     }
 
-    public String[] parseNumbers() {
+    public int[] parseNumbers() {
+        // 커스텀 구분자 추출
         extractCustomDelimiter();
+
+        // 구분자 기준으로 문자열 분리
         String[] splitedInputTexts = splitByDelimiter();
-        return splitedInputTexts;
+
+        // 문자열 배열을 정수 배열로 변환
+        int[] parsedInts = convertToIntArray(splitedInputTexts);
+
+        return parsedInts;
     }
 
     private String[] splitByDelimiter() {
@@ -25,14 +32,21 @@ public class TextParser {
     }
 
     private void extractCustomDelimiter() {
-        if (!(this.inputText.startsWith("//")) || !(this.inputText.indexOf("\\n") == 3)){
+        if (!(this.inputText.startsWith("//")) || !(this.inputText.indexOf("\\n") == 3)) {
             return;
         }
         // 커스텀 구분자를 splice하고 입력값의 prefix(구분자 지정) 제거
-        String customDelimiter = this.inputText.substring(2,3);
+        String customDelimiter = this.inputText.substring(2, 3);
         this.inputText = this.inputText.substring(5);
 
         // 구분자 list에 추가
         this.delimiters.add(customDelimiter);
+    }
+
+    private int[] convertToIntArray(String[] strArr) {
+        // 문자열 배열을 정수 배열로 변환
+        return Arrays.stream(strArr)
+                .mapToInt(Integer::parseInt)
+                .toArray();
     }
 }

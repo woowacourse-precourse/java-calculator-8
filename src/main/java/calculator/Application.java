@@ -8,7 +8,7 @@ public class Application {
         String inputText = getInputText();
 
         TextParser parser = new TextParser(inputText);
-        String[] parsedText = parser.parseNumbers();
+        int[] parsedInts = parser.parseNumbers();
     }
 
 
