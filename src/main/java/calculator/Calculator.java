@@ -1,7 +1,6 @@
 package calculator;
 
 public class Calculator {
-    private static final int ZERO = 0;
 
     public int calculateSum(String[] numberStrings) {
         Number sum = Number.ZERO;
