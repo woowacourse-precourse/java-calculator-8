@@ -23,8 +23,7 @@ public class CalculatorService {
         PatternValidator.validate(calculatorRequest); // 입력 형식 검증
         String input = calculatorRequest.getInput(); // dto 에서 getInput
         if (input.isEmpty()) return 0;
-        delimiter.extractNumbers(input);
-        return getSum(input);
+        return getSum(delimiter.extractNumbers(input));
     }
 
     private int getSum(String input) {

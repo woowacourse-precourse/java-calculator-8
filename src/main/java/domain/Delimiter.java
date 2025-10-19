@@ -24,6 +24,7 @@ public class Delimiter {
             this.value = input.substring(2,3);
             return input.substring(5);
         }
+        System.out.println(input);
         return input;
     }
 
