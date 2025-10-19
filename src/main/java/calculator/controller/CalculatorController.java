@@ -1,8 +1,10 @@
 package calculator.controller;
 
+import calculator.model.service.CalculatorService;
 import calculator.view.*;
 
 public class CalculatorController {
+    private final CalculatorService calculatorService = new CalculatorService();
 
     public void run() {
         InputView inputView = new InputView();
@@ -10,7 +12,7 @@ public class CalculatorController {
 
         String input = inputView.ReadInput();
 
-        int result = 0; // 임시 초기화
+        int result = calculatorService.calculate(input);
 
         outputView.printResult(result);
     }
