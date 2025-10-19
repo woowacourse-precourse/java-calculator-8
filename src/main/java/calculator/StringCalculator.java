@@ -22,13 +22,22 @@ public class StringCalculator {
 
         // 3-1. 커스텀 구분자 확인
         Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(text);
+
+        // 3-2. 구분자 기준 문자열 분리 -> 수정:
+        String[] numbers;
+        //= numberText.split(Pattern.quote(delimiter));
+
+        // 3 수정: 커스텀 있으면 patter 없으면 사용 안 함
         if (matcher.find()){
             delimiter = matcher.group(1);
             numberText = matcher.group(2);
+            numbers = numberText.split(Pattern.quote(delimiter));
+        }
+        else{
+            // 기본 구분자의 경우
+            numbers = numberText.split(delimiter);
         }
 
-        // 3-2. 구분자 기준 문자열 분리
-        String[] numbers = numberText.split(Pattern.quote(delimiter));
 
         // 2-3. 분리된 문자열(숫자) 합산 -> 3. delimiter에 따라 분기
         // -> 4. 예외 처리
