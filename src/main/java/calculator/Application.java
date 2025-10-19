@@ -1,12 +1,28 @@
 package calculator;
 
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
+    static String input;
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         // 문자열 입력 받기
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = sc.nextLine();
+        input = sc.nextLine();
+    }
+
+    // 구분자 구하기
+    static String getDelimiter() {
+        // 기본 구분자
+        String delimiter = ",|:";
+
+        // 커스텀 구분자 확인
+        String regex = "//(.+)\\\\n(.*)";
+        Matcher matcher = Pattern.compile(regex).matcher(input);
+
+        return delimiter;
     }
 }
