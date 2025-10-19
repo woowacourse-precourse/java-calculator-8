@@ -21,7 +21,7 @@ public class Separator {
     public String[] separateInput(String input) {
         input = findCustomDelimiters(input);
         String [] values = separateWithAllDelimiters(input);
-        return changeBlankToZero(values);
+        return changeEmptyToZero(values);
     }
 
     private String findCustomDelimiters (String input) {
@@ -54,9 +54,9 @@ public class Separator {
         return input.split(delimiterRegExp.toString());
     }
 
-    private String[] changeBlankToZero(String [] values) {
+    private String[] changeEmptyToZero(String [] values) {
         for(int i=0; i<values.length; i++){
-            if(values[i].isBlank()) {
+            if(values[i].isEmpty()) {
                 values[i]="0";
             }
         }
