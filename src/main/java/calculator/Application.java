@@ -1,13 +1,13 @@
 package calculator;
 
-import camp.nextstep.edu.missionutils.Console;
+import calculator.controller.CalculatorController;
+import calculator.model.StringCalculator;
+import calculator.view.InOutView;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
-        IntParser parser = new IntParser();
-        int result = parser.calculate(input);
-        System.out.println("결과 : " + result);
+        CalculatorController calculatorController =
+            new CalculatorController(new StringCalculator(), new InOutView());
+        calculatorController.process();
     }
 }
