@@ -20,15 +20,15 @@ public class StringCalculator {
             if (end < 0)
                 end = trimmed.indexOf('\n', start + 2); // 리터럴 변환/정규화 후 실제 개행 기준
 
-            // if (start != 0 || end <= 2) {
-            // throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
-            // }
+            if (start != 0 || end <= 2) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
+            }
 
             String custom = trimmed.substring(start + 2, end).trim();
 
-            // if (custom.length() != 1) {
-            // throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
-            // }
+            if (custom.length() != 1) {
+            throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
+            }
 
             // Pattern.quote()로 커스텀 구분자 정규식 안전하게 조합
             delimiterPattern = Pattern.quote(custom) + "|[,:]";
@@ -45,12 +45,12 @@ public class StringCalculator {
 
         for (String raw : tokens) {
             String t = raw.trim();
-            // if (t.isEmpty()) {
-            // throw new IllegalArgumentException("빈 숫자가 존재합니다.");
-            // }
             if (t.isEmpty()) {
-                continue; // 빈 문자열은 무시
+            throw new IllegalArgumentException("빈 숫자가 존재합니다.");
             }
+            // if (t.isEmpty()) {
+            //     continue; // 빈 문자열은 무시
+            // }
             ensureDigits(t);
             int n = Integer.parseInt(t);
             if (n <= 0) {
