@@ -12,6 +12,8 @@ public class CalculatorController {
 
         List<Integer> numbers = InputParser.parseNumbers(userInput);
 
-        System.out.println(numbers);
+        int result = Calculator.add(numbers);
+
+        System.out.println("결과 : " + result);
     }
 }
