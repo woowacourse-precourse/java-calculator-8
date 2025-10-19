@@ -8,7 +8,7 @@
 - [x] 쉼표(,) 구분자 처리
 - [x] 콜론(:) 구분자 처리
 - [x] 쉼표와 콜론 혼합 구분자 처리
-- [ ] 커스텀 구분자 처리
+- [x] 커스텀 구분자 처리
 - [ ] 음수 입력 시 `IllegalArgumentException` 발생
 - [ ] 숫자가 아닌 문자 입력 시 `IllegalArgumentException` 발생
 - [ ] `Console.readLine()` 사용하여 입력 받기
