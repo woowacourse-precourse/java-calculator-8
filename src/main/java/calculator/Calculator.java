@@ -13,13 +13,19 @@ public class Calculator {
 
 	public Calculator(){}
 
-	public static int add(String input){
+	public static int add(String input) {
 		if (input == null || input.isEmpty()) return 0;
 
+		// 콘솔에서 "\\n" -> 실제 개행 치환 (수동 테스트 편의)
 		input = input.replace("\\n", "\n");
 
-		String[] tokens;
 		Matcher m = CUSTOM.matcher(input);
+
+		if (input.startsWith("//") && !m.matches()) {
+			throw new IllegalArgumentException("커스텀 구분자는 1글자여야 합니다.");
+		}
+
+		String[] tokens;
 		if (m.matches()) {
 			String delimiter = Pattern.quote(m.group(1));
 			String numbers = m.group(2);
