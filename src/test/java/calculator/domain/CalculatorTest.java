@@ -12,21 +12,22 @@ class CalculatorTest {
         List<Integer> numbers = List.of(1, 2, 3);
 
         // when
-        int result = Calculator.calculate(numbers);
+        Calculator calculator = new Calculator(numbers);
 
         // then
-        assertThat(result).isEqualTo(6);
+        assertThat(calculator.getResult()).isEqualTo(6);
     }
 
+    @Test
     void 하나의_숫자만_있을_경우_그_숫자를_반환한다() {
         // given
         List<Integer> numbers = List.of(3);
 
         // when
-        int result = Calculator.calculate(numbers);
+        Calculator calculator = new Calculator(numbers);
 
         // then
-        assertThat(result).isEqualTo(3);
+        assertThat(calculator.getResult()).isEqualTo(3);
     }
 
 }
