@@ -1,7 +1,7 @@
 package calculator;
 
 import java.math.BigInteger;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -67,24 +67,39 @@ class DelimiterParser {
      * @return 추출한 숫자로 이루어진 List
      */
     private static List<BigInteger> parseWithDelimiter(String line, String delimiter) {
-        String[] numbers = line.split("[" + delimiter + "]", -1);
+        return Arrays.stream(line.split("[" + delimiter + "]", -1))
+                .filter(s -> !s.isEmpty())
+                .map(DelimiterParser::convertToBigInteger)
+                .toList();
+    }
 
-        List<BigInteger> result = new ArrayList<>();
-        for (String number : numbers) {
-            if (number.isEmpty()) continue;
+    /**
+     * 주어진 문자열을 BigInteger로 변환하는 메서드
+     *
+     * @param number
+     * @return 변환된 숫자
+     */
+    private static BigInteger convertToBigInteger(String number) {
+        BigInteger bigInteger = validate(number);
 
-            try {
-                BigInteger bigInteger = new BigInteger(number);
-                if (bigInteger.signum() < 0) {
-                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
-                }
-
-                result.add(bigInteger);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("잘못된 입력값입니다.");
-            }
+        if (bigInteger.signum() <= 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
         }
 
-        return result;
+        return bigInteger;
+    }
+
+    /**
+     * String -> BigInteger 변환이 가능한지 체크하고 변환하는 메서드
+     *
+     * @param number
+     * @return 변환된 숫자
+     */
+    private static BigInteger validate(String number) {
+        try {
+            return new BigInteger(number);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("잘못된 입력값입니다.");
+        }
     }
 }
