@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class Delimiter {
 
@@ -89,6 +90,7 @@ public class Delimiter {
     }
 
     private String getDelimiterPattern(final String delimiter) {
-        return String.format("[%s]", delimiter);
+        final String escapedDelimiter = Pattern.quote(delimiter);
+        return String.format("[%s]", escapedDelimiter);
     }
 }
