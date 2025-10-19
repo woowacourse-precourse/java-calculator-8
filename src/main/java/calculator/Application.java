@@ -19,6 +19,8 @@ public class Application {
         if (!isValid(s, delimiters)) {
             throw new IllegalArgumentException("잘못된 입력입니다.");
         }
+
+        System.out.println("결과 : " + calculateSum(s, delimiters));
     }
     private static String checkDelimiters(String s, List<String> delimiters) {
         if (s == null) {
@@ -45,5 +47,15 @@ public class Application {
         return delimiters.stream()
                 .map(Pattern::quote)
                 .collect(Collectors.joining("|"));
+    }
+    private static int calculateSum(String s, List<String> delimiters) {
+        if (s.isEmpty()) {
+            return 0;
+        }
+        String regex = buildRegex(delimiters);
+        String[] nums = s.split(regex);
+        return Arrays.stream(nums)
+                .mapToInt(Integer::parseInt)
+                .sum();
     }
 }
