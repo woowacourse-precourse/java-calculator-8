@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class ExpressionManager {
-    private static final String BASE_DELIMITER = ",:";
     private static final String REGEX_OPEN_BRACKET = "[";
     private static final String REGEX_CLOSE_BRACKET = "]";
     private static final String CUSTOM_DELIMITER_COMMAND_PREFIX = "//";
@@ -33,20 +32,6 @@ public class ExpressionManager {
         Numbers numbers = Numbers.of(tokens);
 
         return numbers;
-    }
-
-
-    private static boolean hasNonPositiveInteger(List<Integer> numbers) {
-        return numbers.stream().anyMatch(num -> num <= 0);
-    }
-
-    private static List<Integer> parseTokensToNumbers(List<String> tokens) {
-        try {
-            return tokens.stream().map(Integer::parseInt).toList();
-        } catch (NumberFormatException e) {
-            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
-            throw new IllegalArgumentException(message);
-        }
     }
 
     private static String extractExpression(String rawExpression, Delimiter delimiter) {

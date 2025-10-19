@@ -1,9 +1,6 @@
 package calculator;
 
 public class Delimiter {
-    private static final String BASE_DELIMITER = ",:";
-    private static final String REGEX_OPEN_BRACKET = "[";
-    private static final String REGEX_CLOSE_BRACKET = "]";
     private static final String DEFAULT_DELIMITERS = ",:";
     private final String customDelimiter;
 
