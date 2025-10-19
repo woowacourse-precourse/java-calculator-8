@@ -215,7 +215,7 @@ public class CalculatorTest {
 
     @Test
     void 숫자문자열_사이에_공백_입력() {
-        int result = calculatorTest.calculate(" 1 , 2 ; 3");
+        int result = calculatorTest.calculate(" 1 , 2 : 3");
         int expected = 6;
 
         assertThat(result).isEqualTo(expected);

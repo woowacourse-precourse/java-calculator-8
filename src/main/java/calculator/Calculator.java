@@ -32,7 +32,7 @@ public class Calculator {
         List<Integer> numbers = new ArrayList<>();
         for (String part : numberParts) {
             try {
-                int n = Integer.parseInt(part);
+                int n = Integer.parseInt(part.trim());
                 if (n < 1) {
                     throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 0 또는 음의 정수입니다. 양의 정수를 입력해 주세요.");
                 }
