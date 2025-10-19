@@ -13,7 +13,20 @@ public class StringCalculator {
 
         String numbers = input;
         String customDelimiter = null;
+
+        if (numbers.startsWith("//")) {
+            Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(numbers);
+            if (!matcher.matches()) {
+                throw new IllegalArgumentException();
+            }
+            customDelimiter = matcher.group(1);
+            numbers = matcher.group(2);
+        }
+
         String delimiterPattern = DEFAULT_DELIMITERS;
+        if (customDelimiter != null) {
+            delimiterPattern += "|" + Pattern.quote(customDelimiter);
+        }
 
         String[] tokens = numbers.split(delimiterPattern);
         int sum = 0;
