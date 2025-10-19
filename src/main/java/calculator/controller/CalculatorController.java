@@ -2,12 +2,16 @@ package calculator.controller;
 
 import calculator.model.StringCalculator;
 import calculator.view.InputHandler;
+import calculator.view.OutputHandler;
 
 public class CalculatorController {
     private final InputHandler inputHandler;
+    private OutputHandler outputHandler;
+    private int result;
 
     public CalculatorController(){
         this.inputHandler = new InputHandler();
+        this.outputHandler = new OutputHandler();
     }
 
     public void calculate(){
@@ -16,7 +20,9 @@ public class CalculatorController {
 
         StringCalculator stringCalculator = new StringCalculator(input);
 
-        System.out.println(stringCalculator.calculate());
+        result = stringCalculator.calculate();
+
+        outputHandler.printResult(result);
 
     }
 }
