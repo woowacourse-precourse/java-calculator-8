@@ -7,7 +7,13 @@ public class StringCalculator {
             return 0;
         }
 
-        // 문자열을 숫자로 변환하여 반환.
-        return Integer.parseInt(text);
+        String[] numbers = text.split(","); // , 기준으로 문자열 자르기
+        int sum = 0;    // 합게를 저장할 변수.
+
+        for (String number : numbers) {
+            sum += Integer.parseInt(number); // 문자열을 숫자로 변환해서 sum에 더하기.
+        }
+
+        return sum;
     }
 }
