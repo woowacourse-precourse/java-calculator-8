@@ -69,4 +69,33 @@ public class DelimiterValidatorTest {
                 () -> validator.checkPositive("1,a,3", ","));
         assertEquals("NumberFormat error", ex.getMessage());
     }
+
+    @Test
+    void testValidateCustomDelimiter() {
+        DelimiterValidator validator = new DelimiterValidator();
+
+        DelimiterResult result = validator.validate("//;\n1;2;3");
+
+        assertEquals("1;2;3", result.getText());
+        assertEquals(Pattern.quote(";"), result.getDelimiter());
+        assertTrue(result.isCustom());
+    }
+
+    @Test
+    void testValidateBasicDelimiter() {
+        DelimiterValidator validator = new DelimiterValidator();
+        DelimiterResult result = validator.validate("1,2:3");
+
+        assertEquals("1,2:3", result.getText());
+        assertEquals(",|:", result.getDelimiter());
+        assertFalse(result.isCustom());
+    }
+
+    @Test
+    void testValidateThrowsInvalidInput() {
+        DelimiterValidator validator = new DelimiterValidator();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> validator.validate("1;2;3"));
+    }
 }

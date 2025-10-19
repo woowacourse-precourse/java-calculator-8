@@ -58,4 +58,26 @@ public class DelimiterValidator {
             }
         }
     }
+
+    public DelimiterResult validate(String text) {
+        String delimiter = ",|:";
+        boolean custom = false;
+
+        if (text.startsWith("//")) {
+            DelimiterCheckResult customResult = checkCustomDelimiter(text);
+            delimiter = customResult.getDelimiter();
+            text = customResult.getText();
+            custom = true;
+        }
+
+        if (!custom) {
+            if (!checkBasicDelimiter(text)) {
+                throw new IllegalArgumentException("Illegal input format");
+            }
+        }
+
+        checkPositive(text, delimiter);
+
+        return new DelimiterResult(text, delimiter, custom);
+    }
 }
