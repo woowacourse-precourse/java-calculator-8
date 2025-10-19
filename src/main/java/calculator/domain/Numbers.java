@@ -21,9 +21,9 @@ public class Numbers {
         String delimiter = "[,:]";
 
         if (input.startsWith("//")) {
-            int newlineIndex = input.indexOf("\n");
+            int newlineIndex = input.indexOf("\\n");
             delimiter += "|" + Pattern.quote(input.substring(2, newlineIndex));
-            input = input.substring(newlineIndex + 1);
+            input = input.substring(newlineIndex + 2);
         }
 
         return new Numbers(
