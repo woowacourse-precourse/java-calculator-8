@@ -21,6 +21,7 @@ public class CalculatorController {
 
     private String readExpression() {
         outputView.requestExpression();
-        return inputView.readLine();
+        String rawInput = inputView.readLine();
+        return rawInput.strip();
     }
 }
