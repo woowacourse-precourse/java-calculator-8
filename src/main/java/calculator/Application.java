@@ -15,6 +15,17 @@ public class Application {
 
         String delimiter = InputFormatValidator.validate(input);
 
+        DelimiterParser parser = new DelimiterParser();
+        DelimiterParser.ParsedInput parsed = parser.parse(input, delimiter);
+
+        if (parsed.numbersText().isEmpty()) {
+            System.out.println("결과 : 0");
+            return;
+        }
+
+        StringCalculator calculator = new StringCalculator();
+        int result = calculator.
+
 
     }
 }
