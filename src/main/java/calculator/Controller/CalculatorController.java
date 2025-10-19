@@ -23,7 +23,7 @@ public final class CalculatorController {
 
     public void run() {
         final String raw = inputView.readInput().trim();
-        final BigDecimal result = calculateService.calculate(raw); // 여기서 음수면 IAE 발생 → 그대로 전파
+        final BigDecimal result = calculateService.calculate(raw);
         outputView.printResultOutput(result);
     }
 }
