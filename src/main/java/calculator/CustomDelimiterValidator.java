@@ -4,19 +4,7 @@ import java.util.Arrays;
 
 public class CustomDelimiterValidator {
 
-	public void validate(String s) {
-		// 문자열 앞부분에 있는지 커스텀 구분자를 가지고 있는지 확인
-		if (doesNotHaveCustomDelimiter(s))
-			return;
-
-		if (isCustomDelimiterFormatWrong(s)) {
-			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
-		}
-
-		int prefixDelimiterIndex = s.indexOf("//");
-		int suffixDelimiterIndex = s.indexOf("\n");
-		String customDelimiter = s.substring(prefixDelimiterIndex, suffixDelimiterIndex);
-
+	public void validate(String customDelimiter) {
 		// 빈문자열인지 확인하는 기능 (`//\n` 이거나 `// \n` 이면 계산 안됨) : isEmpty()
 		if (isEmpty(customDelimiter)) {
 			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
@@ -31,28 +19,6 @@ public class CustomDelimiterValidator {
 		if (isAlreadyRegistered(customDelimiter)) {
 			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
 		}
-	}
-
-	private boolean doesNotHaveCustomDelimiter(String s) {
-		int prefixDelimiterIndex = s.indexOf("//");
-		int suffixDelimiterIndex = s.indexOf("\n");
-
-		return prefixDelimiterIndex == -1 && suffixDelimiterIndex == -1;
-	}
-
-	private boolean isCustomDelimiterFormatWrong(String s) {
-		int prefixDelimiterIndex = s.indexOf("//");
-		int suffixDelimiterIndex = s.indexOf("\n");
-
-		if (prefixDelimiterIndex > 0) {
-			return true;
-		}
-
-		if (suffixDelimiterIndex < prefixDelimiterIndex) {
-			return true;
-		}
-
-		return false;
 	}
 
 	private boolean isEmpty(String s) {

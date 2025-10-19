@@ -1,18 +1,17 @@
 package calculator;
 
 import java.util.List;
-import java.util.Set;
 
 public class StringParser {
 
 	private CustomDelimiterExtractor customDelimiterExtractor = new CustomDelimiterExtractor();
 	private NumberExtractor numberExtractor = new NumberExtractor();
 
-	public ParsedResult parse(String inputString) {
-		Set<String> delimiters = customDelimiterExtractor.extract(inputString);
+	public ParsedResult parse(String s) {
+		ExtractedResult extractedResult = customDelimiterExtractor.extract(s);
 
-		List<Integer> numbers = numberExtractor.extract(inputString, delimiters);
+		List<Integer> numbers = numberExtractor.extract(extractedResult);
 
-		return null;
+		return new ParsedResult(numbers);
 	}
 }
