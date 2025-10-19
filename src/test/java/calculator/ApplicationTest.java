@@ -45,6 +45,9 @@ class ApplicationTest extends NsTest {
 
             run(",,10,,20,,30");
             assertThat(output()).contains("결과 : 60");
+
+            run("99999999999999,1");
+            assertThat(output()).contains("결과 : 100000000000000");
         });
     }
 
