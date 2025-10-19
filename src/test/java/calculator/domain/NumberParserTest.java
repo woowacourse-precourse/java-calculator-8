@@ -88,6 +88,12 @@ public class NumberParserTest {
                 .hasMessageContaining("커스텀 구분자 외의 문자가 포함됨");
     }
 
+    @Test
+    void 커스텀_구분자_여는_대괄호_사용() {
+        List<Integer> result = parser.parse("//[\n1[2[3");
+        assertThat(result).containsExactly(1, 2, 3);
+    }
+
 
 }
 
