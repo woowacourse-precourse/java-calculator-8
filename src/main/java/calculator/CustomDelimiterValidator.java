@@ -65,6 +65,6 @@ public class CustomDelimiterValidator {
 	}
 
 	private boolean isAlreadyRegistered(String s) {
-		return false;
+		return ":".equals(s) || ",".equals(s);
 	}
 }
