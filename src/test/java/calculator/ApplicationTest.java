@@ -96,6 +96,14 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void ZERO_입력시_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,0,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
