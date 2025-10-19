@@ -11,56 +11,106 @@ class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자_사용() {
         assertSimpleTest(() -> {
+            // 커스텀 구분자를 선언만 했을 경우
             run("//;\\n");
             assertThat(output()).contains("결과 : 0");
 
+            // 커스텀 구분자 선언 후 구분자만 입력했을 경우
             run("//;\\n,:;");
             assertThat(output()).contains("결과 : 0");
 
+            // 커스텀 구분자 선언 후 숫자(한 자릿수)만 입력했을 경우
             run("//;\\n1");
             assertThat(output()).contains("결과 : 1");
 
+            // 커스텀 구분자 선언 후 커스텀 구분자를 입력했을 경우
             run("//;\\n1;2;3");
             assertThat(output()).contains("결과 : 6");
 
-            run("//;\\n10,20;30");
-            assertThat(output()).contains("결과 : 60");
+            // 커스텀 구분자 선언 후 기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//;\\n100,20;;30");
+            assertThat(output()).contains("결과 : 150");
 
-            run("// \\n10 20 30");
-            assertThat(output()).contains("결과 : 60");
+            // 커스텀 구분자 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//^\\n100,20^^30");
+            assertThat(output()).contains("결과 : 150");
+
+            // 커스텀 구분자 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//\\\\n100,20\\\\30");
+            assertThat(output()).contains("결과 : 150");
+
+            // 커스텀 구분자 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//\n\\n100,20\n\n30");
+            assertThat(output()).contains("결과 : 150");
         });
     }
 
     @Test
     void 커스텀_구분자_미사용() {
         assertSimpleTest(() -> {
+            // 입력값이 empty일 경우
             run("\n");
             assertThat(output()).contains("결과 : 0");
 
+            // 구분자만 입력했을 경우
             run(",,,");
             assertThat(output()).contains("결과 : 0");
 
-            run(",,1,,2,,3");
+            // 숫자(한 자릿수)만 입력했을 경우
+            run("1");
+            assertThat(output()).contains("결과 : 1");
+
+            // 숫자(한 자릿수)와 구분자를 입력했을 경우
+            run("1,2,3");
             assertThat(output()).contains("결과 : 6");
 
-            run(",,10,,20,,30");
-            assertThat(output()).contains("결과 : 60");
+            // 숫자(두 자릿수 이상)와 구분자를 입력했을 경우
+            run("100,20,,30");
+            assertThat(output()).contains("결과 : 150");
 
+            // 계산 결과가 int의 최댓값보다 큰 숫자와 구분자를 입력했을 경우
             run("99999999999999,1");
             assertThat(output()).contains("결과 : 100000000000000");
+
+            // 문자열을 숫자로 변환했을 때, 양수인 문자열과 구분자를 입력했을 경우
+            run("0000000001,1");
+            assertThat(output()).contains("결과 : 2");
         });
     }
 
     @Test
     void 예외_테스트() {
         assertSimpleTest(() -> {
+            // 음수를 입력했을 경우
             assertThatThrownBy(() -> runException("-1,2,3"))
                     .isInstanceOf(IllegalArgumentException.class);
 
-            assertThatThrownBy(() -> runException("1.2.3"))
+            // 구분자가 아닌 문자를 입력했을 경우
+            assertThatThrownBy(() -> runException("1@2"))
                     .isInstanceOf(IllegalArgumentException.class);
 
-            assertThatThrownBy(() -> runException("//0\\n10 20 30"))
+            // 구분자가 아닌 문자(소수)를 입력했을 경우
+            assertThatThrownBy(() -> runException("1.2"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 0을 입력했을 경우
+            assertThatThrownBy(() -> runException("0,1,2"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 0을 입력했을 경우
+            assertThatThrownBy(() -> runException("000,1,2"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 기본 구분자일 경우
+            assertThatThrownBy(() -> runException("//,\\n10,20,30"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 숫자일 경우
+            assertThatThrownBy(() -> runException("//0\\n102030"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 '-'일 경우
+            assertThatThrownBy(() -> runException("//-\\n1-2-3"))
                     .isInstanceOf(IllegalArgumentException.class);
         });
     }
