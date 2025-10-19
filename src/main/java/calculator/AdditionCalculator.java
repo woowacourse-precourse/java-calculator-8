@@ -23,4 +23,49 @@ public class AdditionCalculator {
         return sum(numbers, separator);
 
     }
+
+    private static boolean isEmpty(String expression) {
+        return expression == null || expression.isEmpty();
+    }
+
+    private static String findSeparator(String expression) {
+        if (hasCustomSeparator(expression)) {
+            return getCustomSeparator(expression);
+        }
+        return USE_DEFAULT_SEPARATOR;
+    }
+
+    private static boolean hasCustomSeparator(String expression) {
+        // '//' 로 시작하는지 찾기
+        if (!expression.startsWith(CUSTOM_SEPARATOR_PREFIX)) {
+            return false;
+        }
+
+        // '//'로 시작하지만 '\n'로 끝나지않으면 유효하지 않음
+        int suffixIndex = expression.indexOf(CUSTOM_SEPARATOR_SUFFIX);
+        if (suffixIndex == -1) {
+            return false;
+        }
+
+        // '//' 와 '\n' 사이에 문자가 있어야 함
+        String separator = expression.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
+
+        return !separator.isEmpty();
+    }
+
+    private static String getCustomSeparator(String expression) {
+        int suffixIndex = expression.indexOf(CUSTOM_SEPARATOR_SUFFIX);
+
+        if (suffixIndex == -1) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다.");
+        }
+
+        String customSeparator = expression.substring(CUSTOM_SEPARATOR_PREFIX.length(), suffixIndex);
+
+        if (customSeparator.isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자가 비었습니다.");
+        }
+
+        return customSeparator;
+    }
 }
