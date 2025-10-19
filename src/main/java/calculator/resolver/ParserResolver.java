@@ -7,7 +7,10 @@ import calculator.domain.Parser;
 public class ParserResolver {
 
     public Parser resolve(String input) {
-        // 입력값이 커스텀 문자열일 경우
+        
+        input = input.replace("\\n", "\n");
+        
+        // 입력값이 커스텀 문자열일 경우 (//로 시작하고 \n이 포함된 경우)
         if (input.startsWith("//") && input.contains("\n")) {
             return new CustomParser();
         }
