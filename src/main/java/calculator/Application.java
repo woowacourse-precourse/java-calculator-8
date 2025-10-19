@@ -32,6 +32,6 @@ public class Application {
             int num = Integer.parseInt(numbers);
             sum += num;
         }
-        System.out.print(sum);
+        System.out.print("결과 : "+sum);
         }
     }
