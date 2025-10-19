@@ -1,14 +1,25 @@
 package calculator.model;
 
+import java.util.Arrays;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class ExpressionTokenizer {
 
-    private static final String SPLIT_REGEX_PREFIX = "[";
-    private static final String SPLIT_REGEX_SUFFIX = "]";
+    private static final String DELIMITER_SEPARATOR = "|";
 
     public String[] getOperands(String expression, String operators) {
-        String escapedOperators = Pattern.quote(operators);
-        return expression.split(SPLIT_REGEX_PREFIX + escapedOperators + SPLIT_REGEX_SUFFIX);
+        String regex = buildRegex(operators);
+        String[] tokens = expression.split(regex);
+        return Arrays.stream(tokens)
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toArray(String[]::new);
+    }
+
+    private String buildRegex(String operators) {
+        return operators.chars()
+                .mapToObj(c -> Pattern.quote(String.valueOf((char) c)))
+                .collect(Collectors.joining(DELIMITER_SEPARATOR));
     }
 }
