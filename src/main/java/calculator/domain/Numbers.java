@@ -11,13 +11,14 @@ public class Numbers {
         validate();
     }
 
-    public static Numbers from(String[] numberStrings) throws IllegalArgumentException {
+    public static Numbers from(String[] numberStrings) {
         int[] values = new int[numberStrings.length];
         for (int i = 0; i < numberStrings.length; i++) {
-            int num = Integer.parseInt(numberStrings[i]);
-            if (num < 0) {
+            if (!numberStrings[i].matches("\\d+")) {
                 throw new IllegalArgumentException();
             }
+
+            int num = Integer.parseInt(numberStrings[i]);
             values[i] = num;
         }
         return new Numbers(values);
