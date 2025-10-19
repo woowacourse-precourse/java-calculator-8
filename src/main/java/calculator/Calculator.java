@@ -26,7 +26,7 @@ public class Calculator {
         String separator = DEFAULT_SEPARATOR;
         String numberPart = input;
 
-        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
+        Matcher matcher = Pattern.compile("//(.)\\\\?n(.*)").matcher(input);
         if(matcher.find()) {
             separator += "|" + Pattern.quote(matcher.group(1));
             numberPart = matcher.group(2);
