@@ -10,7 +10,7 @@ public class DelimiterValidator {
     }
 
     public DelimiterCheckResult checkCustomDelimiter(String text) {
-        Matcher m = Pattern.compile("//(.)\n(.*)").matcher(text);
+        Matcher m = Pattern.compile("//(.)\\\\n(.*)").matcher(text);
         if (!m.find()) {
             throw new IllegalArgumentException("Custom Delimiter Pattern not Match");
         }

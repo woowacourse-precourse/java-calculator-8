@@ -32,7 +32,7 @@ public class DelimiterValidatorTest {
     void testCustomDelimiter() {
         DelimiterValidator.DelimiterCheckResult result;
 
-        result = validator.checkCustomDelimiter("//;\n1;2;3");
+        result = validator.checkCustomDelimiter("//;\\n1;2;3");
         assertEquals("1;2;3", result.getText());
         assertEquals(Pattern.quote(";"), result.getDelimiter());
     }
@@ -40,9 +40,9 @@ public class DelimiterValidatorTest {
     @Test
     void testCustomDelimiterThrowsException() {
         assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("1;2;3"));
-        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\n"));
-        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\n1,2,3"));
-        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\n1;a;3"));
+        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\\n"));
+        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\\n1,2,3"));
+        assertThrows(IllegalArgumentException.class, () -> validator.checkCustomDelimiter("//;\\n1;a;3"));
     }
 
     @Test
@@ -76,7 +76,7 @@ public class DelimiterValidatorTest {
     void testValidateCustomDelimiter() {
         DelimiterValidator validator = new DelimiterValidator();
 
-        DelimiterResult result = validator.validate("//;\n1;2;3");
+        DelimiterResult result = validator.validate("//;\\n1;2;3");
 
         assertEquals("1;2;3", result.getText());
         assertEquals(Pattern.quote(";"), result.getDelimiter());
@@ -113,7 +113,7 @@ public class DelimiterValidatorTest {
 
     @Test
     void testCustomDelimiterSum() {
-        assertEquals(6, calculator.add("//;\n1;2;3"));
+        assertEquals(6, calculator.add("//;\\n1;2;3"));
     }
 
     @Test
