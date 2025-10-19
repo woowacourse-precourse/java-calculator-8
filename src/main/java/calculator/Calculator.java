@@ -39,13 +39,17 @@ public class Calculator {
     private int parse(String part) {
         try {
             int n = Integer.parseInt(part.trim());
-            if (n < 1) {
-                throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 0 또는 음의 정수입니다. 양의 정수를 입력해 주세요.");
-            }
+            validateNumber(n);
             return n;
 
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
+        }
+    }
+
+    private void validateNumber(int n) {
+        if(n < 1) {
+            throw new IllegalArgumentException("입력하신 [" + n + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
         }
     }
 
@@ -62,15 +66,29 @@ public class Calculator {
     private String[] separate(String userInput) {
         if (userInput.startsWith("//")) {
             String[] separated = userInput.split("\\\\n", 2);
-            String custom = validateCustom(separated[0].substring(2));// 빈칸이면 지정이 안됨
+            String custom = processCustom(separated[0]);
             String tail = separated[1];
-            String delimiterRegex = "[,:" + custom + "]+";
+            String delimiterRegex = makeRegex(custom);
             return new String[]{delimiterRegex, tail};
         }
-        return new String[]{"[,:]+", userInput};
+        return new String[]{makeRegex(), userInput};
     }
 
-    private String validateCustom(String custom) {
+    private String makeRegex(String custom) {
+        return "[,:" + custom + "]+";
+    }
+
+    private String makeRegex() {
+        return "[,:]+";
+    }
+
+    private String processCustom(String customRaw) {
+        String custom = customRaw.substring(2);
+        validateCustom(custom);
+        return custom.replaceAll("[\\\\\\[\\]]", "\\\\$0");
+    }
+
+    private void validateCustom(String custom) {
         // 한개보다 많은 구분자 입력
         if (custom.length() > 1) {
             throw new IllegalArgumentException("커스텀 구분자는 한 자리의 문자를 입력해주세요.");
@@ -85,6 +103,5 @@ public class Calculator {
         if (custom.matches("[0-9]")) {
             throw new IllegalArgumentException("숫자는 커스텀 구분자로 사용할 수 없습니다. 다시 입력해 주세요.");
         }
-        return custom.replaceAll("[\\\\\\[\\]]", "\\\\$0");
     }
 }
