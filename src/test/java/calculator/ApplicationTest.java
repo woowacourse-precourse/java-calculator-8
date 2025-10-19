@@ -25,6 +25,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 커스텀구분자를_올바르게_작성하지_않으면_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//."))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 빈_문자열_처리_without_커스텀구분자() {
         assertSimpleTest(() -> {
             run("\n");
