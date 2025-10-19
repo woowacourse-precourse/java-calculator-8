@@ -7,6 +7,7 @@ public class Number {
     private static final int ZERO_INT = 0;
 
     private Number(int value) {
+        validateNonNegative(value);
         this.value = value;
     }
 
