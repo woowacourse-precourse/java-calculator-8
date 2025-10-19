@@ -4,7 +4,9 @@ public class PlainTextFormatter implements ResultFormatter {
 
     @Override
     public boolean supports(String format) {
-        return format.trim().isEmpty() || format.trim().isBlank() || format.trim().equalsIgnoreCase("default");
+        return format.trim().isEmpty() ||
+                format.trim().isBlank() ||
+                format.trim().equalsIgnoreCase("default");
     }
 
     @Override
