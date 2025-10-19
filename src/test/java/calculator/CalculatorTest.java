@@ -75,9 +75,34 @@ public class CalculatorTest {
     }
 
     @Test
-    void 공백이_포함된_빈_토큰_처리() {
+    void 기본_구분자_사용하여_공백이_포함된_빈_토큰_처리() {
         // when & then
         assertThat(calculator.calculate("1,     ,3")).isEqualTo(4);
     }
 
+    // -- 3. 커스텀 구분자 덧셈
+    @Test
+    void 커스텀_구분자를_인식하여_토큰_처리() {
+        // when & then
+        assertThat(calculator.calculate("//;\\n1;2;3")).isEqualTo(6);
+    }
+
+    @Test
+    void 커스텀_구분자로_시작하는_문자열_처리() {
+        // when & then
+        assertThat(calculator.calculate("//;\\n;3")).isEqualTo(3);
+    }
+
+    @Test
+    void 연속된_커스텀_구분자_처리() {
+        // when & then
+        assertThat(calculator.calculate("//;\\n1;;;3")).isEqualTo(4);
+    }
+
+    @Test
+    void 커스텀_구분자_사용하여_공백이_포함된_빈_토큰_처리() {
+        // when & then
+        assertThat(calculator.calculate("//;\\n1;     ;3")).isEqualTo(4);
+
+    }
 }
