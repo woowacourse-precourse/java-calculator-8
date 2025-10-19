@@ -73,7 +73,7 @@
 <div style="background-color:#f6f8fa; padding:8px 12px; border-radius:6px; width:fit-content;">
 덧셈할 문자열을 입력해 주세요.
 
-//;\n1;2;3
+//;\n1;2;3 
 
 결과 : 6
 </div>
