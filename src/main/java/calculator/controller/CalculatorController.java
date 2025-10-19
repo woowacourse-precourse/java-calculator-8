@@ -15,12 +15,8 @@ public class CalculatorController {
     }
 
     public void run() {
-        try {
-            String input = inputView.readInput();
-            int result = calculator.add(input);
-            outputView.printResult(result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        String input = inputView.readInput();
+        int result = calculator.add(input);
+        outputView.printResult(result);
     }
 }
