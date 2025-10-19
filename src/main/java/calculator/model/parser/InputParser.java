@@ -15,8 +15,8 @@ public class InputParser {
     public InputParser(String input) {
         this.content = input;
 
-        if (inputValidate.isCustomForm(input)) {
-            String[] parse = input.split("\\n");
+        if (input.startsWith("//")) {
+            String[] parse = input.split("\\\\n");
             this.separator = parse[0].substring(2);
             this.content = parse[1].trim();
         }
