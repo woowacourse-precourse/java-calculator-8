@@ -15,6 +15,7 @@ public class Application {
 
         int result = add(input);
         System.out.println("결과 : " + result);
+
     }
 
     private static int add(String text) {
@@ -26,6 +27,7 @@ public class Application {
 
     private static String[] splitNumbers(String text) {
         Matcher matcher = Pattern.compile("//(.*)(?:\\\\n|\n)(.*)").matcher(text);
+
         if (matcher.matches()) {
             String delimiter = matcher.group(1);
             String numbersText = matcher.group(2);
@@ -33,15 +35,20 @@ public class Application {
             if (numbersText.isEmpty()) {
                 return new String[0];
             }
-            return numbersText.split(Pattern.quote(delimiter));
+            return numbersText.split(Pattern.quote(delimiter), -1);
         }
-        return text.split("[,:]");
+
+        if (text.startsWith("//")) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 잘못되었습니다. '//'와 '\\n' 사이에 구분자를 정의해야 합니다.");
+        }
+
+        return text.split("[,:]", -1);
     }
 
     private static int sumNumbers(String[] numbers) {
         // 1. 파싱
         List<Integer> parsedNumbers = Arrays.stream(numbers)
-                .map(Integer::parseInt)
+                .map(Application::parseNumber)
                 .collect(Collectors.toList());
 
         // 2. 음수 검사
@@ -51,6 +58,17 @@ public class Application {
         return parsedNumbers.stream()
                 .mapToInt(Integer::intValue)
                 .sum();
+    }
+
+    private static int parseNumber(String s) {
+        if (s.isEmpty()) {
+            throw new IllegalArgumentException("입력값에 빈 문자열이 포함되어 있거나 구분자로 끝납니다.");
+        }
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("문자열에 숫자가 아닌 값이 포함되어 있습니다: \"" + s + "\"");
+        }
     }
 
     private static void checkNegative(List<Integer> numbers) {
