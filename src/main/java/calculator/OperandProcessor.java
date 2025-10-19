@@ -12,38 +12,26 @@ public class OperandProcessor {
     public static final int CUSTOM_DELIMITER_MAX_LENGTH = 1;
 
     public ArrayList<Integer> parseOperands(String userInput) {
-        String delimiter = parseDelimiter(userInput);
-        String digitTokens = parseDigitTokens(userInput); // 숫자 추출 대상이 되는 문자열 ("//.\n"와 같은 구분자 지정용 문자열 제외)
+        String delimiter = DEFAULT_DELIMITER;
+        String digitTokens = userInput; // 숫자 추출 대상이 되는 문자열 ("//.\n"과 같은 구분자 지정용 문자열은 제외됨)
 
+        // 커스텀 구분자 지정한 경우
+        if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
+            delimiter = extractCustomDelimiter(userInput);
+            int startIdx = userInput.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length();
+            digitTokens = userInput.substring(startIdx);
+        }
+
+        return parseDigits(delimiter, digitTokens);
+    }
+
+    private ArrayList<Integer> parseDigits(String delimiter, String digitTokens) {
         ArrayList<Integer> operands = new ArrayList<>();
         StringTokenizer tokenizer = new StringTokenizer(digitTokens, delimiter);
         while (tokenizer.hasMoreTokens()) {
             operands.add(parseToPositiveInt(tokenizer.nextToken()));
         }
-
         return operands;
-    }
-
-    private String parseDelimiter(String userInput) {
-        String delimiter = DEFAULT_DELIMITER;
-
-        // 커스텀 구분자를 사용하는 경우
-        if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
-            delimiter = extractCustomDelimiter(userInput);
-        }
-
-        return delimiter;
-    }
-
-    private String parseDigitTokens(String userInput) {
-        String digitTokens = userInput;
-
-        // 커스텀 구분자를 사용하는 경우
-        if (userInput.startsWith(CUSTOM_DELIMITER_PREFIX) && userInput.contains(CUSTOM_DELIMITER_SUFFIX)) {
-            digitTokens = userInput.substring(userInput.indexOf(CUSTOM_DELIMITER_SUFFIX) + CUSTOM_DELIMITER_SUFFIX.length());
-        }
-
-        return digitTokens;
     }
 
     private String extractCustomDelimiter(String userInput) {
