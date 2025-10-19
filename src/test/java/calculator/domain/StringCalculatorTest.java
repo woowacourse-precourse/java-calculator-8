@@ -1,5 +1,6 @@
 package calculator.domain;
 
+import static calculator.constant.ErrorMessage.DELIMITER_CANNOT_BE_AT_EDGE;
 import static calculator.constant.ErrorMessage.DELIMITER_CANNOT_BE_NUMBER;
 import static calculator.constant.ErrorMessage.DELIMITER_NOT_FOUND;
 import static calculator.constant.ErrorMessage.INVALID_DELIMITER_LENGTH;
@@ -119,7 +120,7 @@ class StringCalculatorTest {
         @Test
         void 커스텀_구분자가_숫자이면_예외가_발생한다() {
             // Arrange
-            String input = "//1\\n1,2,3";
+            String input = "//7\\n1,2,3";
 
             // Act & Assert
             assertThatThrownBy(() -> calculate(input))
@@ -149,19 +150,34 @@ class StringCalculatorTest {
         }
 
         @ParameterizedTest
-        @ValueSource(strings = {"1,,2", ",1,2", "1,:2"})
-        void 기본_구분자가_연속_또는_선행해_비어있는_토큰이_생기면_예외가_발생한다(String input) {
+        @ValueSource(strings = {"1,,2", "1,:2", "//|\n1|;2", "//-\n1--2"})
+        void 구분자_사이에_숫자가_없으면_예외가_발생한다(String input) {
             assertThatThrownBy(() -> calculate(input))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessage(POSITIVE_NUMBER_ONLY);
         }
 
         @ParameterizedTest
-        @ValueSource(strings = {", : , : ", ",,,", ":::",  " , : , "})
+        @ValueSource(strings = {
+                ",1,2",
+                "1,2:",
+                "//|\\n|1;2",
+                "//|\\n1;2|",
+                "//-\\n-1-2",
+                "//-\\n1-2-"
+        })
+        void 구분자가_앞이나_뒤에_있으면_예외가_발생한다(String input) {
+            assertThatThrownBy(() -> calculate(input))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage(DELIMITER_CANNOT_BE_AT_EDGE);
+        }
+
+        @ParameterizedTest
+        @ValueSource(strings = {", : , : ", ",,,", ":::",  " , : , ", ", "})
         void 본문이_공백과_구분자만으로_이뤄진_경우_예외가_발생한다(String input) {
             assertThatThrownBy(() -> calculate(input))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessage(POSITIVE_NUMBER_ONLY);
+                    .hasMessage(DELIMITER_CANNOT_BE_AT_EDGE);
         }
     }
 
