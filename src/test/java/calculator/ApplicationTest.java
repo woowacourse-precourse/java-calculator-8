@@ -43,6 +43,16 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("쉼표, 콜론 구분자를 동시에 가지는 문자열을 숫자의 합으로 반환")
+    void inputIsCommaAndColon() {
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
