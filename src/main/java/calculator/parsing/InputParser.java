@@ -1,0 +1,33 @@
+package calculator.parsing;
+
+import calculator.validation.NumberParser;
+
+import java.util.Arrays;
+
+public class InputParser {
+    private final ParseContext parseContext;
+    private final NumberParser numberParser;
+
+    public InputParser(ParseContext parseContext) {
+        this.parseContext = parseContext;
+        this.numberParser = new NumberParser();
+    }
+
+    private String getRegex() {
+        return "[" + parseContext.regexRecord().regex() + "]";
+    }
+
+    public int parseAndSum() {
+        String raw = parseContext.inputRecord().raw();
+
+        if (raw == null || raw.trim().isEmpty()) {
+            return 0;
+        }
+
+        return Arrays.stream(raw.split(getRegex()))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .mapToInt(numberParser::parse)
+                .sum();
+    }
+}
