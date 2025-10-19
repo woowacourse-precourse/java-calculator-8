@@ -26,4 +26,15 @@ public class ValidationService {
         return nowValue;
     }
 
+    public void validateCustomDelimiter(String input, int startIndex, int endIndex){
+
+        if(endIndex==-1||startIndex>endIndex || startIndex>=input.length()) {
+            throw new IllegalArgumentException(ErrorMessage.BAD_CUSTOM_DELIMITER_FORMAT);
+        }
+
+        if(endIndex-startIndex>1) {
+            throw new IllegalArgumentException(ErrorMessage.CUSTOM_DELIMITER_IS_CHAR);
+        }
+    }
+
 }
