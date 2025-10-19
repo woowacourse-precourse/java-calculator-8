@@ -1,6 +1,7 @@
 package calculator.utils;
 
 import calculator.common.ErrorMessage;
+import java.math.BigDecimal;
 import java.util.Set;
 
 public class ValidatorUtil {
@@ -34,7 +35,7 @@ public class ValidatorUtil {
 
     public static void validateNumeric(final String token, final boolean dotIsDelimiter) {
         if (isBlank(token)) {
-            throw new IllegalArgumentException("빈 문자열은 숫자가 될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.NON_BLANK_SPACE.getMessage());
         }
 
         final String intPattern = "-?\\d+";
@@ -43,6 +44,12 @@ public class ValidatorUtil {
 
         if (!token.matches(pattern)) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_NUMBER_TOKEN.getMessage());
+        }
+
+        BigDecimal value = new BigDecimal(token);
+
+        if (value.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException(ErrorMessage.NON_POSITIVE_NUMBER.getMessage());
         }
     }
 

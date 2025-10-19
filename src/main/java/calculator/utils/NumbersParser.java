@@ -1,6 +1,7 @@
 package calculator.utils;
 
 import calculator.common.Body;
+import calculator.common.ErrorMessage;
 import calculator.model.Delimiters;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -13,13 +14,10 @@ public class NumbersParser {
     }
 
     public static List<BigDecimal> parse(final Body body, final Delimiters delims) {
-        if (body == null) {
-            return List.of(BigDecimal.ZERO);
+        if (body.isBlank()) {
+            throw new IllegalArgumentException(ErrorMessage.NON_BLANK_SPACE.getMessage());
         }
         final String raw = body.value();
-        if (raw == null) {
-            return List.of(BigDecimal.ZERO);
-        }
 
         final String text = raw.trim();
         if (text.isBlank()) {

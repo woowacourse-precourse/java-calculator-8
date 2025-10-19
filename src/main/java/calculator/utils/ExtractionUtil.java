@@ -30,7 +30,7 @@ public class ExtractionUtil {
         }
 
         String header = matcher.group("header");
-        ValidatorUtil.validateCustomDelimiter(header); // 숫자 포함 금지
+        ValidatorUtil.validateCustomDelimiter(header);
 
         Delimiters delimiters = Delimiters.defaultDelimiters().addFromHeader(header);
         String body = matcher.group("body");
