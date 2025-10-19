@@ -28,4 +28,23 @@ public class Application {
         return numberString.split(delimiter);
     }
 
+    private static int sum(String[] tokens) {
+        int sum = 0;
+        for (String token : tokens) {
+            if (!token.isEmpty()) {
+                try {
+                    int number = Integer.parseInt(token.trim());
+                    if (number < 0) {
+                        throw new IllegalArgumentException("not allow negative: " + number);
+                    }
+                    sum += number;
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException("\n" +
+                            "Contains non-numeric values: " + token);
+                }
+            }
+        }
+        return sum;
+    }
+
 }
