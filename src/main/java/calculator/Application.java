@@ -41,7 +41,13 @@ public class Application {
         // 덧셈
         int sum = 0;
         for (String num : numbers) {
-            sum += Integer.parseInt(num);
+            try {
+                sum += Integer.parseInt(num);
+            } catch (NumberFormatException e) {
+                // 1. 지정된 구분자 이외의 구분자가 있는 경우
+                // 2. 숫자가 들어오지 않은 경우
+                throw new IllegalArgumentException();
+            }
         }
         return sum;
     }
