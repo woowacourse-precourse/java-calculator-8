@@ -6,9 +6,10 @@ import java.util.List;
 
 import static calculator.global.ErrorMessage.*;
 
-public class StringToNumbersConverter {
+public class StringToNumbersConverter implements CalculatorConverter {
 
-    public List<Long> convert(String input) {
+    @Override
+    public List<Number> convert(String input) {
 
         List<Character> delimiters = new ArrayList<>(List.of(',',':'));
 
@@ -33,7 +34,7 @@ public class StringToNumbersConverter {
         return Arrays.stream(input.split(regex))
                 .map(this::safeParseLong)
                 .filter(num -> {
-                    if (num < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
+                    if (num.longValue() < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
                     return true;
                 })
                 .toList();
@@ -50,7 +51,7 @@ public class StringToNumbersConverter {
     }
 
 
-    private long safeParseLong(String str) {
+    private Number safeParseLong(String str) {
         try {
             return Long.parseLong(str);
         } catch (NumberFormatException e) {

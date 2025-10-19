@@ -5,8 +5,9 @@ import camp.nextstep.edu.missionutils.Console;
 
 import static calculator.global.ErrorMessage.*;
 
-public class ConsoleInputHandler {
+public class ConsoleInputHandler implements InputHandler{
 
+    @Override
     public String getInput() {
 
         System.out.println("덧셈할 문자열을 입력해 주세요.");
