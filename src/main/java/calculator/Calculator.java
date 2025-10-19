@@ -8,12 +8,17 @@ import calculator.util.UserInputNumbersParser;
 import java.util.List;
 
 public class Calculator {
-    public void run() {
-        CalculatorIOHandler ioHandler = new CalculatorIOHandler();
-        NumberValidator numberValidator = new NumberValidator();
-        UserInputNumbersParser parser = new UserInputNumbersParser(numberValidator);
-        ArithmeticLogicUnit alu = new ArithmeticLogicUnit();
+    private final CalculatorIOHandler ioHandler;
+    private final UserInputNumbersParser parser;
+    private final ArithmeticLogicUnit alu;
 
+    public Calculator(CalculatorIOHandler ioHandler, UserInputNumbersParser parser, ArithmeticLogicUnit alu) {
+        this.ioHandler = ioHandler;
+        this.parser = parser;
+        this.alu = alu;
+    }
+
+    public void run() {
         String userInput = ioHandler.askUserInput();
 
         List<Integer> integers = parser.parse(userInput);
