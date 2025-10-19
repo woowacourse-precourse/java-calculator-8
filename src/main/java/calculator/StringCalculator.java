@@ -54,7 +54,8 @@ public class StringCalculator {
     // 토큰 배열의 합을 계산
     private int sumTokens(String[] tokens) {
         int sum = 0;
-        for (String token : tokens) {
+        for (String raw : tokens) {
+            String token = raw.trim(); 
             if (token.isEmpty()) {
                 throw new IllegalArgumentException("빈 숫자가 존재합니다.");
             }
@@ -75,8 +76,8 @@ public class StringCalculator {
         }
 
         int number = Integer.parseInt(token);
-        if (number <= 0) {
-            throw new IllegalArgumentException("0 또는 음수는 입력할 수 없습니다: " + token);
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + token);
         }
         return number;
     }
