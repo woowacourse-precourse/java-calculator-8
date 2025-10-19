@@ -32,6 +32,10 @@ class calculate{
                 num = num * count * 10 + (currentChar - '0');
                 count++;
             }
+            //'-'기호가 있을 경우 바로 뒤에 오는 문자가 숫자면 음수로 판단해 IllegalArgumentException을 발생시킴
+            else if(currentChar =='-' && input.charAt(i+1) <= '9' && input.charAt(i+1) >= '0'){
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
         }
         //;, 구분 분자로 구분된 숫자를 결과값이랑 합함
         result += num;
