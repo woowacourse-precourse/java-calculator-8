@@ -16,7 +16,7 @@ public class StringCalculator {
 
         int sum = 0;
         for (String token : tokens) {
-            sum += Integer.parseInt(token);
+            sum += parsePositiveInt(token);
         }
         return sum;
     }
@@ -32,6 +32,23 @@ public class StringCalculator {
         delimiters.forEach(s -> q.add(Pattern.quote(s)));
 
         return String.join("|", q);
+    }
+
+    private static int parsePositiveInt(String token) {
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("형식 오류");
+        }
+
+        if (!token.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("숫자가 아닌 값 포함: " + token);
+        }
+
+        int n = Integer.parseInt(token);
+        if (n <= 0) {
+            throw new IllegalArgumentException("양수(>0)만 허용: " + n);
+        }
+
+        return n;
     }
 
     private record ParseResult(List<String> delimiters, String numbers) {}
