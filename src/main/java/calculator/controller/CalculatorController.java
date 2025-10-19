@@ -6,12 +6,8 @@ import  calculator.view.OutputView;
 
 public class CalculatorController {
     public void run() {
-        try {
-            String input = InputView.readLine();
-            int result = new StringCalculator().add(input);
-            OutputView.printResult(result);
-        } catch (IllegalArgumentException e) {
-            //종료
-        }
+        String input = InputView.readLine();
+        int result = new StringCalculator().add(input);
+        OutputView.printResult(result);
     }
 }
