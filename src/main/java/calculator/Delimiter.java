@@ -30,7 +30,7 @@ public class Delimiter {
             }
             String customDelimiter = input.substring(2, endIndex);
             if (!isValid(customDelimiter)) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("커스텀 구분자를 등록할 수 없는 형식입니다.");
             }
             return customDelimiter;
         }
