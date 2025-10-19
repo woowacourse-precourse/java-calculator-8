@@ -20,21 +20,17 @@ public class ConsoleCalculator {
         outputView.showExpressionRequest();
         AddRequest request = inputView.readRequest();
 
-        CalculationResponse response = calculate(request);
-        if (response instanceof CalculationResponse.Success(int result)) {
-            outputView.showResult(result);
-            return;
+        try {
+            CalculationResponse response = calculate(request);
+            response.render(outputView);
+        } catch (IllegalArgumentException e) {
+            outputView.showError(e.getMessage());
+            throw e;
         }
-        CalculationResponse.Failure failure = (CalculationResponse.Failure) response;
-        outputView.showError(failure.message());
     }
 
     private CalculationResponse calculate(AddRequest request) {
-        try {
-            AddResult result = useCase.execute(request);
-            return new CalculationResponse.Success(result.value());
-        } catch (IllegalArgumentException e) {
-            return new CalculationResponse.Failure(e.getMessage());
-        }
+        AddResult result = useCase.execute(request);
+        return new CalculationResponse.Success(result.value());
     }
 }

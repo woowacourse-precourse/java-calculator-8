@@ -1,10 +1,14 @@
 package calculator.cli;
 
-public sealed interface CalculationResponse permits CalculationResponse.Success, CalculationResponse.Failure {
+public sealed interface CalculationResponse permits CalculationResponse.Success {
+
+    void render(OutputView outputView);
 
     record Success(int result) implements CalculationResponse {
-    }
 
-    record Failure(String message) implements CalculationResponse {
+        @Override
+        public void render(OutputView outputView) {
+            outputView.showResult(result);
+        }
     }
 }
