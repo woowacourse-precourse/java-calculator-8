@@ -7,6 +7,7 @@ public class DelimiterParser {
 
     public static Delimiter inputToDelimiter(String userInput) {
         if (hasCustomDelimiter(userInput)) {
+            validateCommand(userInput);
             String customDelimiter = extractCustomDelimiter(userInput);
             validateCustomDelimiter(customDelimiter);
             return new Delimiter(customDelimiter);
@@ -15,7 +16,7 @@ public class DelimiterParser {
     }
 
     private static boolean hasCustomDelimiter(String userInput) {
-        return userInput.startsWith(CUSTOM_DELIMITER_COMMAND_PREFIX)
+        return userInput.contains(CUSTOM_DELIMITER_COMMAND_PREFIX)
                 && userInput.contains(CUSTOM_DELIMITER_COMMAND_POSTFIX);
     }
 
@@ -31,7 +32,6 @@ public class DelimiterParser {
         validateCustomDelimiterLength(customDelimiter);
         validateDigit(customDelimiter);
     }
-
 
     private static void validateDigit(String customDelimiter) {
         if (hasDigit(customDelimiter)) {
@@ -65,6 +65,22 @@ public class DelimiterParser {
         if (CUSTOM_DELIMITER_LENGTH_MAX < customDelimiter.length()) {
             String message = "커스텀 구분자는 문자 " + CUSTOM_DELIMITER_LENGTH_MAX + "개 까지만 지정 가능합니다.";
             throw new IllegalArgumentException(message);
+        }
+    }
+
+    private static void validateCommand(String userInput) {
+        int start = userInput.indexOf(CUSTOM_DELIMITER_COMMAND_PREFIX);
+        int end = userInput.indexOf(CUSTOM_DELIMITER_COMMAND_POSTFIX);
+
+        if (end != -1 && start > end) {
+            String message = "커스텀 구분자 지정 명령이 잘못되었습니다. 올바른 명령:"
+                    + CUSTOM_DELIMITER_COMMAND_PREFIX
+                    + "<구분자>"
+                    + CUSTOM_DELIMITER_COMMAND_POSTFIX;
+            throw new IllegalArgumentException(message);
+        }
+        if (start != 0 && end != -1) {
+            throw new IllegalArgumentException("커스텀 구분자는 문자열 앞부분에서 지정해야 합니다.");
         }
     }
 }

@@ -29,14 +29,14 @@ public class Numbers {
         try {
             return new BigInteger(token);
         } catch (NumberFormatException e) {
-            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
+            String message = "숫자가 아닙니다. 양의 정수를 입력해주세요.";
             throw new IllegalArgumentException(message);
         }
     }
 
     private static void validateNumber(BigInteger number) {
         if (!isPositiveInteger(number)) {
-            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
+            String message = "숫자는 0보다 큰 양의 정수를 입력해주세요.";
             throw new IllegalArgumentException(message);
         }
     }
