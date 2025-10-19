@@ -1,1 +1,9 @@
-# java-calculator-precourse
+# 테크코스 - 프리코스 1주차 과제 : 문자열 덧셈 계산기
+
+## 기능 요구사항
+
+- 입력한 문자열에서 숫자를 추출하여 더하는 method
+- 빈 문자열 -> 0 출력
+- 커스텀 구분자
+  - "//"와 "\n" 문자 사이에 위치한 문자
+- 잘못 입력한 경우 IllegalArgumentException 발생
