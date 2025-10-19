@@ -2,6 +2,8 @@ package calculator;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.Arrays;
+
 public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -15,7 +17,16 @@ public class Application {
         if (text == null || text.isEmpty()) {
             return 0;
         }
-        // TODO: 숫자 덧셈 로직 구현
-        return 0;
+        return sumNumbers(splitNumbers(text));
+    }
+
+    private static String[] splitNumbers(String text) {
+        return text.split("[,:]");
+    }
+
+    private static int sumNumbers(String[] numbers) {
+        return Arrays.stream(numbers)
+                .mapToInt(Integer::parseInt)
+                .sum();
     }
 }
