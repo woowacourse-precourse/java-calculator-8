@@ -15,9 +15,9 @@ public class DelimiterParser {
             String escaped = Pattern.quote(customDelimiter);
             delimiters += "|" + escaped;
 
-            int numbers = input.indexOf(CUSTOM_DELIMITER_SUFFIX
-                    + CUSTOM_DELIMITER_SUFFIX.length());
-            numbersText = input.substring(numbers);
+            int suffixIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+            int numbersStartIndex = suffixIndex + CUSTOM_DELIMITER_SUFFIX.length();
+            numbersText = input.substring(numbersStartIndex);
         }
 
         return new ParsedInput(delimiters, numbersText);
