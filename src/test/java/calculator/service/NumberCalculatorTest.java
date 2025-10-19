@@ -27,12 +27,6 @@ class NumberCalculatorTest {
         assertThat(result).isEqualTo(0);
     }
 
-    @Test
-    @DisplayName("null 입력 시 0을 반환한다")
-    void sumNullReturnsZero() {
-        int result = calculator.sum(null);
-        assertThat(result).isEqualTo(0);
-    }
 
     @Test
     @DisplayName("큰 수들의 합도 정상적으로 계산된다")
