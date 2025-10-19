@@ -1,0 +1,10 @@
+[33md142210[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msurim-37[m[33m)[m HEAD@{0}: reset: moving to HEAD~1
+[33m197f5c4[m HEAD@{1}: reset: moving to HEAD~1
+[33m67be4bf[m[33m ([m[1;31morigin/surim-37[m[33m)[m HEAD@{2}: commit: 입/출력 기능 구현
+[33m197f5c4[m HEAD@{3}: commit: 프로젝트 추가 파일 생성
+[33md142210[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msurim-37[m[33m)[m HEAD@{4}: commit: 구현할 기능 목록
+[33mc017e2c[m HEAD@{5}: commit: 기능구현목록
+[33md6b6fd8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{6}: reset: moving to HEAD~1
+[33mb09720b[m HEAD@{7}: commit: git add -A
+[33md6b6fd8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{8}: checkout: moving from main to surim-37
+[33md6b6fd8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{9}: clone: from https://github.com/surim-37/java-calculator-8.git
