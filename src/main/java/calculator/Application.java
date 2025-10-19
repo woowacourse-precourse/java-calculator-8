@@ -1,7 +1,18 @@
 package calculator;
 
+import static calculator.view.InputView.inputString;
+import static calculator.view.OutputView.*;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        String inputString = inputString();
+        Calculator calculator = new Calculator();
+
+        intro();
+        result(calculator.calculateSum(inputString));
     }
+
+
 }
