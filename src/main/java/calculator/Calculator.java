@@ -16,7 +16,6 @@ public class Calculator {
 	public static int add(String input){
 		if (input == null || input.isEmpty()) return 0;
 
-		// 👇 콘솔에서 입력한 "\n"을 실제 줄바꿈으로 바꿔줌
 		input = input.replace("\\n", "\n");
 
 		String[] tokens;
