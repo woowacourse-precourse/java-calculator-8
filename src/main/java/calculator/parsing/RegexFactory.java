@@ -1,5 +1,9 @@
 package calculator.parsing;
 
+import java.util.Arrays;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
 public class RegexFactory {
     private static final String defaultRegex = ",|:";
 
@@ -7,7 +11,10 @@ public class RegexFactory {
         return new RegexRecord(defaultRegex);
     }
 
-    public static RegexRecord getCustomRegex(String raw) {
-        return new RegexRecord(raw);
+    public static RegexRecord getCustomRegex(String... delimiters) {
+        String joined = Arrays.stream(delimiters)
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|"));
+        return new RegexRecord(joined);
     }
 }

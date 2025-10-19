@@ -40,7 +40,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//;\\n1;2;3");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1;2;3");
-        assertThat(result.regexRecord().regex()).isEqualTo(";");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -49,7 +49,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//;\\n1;2");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1;2");
-        assertThat(result.regexRecord().regex()).isEqualTo(";");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -58,7 +58,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//*\\n1*2*3");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1*2*3");
-        assertThat(result.regexRecord().regex()).isEqualTo("*");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q*\\E");
     }
 
     @Test
@@ -67,7 +67,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//|\\n1|2|3");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1|2|3");
-        assertThat(result.regexRecord().regex()).isEqualTo("|");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q|\\E");
     }
 
     @Test
@@ -76,7 +76,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//;\\n");
 
         assertThat(result.inputRecord().raw()).isEmpty();
-        assertThat(result.regexRecord().regex()).isEqualTo(";");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -85,7 +85,7 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//;\\n1");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1");
-        assertThat(result.regexRecord().regex()).isEqualTo(";");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -94,6 +94,6 @@ class DelimiterExtractorTest {
         ParseContext result = extractor.parse("//;\\n1;2;3;4;5;6;7;8;9;10");
 
         assertThat(result.inputRecord().raw()).isEqualTo("1;2;3;4;5;6;7;8;9;10");
-        assertThat(result.regexRecord().regex()).isEqualTo(";");
+        assertThat(result.regexRecord().regex()).isEqualTo("\\Q;\\E");
     }
 }

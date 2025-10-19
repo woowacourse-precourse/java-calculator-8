@@ -36,7 +36,7 @@ class RegexFactoryTest {
     void 커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex(";");
 
-        assertThat(result.regex()).isEqualTo(";");
+        assertThat(result.regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -44,7 +44,7 @@ class RegexFactoryTest {
     void 세미콜론_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex(";");
 
-        assertThat(result.regex()).isEqualTo(";");
+        assertThat(result.regex()).isEqualTo("\\Q;\\E");
     }
 
     @Test
@@ -52,7 +52,7 @@ class RegexFactoryTest {
     void 별표_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex("*");
 
-        assertThat(result.regex()).isEqualTo("*");
+        assertThat(result.regex()).isEqualTo("\\Q*\\E");
     }
 
     @Test
@@ -60,7 +60,7 @@ class RegexFactoryTest {
     void 파이프_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex("|");
 
-        assertThat(result.regex()).isEqualTo("|");
+        assertThat(result.regex()).isEqualTo("\\Q|\\E");
     }
 
     @Test
@@ -68,7 +68,7 @@ class RegexFactoryTest {
     void 특수문자_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex("#");
 
-        assertThat(result.regex()).isEqualTo("#");
+        assertThat(result.regex()).isEqualTo("\\Q#\\E");
     }
 
     @Test
@@ -76,7 +76,7 @@ class RegexFactoryTest {
     void 빈_문자열_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex("");
 
-        assertThat(result.regex()).isEmpty();
+        assertThat(result.regex()).isEqualTo("\\Q\\E");
     }
 
     @Test
@@ -84,7 +84,7 @@ class RegexFactoryTest {
     void 공백_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex(" ");
 
-        assertThat(result.regex()).isEqualTo(" ");
+        assertThat(result.regex()).isEqualTo("\\Q \\E");
     }
 
     @Test
@@ -92,7 +92,7 @@ class RegexFactoryTest {
     void 여러_문자_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex(";;;");
 
-        assertThat(result.regex()).isEqualTo(";;;");
+        assertThat(result.regex()).isEqualTo("\\Q;;;\\E");
     }
 
     @Test
@@ -100,7 +100,7 @@ class RegexFactoryTest {
     void 숫자_커스텀_정규식_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex("123");
 
-        assertThat(result.regex()).isEqualTo("123");
+        assertThat(result.regex()).isEqualTo("\\Q123\\E");
     }
 
     @Test
@@ -144,7 +144,30 @@ class RegexFactoryTest {
     void 커스텀_정규식_기본_구분자_미포함_테스트() {
         RegexRecord result = RegexFactory.getCustomRegex(";");
 
-        assertThat(result.regex()).doesNotContain(",");
-        assertThat(result.regex()).doesNotContain(":");
+        assertThat(result.regex()).isEqualTo("\\Q;\\E");
+    }
+
+    @Test
+    @DisplayName("여러 구분자를 받아서 OR 패턴으로 결합한다")
+    void 여러_구분자_결합_테스트() {
+        RegexRecord result = RegexFactory.getCustomRegex(",", ";");
+
+        assertThat(result.regex()).isEqualTo("\\Q,\\E|\\Q;\\E");
+    }
+
+    @Test
+    @DisplayName("세 개의 구분자를 받아서 OR 패턴으로 결합한다")
+    void 세_개_구분자_결합_테스트() {
+        RegexRecord result = RegexFactory.getCustomRegex(",", ";", ":");
+
+        assertThat(result.regex()).isEqualTo("\\Q,\\E|\\Q;\\E|\\Q:\\E");
+    }
+
+    @Test
+    @DisplayName("구분자가 없으면 빈 문자열을 반환한다")
+    void 구분자_없음_테스트() {
+        RegexRecord result = RegexFactory.getCustomRegex();
+
+        assertThat(result.regex()).isEmpty();
     }
 }
