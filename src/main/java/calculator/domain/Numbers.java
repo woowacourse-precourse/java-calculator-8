@@ -16,6 +16,11 @@ public class Numbers {
 
     //문자열 정수 변환
     private static int parseIntStrict(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
 
     }
 
