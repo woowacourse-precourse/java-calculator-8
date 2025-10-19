@@ -1,10 +1,9 @@
 package calculator.domain;
 
 import java.util.List;
-import java.util.ArrayList;
 
 public class Parser {
-    private Delimiter delimiter;
+    private final Delimiter delimiter;
 
     Parser(Delimiter delimiter) {
         this.delimiter = delimiter;
@@ -16,8 +15,6 @@ public class Parser {
     }
 
     public Numbers parse() {
-        // TODO: Numbers 클래스 구현 후 아래 주석 해제
-        // return Numbers.from(tokens());
-        return null;
+        return Numbers.from(tokens());
     }
 }
