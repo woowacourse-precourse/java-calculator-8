@@ -1,6 +1,7 @@
 package calculator.model.domain;
 
 import static calculator.util.Constants.CUSTOM_DELIMITER_PATTERN;
+import static calculator.util.Errors.ERROR_CUSTOM_DELIMITER_LENGTH;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -37,7 +38,7 @@ public class Delimiters {
 
     private void validateCustomDelimiter(String delimiter) {
         if (delimiter.length() != 1) {
-            throw new IllegalArgumentException("커스텀 구분자는 1글자만 가능합니다.");
+            throw new IllegalArgumentException(ERROR_CUSTOM_DELIMITER_LENGTH.getMessage());
         }
     }
 

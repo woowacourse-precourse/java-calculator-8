@@ -1,5 +1,8 @@
 package calculator.model.domain;
 
+import static calculator.util.Errors.ERROR_INVALID_NUMBER;
+import static calculator.util.Errors.ERROR_NEGATIVE_NUMBER;
+
 import java.util.List;
 
 public class Calculator {
@@ -17,10 +20,10 @@ public class Calculator {
             try {
                 num = Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("잘못된 형식의 숫자가 포함되어 있습니다.");
+                throw new IllegalArgumentException(ERROR_INVALID_NUMBER.getMessage());
             }
             if (num < 0) {
-                throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+                throw new IllegalArgumentException(ERROR_NEGATIVE_NUMBER.getMessage());
             }
         }
     }
