@@ -11,6 +11,7 @@ public class CalculatorController {
         String userInput = UserInputHandler.getUserInput();
 
         List<Integer> numbers = InputParser.parseNumbers(userInput);
-        
+
+        System.out.println(numbers);
     }
 }
