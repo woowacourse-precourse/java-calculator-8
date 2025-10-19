@@ -1,5 +1,7 @@
 package calculator.cli;
 
+import calculator.application.AddRequest;
+
 public interface InputView {
-    String readExpression();
+    AddRequest readRequest();
 }

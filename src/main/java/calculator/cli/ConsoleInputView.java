@@ -1,10 +1,11 @@
 package calculator.cli;
 
+import calculator.application.AddRequest;
 import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleInputView implements InputView {
     @Override
-    public String readExpression() {
-        return Console.readLine();
+    public AddRequest readRequest() {
+        return new AddRequest(Console.readLine());
     }
 }
