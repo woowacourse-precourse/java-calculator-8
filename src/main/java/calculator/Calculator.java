@@ -2,6 +2,7 @@ package calculator;
 
 import calculator.io.CalculatorIOHandler;
 import calculator.operation.ArithmeticLogicUnit;
+import calculator.util.NumberValidator;
 import calculator.util.UserInputNumbersParser;
 
 import java.util.List;
@@ -9,7 +10,8 @@ import java.util.List;
 public class Calculator {
     public void run() {
         CalculatorIOHandler ioHandler = new CalculatorIOHandler();
-        UserInputNumbersParser parser = new UserInputNumbersParser();
+        NumberValidator numberValidator = new NumberValidator();
+        UserInputNumbersParser parser = new UserInputNumbersParser(numberValidator);
         ArithmeticLogicUnit alu = new ArithmeticLogicUnit();
 
         String userInput = ioHandler.askUserInput();

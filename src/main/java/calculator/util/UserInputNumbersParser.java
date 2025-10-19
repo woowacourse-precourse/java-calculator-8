@@ -6,11 +6,17 @@ import java.util.regex.Pattern;
 
 public class UserInputNumbersParser {
 
+    private final NumberValidator numberValidator;
+
     private static final int CUSTOM_DELIMITER_START_INDEX = 2;
 
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     private static final String BASIC_DELIMITERS_REGEX = "[,:]";
+
+    public UserInputNumbersParser(NumberValidator numberValidator) {
+        this.numberValidator = numberValidator;
+    }
 
     public List<Integer> parse(String userInput) {
         List<Integer> numbers = new ArrayList<>();
@@ -32,11 +38,12 @@ public class UserInputNumbersParser {
 
         for (String candidate : candidates) {
             if (candidate.isEmpty()) {
+                numbers.add(0);
                 continue;
             }
-            if (!Character.isDigit(candidate.charAt(0))) {
-                throw new IllegalArgumentException();
-            }
+
+            numberValidator.validate(candidate);
+
             numbers.add(Integer.parseInt(candidate));
         }
 
