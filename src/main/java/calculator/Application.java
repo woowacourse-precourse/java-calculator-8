@@ -24,10 +24,6 @@ public class Application {
         if (!input.startsWith("//")) {
             // 문자열을 콤마 또는 콜론으로 구분하기 위해 split() 메서드 안에 정규 표현식 넣기
             numbers = input.split(basicDelimiterRegex);
-            // 결과 확인용
-            for (String num : numbers) {
-                System.out.println(num);
-            }
         } else {    // 커스텀 구분자
             if (matcher.find()) {
                 String customDelimiter = matcher.group(1); // 커스텀 구분자 추출
@@ -41,8 +37,19 @@ public class Application {
         int result = 0;
         // 결과 확인용
         for (String num : numbers) {
-            result += Integer.parseInt(num);    // 문자열을 숫자로 변환
+            try {
+                int number = Integer.parseInt(num); // 문자열을 숫자로 변환
+
+                // 음수 있으면 예외 처리
+                if(number < 0) {
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                }
+
+                result += number;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("구분자로 나눈 문자열 안에 숫자가 아닌 값이 포함되어 있습니다.");
+            }
         }
-        System.out.println(result);
+        System.out.println("결과 : " + result);
     }
 }
