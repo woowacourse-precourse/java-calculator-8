@@ -30,12 +30,9 @@ class DelimiterParser {
      * @return Optional로 감싼 커스텀 구분자
      */
     public static Optional<String> getCustomDelimiters(String line) {
-        Matcher matcher = CUSTOM_DELIMITERS_PATTERN.matcher(line);
-        if (matcher.find()) {
-            return Optional.of(matcher.group(1));
-        }
-
-        return Optional.empty();
+        return Optional.of(CUSTOM_DELIMITERS_PATTERN.matcher(line))
+                .filter(Matcher::find)
+                .map(m -> m.group(1));
     }
 
     /**
