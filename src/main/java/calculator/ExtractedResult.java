@@ -10,4 +10,12 @@ public class ExtractedResult {
 		this.numberString = numberString;
 		this.delimiters = delimiters;
 	}
+
+	public String getNumberString() {
+		return numberString;
+	}
+
+	public Set<String> getDelimiters() {
+		return delimiters;
+	}
 }
