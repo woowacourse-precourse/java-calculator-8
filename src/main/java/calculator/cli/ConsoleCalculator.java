@@ -1,22 +1,29 @@
 package calculator.cli;
 
 import calculator.application.AddUseCase;
-import calculator.domain.StringCalculator;
-import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleCalculator {
 
+    private final AddUseCase useCase;
+    private final InputView inputView;
+    private final OutputView outputView;
+
+    public ConsoleCalculator(AddUseCase useCase, InputView inputView, OutputView outputView) {
+        this.useCase = useCase;
+        this.inputView = inputView;
+        this.outputView = outputView;
+    }
+
     public void run() {
         try {
-            System.out.println("덧셈할 문자열을 입력해 주세요.");
-            String input = Console.readLine();
+            outputView.showExpressionRequest();
+            String input = inputView.readExpression();
 
-            AddUseCase useCase = new AddUseCase(new StringCalculator());
             int result = useCase.execute(input);
 
-            System.out.println("결과 : " + result);
+            outputView.showResult(result);
         } catch (IllegalArgumentException e) {
-            System.out.println("잘못된 입력: " + e.getMessage());
+            outputView.showError(e.getMessage());
         }
     }
 }
