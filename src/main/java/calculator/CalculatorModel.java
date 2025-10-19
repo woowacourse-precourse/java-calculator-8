@@ -12,10 +12,6 @@ public class CalculatorModel {
         delimiterList.add(":");
     }
 
-    public List<String> getDelimiterList() {
-        return delimiterList;
-    }
-
     public String setCustomDelimiter(String userInput) {
         // "\n" 위치 확인
         int index = userInput.indexOf("\\n");
