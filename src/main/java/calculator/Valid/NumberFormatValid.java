@@ -39,7 +39,7 @@ public class NumberFormatValid {
         StringBuilder builder = new StringBuilder("^[0-9");
 
         for (Delimiter delimiter : delimiters) {
-            // Pattern.quote() 를 사용해 정규표현식에 이스케이프 문자가 들어오는걸 방지.
+            // 메타문자가 들어오면 리터럴 문자로 간주
             builder.append(Pattern.quote(delimiter.getDelimiter()));
         }
 
