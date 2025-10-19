@@ -15,7 +15,8 @@ public class Delimiter {
         this.body = body;
     }
 
-    public static Delimiter of(String s) {
+    public static Delimiter of(String input) {
+        String s = input.replace("\\n", "\n");
         Matcher m = CUSTOM.matcher(s); // 커스텀 패턴 매치
         if (m.matches()) {
             return new Delimiter(m.group(1), m.group(2)); // m.group(1):regex, m.group(2):body
