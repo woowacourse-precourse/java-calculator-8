@@ -27,16 +27,21 @@ public class CalculatorService {
         if (checkCustomDelimiter(input)) {
             Pattern customPattern = Pattern.compile("//(.*?)\\\\n(.*)");
             Matcher matcher = customPattern.matcher(input);
-            if (matcher.find()) {
-                extractCustomDelimiter(matcher.group(1), finalDelimiters);
-                numberGroup = matcher.group(2);
-            }
+            numberGroup = getNumberGroup(finalDelimiters, numberGroup, matcher);
         }
 
         List<Integer> extractedNumbers = new ArrayList<>();
         extractNumbers(numberGroup, extractedNumbers, finalDelimiters);
 
         return new Number(List.copyOf(extractedNumbers));
+    }
+
+    private String getNumberGroup(Set<String> finalDelimiters, String numberGroup, Matcher matcher) {
+        if (matcher.find()) {
+            extractCustomDelimiter(matcher.group(1), finalDelimiters);
+            numberGroup = matcher.group(2);
+        }
+        return numberGroup;
     }
 
     private void extractNumbers(String numberGroup, List<Integer> numbers, Set<String> delimiter) {
@@ -47,27 +52,27 @@ public class CalculatorService {
         String[] numberStrings = numberGroup.split(regex);
 
         for (String numberString : numberStrings) {
-            if (!numberString.isEmpty()) {
-                try {
-                    int number = Integer.parseInt(numberString);
-                    checkIsNumber(number);
-                    numbers.add(number);
-                } catch (NumberFormatException e) {
-                    throw new CalculatorException("숫자 이외의 값은 포함될 수 없습니다: " + numberString);
-                }
-            }
+            checkIsNumberString(numbers, numberString);
         }
+    }
+
+    private static void checkIsNumberString(List<Integer> numbers, String numberString) {
+        if (numberString.isEmpty()) {
+            throw new CalculatorException("숫자 이외의 값은 포함될 수 없습니다: " + numberString);
+        }
+        int number = Integer.parseInt(numberString);
+        checkIsNumber(number);
+        numbers.add(number);
     }
 
     public void extractCustomDelimiter(String delimiterGroup, Set<String> delimiter) {
 
         String[] extractionDelimiters = delimiterGroup.split("");
         for (String exDelimiter : extractionDelimiters) {
-            if (ALLOWED_SPECIAL_CHARS.contains(exDelimiter)) {
-                delimiter.add(exDelimiter);
-            } else {
+            if (!ALLOWED_SPECIAL_CHARS.contains(exDelimiter)) {
                 throw new CalculatorException("허용되지 않은 특수문자");
             }
+            delimiter.add(exDelimiter);
         }
     }
 
