@@ -52,9 +52,8 @@
 - `DelimitersParser`를 사용하여 구분자를 추출합니다.
 - `DelimiterPrefixRemover`로 순수 계산식을 얻습니다.
 - `StringSpliter`로 구분자 기준 문자열을 분리합니다.
-- `NumbersParser`로 분리된 문자열을 숫자 목록으로 파싱합니다.
--
-- `Numbers` 인스턴스의 합계를 계산하여 반환합니다.
+- `NumbersParser`로 분리된 문자열을 숫자 목록으로 파싱하여, Numbers로 반환합니다..
+- `Operation`로 Numbers에 저장된 숫자들을 덧셈 연산합니다.
 
 ---
 
