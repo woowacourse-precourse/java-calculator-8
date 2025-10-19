@@ -3,8 +3,6 @@ package calculator.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import static java.util.regex.Pattern.*;
-
 public class View {
 
     public String inputNumbers() {
