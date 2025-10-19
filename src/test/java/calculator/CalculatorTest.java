@@ -151,6 +151,14 @@ public class CalculatorTest {
         assertThat(result).isEqualTo(expected);
     }
 
+    @Test
+    void 커스텀_지정자_문자열_사이에_공백_입력() {
+        int result = calculatorTest.calculate("//-\\n 1-2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
     @DisplayName("커스텀 구분자가 없는 기본 형태")
     @Test
     void 기본구분자_입력() {
@@ -200,7 +208,7 @@ public class CalculatorTest {
     @Test
     void 띄어쓰기_입력() {
         int result = calculatorTest.calculate(" ");
-        int expected = 6;
+        int expected = 0;
 
         assertThat(result).isEqualTo(expected);
     }
