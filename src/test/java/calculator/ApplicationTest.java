@@ -73,6 +73,13 @@ class ApplicationTest extends NsTest {
         }
     }
 
+    @Test
+    void 아무것도_입력하지_않으면_실패() {
+        assertThatThrownBy(() -> runException("    "))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(NONE_INPUT.getMessage());
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
