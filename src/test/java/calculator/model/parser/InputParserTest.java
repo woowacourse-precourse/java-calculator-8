@@ -6,13 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class InputCustomParserTest {
+class InputParserTest {
     @Test
     @DisplayName("역행을 기준으로 정상적으로 파싱된다")
-    void inputCustomParserTest1() {
+    void inputParserTest1() {
         String input = "//*\n1*2*3";
-        InputCustomParser parser = new InputCustomParser(input);
-        assertThat(parser.getCustomSeparator()).isEqualTo("*");
+        InputParser parser = new InputParser(input);
+        assertThat(parser.getSeparator()).isEqualTo("*");
         assertThat(parser.getContent()).isEqualTo("1*2*3");
     }
 
@@ -20,8 +20,8 @@ class InputCustomParserTest {
     @DisplayName("개행 이후 공백이 있더라도 trim으로 제거된다")
     void trimContentAfterNewline() {
         String input = "//,\n  1,2,3  ";
-        InputCustomParser parser = new InputCustomParser(input);
-        assertThat(parser.getCustomSeparator()).isEqualTo(",");
+        InputParser parser = new InputParser(input);
+        assertThat(parser.getSeparator()).isEqualTo(",");
         assertThat(parser.getContent()).isEqualTo("1,2,3");
     }
 }
