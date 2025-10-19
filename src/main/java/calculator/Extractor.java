@@ -23,14 +23,11 @@ public class Extractor {
         String[] splitNumbers = numbers.split(delimiterRegex);
 
         return Arrays.stream(splitNumbers)
+                .filter(str -> str != null && !str.isBlank())
                 .map(Integer::valueOf)
                 .toList();
     }
 
-    // 커스텀 구분자: 0..1
-    // 기본 숫자   : 1..n
-    // 구분자와 숫자: 0..n
-    // TODO: 공백 입력 가능하지 확인하기 (^, $)
     private String extractPartOfNumbers(String input) {
         if (input.startsWith("//")) {
             return input.substring(5);
@@ -45,7 +42,7 @@ public class Extractor {
     }
 
     private void validateInputPattern(String input, String delimiterRegex) {
-        Pattern inputPattern = Pattern.compile("(//[^\\da-zA-Z가-힣]\\\\n)?[0-9]+(" + delimiterRegex + "[0-9]+)*");
+        Pattern inputPattern = Pattern.compile("(//[^\\da-zA-Z가-힣]\\\\n)?([0-9]+(" + delimiterRegex + "[0-9]+)*)?");
         if (inputPattern.matcher(input).matches()) {
             return;
         }
