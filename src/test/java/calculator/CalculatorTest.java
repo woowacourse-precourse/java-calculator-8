@@ -55,7 +55,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void 쉼표_클론_혼합_구분자로_숫자_합산() {
+    void 쉼표_콜론_혼합_구분자로_숫자_합산() {
         // when
         int output = calculator.calculate("1,2:3");
 
