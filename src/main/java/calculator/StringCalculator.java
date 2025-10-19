@@ -18,13 +18,13 @@ public class StringCalculator {
         String separator = sep;
 
         if (matcher.matches()) {
-            separator = matcher.group(1);
+            separator = sep + "|" + Pattern.quote(matcher.group(1));
             numbers = matcher.group(2);
         }
 
-        String[] sepNs = numbers.split(separator);
+        String[] separatedNumbers = numbers.split(separator);
         int sum = 0;
-        for (String sepN : sepNs) {
+        for (String sepN : separatedNumbers) {
             int number = parseNumber(sepN);
             sum += number;
         }
@@ -42,5 +42,4 @@ public class StringCalculator {
                 throw new IllegalArgumentException("숫자만 입력 가능");
             }
         }
-
     }
