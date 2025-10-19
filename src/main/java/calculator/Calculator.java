@@ -53,7 +53,7 @@ public class Calculator {
                 continue;
             }
             sumOfTokens += Integer.parseInt(token);
-            System.out.println(sumOfTokens);
+            // System.out.println(sumOfTokens);
         }
 
         // for logging
