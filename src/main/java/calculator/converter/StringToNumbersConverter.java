@@ -30,18 +30,24 @@ public class StringToNumbersConverter {
 
         String regex = makeRegex(delimiters);
 
-        try {
-            return Arrays.stream(input.split(regex))
-                    .map(Long::valueOf)
-                    .filter(num -> {
-                        if (num < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
-                        return true;
-                    })
-                    .toList();
-
-        } catch (NumberFormatException ex) {
-            throw new IllegalArgumentException(NOT_NUMBER_ERROR.getMessage());
-        }
+        return Arrays.stream(input.split(regex))
+                .map(str -> {
+                    try {
+                        return Long.parseLong(str);
+                    } catch (NumberFormatException ex) {
+                        boolean numericLike = !str.isEmpty() && Character.isDigit(str.charAt(str.startsWith("-") ? 1 : 0));
+                        if (numericLike && str.chars().allMatch(ch -> ch == '-' || Character.isDigit(ch))) {
+                            throw new IllegalArgumentException(OVERR_FLOW_ERROR.getMessage());
+                        } else {
+                            throw new IllegalArgumentException(NOT_NUMBER_ERROR.getMessage());
+                        }
+                    }
+                })
+                .filter(num -> {
+                    if (num < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
+                    return true;
+                })
+                .toList();
     }
 
     private String makeRegex(List<Character> delimiters) {
@@ -52,6 +58,10 @@ public class StringToNumbersConverter {
         }
         regex.append("]");
         return regex.toString();
+    }
+
+    private void IsOverflow(String input) {
+
     }
 }
 

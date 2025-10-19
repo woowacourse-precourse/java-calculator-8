@@ -118,6 +118,27 @@ class ApplicationTest extends NsTest {
         }
     }
 
+    @Test
+    void 오버플로우_예외_추가() {
+        long maxValue = Long.MAX_VALUE;
+
+        String[] testCases = {
+                maxValue + ",1",
+                maxValue + "1,1"
+        };
+
+        for (int i=0; i<testCases.length; i++) {
+            String testCase = testCases[i];
+            int num = i+1;
+            assertSimpleTest(() -> {
+                System.out.println("테스트 케이스 " + num  + " = " + testCase);
+                assertThatThrownBy(() -> runException(testCase))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage(OVERR_FLOW_ERROR.getMessage());
+            });
+        }
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
