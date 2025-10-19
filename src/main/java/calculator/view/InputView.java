@@ -68,8 +68,13 @@ public class InputView {
         if (input.isEmpty()) {
             return null;
         }
-        return Arrays.stream(input.split(regex))
-                .map(Integer::parseInt).collect(Collectors.toList());
+
+        try {
+            return Arrays.stream(input.split(regex))
+                    .map(Integer::parseInt).collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(EXCEPTION_WRONG_INPUT_MESSAGE);
+        }
     }
 
     public List<Integer> parseNumbers() {
