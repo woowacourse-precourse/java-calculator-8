@@ -18,15 +18,4 @@ public class Calculator {
     private static boolean isBlankOrNull(String s) {
         return s == null || s.trim().isEmpty();
     }
-
-    private static int parseIntOrThrow(String s) {
-        return Number.of(s).intValue();
-    }
-
-
-    private static void validateNonNegative(int value) {
-        if (value < ZERO) {
-            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
-        }
-    }
 }
