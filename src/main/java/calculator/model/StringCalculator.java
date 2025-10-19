@@ -25,7 +25,7 @@ public class StringCalculator {
             if (!number.isEmpty()) {
                 int value = Integer.parseInt(number);
                 if (value < 0) {
-                    throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
+                    throw new IllegalArgumentException("음수는 허용되지 않습니다:");
                 }
                 sum += value;
             }
