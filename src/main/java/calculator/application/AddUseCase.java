@@ -9,7 +9,8 @@ public class AddUseCase {
         this.calculator = calculator;
     }
 
-    public int execute(String input) {
-        return calculator.add(input);
+    public AddResult execute(AddRequest request) {
+        int sum = calculator.add(request.expression());
+        return new AddResult(sum);
     }
 }
