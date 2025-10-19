@@ -11,8 +11,5 @@ public class Calculator {
         }
         return sum.intValue();
     }
-
-    private static boolean isBlankOrNull(String s) {
-        return s == null || s.trim().isEmpty();
-    }
+    
 }
