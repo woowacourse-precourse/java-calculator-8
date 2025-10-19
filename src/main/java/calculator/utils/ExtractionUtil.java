@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 public class ExtractionUtil {
     private static final String CUSTOM_HEADER_REGEX =
-            "^//(?<header>.*?)\\n(?<body>[\\s\\S]*)$";
+            "^//(?<header>.*?)\\\\n(?<body>[\\s\\S]*)$";
     private static final Pattern CUSTOM_HEADER =
             Pattern.compile(CUSTOM_HEADER_REGEX, Pattern.DOTALL);
 
