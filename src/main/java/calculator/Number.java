@@ -19,7 +19,7 @@ public class Number {
         return new Number(v);
     }
 
-    public int intValue() {
+    public int toInt() {
         return value;
     }
 
