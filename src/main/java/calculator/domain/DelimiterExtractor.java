@@ -9,12 +9,13 @@ public final class DelimiterExtractor {
 
     public DelimiterExtraction extract(String input) {
         String trimmed = input.trim();
+        String normalized = trimmed.replace("\\n", "\n");
 
-        if (!trimmed.startsWith("//")) {
-            return new DelimiterExtraction(trimmed, DelimiterRule.defaults());
+        if (!normalized.startsWith("//")) {
+            return new DelimiterExtraction(normalized, DelimiterRule.defaults());
         }
 
-        Matcher matcher = CUSTOM_HEADER.matcher(trimmed);
+        Matcher matcher = CUSTOM_HEADER.matcher(normalized);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("커스텀 구분자 문법 오류");
         }

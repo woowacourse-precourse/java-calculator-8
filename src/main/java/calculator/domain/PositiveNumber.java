@@ -13,10 +13,10 @@ public record PositiveNumber(int value) {
             throw new IllegalArgumentException("숫자 토큰이 비어있습니다.");
         }
 
-        if (!token.chars().allMatch(Character::isDigit)) {
+        try {
+            return new PositiveNumber(Integer.parseInt(token));
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자만 입력 가능합니다: " + token);
         }
-
-        return new PositiveNumber(Integer.parseInt(token));
     }
 }
