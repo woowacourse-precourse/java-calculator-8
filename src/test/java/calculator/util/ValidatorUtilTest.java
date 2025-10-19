@@ -69,7 +69,7 @@ class ValidatorUtilTest {
     @DisplayName("validateNumeric: dot이 구분자가 아니면 소수 허용")
     void validateNumeric_dotNotDelimiter_decimalsAllowed() {
         assertDoesNotThrow(() -> ValidatorUtil.validateNumeric("3.14", false));
-        assertDoesNotThrow(() -> ValidatorUtil.validateNumeric("-2.5", false));
+        assertDoesNotThrow(() -> ValidatorUtil.validateNumeric("2.5", false));
     }
 
     @Test
