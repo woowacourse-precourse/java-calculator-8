@@ -27,7 +27,7 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("쉼표 구분자를 가지는 문자열을 숫자의 합으로 반환")
-    void inputIsComma() {
+    void inputHasComma() {
         assertSimpleTest(() -> {
             run("1,2");
             assertThat(output()).contains("결과 : 3");
@@ -36,7 +36,7 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("콜론 구분자를 가지는 문자열을 숫자의 합으로 반환")
-    void inputIsColon() {
+    void inputHasColon() {
         assertSimpleTest(() -> {
             run("1:2");
             assertThat(output()).contains("결과 : 3");
@@ -45,9 +45,18 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("쉼표, 콜론 구분자를 동시에 가지는 문자열을 숫자의 합으로 반환")
-    void inputIsCommaAndColon() {
+    void inputHasCommaAndColon() {
         assertSimpleTest(() -> {
             run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자를 가지는 문자열을 숫자의 합으로 반환")
+    void inputHasCustomDelimiter() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2;3");
             assertThat(output()).contains("결과 : 6");
         });
     }
