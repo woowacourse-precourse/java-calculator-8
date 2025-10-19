@@ -15,16 +15,19 @@ public class Application {
         delimiterList.add(",");
         delimiterList.add(":");
 
-        // 앞에 "//"가 있는지 확인
-        if (str.startsWith("//")) {
-            str = str.substring(2);
-        }
-
-        // 그 뒤에 "\n"이 있는지 확인
-        if (str.contains("\\n")) {
+        // 커스텀 구분자 추가
+        if (str.startsWith("//") && str.contains("\\n")) {
+            // "\n" 위치 확인
             int index = str.indexOf("\\n");
-            String newDelimiter = str.substring(0, index);
-            delimiterList.add(newDelimiter);
+            if (index == 2) {
+                throw new IllegalArgumentException("커스텀 구분자가 존재하지 않습니다.");
+            }
+
+            // 문자 하나씩 구분자 리스트에 추가
+            for (int i = 2; i < index; i++) {
+                String newDelimiter = str.substring(i, i + 1);
+                delimiterList.add(newDelimiter);
+            }
             str = str.substring(index + 2);
         }
 
@@ -33,7 +36,15 @@ public class Application {
         String regex = listToRegex(delimiterList);
         String[] numbers = str.split(regex);
         for (String number : numbers) {
-            sum += Long.parseLong(number);
+            try {
+                long num = Long.parseLong(number);
+                if (num < 0) {
+                    throw new IllegalArgumentException("양수를 입력해야 합니다.");
+                }
+                sum += num;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("형식이 올바르지 않습니다.");
+            }
         }
 
         System.out.println("결과 : " + sum);
@@ -42,7 +53,7 @@ public class Application {
     }
 
     private static String listToRegex(List<String> list) {
-        String delimiters = String.join(",", list.toString());
+        String delimiters = String.join("", list);
         return "[" + delimiters + "]";
     }
 }
