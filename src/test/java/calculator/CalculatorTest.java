@@ -10,7 +10,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CalculatorTest {
-    private Calculator calculatorTest = new Calculator();
+    private final Validator validatorTest = new Validator();
+    private final Calculator calculatorTest = new Calculator(validatorTest);
 
     @Test
     void null_입력에_대해서_오류를_발생한다() {
