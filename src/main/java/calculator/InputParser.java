@@ -2,12 +2,20 @@ package calculator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-// 입력 문자열을 파싱하고 구분자를 추출하는 클래스
+// 입력 문자열을 파싱하는 클래스 (파싱 책임만 담당)
 public class InputParser {
-    private static final String CUSTOM_L = "//";
-    private static final String CUSTOM_R = "\\n";
-    private static final String DEFAULT = ",|:";
+    // 커스텀 구분자 패턴: //와 \n 사이의 문자를 추출
+    private static final Pattern CUSTOM = Pattern.compile("^//(.)\\\\n(.*)");
+    private static final String DEFAULT = "[,:]";
+
+    private final NumberValidator validator;
+
+    public InputParser(NumberValidator validator) {
+        this.validator = validator;
+    }
 
     // 문자열을 구분자로 분리하여 숫자 배열로 변환
     public List<Integer> parse(String input) {
@@ -15,16 +23,21 @@ public class InputParser {
             return new ArrayList<>();
         }
 
-        // 커스텀 구분자 확인 및 추출
-        String delimiter = DEFAULT;
-        String numbers = input;
+        // Matcher를 사용해 커스텀 구분자 패턴 확인
+        Matcher matcher = CUSTOM.matcher(input);
 
-        if (input.startsWith(CUSTOM_L)) {
-            int suffixIndex = input.indexOf(CUSTOM_R);
-            if (suffixIndex != -1) {
-                delimiter = input.substring(CUSTOM_L.length(), suffixIndex);
-                numbers = input.substring(suffixIndex + CUSTOM_R.length());
-            }
+        String delimiter;
+        String numbers;
+
+        if (matcher.find()) {
+            // 그룹 1: 커스텀 구분자, 그룹 2: 숫자 부분
+            String customDelimiter = matcher.group(1);
+            delimiter = Pattern.quote(customDelimiter);  // 특수문자 이스케이프 처리
+            numbers = matcher.group(2);
+        } else {
+            // 기본 구분자 사용
+            delimiter = DEFAULT;
+            numbers = input;
         }
 
         return split(numbers, delimiter);
@@ -36,12 +49,13 @@ public class InputParser {
             return new ArrayList<>();
         }
 
+        // split 메서드로 구분자로 분리
         String[] tokens = numbers.split(delimiter);
         List<Integer> result = new ArrayList<>();
 
         for (String token : tokens) {
             int number = parseNumber(token);
-            isPositive(number);
+            validator.validate(number);  // 검증 책임을 NumberValidator에게 위임
             result.add(number);
         }
 
@@ -54,13 +68,6 @@ public class InputParser {
             return Integer.parseInt(token.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + token);
-        }
-    }
-
-    // 양수인지 검증
-    private void isPositive(int number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
         }
     }
 }
