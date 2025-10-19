@@ -10,6 +10,12 @@ public class StringParser {
     private static final String DEFAULT_DELIMITER_COMMA = ",";
     private static final String DEFAULT_DELIMITER_COLON = ":";
 
+    private final Validator validator;
+
+    public StringParser(Validator validator) {
+        this.validator = validator;
+    }
+
     public boolean hasCustomDelimiter(String input) {
         return input.startsWith(CUSTOM_DELIMITER_PREFIX);
     }
@@ -75,7 +81,7 @@ public class StringParser {
             if (token.isEmpty()) {
                 continue;
             }
-            numbers.add(Integer.parseInt(token));
+            numbers.add(validator.validateAndParseNumber(token));
         }
 
         return numbers;
