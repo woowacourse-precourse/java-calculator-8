@@ -1,6 +1,6 @@
 package calculator.domain;
 
-public class CustomDelimiter implements Delimiter{
+public class CustomDelimiter implements Delimiter {
 
     private final String delimiter;
 

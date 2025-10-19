@@ -11,7 +11,7 @@ public class DelimiterFactory {
 
     public List<Delimiter> getDelimiters(String data) {
 
-        if(!data.startsWith("//")){
+        if (!data.startsWith("//")) {
             return List.of(new DefaultDelimiter(","), new DefaultDelimiter(":"));
         }
 

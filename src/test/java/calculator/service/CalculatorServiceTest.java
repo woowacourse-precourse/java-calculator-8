@@ -46,7 +46,7 @@ class CalculatorServiceTest {
 
     @DisplayName("Long의 범위가 넘어오는 문자열이 들어오는 경우 예외 발생 한다")
     @Test
-    void over_size_number(){
+    void over_size_number() {
         // given
         String input1 = "99999999999999999999";
 
@@ -59,7 +59,7 @@ class CalculatorServiceTest {
 
     @DisplayName("총 합이 Long의 범위를 넘는 경우 예외 발생 한다.")
     @Test
-    void over_size_sum_number(){
+    void over_size_sum_number() {
         // given
 
         String input1 = Long.MAX_VALUE + "," + "1";
@@ -69,7 +69,6 @@ class CalculatorServiceTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("합한 숫자의 범위가 너무 큽니다");
     }
-
 
 
 }

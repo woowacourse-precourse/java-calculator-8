@@ -16,7 +16,7 @@ class NumberExtractorTest {
 
     @Test
     @DisplayName("커스텀 구분자로 숫자를 분리 한다")
-    void parse_Delimiter_Number(){
+    void parse_Delimiter_Number() {
 
         // given
         List<Delimiter> delimiters = new ArrayList<>();
@@ -33,7 +33,7 @@ class NumberExtractorTest {
 
     @Test
     @DisplayName("커스텀 구분자에 이스케이프 문자가 필요한 문자 가 있어도 숫자를 분리 한다")
-    void parse_escape_Delimiter_Number(){
+    void parse_escape_Delimiter_Number() {
 
         // given
         List<Delimiter> delimiters = new ArrayList<>();
@@ -48,12 +48,12 @@ class NumberExtractorTest {
         List<Long> longs = numberExtractor.parseNumber(delimiters, number);
 
         // then
-        assertThat(longs).containsExactly( 1L, 2L, 3L, 4L, 5L, 6L);
+        assertThat(longs).containsExactly(1L, 2L, 3L, 4L, 5L, 6L);
     }
 
     @DisplayName("Long의 범위가 넘어오는 문자열이 들어오는 경우 예외 발생 한다")
     @Test
-    void over_size_number(){
+    void over_size_number() {
         // given
         List<Delimiter> delimiters = new ArrayList<>();
         delimiters.add(new CustomDelimiter("!"));

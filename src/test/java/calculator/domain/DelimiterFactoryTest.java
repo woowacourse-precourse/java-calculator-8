@@ -13,7 +13,7 @@ class DelimiterFactoryTest {
 
     @DisplayName("커스텀 구분자를 지정 했을 경우 기본 구분자 2개와 커스텀 구분자가 List로 반환 된다.")
     @Test
-    void 커스텀_구분자와_기본구분자를_리스트로_반환(){
+    void 커스텀_구분자와_기본구분자를_리스트로_반환() {
         // given
         String teat = "//!@\\n1!2@3#4$5%6^7&8*9";
 

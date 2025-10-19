@@ -21,7 +21,7 @@ public class CalculatorService {
         this.delimiterFormatValid = new DelimiterFormatValid();
     }
 
-    public long getSum(String readData){
+    public long getSum(String readData) {
 
         // 입력 문자열 중 커스텀 구분자가 있는 형식 구조 검증
         delimiterFormatValid.checkCustomDelimiterFormat(readData);
@@ -39,7 +39,7 @@ public class CalculatorService {
         long sum = 0;
         try {
             for (Long number : numbers) {
-                sum = Math.addExact(sum,number);
+                sum = Math.addExact(sum, number);
             }
         } catch (RuntimeException e) {
             throw new IllegalArgumentException("합한 숫자의 범위가 너무 큽니다");

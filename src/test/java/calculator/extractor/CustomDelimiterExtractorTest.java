@@ -12,7 +12,7 @@ class CustomDelimiterExtractorTest {
 
     @Test
     @DisplayName("검증을 마치고 커스텀 구분자가 있는 경우 추출 한다")
-    void parse_Delimiter(){
+    void parse_Delimiter() {
         // given
         String delimiter = "//;tr ";
 

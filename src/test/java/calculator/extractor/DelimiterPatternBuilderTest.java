@@ -14,7 +14,7 @@ class DelimiterPatternBuilderTest {
 
     @DisplayName("커스텀 구분자로 한번에 숫자 분할 하기 위한 동적 정규 표현식을 반환 한다")
     @Test
-    void test(){
+    void test() {
         // given
         List<Delimiter> list = new ArrayList<>();
         list.add(new CustomDelimiter("["));

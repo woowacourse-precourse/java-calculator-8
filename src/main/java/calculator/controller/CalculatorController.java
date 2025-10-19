@@ -11,7 +11,7 @@ public class CalculatorController {
         this.calculatorService = calculatorService;
     }
 
-    public void run(){
+    public void run() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String read = Console.readLine();
         long result = calculatorService.getSum(read);
