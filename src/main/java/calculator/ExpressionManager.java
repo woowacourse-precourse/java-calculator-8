@@ -10,9 +10,9 @@ public class ExpressionManager {
     private static final String CUSTOM_DELIMITER_COMMAND_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_COMMAND_POSTFIX = "\\n";
 
-    public static List<Integer> parseUserInputToNumbers(String userInput) {
+    public static Numbers parseUserInputToNumbers(String userInput) {
         if (userInput.isBlank()) {
-            return List.of();
+            return Numbers.of(List.of());
         }
         Delimiter delimiter = DelimiterParser.inputToDelimiter(userInput);
 
@@ -25,22 +25,16 @@ public class ExpressionManager {
         return parseExpressionToNumbers(expression, delimiter.getDelimiters());
     }
 
-    private static List<Integer> parseExpressionToNumbers(String expression, String delimiters) {
+    private static Numbers parseExpressionToNumbers(String expression, String delimiters) {
         String delimiterRegex = REGEX_OPEN_BRACKET
                 + delimiters
                 + REGEX_CLOSE_BRACKET;
         List<String> tokens = Arrays.stream(expression.split(delimiterRegex)).toList();
-        List<Integer> numbers = parseTokensToNumbers(tokens);
-        validateNumbers(numbers);
+        Numbers numbers = Numbers.of(tokens);
+
         return numbers;
     }
 
-    private static void validateNumbers(List<Integer> numbers) {
-        if (hasNonPositiveInteger(numbers)) {
-            String message = "숫자는 양의 정수만 입력할 수 있습니다.";
-            throw new IllegalArgumentException(message);
-        }
-    }
 
     private static boolean hasNonPositiveInteger(List<Integer> numbers) {
         return numbers.stream().anyMatch(num -> num <= 0);

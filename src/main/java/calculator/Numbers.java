@@ -47,4 +47,7 @@ public class Numbers {
         return number.signum() == bigIntegerPositiveIntegerSign;
     }
 
+    public List<BigInteger> values() {
+        return numbers;
+    }
 }

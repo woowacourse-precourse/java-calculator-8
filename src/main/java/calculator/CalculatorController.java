@@ -1,6 +1,6 @@
 package calculator;
 
-import java.util.List;
+import java.math.BigInteger;
 
 public class CalculatorController {
     private final Calculator calculator;
@@ -16,8 +16,8 @@ public class CalculatorController {
     public void run() {
         String userInput = readExpression();
 
-        List<Integer> numbers = ExpressionManager.parseUserInputToNumbers(userInput);
-        Integer result = calculator.operate(numbers);
+        Numbers numbers = ExpressionManager.parseUserInputToNumbers(userInput);
+        BigInteger result = calculator.operate(numbers);
         outputView.printResult(result);
     }
 
