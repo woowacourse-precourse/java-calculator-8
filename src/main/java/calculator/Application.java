@@ -8,5 +8,13 @@ public class Application {
         // 입력
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
+
+        //출력
+        try {
+            int result = Calculator.add(input); // 1~7단계 모두 내부에서 처리
+            System.out.println("결과 : " + result);
+        } catch (IllegalArgumentException e) {
+        }
+
     }
 }
