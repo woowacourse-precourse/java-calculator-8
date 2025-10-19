@@ -1,7 +1,19 @@
 package calculator;
 
+import calculator.controller.CalculatorController;
+import calculator.model.Calculator;
+import calculator.view.CalculatorView;
+
+import java.util.Scanner;
+import java.util.regex.Pattern;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        Calculator calculator = new Calculator();
+        CalculatorView view = new CalculatorView();
+        CalculatorController controller = new CalculatorController(calculator, view);
+
+        controller.run(); // Controller에게 실행 위임
     }
 }
