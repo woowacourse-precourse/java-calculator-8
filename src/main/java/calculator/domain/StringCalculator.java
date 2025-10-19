@@ -31,7 +31,7 @@ public class StringCalculator {
     }
 
     private Delimiters createDelimiters(String custom) {
-        if (custom == null || custom.isBlank()) {
+        if (custom == null || custom.isEmpty()) {
             return new Delimiters(new Delimiter[]{COMMA, COLON});
         }
         return new Delimiters(new Delimiter[]{COMMA, COLON, new Delimiter(custom)});
