@@ -1,16 +1,12 @@
 package calculator;
 
 public class Calculator {
-    DelimiterFactory delimiterFactory;
-
-    public Calculator(){
-        delimiterFactory = new DelimiterFactory();
-    }
+    DelimiterFactory delimiterFactory = new DelimiterFactory();
 
     public int compute(String text){
         String operation = samplingText(text);
 
-        return calculateOperation(operation);
+        return calculateOperation(refineTextToOperation(operation));
     }
 
     private String samplingText(String text){
@@ -30,7 +26,7 @@ public class Calculator {
         return text;
     }
 
-    private int calculateOperation(String operation){
+    private String refineTextToOperation(String operation){
         StringBuilder expression = new StringBuilder();
 
         for (char component : operation.toCharArray()) {
@@ -40,16 +36,19 @@ public class Calculator {
 
             if (delimiterFactory.isDelimiter(component)) {
                 expression.append('+');
-            } else {
-                expression.append(component);
+                continue;
             }
+
+            expression.append(component);
         }
 
+        return expression.toString();
+    }
 
-        String replaced = expression.toString();
+    private int calculateOperation(String operation){
 
         int result = 0;
-        for (String num : replaced.split("\\+")) {
+        for (String num : operation.split("\\+")) {
             if (!num.isEmpty()) {
                 result += Integer.parseInt(num);
             }
