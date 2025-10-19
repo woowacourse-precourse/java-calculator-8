@@ -1,14 +1,17 @@
 package calculator;
 
+import camp.nextstep.edu.missionutils.Console;
+
 public class Application {
     public static void main(String[] args) {
         // 계산기 객체 생성
         StringCalculator calculator = new StringCalculator();
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
 
-        // 일단 테스트
-        String input = "5";
+        // 입력받기 및 계산
+        String input = Console.readLine();
         int result = calculator.add(input);
 
-        System.out.println("결과: " + result);
+        System.out.println("결과 : " + result);
     }
 }
