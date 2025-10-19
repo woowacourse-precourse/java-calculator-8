@@ -16,6 +16,13 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 숫자만걸러내기(){
+        String st = "//?\n1?2?3";
+        String filter = Calculator.filterNumbers(st);
+        assertThat(filter).isEqualTo("1?2?3");
+    }
+
+    @Test
     void 기본_구분자_사용() {
         assertSimpleTest(() -> {
             run("1;2,3");
