@@ -75,6 +75,44 @@ public class StringAddCalculatorTest {
         assertThatThrownBy(()->calc.add("1,-2,3"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+    @Test
+    @DisplayName("F06: 기본 구분자(, :) 합산")
+    void 기본구분자_합산() {
+        assertThat(calc.add("1,2:3")).isEqualTo(6);
+        assertThat(calc.add("10,20:30")).isEqualTo(60);
+        assertThat(calc.add("0,0:0")).isEqualTo(0);
+    }
+
+    @Test
+    @DisplayName("F06: 커스텀 구분자 합산")
+    void 커스텀구분자_합산() {
+        assertThat(calc.add("//;\n1;2;3")).isEqualTo(6);
+        assertThat(calc.add("//-\n10-20-30")).isEqualTo(60);
+    }
+
+    @Test
+    @DisplayName("F06: 특수문자 커스텀 구분자도 합산됨 (Pattern.quote 확인)")
+    void 커스텀구분자_특수문자_합산() {
+        assertThat(calc.add("//.\n1.2.3")).isEqualTo(6);     // '.'
+        assertThat(calc.add("//|\n4|5|6")).isEqualTo(15);    // '|'
+        assertThat(calc.add("//+\n1+2+3")).isEqualTo(6);     // '+'
+        assertThat(calc.add("//*\n2*3*4")).isEqualTo(9);     // '*'
+    }
+
+    @Test
+    @DisplayName("F06: 공백은 trim 후 합산")
+    void 공백_트림_합산() {
+        assertThat(calc.add(" 1 , 2 : 3 ")).isEqualTo(6);
+        assertThat(calc.add("//;\n 4 ; 5 ; 6 ")).isEqualTo(15);
+    }
+
+    @Test
+    @DisplayName("F06: 단일 숫자 입력은 그 값 그대로")
+    void 단일숫자_합산() {
+        assertThat(calc.add("7")).isEqualTo(7);
+        assertThat(calc.add("//;\n9")).isEqualTo(9);
+    }
+
 
 
 
