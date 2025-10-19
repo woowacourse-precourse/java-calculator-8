@@ -72,7 +72,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void 커스텀_구분자로_정규식_문자_입력1() {
+    void 커스텀_구분자로_정규식_문자_입력() {
         int result = calculatorTest.calculate("//[\\n1[2,3");
         int expected = 6;
 
@@ -95,9 +95,65 @@ public class CalculatorTest {
         assertThat(result).isEqualTo(expected);
     }
 
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력4() {
+        int result = calculatorTest.calculate("//$\\n1$2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력5() {
+        int result = calculatorTest.calculate("//*\\n1*2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력6() {
+        int result = calculatorTest.calculate("//+\\n1+2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력7() {
+        int result = calculatorTest.calculate("//{\\n1{2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력8() {
+        int result = calculatorTest.calculate("//}\\n1}2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력9() {
+        int result = calculatorTest.calculate("//^\\n1^2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 커스텀_구분자로_정규식_문자_입력10() {
+        int result = calculatorTest.calculate("//-\\n1-2,3");
+        int expected = 6;
+
+        assertThat(result).isEqualTo(expected);
+    }
+
     @DisplayName("커스텀 구분자가 없는 기본 형태")
     @Test
-    void 커스텀_지정자가_없을때_문자열_구별() {
+    void 기본구분자_입력() {
         int result = calculatorTest.calculate("1,2:3");
         int expected = 6;
 
