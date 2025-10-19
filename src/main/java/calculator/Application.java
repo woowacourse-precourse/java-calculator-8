@@ -29,4 +29,14 @@ public class Application {
         }
         return delimiter;
     }
+
+    // 덧셈
+    static int add(String delimiter) {
+        // 자르기
+        String[] numbers = input.split(delimiter);
+
+        // 덧셈
+        int sum = 0;
+        return sum;
+    }
 }
