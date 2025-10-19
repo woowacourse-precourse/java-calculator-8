@@ -38,6 +38,33 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 문자열_자르기() {
+
+        // 시나리오 1: 기본 구분자 (쉼표와 콜론)
+        String input1 = "1,2:3";
+        String separator1 = "[,:]";
+        int[] expected1 = {1, 2, 3};
+
+        assertThat(Calculator.split(input1, separator1)).isEqualTo(expected1);
+
+
+        // 시나리오 2: 커스텀 구분자 (이전 단계의 '?' 사용)
+        String input2 = "1?2?3";
+        String separator2 = "[?]";
+        int[] expected2 = {1, 2, 3};
+
+        assertThat(Calculator.split(input2, separator2)).isEqualTo(expected2);
+
+
+        // 시나리오 3: 빈 문자열 필터링 검증
+        String input3 = "1,,2:3";
+        String separator3 = "[,:]";
+        int[] expected3 = {1, 2, 3};
+
+        assertThat(Calculator.split(input3, separator3)).isEqualTo(expected3);
+    }
+
+    @Test
     void 기본_구분자_사용() {
         assertSimpleTest(() -> {
             run("1:2,3");
