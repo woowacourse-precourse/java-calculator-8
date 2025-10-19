@@ -16,4 +16,7 @@ public class View {
         return input;
     }
 
+    public void outputView(int calculatedResult) {
+        System.out.println("결과: " + calculatedResult);
+    }
 }
