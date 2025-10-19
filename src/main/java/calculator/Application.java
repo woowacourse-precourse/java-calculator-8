@@ -1,7 +1,15 @@
 package calculator;
 
 public class Application {
+
+    private static final StringCalculator calculator = new StringCalculator();
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        Interface userInterface = new Interface();
+
+        String input = userInterface.input();
+        int calculatedResult = calculator.calculate(input);
+        userInterface.output(calculatedResult);
     }
 }
