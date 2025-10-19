@@ -4,17 +4,15 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import calculator.constant.ErrorMessage;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class InputValidatorTest {
     
-    @Test
-    void 입력이_null일_경우_예외가_발생한다() {
-        // Arrange
-        String input = null;
-
+    @ParameterizedTest
+    @NullSource
+    void 입력이_null일_경우_예외가_발생한다(String input) {
         // Act & Assert
         assertThatThrownBy(() -> InputValidator.validateNotNull(input))
                 .isInstanceOf(IllegalArgumentException.class)
