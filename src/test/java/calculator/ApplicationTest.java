@@ -80,6 +80,19 @@ class ApplicationTest extends NsTest {
                 .hasMessage(NONE_INPUT.getMessage());
     }
 
+
+    @Test
+    void 입력형식_지키지_않으면_실패() {
+
+        String testCase = "//1/2:3,4"; // //는 입력했지만, '\n'을 입력하지 않음
+
+        assertSimpleTest(() -> {
+            assertThatThrownBy(() -> runException(testCase))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage(INVALID_INPUT.getMessage());
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
