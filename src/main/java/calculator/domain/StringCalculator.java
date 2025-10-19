@@ -4,6 +4,8 @@ public class StringCalculator {
     private StringCalculator() {}
 
     public static int sum(String input) {
+        Validator.validate(input);
+
         if (input.isEmpty()) {
             return 0;
         }
