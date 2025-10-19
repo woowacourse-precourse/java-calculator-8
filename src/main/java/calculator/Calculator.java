@@ -32,9 +32,8 @@ public class Calculator {
             delimiter = ",|:";
         }
 
-        // 구분자를 기준으로 문자열을 토큰으로 분해
 
-        String[] tokenArr;
+        String[] tokenArr; // 구분자를 기준으로 문자열을 분해, 문자 토큰을 배열에 저장.
         if (isCustomDelimiter) {
             // 커스텀 구분자가 정규표현식 특수기호로 인식되는 것을 막음.
             tokenArr = input.split(Pattern.quote(delimiter));
@@ -43,8 +42,6 @@ public class Calculator {
             tokenArr = input.split(delimiter);
 
         }
-
-
 
         int sumOfTokens = 0;
         for (String token : tokenArr) {
