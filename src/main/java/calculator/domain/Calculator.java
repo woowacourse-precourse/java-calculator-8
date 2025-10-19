@@ -3,13 +3,23 @@ package calculator.domain;
 import java.util.List;
 
 public class Calculator {
-    public static int calculate(List<Integer> numbers) {
-        int result = 0;
+    private final List<Integer> numbers;
+    private final int result;
 
-        for (int number : numbers) {
-            result += number;
-        }
+    public Calculator(List<Integer> numbers) {
+        this.numbers = numbers;
+        this.result = calculateSum();
+    }
 
+    private int calculateSum() {
+        return numbers.stream().mapToInt(Integer::intValue).sum();
+    }
+
+    public int getResult() {
         return result;
+    }
+
+    public List<Integer> getNumbers() {
+        return numbers;
     }
 }
