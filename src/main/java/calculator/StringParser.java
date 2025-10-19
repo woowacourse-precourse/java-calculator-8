@@ -10,10 +10,7 @@ public class StringParser {
     private static final String DEFAULT_DELIMITER_COMMA = ",";
     private static final String DEFAULT_DELIMITER_COLON = ":";
 
-    private final Validator validator;
-
-    public StringParser(Validator validator) {
-        this.validator = validator;
+    public StringParser() {
     }
 
     public boolean hasCustomDelimiter(String input) {
@@ -81,7 +78,11 @@ public class StringParser {
             if (token.isEmpty()) {
                 continue;
             }
-            numbers.add(validator.validateAndParseNumber(token));
+            try {
+                numbers.add(Integer.parseInt(token));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
         }
 
         return numbers;

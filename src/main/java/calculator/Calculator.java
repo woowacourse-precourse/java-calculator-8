@@ -23,6 +23,10 @@ public class Calculator {
 
         List<Integer> numbers = stringParser.split(input);
 
+        for (int number : numbers) {
+            validator.validatePositive(number);
+        }
+
         return sum(numbers);
     }
 

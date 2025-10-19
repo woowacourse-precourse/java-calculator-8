@@ -25,20 +25,7 @@ public class Validator {
         }
     }
 
-    public int validateAndParseNumber(String token) {
-        int number;
-
-        try {
-            number = Integer.parseInt(token);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
-        }
-
-        validatePositive(number);
-        return number;
-    }
-
-    private void validatePositive(int number) {
+    public void validatePositive(int number) {
         if (number < 0) {
             throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
         }
