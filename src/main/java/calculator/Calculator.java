@@ -1,5 +1,6 @@
 package calculator;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Calculator {
@@ -19,6 +20,31 @@ public class Calculator {
 			return 0;
 		}
 
+		// 커스텀 구분자 판별
+		String[] tokens;
+		Matcher m = CUSTOM.matcher(input);
+		if (m.matches()) {
+			String delimiter = Pattern.quote(m.group(1));
+			String numbers = m.group(2);
+			tokens = splitOrThrow(numbers, delimiter);
+		} else {
+			tokens = splitOrThrow(input, "[,:]");
+		}
+
+	}
+
+	//문자열 분리
+	private static String[] splitOrThrow(String s, String regex) {
+		String[] arr = s.split(regex, -1);
+		if (arr.length == 0) {
+			throw new IllegalArgumentException("유효하지 않은 입력입니다.");
+		}
+		for (String a : arr) {
+			if (a.isEmpty()) {
+				throw new IllegalArgumentException("구분자 사용이 올바르지 않습니다.");
+			}
+		}
+		return arr;
 	}
 
 }
