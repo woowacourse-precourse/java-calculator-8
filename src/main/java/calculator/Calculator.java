@@ -22,6 +22,31 @@ public class Calculator {
 
 
     static Parsed delimiter_processing(String input) {
+        if (input == null || input.isEmpty()) {
+            return new Parsed("", "[,:]");
+        }
+
+        String numbers = input;
+        String delimiter = "[,:]"; // "^[]$ -> 문자열의 시작과 끝을 의미하는 앵커라 사용X
+
+        if (numbers.startsWith("//")) {
+            Matcher matcher = Pattern.compile("^//(.+?)(?:\\R|\\\\n)(.*)$").matcher(numbers);
+            // (.*) -> 임의의 문자 0개 이상, 앞은 커스텀, 뒤는 숫자
+
+            if (!matcher.matches()) {
+                throw new IllegalArgumentException(); // 형식이 틀림
+            }
+
+            String custom = matcher.group(1);
+            numbers = matcher.group(2);
+
+            if (custom.isEmpty() || custom.length() != 1) {
+                throw new IllegalArgumentException();
+            }
+
+            delimiter = "[,:]|" + Pattern.quote(custom);
+        }
+        return new Parsed(numbers, delimiter);
     }
 
     public static int sum(String numbers, String delimiter) {
