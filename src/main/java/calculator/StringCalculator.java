@@ -11,6 +11,8 @@ public class StringCalculator {
         if (input == null || input.isBlank()) {
             return 0;
         }
+        input = input.replace("\\n", "\n");
+
         Matcher matcher = CUSTOM.matcher(input);
         String numbers = input;
         String separator = sep;
@@ -30,8 +32,15 @@ public class StringCalculator {
     }
 
     public static int parseNumber(String sepN) {
+            try {
+                int number = Integer.parseInt(sepN.trim());
+                if (number < 0) {
+                    throw new IllegalArgumentException("음수는 입력이 불가능");
+                }
+                return number;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자만 입력 가능");
+            }
+        }
 
-        return 0;
     }
-
-}
