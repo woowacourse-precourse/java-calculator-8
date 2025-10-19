@@ -12,18 +12,24 @@ final class InputParser {
             return new ParsedInput(null, "");
         }
 
-        if (!raw.startsWith(CUSTOM_PREFIX)) {
-            return new ParsedInput(null, raw);
+        String normalized = normalize(raw);
+
+        if (!normalized.startsWith(CUSTOM_PREFIX)) {
+            return new ParsedInput(null, normalized);
         }
 
-        int delimiterEndIndex = raw.indexOf(NEW_LINE);
+        int delimiterEndIndex = normalized.indexOf(NEW_LINE);
         if (delimiterEndIndex <= CUSTOM_PREFIX.length()) {
             throw new IllegalArgumentException("올바르지 않은 커스텀 구분자 선언입니다.");
         }
 
-        String delimiter = raw.substring(CUSTOM_PREFIX.length(), delimiterEndIndex);
-        String numbers = raw.substring(delimiterEndIndex + 1);
+        String delimiter = normalized.substring(CUSTOM_PREFIX.length(), delimiterEndIndex);
+        String numbers = normalized.substring(delimiterEndIndex + 1);
         return new ParsedInput(delimiter, numbers);
+    }
+
+    private static String normalize(String raw) {
+        return raw.replace("\\n", "\n");
     }
 
     static final class ParsedInput {
