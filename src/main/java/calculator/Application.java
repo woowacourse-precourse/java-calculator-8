@@ -15,10 +15,14 @@ public class Application {
         List<String> delimiters = new ArrayList<>(List.of(",", ";"));
         s = checkDelimiters(s, delimiters);
 
-        if (!isValid(s, delimiters)) { throw new IllegalArgumentException("입력이 유효하지 않습니다."); }
+        if (!isValid(s, delimiters)) {
+            throw new IllegalArgumentException("잘못된 입력입니다.");
+        }
     }
     private static String checkDelimiters(String s, List<String> delimiters) {
-        if (s == null) { return null; }
+        if (s == null) {
+            return null;
+        }
         if (s.matches("^//.{1}\\\\n.*&")) {
             delimiters.add(s.substring(2, 3));
             return s.substring(5);
@@ -26,12 +30,19 @@ public class Application {
         return s;
     }
     private static boolean isValid(String s, List<String> delimiters) {
-        if (s == null ) { return false; }
-        if (s.isEmpty()) { return true; }
-        String pattern = delimiters.stream()
+        if (s == null ) {
+            return false;
+        }
+        if (s.isEmpty()) {
+            return true;
+        }
+        String joined = delimitersToRegex(delimiters);
+        String pattern  = "^(" + joined + "|\\d+)+$";
+        return s.matches(pattern);
+    }
+    private static String delimitersToRegex(List<String> delimiters) {
+        return delimiters.stream()
                 .map(Pattern::quote)
                 .collect(Collectors.joining("|"));
-        pattern  = "^(" + pattern + "|\\d+)+$";
-        return s.matches(pattern);
     }
 }
