@@ -37,7 +37,7 @@ public class Calculator {
         String[] separators = separatorExtractor.extractSeparators(input);
         String numbers = separatorExtractor.extractContent(input);
 
-        int result = calculationProcessor.calculate(numbers, separators);
+        long result = calculationProcessor.calculate(numbers, separators);
 
         outputHandler.print(result);
     }

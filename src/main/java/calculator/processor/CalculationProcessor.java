@@ -13,8 +13,8 @@ public class CalculationProcessor {
      * 분리된 각 숫자를 정수 타입으로 변환한다.
      * 모든 숫자를 더한 합계를 반환한다.
      */
-    public int calculate(String numbers, String[] separators) {
-        if (numbers.isEmpty()) {
+    public long calculate(String numbers, String[] separators) {
+        if (numbers.isEmpty() || numbers.trim().isEmpty()) {
             return 0;
         }
 
@@ -40,12 +40,12 @@ public class CalculationProcessor {
     /**
      * 덧셈 연산을 수행한다.
      */
-    private int sum(String[] tokens) {
+    private long sum(String[] tokens) {
 
-        int result = 0;
+        long result = 0;
         
         for (String token : tokens) {
-            int number = parseNumber(token);
+            long number = parseNumber(token);
             result += number;
         }
         
@@ -55,9 +55,9 @@ public class CalculationProcessor {
     /**
      * 문자열 타입의 숫자를 정수로 변환한다.
      */
-    private int parseNumber(String token) {
+    private long parseNumber(String token) {
 
-        return Integer.parseInt(token.trim());
+        return Long.parseLong(token.trim());
 
     }
 }
