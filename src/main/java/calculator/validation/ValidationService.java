@@ -11,4 +11,19 @@ public class ValidationService {
         }
         return input;
     }
+
+    public Long validateAfterSeparating(String value) {
+        Long nowValue;
+        try{
+            nowValue = Long.parseLong(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.NOT_NUMBER);
+        }
+        if(nowValue<0) {
+            throw new IllegalArgumentException(ErrorMessage.HAS_MINUS_VALUE);
+        }
+
+        return nowValue;
+    }
+
 }
