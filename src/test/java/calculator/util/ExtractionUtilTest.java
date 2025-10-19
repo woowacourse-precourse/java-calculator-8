@@ -19,7 +19,7 @@ public class ExtractionUtilTest {
         ParseResultDto result = ExtractionUtil.parse(input);
 
         assertEquals("1,2:3", result.getBody().value());
-        assertEquals(Set.of(":", ","), result.getDelimiters());
+        assertEquals(Set.of(",", ":"), result.getDelimiters());
         assertEquals(",|:", unquoteRegex(result.getSplitRegex()));
     }
 
