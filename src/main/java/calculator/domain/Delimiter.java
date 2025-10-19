@@ -25,18 +25,13 @@ public class Delimiter {
     }
 
     private static Delimiter createCustomDelimiter(final Expression expression) {
-        String value = expression.getValue();
-        String normalizedValue = normalizeNewline(value);
+        String normalizedValue = expression.getNormalizedValue();
         validateCustomDelimiterFormat(normalizedValue);
 
         int delimiterEndIndex = normalizedValue.indexOf(CUSTOM_DELIMITER_SUFFIX);
         String customDelimiter = normalizedValue.substring(CUSTOM_DELIMITER_START_INDEX, delimiterEndIndex);
 
         return new Delimiter("[" + customDelimiter + "]");
-    }
-
-    private static String normalizeNewline(final String value) {
-        return value.replace("\\n", "\n");
     }
 
     private static void validateCustomDelimiterFormat(final String value) {

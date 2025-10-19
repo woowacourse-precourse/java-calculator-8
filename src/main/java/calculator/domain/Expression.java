@@ -14,6 +14,10 @@ public class Expression {
         return value;
     }
 
+    public String getNormalizedValue() {
+        return value.replace("\\n", "\n");
+    }
+
     public boolean isEmpty() {
         return value.isEmpty();
     }

@@ -37,15 +37,11 @@ public class StringSplitter {
 
     private static String extractTargetString(final Expression expression) {
         if (expression.hasCustomDelimiter()) {
-            String value = normalizeNewline(expression.getValue());
-            int numberStartIndex = value.indexOf(CUSTOM_DELIMITER_SUFFIX) + 1;
-            return value.substring(numberStartIndex);
+            String normalizedValue = expression.getNormalizedValue();
+            int numberStartIndex = normalizedValue.indexOf(CUSTOM_DELIMITER_SUFFIX) + 1;
+            return normalizedValue.substring(numberStartIndex);
         }
         return expression.getValue();
-    }
-
-    private static String normalizeNewline(final String value) {
-        return value.replace("\\n", "\n");
     }
 
     private static void validateTokens(final String[] tokens) {
