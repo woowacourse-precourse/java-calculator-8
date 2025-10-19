@@ -29,7 +29,13 @@ public class Application {
         int sum = 0;
 
         for(String numbers : lineparts){
+            if (!numbers.matches("-?\\d+")){
+                throw new IllegalArgumentException();
+            }
             int num = Integer.parseInt(numbers);
+            if (num<0){
+                throw new IllegalArgumentException();
+            }
             sum += num;
         }
         System.out.print("결과 : "+sum);
