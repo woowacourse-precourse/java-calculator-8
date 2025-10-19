@@ -3,8 +3,8 @@ package calculator.validation;
 public class NumberParser {
     private final NumberValidator validator;
 
-    public NumberParser() {
-        this.validator = new NumberValidator();
+    public NumberParser(NumberValidator validator) {
+        this.validator = validator;
     }
 
     public int parse(String numberString) {

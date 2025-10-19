@@ -4,7 +4,7 @@ import calculator.parsing.InputRecord;
 import calculator.parsing.ParseContext;
 import calculator.parsing.RegexFactory;
 
-public class DelimiterExtractor {
+public class DelimiterExtractor implements DelimiterStrategy{
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
     private static final String DELIMITER = "\\n";
 

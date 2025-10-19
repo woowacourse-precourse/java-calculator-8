@@ -1,5 +1,6 @@
 package calculator.validation;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -8,7 +9,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class NumberParserTest {
 
-    private final NumberParser numberParser = new NumberParser();
+    private NumberValidator validator;
+    private NumberParser numberParser;
+
+    @BeforeEach
+    void setup() {
+        validator = new NumberValidator();
+        numberParser = new NumberParser(validator);
+    }
 
     @Test
     @DisplayName("양수 문자열을 정수로 변환한다")

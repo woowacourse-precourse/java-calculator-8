@@ -8,9 +8,9 @@ public class InputParser {
     private final ParseContext parseContext;
     private final NumberParser numberParser;
 
-    public InputParser(ParseContext parseContext) {
+    public InputParser(ParseContext parseContext, NumberParser numberParser) {
         this.parseContext = parseContext;
-        this.numberParser = new NumberParser();
+        this.numberParser = numberParser;
     }
 
     private String getRegex() {

@@ -6,11 +6,11 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class InputDevice {
     private final OutputDevice outputDevice;
-    private final DelimiterExtractor delimiterParser;
+    private final DelimiterStrategy delimiterStrategy;
 
-    public InputDevice(OutputDevice outputDevice) {
+    public InputDevice(OutputDevice outputDevice, DelimiterStrategy delimiterStrategy) {
         this.outputDevice = outputDevice;
-        this.delimiterParser = new DelimiterExtractor();
+        this.delimiterStrategy = delimiterStrategy;
     }
 
     public ParseContext readInput() {
@@ -18,8 +18,8 @@ public class InputDevice {
 
         String input = Console.readLine();
 
-        if (delimiterParser.hasCustomDelimiter(input)) {
-            return delimiterParser.parse(input);
+        if (delimiterStrategy.hasCustomDelimiter(input)) {
+            return delimiterStrategy.parse(input);
         }
 
         return new ParseContext(new InputRecord(input));
