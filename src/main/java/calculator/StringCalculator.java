@@ -46,12 +46,16 @@ public final class StringCalculator {
         if (t.isEmpty()) {
             throw new IllegalArgumentException("빈 값은 허용되지 않습니다.");
         }
-        try {
-            return Integer.parseInt(t);
-        } catch (NumberFormatException e) {
+        if (!t.matches("\\d+")) { // 정수만
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + t);
         }
+        int n = Integer.parseInt(t);
+        if (n <= 0) {
+            throw new IllegalArgumentException("양수만 허용됩니다: " + t);
+        }
+        return n;
     }
+
 
     private record ParseResult(String delimitersRegex, String numbers, boolean isCustom) {
         private ParseResult {
