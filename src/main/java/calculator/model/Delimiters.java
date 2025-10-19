@@ -16,6 +16,11 @@ public class Delimiters {
         this.splitRegex = buildRegex(this.tokens);
     }
 
+    public Delimiters(final Set<String> tokens, final String regex) {
+        this.tokens = Set.copyOf(tokens);
+        this.splitRegex = regex;
+    }
+
     public static Delimiters defaultDelimiters() {
         return new Delimiters(DEFAULTS);
     }
