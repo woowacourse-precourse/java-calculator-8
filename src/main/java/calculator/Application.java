@@ -7,10 +7,9 @@ public class Application {
     public static void main(String[] args) {
         String inputText = getInputText();
 
-        TextParser parser = new TextParser(inputText);
-        int[] parsedInts = parser.parseNumbers();
+        StringCalculator calculator = new StringCalculator();
+        int result = calculator.calculate(inputText);
     }
-
 
     private static String getInputText(){
         System.out.println(INPUT_MESSAGE);

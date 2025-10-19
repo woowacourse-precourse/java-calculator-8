@@ -8,11 +8,10 @@ public class TextParser {
     // 기본 구분자(쉼표, 콜론) list
     private final ArrayList<String> delimiters = new ArrayList<>(Arrays.asList(",", ":"));
 
-    public TextParser(String inputText) {
-        this.inputText = inputText;
-    }
 
-    public int[] parseNumbers() {
+    public int[] parseNumbers(String inputText) {
+        this.inputText = inputText;
+
         // 커스텀 구분자 추출
         extractCustomDelimiter();
 
