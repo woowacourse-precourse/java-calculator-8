@@ -24,6 +24,28 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 빈문자열_입력시_0반환() {
+        assertSimpleTest(() -> {
+            run("", "");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_혼합_사용() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2,3:4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+    @Test
+    void 빈토큰_존재시_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,,2"))
+                        .isInstanceOf(IllegalArgumentException.class));
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
