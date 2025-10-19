@@ -8,12 +8,10 @@ public class Run {
     static void run() {
 
         String input;
-        boolean isDefault;
-
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         input = Console.readLine();
 
-        isDefault = CheckError.checkError(input);
+        boolean isDefault = CheckError.checkError(input);
         int result = Add.add(input, isDefault);
 
         System.out.println("결과 : " + result);
