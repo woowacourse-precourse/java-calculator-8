@@ -8,7 +8,7 @@ public class Delimiter {
     private static Vector<String> delimiter = new Vector<>();
 
     private static void identifyDelimiter(String s) {
-        System.out.println(s);
+        //System.out.println(s);
         calcString = s;
         if (s.length() < 2) {
             return;
@@ -17,7 +17,7 @@ public class Delimiter {
             int endI = s.indexOf("\\n");
             String customDelimiter = s.substring(2, endI);
 
-            System.out.println(customDelimiter);
+            //System.out.println(customDelimiter);
 
             if (customDelimiter.equals(".")) {
                 throw new IllegalArgumentException(". is not allowed");
