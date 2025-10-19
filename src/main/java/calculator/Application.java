@@ -10,8 +10,20 @@ public class Application {
         String line = Console.readLine();
 
         if(line.length()==0){
-            System.out.println(0);
+            System.out.println("결과 : 0");
             return;
         }
+
+        String delimiter = "[,;]";
+
+        String [] lineparts = line.split(delimiter);
+
+        int sum = 0;
+
+        for(String numbers : lineparts){
+            int num = Integer.parseInt(numbers);
+            sum += num;
+        }
+        System.out.print(sum);
+        }
     }
-}
