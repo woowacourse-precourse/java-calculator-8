@@ -33,7 +33,7 @@ public class InputParser {
         }
 
         int startIndex = CUSTOM_HEADER_PREFIX.length();
-        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
+        int endIndex = findHeaderEndIndex(input);
 
         String customDelimiter = input.substring(startIndex, endIndex);
         if (customDelimiter.isEmpty()) {
@@ -49,7 +49,7 @@ public class InputParser {
             return input;
         }
 
-        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX) + CUSTOM_HEADER_POSTFIX.length();
+        int endIndex = findHeaderEndIndex(input);
         return input.substring(endIndex);
     }
 
@@ -62,11 +62,21 @@ public class InputParser {
     }
 
     private void validateHeaderClosed(String input) {
-        int startIndex = CUSTOM_HEADER_PREFIX.length();
-        int endIndex = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
+        int endIndex = findHeaderEndIndex(input);
         if (endIndex < 0) {
             throw new IllegalArgumentException("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.");
         }
+    }
+
+    private int findHeaderEndIndex(String input) {
+        int startIndex = CUSTOM_HEADER_PREFIX.length();
+        int first = input.indexOf(CUSTOM_HEADER_POSTFIX, startIndex);
+        if (first < 0) return -1;
+
+        if (first == startIndex) {
+            return input.indexOf(CUSTOM_HEADER_POSTFIX, first + CUSTOM_HEADER_POSTFIX.length());
+        }
+        return first;
     }
 
     private String escapeDelimiter(String delimiter) {
