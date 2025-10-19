@@ -16,6 +16,23 @@ public class StringCalculator {
         if (input == null || input.isEmpty()) {
             return 0;
         }
-        return 0;
+
+        // 기본 구분자 처리
+        String[] numbers = splitByDefaultDelimiters(input);
+        return sumNumbers(numbers);
+    }
+
+    private String[] splitByDefaultDelimiters(String input) {
+        return input.split("[,:]");
+    }
+
+    private int sumNumbers(String[] numbers) {
+        int sum = 0;
+        for (String number : numbers) {
+            if (!number.isEmpty()) {
+                sum += Integer.parseInt(number.trim());
+            }
+        }
+        return sum;
     }
 }
