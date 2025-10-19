@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import calculator.input.InputHandler;
+import calculator.separator.SeparatorExtractor;
 
 /**
  * 계산기 클래스
@@ -9,9 +10,12 @@ import calculator.input.InputHandler;
 public class Calculator {
 
     private final InputHandler inputHandler;
+    private final SeparatorExtractor separatorExtractor;
 
-    public Calculator(InputHandler inputHandler) {
+    /* 기본 생성자 */
+    public Calculator() {
+        this.inputHandler = new InputHandler();
+        this.separatorExtractor = new SeparatorExtractor();
 
-        this.inputHandler = inputHandler;
     }
 }
