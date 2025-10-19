@@ -27,6 +27,10 @@ public class Application {
             numberString = input;
             delimiter = ",|:";
         }
+        if (isEmpty(numberString)) {
+            System.out.println("결과 : " + 0);
+            return;
+        }
         String[] numbers = numberString.split(delimiter);
 
         int result = 0;
@@ -42,5 +46,12 @@ public class Application {
         System.out.println("숫자들: " + Arrays.toString(numbers));
 
         System.out.println("결과 : " + result);
+    }
+
+    private static boolean isEmpty(String input) {
+        if (input.length() == 0) {
+            return true;
+        }
+        return false;
     }
 }
