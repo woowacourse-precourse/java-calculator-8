@@ -3,11 +3,11 @@ package calculator.view;
 public class OutputView {
 
     public void displayInputPrompt() {
-        System.out.println("µ¡¼ÀÇÒ ¹®ÀÚ¿­À» ÀÔ·ÂÇØ ÁÖ¼¼¿ä.");
+        System.out.println("ë§ì…ˆí•  ë¬¸ìì—´ì„ ì…ë ¥í•´ ì£¼ì„¸ìš”.");
     }
 
     public void displayResult(int result) {
-        System.out.println("°á°ú : " + result);
+        System.out.println("ê²°ê³¼ : " + result);
     }
 
     public void displayErrorMessage(String message) {

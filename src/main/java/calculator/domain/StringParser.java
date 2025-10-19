@@ -43,11 +43,11 @@ public class StringParser {
         try {
             int number = Integer.parseInt(s.trim());
             if (number < 0) {
-                throw new IllegalArgumentException("À½¼ö´Â ÀÔ·ÂÇÒ ¼ö ¾ø½À´Ï´Ù: " + number);
+                throw new IllegalArgumentException("ìŒìˆ˜ëŠ” ì…ë ¥í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤: " + number);
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("À¯È¿ÇÏÁö ¾ÊÀº ¼ıÀÚ Çü½ÄÀÔ´Ï´Ù: " + s);
+            throw new IllegalArgumentException("ìœ íš¨í•˜ì§€ ì•Šì€ ìˆ«ì í˜•ì‹ì…ë‹ˆë‹¤: " + s);
         }
     }
 }

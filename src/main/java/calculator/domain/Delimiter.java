@@ -8,10 +8,10 @@ public class Delimiter {
     private final String regex;
 
     public Delimiter(String delimiterChar) {
-        this.regex = Pattern.quote(delimiterChar); // Æ¯¼ö¹®ÀÚ¸¦ Á¤±Ô½ÄÀ¸·Î ÀÎ½ÄÇÏÁö ¾Êµµ·Ï ÀÌ½ºÄÉÀÌÇÁ
+        this.regex = Pattern.quote(delimiterChar); // íŠ¹ìˆ˜ë¬¸ìë¥¼ ì •ê·œì‹ìœ¼ë¡œ ì¸ì‹í•˜ì§€ ì•Šë„ë¡ ì´ìŠ¤ì¼€ì´í”„
     }
 
-    private Delimiter(String regex, boolean isRegex) { // ³»ºÎÀûÀ¸·Î¸¸ »ç¿ëÇÏ´Â »ı¼ºÀÚ (±âº» ±¸ºĞÀÚ¿ë)
+    private Delimiter(String regex, boolean isRegex) { // ë‚´ë¶€ì ìœ¼ë¡œë§Œ ì‚¬ìš©í•˜ëŠ” ìƒì„±ì (ê¸°ë³¸ êµ¬ë¶„ììš©)
         this.regex = regex;
     }
 
