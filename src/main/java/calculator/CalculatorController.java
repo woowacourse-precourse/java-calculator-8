@@ -13,6 +13,11 @@ public class CalculatorController {
     public void run() {
         String userInput = view.getUserInput();
 
+        // 공백 계열 입력이 들어왔을 경우 결과를 0으로 처리
+        if (userInput.isBlank()) {
+            userInput = "0";
+        }
+
         // 커스텀 구분자 추가
         if (userInput.startsWith("//") && userInput.contains("\\n")) {
             userInput = model.setCustomDelimiter(userInput);
