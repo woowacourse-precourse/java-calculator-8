@@ -32,6 +32,14 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 결과를_형식에_맞게_출력한다() {
+        assertSimpleTest(() -> {
+            run("1,2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
