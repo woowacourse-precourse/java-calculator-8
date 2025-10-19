@@ -24,6 +24,70 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 숫자_하나만_입력() {
+        assertSimpleTest(() -> {
+            run("30");
+            assertThat(output()).contains("결과 : 30");
+        });
+    }
+
+    @Test
+    void 쉼표_구분자_사용() {
+        assertSimpleTest(() -> {
+            run("1,2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 콜론_구분자_사용() {
+        assertSimpleTest(() -> {
+            run("1:2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 쉼표와_콜론_혼합_사용() {
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_특수문자_사용() {
+        assertSimpleTest(() -> {
+            run("//*\\n1*2*3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+    
+    @Test
+    void 음수_입력_예외() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("-5"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+    
+    @Test
+    void 잘못된_형식_예외() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("1,a,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+    
+    @Test
+    void 커스텀_구분자_두_글자_예외() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//!!\\n1!!2!!3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
