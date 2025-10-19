@@ -22,4 +22,17 @@ public class Calculator {
         }
         return input;
     }
+
+    // 구분자 찾기
+    public static String separator(String input){
+
+        // 커스텀 문자 가능성 확인
+        if(input.startsWith("//") && input.contains("\n")){
+
+            int customEndIndex = input.indexOf("\n");
+            return input.substring(2, customEndIndex);
+        }
+
+        return "[,:]";
+    }
 }
