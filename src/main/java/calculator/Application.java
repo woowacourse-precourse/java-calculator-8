@@ -4,8 +4,7 @@ public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
-        Calculator calculator = new Calculator();
-        CalculatorController controller = new CalculatorController(calculator, inputView, outputView);
+        CalculatorController controller = new CalculatorController(inputView, outputView);
         controller.run();
     }
 }

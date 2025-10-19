@@ -50,4 +50,12 @@ public class Numbers {
     public List<BigInteger> values() {
         return numbers;
     }
+
+    public BigInteger sum() {
+        BigInteger result = BigInteger.ZERO;
+        for (BigInteger number : numbers) {
+            result = result.add(number);
+        }
+        return result;
+    }
 }
