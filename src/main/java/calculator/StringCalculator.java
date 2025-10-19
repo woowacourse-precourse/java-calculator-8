@@ -16,6 +16,7 @@ public class StringCalculator {
     List<String> defaultDividerList = List.of(",", ":");
     String customDivider;
     List<String> dividerList;
+    String regexString;
 
     public void getUserInput() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
@@ -47,5 +48,9 @@ public class StringCalculator {
     public void removeDividerSettings() {
         this.noBlankInput = this.noBlankInput.replaceAll("//(.+)\\\\n", "");
         this.noBlankInput = this.noBlankInput.replaceAll("//\\\\n", "");
+    }
+
+    public void makeStringForToken() {
+        regexString = String.join("", dividerList);
     }
 }
