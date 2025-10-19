@@ -1,8 +1,9 @@
 package calculator;
 
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import org.junit.jupiter.api.Test;
 
 class InputParserTest {
 
@@ -31,5 +32,11 @@ class InputParserTest {
         assertThat(parsed.hasCustomDelimiter()).isFalse();
         assertThat(parsed.customDelimiter()).isNull();
         assertThat(parsed.numbers()).isEqualTo("1,2,3");
+    }
+
+    @Test
+    void 길이가_2이상이면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputParser.parse("//;;\n1;2;3"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
