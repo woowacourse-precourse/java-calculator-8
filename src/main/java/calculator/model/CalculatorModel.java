@@ -16,7 +16,7 @@ public class CalculatorModel {
     }
 
     private boolean isOverLimit(BigDecimal number) {
-        if (number.precision() > CalculatorConstants.MAX_NUMBER_LANGTH) {
+        if (number.precision() > CalculatorConstants.MAX_NUMBER_LENGTH) {
             throw new IllegalArgumentException("계산기의 허용 자리수를 초과하였습니다.");
         }
         return true;
