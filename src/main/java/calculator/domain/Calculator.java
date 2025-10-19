@@ -4,6 +4,7 @@ import calculator.input.InputHandler;
 import calculator.processor.CalculationProcessor;
 import calculator.separator.SeparatorExtractor;
 import calculator.validator.Validator;
+import calculator.output.OutputHandler;
 
 /**
  * 계산기 클래스
@@ -14,6 +15,7 @@ public class Calculator {
     private final SeparatorExtractor separatorExtractor;
     private final Validator validator;
     private final CalculationProcessor calculationProcessor;
+    private final OutputHandler outputHandler;
 
     /* 기본 생성자 */
     public Calculator() {
@@ -21,5 +23,6 @@ public class Calculator {
         this.separatorExtractor = new SeparatorExtractor();
         this.validator = new Validator();
         this.calculationProcessor = new CalculationProcessor();
+        this.outputHandler = new OutputHandler();
     }
 }

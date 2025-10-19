@@ -11,4 +11,5 @@ public class CalculatorConfig {
     
     // 입력 관련 상수
     public static final String ADDITION_INPUT_PROMPT = "덧셈할 문자열을 입력해 주세요.";
+    public static final String RESULT_OUTPUT_FORMAT = "결과 : ";
 }
