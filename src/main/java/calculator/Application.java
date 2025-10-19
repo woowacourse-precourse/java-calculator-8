@@ -1,5 +1,8 @@
 package calculator;
 
+import calculator.calculate.Calculate;
+import calculator.parser.InputParser;
+
 import static calculator.view.InputView.getUserInput;
 import static calculator.view.OutputView.*;
 
@@ -18,7 +21,7 @@ public class Application {
                 printCustomSeparator();
             }
             else {
-                int res = Integer.parseInt(input);
+                int res = Calculate.sum(InputParser.converToIntegerList(input));
                 printResult(res);
             }
         }
