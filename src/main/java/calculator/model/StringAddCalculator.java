@@ -1,6 +1,6 @@
 package calculator.model;
 
-import java.util.regex.Pattern;
+import java.util.Arrays;
 
 public class StringAddCalculator {
     private static final String DEFAULT_DELIMITERS = "[,:]";
@@ -12,11 +12,11 @@ public class StringAddCalculator {
             return 0;
         }
 
-        // ✅ 커스텀 구분자 처리 + 기본 구분자 처리
         String[] tokens = tokenize(input);
-
-        // 다음 단계에서: tokens → 정수 변환 및 합산/검증
-        return 0;
+        // ✅ 이 단계: 정수 변환 + 합산 (검증은 다음 단계)
+        return Arrays.stream(tokens)
+                .mapToInt(Integer::parseInt)
+                .sum();
     }
 
     private String[] tokenize(String input) {
@@ -30,10 +30,9 @@ public class StringAddCalculator {
                 throw new IllegalArgumentException("커스텀 구분자는 한 글자여야 합니다.");
             }
             String numbers = input.substring(idx + 1);
-            String regex = DEFAULT_DELIMITERS + "|" + Pattern.quote(custom);
-            return numbers.split(regex, -1); // -1: 빈 토큰 보존(연속 구분자 검출용)
+            String regex = DEFAULT_DELIMITERS + "|" + java.util.regex.Pattern.quote(custom);
+            return numbers.split(regex, -1); // -1: 빈 토큰 유지 (다음 단계 검증용)
         }
-
         return input.split(DEFAULT_DELIMITERS, -1);
     }
 }
