@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static java.util.stream.Collectors.toList;
+import static calculator.global.ErrorMessage.*;
 
 public class StringToNumbersConverter {
 
@@ -15,13 +15,13 @@ public class StringToNumbersConverter {
         if (input.startsWith("//")) {
             int endIdx = input.indexOf("\\n");
             if (endIdx == -1) {
-                throw new IllegalArgumentException("입력 형식이 잘못되었습니다.");
+                throw new IllegalArgumentException(INVALID_INPUT.getMessage());
             }
 
             String customDelimiter = input.substring(2, endIdx);
 
             if (customDelimiter.length() != 1) {
-                throw new IllegalArgumentException("커스텀 구분자는 문자(한 글자)여야 합니다.");
+                throw new IllegalArgumentException(CUSTOM_DELIMITER_ERROR.getMessage());
             }
 
             delimiters.add(customDelimiter.charAt(0));
@@ -34,13 +34,13 @@ public class StringToNumbersConverter {
             return Arrays.stream(input.split(regex))
                     .map(Long::valueOf)
                     .filter(num -> {
-                        if (num < 0) throw new IllegalArgumentException("양수만 입력받을 수 있습니다.");
+                        if (num < 0) throw new IllegalArgumentException(NEGATIVE_INPUT_ERROR.getMessage());
                         return true;
                     })
                     .toList();
 
         } catch (NumberFormatException ex) {
-            throw new IllegalArgumentException("숫자가 아닌 값은 더할 수 없습니다.", ex);
+            throw new IllegalArgumentException(NOT_NUMBER_ERROR.getMessage());
         }
     }
 

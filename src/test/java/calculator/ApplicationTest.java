@@ -3,6 +3,7 @@ package calculator;
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 
+import static calculator.global.ErrorMessage.*;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -21,6 +22,7 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("-1,2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage(NEGATIVE_INPUT_ERROR.getMessage())
         );
     }
 
@@ -66,7 +68,7 @@ class ApplicationTest extends NsTest {
                 System.out.println("테스트 케이스 " + num  + " = " + testCase);
                 assertThatThrownBy(() -> runException(testCase))
                         .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessage("커스텀 구분자는 문자(한 글자)여야 합니다.");
+                        .hasMessage(CUSTOM_DELIMITER_ERROR.getMessage());
             });
         }
     }
