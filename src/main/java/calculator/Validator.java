@@ -3,7 +3,7 @@ package calculator;
 public class Validator {
 
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public void validateNotNull(String input) {
         if (input == null) {
