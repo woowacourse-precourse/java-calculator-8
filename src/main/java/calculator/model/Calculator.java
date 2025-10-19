@@ -1,24 +1,33 @@
 package calculator.model;
 
 import java.math.BigInteger;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Calculator {
 
-    // 기본 구분자 선언
-    private final Set<Character> defaultDelimiters = Set.of(',', ':');
+    public static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.)\\n(.*)");
+    public static final Pattern NEGATIVE_NUMBER_PATTERN = Pattern.compile("-\\d+");
 
     public BigInteger calculateSum(String input) {
+        // 입력값이 null이 아닌지 판단
         validateInput(input);
 
-        // 기본 구분자와 커스텀 구분자를 저장하기 위한 자료구조
-        // HashSet을 이용하여 탐색 시 O(1)의 시간복잡도
-        Set<Character> delimiters = new HashSet<>(defaultDelimiters);
+        // 기본 구분자 선언
+        // 기본 구분자와 커스텀 구분자를 저장하기 위한 문자열
+        StringBuilder delimitersBuilder = new StringBuilder(",:");
+        // 커스텀 구분자에 대한 처리
+        String body = handleCustomDelimiter(input, delimitersBuilder);
 
-        input = handleCustomDelimiter(input, delimiters);
+        String delimiters = delimitersBuilder.toString();
 
-        return sumNumbers(input, delimiters);
+        validateBody(body, delimiters);
+
+        List<BigInteger> numbers = splitNumbers(body, delimiters);
+
+        return sumNumbers(numbers);
     }
 
     // 입력값을 검증하는 함수
@@ -29,57 +38,85 @@ public class Calculator {
     }
 
     // 커스텀 구분자를 처리하는 함수
-    private String handleCustomDelimiter(String input, Set<Character> delimiters) {
-        // 입력 문자가 "//"로 시작하지 않을 경우, 커스텀 구분자는 없음
-        if (!input.startsWith("//")) {
-            return input;
-        }
-
+    private String handleCustomDelimiter(String input, StringBuilder delimitersBuilder) {
         // '\' + 'n'인 문자열을 이스케이프 문자인 '\n'으로 변경
         input = input.replace("\\n", "\n");
 
-        if (input.charAt(3) != '\n') {
-            throw new IllegalArgumentException("커스텀 구분자 지정 형식이 올바르지 않습니다.");
+        Matcher customPatternMatcher = CUSTOM_PATTERN.matcher(input);
+        if (customPatternMatcher.matches()) {
+            String customDelimiter = customPatternMatcher.group(1);
+            if (delimitersBuilder.indexOf(customDelimiter) != -1) { // 기본 구분자일 경우
+                throw new IllegalArgumentException("커스텀 구분자는 기본 구분자 외의 문자로 지정해야 합니다. value: "
+                        + customDelimiter);
+            } else if (customDelimiter.matches("\\d")) { // 숫자일 경우
+                throw new IllegalArgumentException("커스텀 구분자는 숫자로 지정할 수 없습니다. value: "
+                        + customDelimiter);
+            } else if (customDelimiter.equals("-")) { // '-'일 경우
+                throw new IllegalArgumentException("커스텀 구분자는 음수를 표현하는 문자인 '-'로 지정할 수 없습니다. value: "
+                        + customDelimiter);
+            }
+
+            // 커스텀 구분자 저장
+            delimitersBuilder.append(customDelimiter);
+
+            return customPatternMatcher.group(2);
+        } else {
+            return input;
+        }
+    }
+
+    // 입력의 body(커스텀 지정 형식 제외 input)를 검증하는 함수
+    private void validateBody(String body, String delimiters) {
+        // 음수가 존재하는지 확인
+        Matcher negativeNumberPatternMatcher = NEGATIVE_NUMBER_PATTERN.matcher(body);
+        if (negativeNumberPatternMatcher.find()) {
+            String negativeNumber = negativeNumberPatternMatcher.group(); // 매칭된 문자열
+            throw new IllegalArgumentException("음수는 허용되지 않습니다. value: " + negativeNumber);
         }
 
-        char customDelimiter = input.charAt(2);
-        if (delimiters.contains(customDelimiter)) {
-            throw new IllegalArgumentException("커스텀 구분자는 기본 구분자 외의 문자로 지정해야 합니다. "
-                    + "index: " + 2 + ", value: " + customDelimiter);
-        } else if (Character.isDigit(customDelimiter)) {
-            throw new IllegalArgumentException("커스텀 구분자는 숫자로 지정할 수 없습니다. "
-                    + "index: " + 2 + ", value: " + customDelimiter);
+        // 구분자가 정규 표현식의 메타 문자(^, -, ] 등)일 수 있기에 Pattern.quote()를 통해 문자 그대로 사용
+        String regex = "[^0-9" + Pattern.quote(delimiters) + "]";
+        Pattern invalidCharPattern = Pattern.compile(regex);
+        Matcher invalidCharPatternMatcher = invalidCharPattern.matcher(body);
+        if (invalidCharPatternMatcher.find()) {
+            char invalidChar = invalidCharPatternMatcher.group().charAt(0);
+            throw new IllegalArgumentException("구분자가 아닌 문자를 사용할 수 없습니다. value: " + invalidChar);
+        }
+    }
+
+    // 구분자를 기준으로 분리한 숫자 리스트를 반환하는 함수
+    private List<BigInteger> splitNumbers(String body, String delimiters) {
+        // 구분자가 정규 표현식의 메타 문자(^, -, ] 등)일 수 있기에 Pattern.quote()를 통해 문자 그대로 사용
+        String regex = "[" + Pattern.quote(delimiters) + "]";
+
+        String[] tokens = body.split(regex);
+        List<BigInteger> numbers = new ArrayList<>();
+
+        for (String token : tokens) {
+            if (!token.isEmpty()) {
+                validateToken(token);
+                numbers.add(new BigInteger(token));
+            }
         }
 
-        // 커스텀 구분자 저장
-        delimiters.add(customDelimiter);
+        return numbers;
+    }
 
-        // 계산해야 할 문자열이 시작되는 인덱스
-        return input.substring(4);
+    // token이 0인지 검증하는 함수
+    private void validateToken(String token) {
+        BigInteger number = new BigInteger(token);
+        if (number.equals(BigInteger.ZERO)) {
+            throw new IllegalArgumentException("0은 허용되지 않습니다. value: " + token);
+        }
     }
 
     // 합 계산을 수행하는 함수
-    private BigInteger sumNumbers(String input, Set<Character> delimiters) {
+    private BigInteger sumNumbers(List<BigInteger> numbers) {
         BigInteger result = BigInteger.ZERO;
-        BigInteger currentNumber = BigInteger.ZERO;
-
-        // 현재 문자가 기본 구분자일 경우 result에 합, 숫자일 경우 자릿수 확장 ex) "11,2:3"
-        for (int i = 0; i < input.length(); i++) {
-            char ch = input.charAt(i);
-
-            // 현재 문자가 구분자일 경우
-            if (delimiters.contains(ch)) {
-                result = result.add(currentNumber);
-                currentNumber = BigInteger.ZERO;
-            } else if (Character.isDigit(ch)) {
-                if (ch == '0' && currentNumber.equals(BigInteger.ZERO)) {
-                    throw new IllegalArgumentException("숫자는 양수만 입력 가능합니다. index: " + i + ", value: " + ch);
-                }
-                currentNumber = currentNumber.multiply(BigInteger.TEN).add(BigInteger.valueOf(ch - '0'));
-            } else {
-                throw new IllegalArgumentException("존재하지 않는 구분자입니다. index: " + i + ", value: " + ch);
-            }
+        for (BigInteger number : numbers) {
+            result = result.add(number);
         }
-        return result.add(currentNumber);
+
+        return result;
     }
 }
