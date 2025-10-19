@@ -2,7 +2,9 @@ package calculator;
 
 public class CalculatorController {
 
-    public static void main(String[] args) {
+    public void run() {
+
         MessagePrinter.printUserInputGuide();
+
     }
 }
