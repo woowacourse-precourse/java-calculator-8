@@ -47,7 +47,7 @@ public class StringToNumbersConverter {
     private String makeRegex(List<Character> delimiters) {
         StringBuilder regex = new StringBuilder("[");
         for (Character d : delimiters) {
-            if ("\\|^][-".contains(d.toString())) regex.append("\\");
+            if ("\\[]".contains(d.toString())) regex.append("\\");
             regex.append(d);
         }
         regex.append("]");
