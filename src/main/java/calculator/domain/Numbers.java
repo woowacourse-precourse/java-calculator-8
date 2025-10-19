@@ -34,6 +34,10 @@ public class Numbers {
     }
 
     public int sum() {
-
+        int sum = 0;
+        for (Integer value : values) {
+            sum += value;
+        }
+        return sum;
     }
 }
