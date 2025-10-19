@@ -11,7 +11,7 @@ public class OperandProcessor {
     public static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     public static final int CUSTOM_DELIMITER_MAX_LENGTH = 1;
 
-    public ArrayList<Integer> parseOperands(String userInput) {
+    public ArrayList<Long> parseOperands(String userInput) {
         String delimiter = DEFAULT_DELIMITER;
         String digitTokens = userInput; // 숫자 추출 대상이 되는 문자열 ("//.\n"과 같은 구분자 지정용 문자열은 제외됨)
 
@@ -22,14 +22,14 @@ public class OperandProcessor {
             digitTokens = userInput.substring(startIdx);
         }
 
-        return parseDigits(delimiter, digitTokens);
+        return parseToDigits(delimiter, digitTokens);
     }
 
-    private ArrayList<Integer> parseDigits(String delimiter, String digitTokens) {
-        ArrayList<Integer> operands = new ArrayList<>();
+    private ArrayList<Long> parseToDigits(String delimiter, String digitTokens) {
+        ArrayList<Long> operands = new ArrayList<>();
         StringTokenizer tokenizer = new StringTokenizer(digitTokens, delimiter);
         while (tokenizer.hasMoreTokens()) {
-            operands.add(parseToPositiveInt(tokenizer.nextToken()));
+            operands.add(parseToPositiveLong(tokenizer.nextToken()));
         }
         return operands;
     }
@@ -52,10 +52,10 @@ public class OperandProcessor {
         }
     }
 
-    private int parseToPositiveInt(String token) {
-        int number;
+    private long parseToPositiveLong(String token) {
+        long number;
         try {
-            number = Integer.parseInt(token);
+            number = Long.parseLong(token);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("유효하지 않은 숫자입니다 : " + token);
         }

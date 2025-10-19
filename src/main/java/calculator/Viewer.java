@@ -16,7 +16,7 @@ public class Viewer {
         return userInput;
     }
 
-    public void printResult(int result) {
+    public void printResult(long result) {
         System.out.println(RESULT_OUTPUT_MESSAGE + result);
     }
 }
