@@ -16,6 +16,9 @@ public class InputView {
     private static final int AFTER_STRING_INDEX = 1;
 
     private static final String INPUT_INFORMATION = "덧셈할 문자열을 입력해 주세요.";
+    private static final String EXCEPTION_SINGLE_CUSTOM_SEPARATOR = "커스텀 구분자를 정상적으로 인식할 수 없습니다.";
+    private static final String EXCEPTION_WRONG_INPUT_MESSAGE = "잘못된 값을 입력하였습니다.";
+    private static final String EXCEPTION_NOT_BLANK = "입력은 공백일 수 없습니다.";
 
     private InputView() {
     }
@@ -35,7 +38,14 @@ public class InputView {
     }
 
     public boolean isContainCustomSeparator(String input) {
-        return input.contains(SEPARATOR_BEFORE_CUSTOM) && input.contains(SEPARATOR_AFTER_CUSTOM);
+        boolean isContainBeforeCustomSeparator = input.contains(SEPARATOR_BEFORE_CUSTOM);
+        boolean isContainAfterCustomSeparator = input.contains(SEPARATOR_AFTER_CUSTOM);
+
+        if (!isContainBeforeCustomSeparator & isContainAfterCustomSeparator
+                || isContainBeforeCustomSeparator & !isContainAfterCustomSeparator) {
+            throw new IllegalArgumentException(EXCEPTION_SINGLE_CUSTOM_SEPARATOR);
+        }
+        return isContainBeforeCustomSeparator & isContainAfterCustomSeparator;
     }
 
     public String getCustomSeparator(String input) {
@@ -49,7 +59,7 @@ public class InputView {
 
     public String getRegexString(String customSeparator) {
         String base = REST_SEPARATOR + "|" + COLON_SEPARATOR;
-        if (!customSeparator.isBlank()) {
+        if (!customSeparator.isBlank()) { // TODO: 조건이 긍정이 아닌 부정이다!
             base += customSeparator;
         }
         return base;
@@ -78,7 +88,7 @@ public class InputView {
 
     public void validateInput(String input) {
         if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(EXCEPTION_NOT_BLANK);
         }
     }
 }
