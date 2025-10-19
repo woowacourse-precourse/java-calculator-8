@@ -18,6 +18,10 @@ public class Parser {
      * @return 파싱된 숫자 배열
      * */
     public static int[] parse(String input) {
+        if (input == null || input.isEmpty()) {
+            return new int[]{0};
+        }
+
         String delimiter = ",|:";
 
         Pattern pattern = Pattern.compile("//(.*?)\\n");
