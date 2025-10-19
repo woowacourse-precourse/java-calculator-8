@@ -9,7 +9,12 @@ public class Numbers {
     public Numbers(String[] stringNumbers) {
         this.values = new ArrayList<>();
         for (String s : stringNumbers) {
-            values.add(Integer.parseInt(s));
+            int number = Integer.parseInt(s);
+
+            if (number < 0) {
+                throw new IllegalArgumentException("양수만 입력해야 합니다.");
+            }
+            values.add(number);
         }
     }
 
