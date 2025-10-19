@@ -8,6 +8,11 @@ import java.util.List;
  */
 public class StringSumCalculator {
 
+    // 유틸리티 클래스 객체 생성 및 상속 방지
+    private StringSumCalculator() {
+        throw new AssertionError();
+    }
+
     /**
      * DelimeterParser의 파싱 결과인 숫자 리스트의 합을 계산하는 메서드
      *
