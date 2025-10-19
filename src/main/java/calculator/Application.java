@@ -31,30 +31,30 @@ public class Application {
         return answer;
     }
 
+    private static boolean isValidCustomSyntax(char delim,String command, String inline){
+        String custom_regex = String.format("^[0-9]+([%c][0-9]+)*$",command.charAt(2));
+        return Pattern.matches(custom_regex,inline);
+    }
 
     private static int calculation(String inline){
         if(inline.isEmpty()) return 0; // 그냥 split 한 셈 치고 처리..
 
         Pattern pattern = Pattern.compile(REGEX);
         Matcher matcher = pattern.matcher(inline);
-        int answer = -1;
 
-        if(matcher.matches()){ // check if there is an user specified delimiter
-            String command = matcher.group(1);
-            if(command==null) { // default delim
-                if(!Pattern.matches(DEFAULT_REGEX,inline))throw new IllegalArgumentException(); // check the equation
-                answer = calc_helper(inline);
-            }
-            else { // custom delim
-                char delim = command.charAt(2);
-                inline = inline.substring(5);
-                String custom_regex = String.format("^[0-9]+([%c][0-9]+)*$",delim);          //make a new regex
-                if(!Pattern.matches(custom_regex,inline)) throw new IllegalArgumentException();// check the equation
-                answer = calc_helper2(delim,inline);
-            }
-        }else throw new IllegalArgumentException(); // if command doesn't match, throws exception
+        if(!matcher.matches())throw new IllegalArgumentException(); // check if there is an user specified delimiter
+        String command = matcher.group(1);
 
-        return answer;
+        if(command==null) { // default delim
+            if(!Pattern.matches(DEFAULT_REGEX,inline))throw new IllegalArgumentException(); // check the equation
+            return calc_helper(inline);
+        }
+
+        // custom delim
+        char delim = command.charAt(2);
+        inline = inline.substring(5);//make a new regex
+        if(!isValidCustomSyntax(delim,command,inline)) throw new IllegalArgumentException();// check the equation
+        return calc_helper2(delim,inline);
     }
 
     public static void main(String[] args) {
