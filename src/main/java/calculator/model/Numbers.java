@@ -2,15 +2,31 @@ package calculator.model;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 
-public class Numbers {
-    private final List<BigDecimal> numbers;
+public final class Numbers {
 
-    Numbers(List<BigDecimal> numbers) {
-        this.numbers = numbers;
+    private final List<BigDecimal> values;
+
+    private Numbers(final List<BigDecimal> values) {
+        this.values = List.copyOf(values);
     }
 
-    public List<BigDecimal> getNumbers() {
-        return numbers;
+    public static Numbers of(final List<BigDecimal> values) {
+        Objects.requireNonNull(values, "values must not be null");
+        return new Numbers(values);
+    }
+
+    public List<BigDecimal> values() {
+        return values;
+    }
+
+    public BigDecimal sum() {
+        return values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @Override
+    public String toString() {
+        return "Numbers" + values;
     }
 }
