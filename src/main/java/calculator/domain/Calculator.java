@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 public class Calculator {
     public int add(String string) {
-        if (string.isEmpty()) {
+        if (string.isBlank()) {
             return 0;
         }
 
@@ -37,7 +37,28 @@ public class Calculator {
     private int resultSum(String[] numbers) {
         return Arrays
                 .stream(numbers)
-                .mapToInt(Integer::parseInt)
+                .mapToInt(this::stringToPositiveNumber)
                 .sum();
+    }
+
+    private int stringToPositiveNumber(String expression) {
+        int number = parseNumber(expression);
+        validatePositiveNumber(number);
+
+        return number;
+    }
+
+    private int parseNumber(String expression) {
+        try {
+            return Integer.parseInt(expression);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자만 입력하세요.");
+        }
+    }
+
+    private void validatePositiveNumber(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("양수만 입력하세요.");
+        }
     }
 }
