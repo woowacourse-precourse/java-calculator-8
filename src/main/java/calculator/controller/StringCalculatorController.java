@@ -41,6 +41,7 @@ public class StringCalculatorController {
 
         } catch (IllegalArgumentException e) {
             OutputView.printError(e.getMessage());
+            throw e;
         }
     }
 }
