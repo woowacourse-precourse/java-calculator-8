@@ -9,6 +9,9 @@ public class Application {
         String input;
         int result;
 
+        String[] splitters = {",", ":"}; //split keywords
+        String[] operands;
+
         // read input
         try {
             System.out.print("Input values to Calculator :");
@@ -16,7 +19,28 @@ public class Application {
 
             // input 공백 문자 처리
             if ( !input.isEmpty() ) {
-                result = 1;
+                // 정규 표현식을 사용한 문자열 분리
+                String reg = String.join("|", splitters);
+                operands = input.split(reg);
+
+                result = 0;
+                for (String operand : operands) {
+                    // operand 처리
+                    String trimmed = operand.trim();
+                    if (!trimmed.isEmpty()) {
+                        int trimmed_num = Integer.parseInt(trimmed);
+
+                        if (trimmed_num <= 0) {
+                            throw new IllegalArgumentException("값은 양수만 올 수 있습니다.");
+                        }
+
+                        result += trimmed_num; // 덧셈
+
+                    } else {
+                        throw new IllegalArgumentException("값에 공백은 존재할 수 없습니다.");
+                    }
+                }
+
             }
             else {
                 result = 0;
