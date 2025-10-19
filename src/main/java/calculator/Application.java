@@ -20,6 +20,7 @@ public class Application {
                 throw new IllegalArgumentException("[C3] 커스텀 구분자를 올바르게 입력해주세요. (//와 \\n 사이)");
             }
             delimiter = input.substring(2, end);
+            validDelimiter(delimiter);
             delimiter = Pattern.quote(delimiter);
             numberString = input.substring(end + 1);
 
@@ -53,5 +54,11 @@ public class Application {
             return true;
         }
         return false;
+    }
+
+    private static void validDelimiter(String delimiter) {
+        if (delimiter.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("[C1] 숫자는 커스텀 구분자로 등록할 수 없습니다.");
+        }
     }
 }
