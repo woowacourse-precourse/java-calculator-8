@@ -19,20 +19,24 @@ public class InputDevice {
 
     public ParseContext readInput() {
         outputDevice.printAdditionGuide();
-
         String input = Console.readLine();
 
+        return createParseContext(input);
+    }
+
+    private ParseContext createParseContext(String input) {
         InputMetadata metadata = MetadataExtractor.extract(input);
+
         String cleaned = MetadataExtractor.strip(input);
 
-        ParseContext context;
+        return buildContext(cleaned, metadata);
+    }
 
+    private ParseContext buildContext(String cleaned, InputMetadata metadata) {
         if (delimiterStrategy.hasCustomDelimiter(cleaned)) {
-            context = delimiterStrategy.parse(cleaned);
-            return new ParseContext(context.inputRecord(), context.regexRecord(), metadata);
+            ParseContext ctx = delimiterStrategy.parse(cleaned);
+            return new ParseContext(ctx.inputRecord(), ctx.regexRecord(), metadata);
         }
-
-        context = new ParseContext(new InputRecord(cleaned));
-        return new ParseContext(context.inputRecord(), context.regexRecord(), metadata);
+        return new ParseContext(new InputRecord(cleaned), metadata);
     }
 }

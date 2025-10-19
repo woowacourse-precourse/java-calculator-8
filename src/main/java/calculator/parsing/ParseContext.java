@@ -8,6 +8,10 @@ public record ParseContext(InputRecord inputRecord, RegexRecord regexRecord, Inp
         this(inputRecord, RegexFactory.getDefaultRegex(), new InputMetadata("+", "default"));
     }
 
+    public ParseContext(InputRecord inputRecord, InputMetadata inputMetadata) {
+        this(inputRecord, RegexFactory.getDefaultRegex(), inputMetadata);
+    }
+
     public ParseContext(InputRecord inputRecord, RegexRecord regexRecord) {
         this(inputRecord, regexRecord, new InputMetadata("+", "default"));
     }
