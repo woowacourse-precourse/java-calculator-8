@@ -1,22 +1,50 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public class StringAddCalculator {
     private static final String DEFAULT_DELIMITER = "[,:]";
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public int calculate(String input) {
         if (isNullOrEmpty(input)) {
             return 0;
         }
 
-        return sumNumbers(input);
+        if (hasCustomDelimiter(input)) {
+            return calculateWithCustomDelimiter(input);
+        }
+
+        return sumNumbers(input, DEFAULT_DELIMITER);
     }
 
     private boolean isNullOrEmpty(String input) {
         return input == null || input.isEmpty();
     }
 
-    private int sumNumbers(String numString) {
-        String[] tokens = numString.split(DEFAULT_DELIMITER);
+    private boolean hasCustomDelimiter(String input) {
+        return input.startsWith(CUSTOM_DELIMITER_PREFIX);
+    }
+
+    private int calculateWithCustomDelimiter(String input) {
+        int delimiterEndIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+        validateCustomDelimiterFormat(delimiterEndIndex);
+
+        String customDelimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterEndIndex);
+        String numberString = input.substring(delimiterEndIndex + CUSTOM_DELIMITER_SUFFIX.length());
+
+        return sumNumbers(numberString, Pattern.quote(customDelimiter));
+    }
+
+    private void validateCustomDelimiterFormat(int delimiterEndIndex) {
+        if (delimiterEndIndex == -1) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private int sumNumbers(String numString, String delimiter) {
+        String[] tokens = numString.split(delimiter);
         int sum = 0;
 
         for (String token : tokens) {
