@@ -19,7 +19,6 @@ public class Numbers {
 
         for (String token : tokens) {
             BigInteger newNumber = parseTokenToBigInteger(token);
-            validateNumber(newNumber);
             numbers.add(newNumber);
         }
 
