@@ -22,13 +22,12 @@ public class ExpressionManager {
         }
         validateExpression(expression, delimiter);
 
-        return parseExpressionToNumbers(expression, delimiter.getCustomDelimiter());
+        return parseExpressionToNumbers(expression, delimiter.getDelimiters());
     }
 
-    private static List<Integer> parseExpressionToNumbers(String expression, String customDelimiter) {
+    private static List<Integer> parseExpressionToNumbers(String expression, String delimiters) {
         String delimiterRegex = REGEX_OPEN_BRACKET
-                + BASE_DELIMITER
-                + customDelimiter
+                + delimiters
                 + REGEX_CLOSE_BRACKET;
         List<String> tokens = Arrays.stream(expression.split(delimiterRegex)).toList();
         List<Integer> numbers = parseTokensToNumbers(tokens);
