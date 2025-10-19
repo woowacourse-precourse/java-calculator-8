@@ -1,11 +1,10 @@
 package calculator;
 
+import calculator.input.device.InputDevice;
 import calculator.input.strategy.CompositeDelimiterStrategy;
 import calculator.input.strategy.DelimiterStrategy;
 import calculator.input.strategy.DelimiterStrategyFactory;
-import calculator.input.device.InputDevice;
-import calculator.output.formatter.FormatterRegistry;
-import calculator.output.device.OutputDevice;
+import calculator.output.OutputDevice;
 import calculator.parsing.InputParser;
 import calculator.parsing.ParseContext;
 import calculator.validation.NumberParser;
@@ -13,8 +12,7 @@ import calculator.validation.NumberValidator;
 
 public class Application {
     public static void main(String[] args) {
-        FormatterRegistry formatterRegistry = new FormatterRegistry();
-        OutputDevice outputDevice = new OutputDevice(formatterRegistry);
+        OutputDevice outputDevice = new OutputDevice();
 
         DelimiterStrategy delimiterStrategy = new CompositeDelimiterStrategy(
                 DelimiterStrategyFactory.defaultStrategies());
@@ -29,6 +27,6 @@ public class Application {
 
         int output = parser.parseAndCompute();
 
-        outputDevice.printResult(input.inputMetadata(), output);
+        outputDevice.printResult(output);
     }
 }

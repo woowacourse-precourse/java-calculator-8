@@ -1,9 +1,7 @@
 package calculator.input.device;
 
-import calculator.input.metadata.InputMetadata;
-import calculator.input.metadata.MetadataExtractor;
 import calculator.input.strategy.DelimiterStrategy;
-import calculator.output.device.OutputDevice;
+import calculator.output.OutputDevice;
 import calculator.parsing.InputRecord;
 import calculator.parsing.ParseContext;
 import camp.nextstep.edu.missionutils.Console;
@@ -25,18 +23,14 @@ public class InputDevice {
     }
 
     private ParseContext createParseContext(String input) {
-        InputMetadata metadata = MetadataExtractor.extract(input);
-
-        String cleaned = MetadataExtractor.strip(input);
-
-        return buildContext(cleaned, metadata);
+        return buildContext(input);
     }
 
-    private ParseContext buildContext(String cleaned, InputMetadata metadata) {
+    private ParseContext buildContext(String cleaned) {
         if (delimiterStrategy.hasCustomDelimiter(cleaned)) {
             ParseContext ctx = delimiterStrategy.parse(cleaned);
-            return new ParseContext(ctx.inputRecord(), ctx.regexRecord(), metadata);
+            return new ParseContext(ctx.inputRecord(), ctx.regexRecord());
         }
-        return new ParseContext(new InputRecord(cleaned), metadata);
+        return new ParseContext(new InputRecord(cleaned));
     }
 }
