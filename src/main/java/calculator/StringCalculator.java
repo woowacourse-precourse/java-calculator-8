@@ -23,15 +23,16 @@ public class StringCalculator {
             return 0;
         }
 
-        String trimmed = input.trim();
-
+        String trimmed = input; // trim 전에 원문으로 받기
         trimmed = trimmed.replace("\\n", "\n");
+        trimmed = trimmed.replace("\r\n", "\n").replace("\r", "\n");
+        trimmed = trimmed.trim();
 
         String delimiterPattern = "[,:]"; // 기본 구분자 정규식: 쉼표 또는 콜론
         if (trimmed.startsWith("//")) { // 커스텀 구분자 형식(//로 시작)
             int newlineIndex = trimmed.indexOf('\n');
             validateFormat(newlineIndex); // 포맷 검증(//?\n 형태인지 확인)
-            String customDelimiter = trimmed.substring(2, newlineIndex); // //와 \n 사이의 구분자 추출
+            String customDelimiter = trimmed.substring(2, newlineIndex).trim(); // //와 \n 사이의 구분자 추출
             if (customDelimiter.length() != 1) {
                 throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
             }
@@ -55,7 +56,7 @@ public class StringCalculator {
     private int sumTokens(String[] tokens) {
         int sum = 0;
         for (String raw : tokens) {
-            String token = raw.trim(); 
+            String token = raw.trim();
             if (token.isEmpty()) {
                 throw new IllegalArgumentException("빈 숫자가 존재합니다.");
             }
@@ -76,8 +77,8 @@ public class StringCalculator {
         }
 
         int number = Integer.parseInt(token);
-        if (number < 0) {
-            throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + token);
+        if (number <= 0) {
+            throw new IllegalArgumentException("0 또는 음수는 입력할 수 없습니다: " + token);
         }
         return number;
     }
