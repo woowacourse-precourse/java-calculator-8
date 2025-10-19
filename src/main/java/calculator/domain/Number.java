@@ -1,5 +1,7 @@
 package calculator.domain;
 
+import static calculator.utils.ErrorMessage.*;
+
 public class Number {
     private final int number;
 
@@ -14,13 +16,13 @@ public class Number {
         }
 
         if (textNumber.isBlank()) {
-            throw new IllegalArgumentException("공백이 포함되면 안됩니다.");
+            throw new IllegalArgumentException(CONTAINS_WHITESPACE);
         }
 
         try {
             return new Number(Integer.parseInt(textNumber));
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("정수가 아닌 값이 포함되어 있습니다");
+            throw new IllegalArgumentException(NOT_INTEGER);
         }
 
     }
@@ -31,7 +33,7 @@ public class Number {
 
     private static void numberValidate(int number) {
         if (number < 0) {
-            throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+            throw new IllegalArgumentException(NEGATIVE_NUMBER);
         }
     }
 
