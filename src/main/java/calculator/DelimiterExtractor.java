@@ -4,7 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class DelimiterExtractor {
-    private static final String DELIMITER_REGEX = "^//(.+?)\n"; // 커스텀 구분자 감지
+    private static final String DELIMITER_REGEX = "^//(.+?)\\\\n"; // 커스텀 구분자 감지
     private static final String DEFAULT_DELIMITERS = ",:";
 
     private final Matcher delimiterMatcher;
