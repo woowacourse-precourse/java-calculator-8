@@ -13,10 +13,14 @@ public class Number {
             return new Number(0);
         }
 
+        if (textNumber.isBlank()) {
+            throw new IllegalArgumentException("공백이 포함되면 안됩니다.");
+        }
+
         try {
             return new Number(Integer.parseInt(textNumber));
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다");
+            throw new IllegalArgumentException("정수가 아닌 값이 포함되어 있습니다");
         }
 
     }
