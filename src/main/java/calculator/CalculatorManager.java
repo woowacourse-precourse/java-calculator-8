@@ -13,14 +13,11 @@ public class CalculatorManager {
 		inputStartWriter.writeStartComment();
 		String inputString = inputReader.read();
 
-		try {
-			ParsedResult parsedResult = stringParser.parse(inputString);
+		ParsedResult parsedResult = stringParser.parse(inputString);
 
-			int result = calculator.execute(parsedResult);
+		int result = calculator.execute(parsedResult);
 
-			outputWriter.write(result);
-		} catch (IllegalArgumentException e) {
-			System.out.println("오류 발생 : " + e.getMessage());
-		}
+		outputWriter.write(result);
+
 	}
 }

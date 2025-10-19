@@ -10,7 +10,7 @@ public class CustomDelimiterExtractor {
 
 	public ExtractedResult extract(String s) {
 		int prefixDelimiterIndex = s.indexOf("//");
-		int suffixDelimiterIndex = s.indexOf("\n");
+		int suffixDelimiterIndex = s.indexOf("\\n");
 
 		if (isWrongFormat(prefixDelimiterIndex, suffixDelimiterIndex)) {
 			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
@@ -20,12 +20,12 @@ public class CustomDelimiterExtractor {
 
 		if (doesNotContainDelimiter(prefixDelimiterIndex, suffixDelimiterIndex)) {
 			parsedString = s;
-			delimiters = new HashSet<>();
+			delimiters = new HashSet<>(delimiters);
 		} else if (containsCustomDelimiter(prefixDelimiterIndex, suffixDelimiterIndex)) {
 			String customDelimiter = s.substring(prefixDelimiterIndex + 2, suffixDelimiterIndex);
 			customDelimiterValidator.validate(customDelimiter);
 
-			parsedString = s.substring(suffixDelimiterIndex + 1);
+			parsedString = s.substring(suffixDelimiterIndex + 2);
 			delimiters = new HashSet<>(delimiters);
 			delimiters.add(customDelimiter);
 		}
