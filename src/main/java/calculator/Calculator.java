@@ -31,6 +31,16 @@ public class Calculator {
 			tokens = splitOrThrow(input, "[,:]");
 		}
 
+		// 유효성 검사, 합
+		long sum = 0;
+		for (String t : tokens) {
+			if (!POSITIVE_INT.matcher(t).matches()) {
+				throw new IllegalArgumentException("양수만 입력 가능합니다.");
+			}
+			sum += Integer.parseInt(t);
+		}
+		return (int) sum;
+
 	}
 
 	//문자열 분리
