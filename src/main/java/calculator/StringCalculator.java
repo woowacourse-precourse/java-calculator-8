@@ -18,7 +18,8 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int sum = 0;
         for (String numberString : numbers) {
-            sum += validate(numberString);
+            validate(numberString);
+            sum += Integer.parseInt(numberString);
         }
         return sum;
     }
@@ -47,7 +48,7 @@ public class StringCalculator {
         return numbersString.split(Pattern.quote(delimiter));
     }
 
-    private int validate(String numberString) {
+    private void validate(String numberString) {
         if (numberString.isEmpty()) {
             throw new IllegalArgumentException("구분자 사이에 빈 값이 있습니다.");
         }
@@ -57,7 +58,6 @@ public class StringCalculator {
             if (num < 0) {
                 throw new IllegalArgumentException("음수는 사용할 수 없습니다.");
             }
-            return num;
         }catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
         }
