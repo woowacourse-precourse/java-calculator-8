@@ -1,6 +1,6 @@
 package calculator.domain;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Numbers {
@@ -11,11 +11,9 @@ public class Numbers {
     }
 
     private List<Integer> parseAndValidate(final String[] tokens) {
-        List<Integer> numbers = new ArrayList<>();
-        for (String token : tokens) {
-            numbers.add(parseNumber(token));
-        }
-        return numbers;
+        return Arrays.stream(tokens)
+                .map(this::parseNumber)
+                .toList();
     }
 
     private int parseNumber(final String token) {
@@ -46,10 +44,8 @@ public class Numbers {
     }
 
     public int sum() {
-        int total = 0;
-        for (int value : values) {
-            total += value;
-        }
-        return total;
+        return values.stream()
+                .mapToInt(Integer::intValue)
+                .sum();
     }
 }
