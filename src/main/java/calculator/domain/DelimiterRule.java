@@ -30,8 +30,4 @@ public final class DelimiterRule {
             .map(Pattern::quote)
             .toList());
     }
-
-    public List<String> delimiters() {
-        return Collections.unmodifiableList(delimiters);
-    }
 }
