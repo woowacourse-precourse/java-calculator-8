@@ -95,7 +95,7 @@ class StringCalculatorTest {
         pass.put("//^\\n1^2,3:4",       10);
         pass.put("//-\\n1-2,3:4",       10);
         pass.put("//[\\n1[2,3:4",       10);
-        pass.put("//\\\\\\n1\\\\2,3:4", 10);
+        pass.put("//\\\\n1\\2,3:4",     10);
         // when & then
         pass.forEach((str, sum) ->
                 assertThat(StringCalculator.sum(str)).isEqualTo(sum));

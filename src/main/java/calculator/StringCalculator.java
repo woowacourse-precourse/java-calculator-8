@@ -26,9 +26,15 @@ public final class StringCalculator {
 
     // Private methods
     private static DelimiterInfo parseDelimiter(String input) {
+        if (!input.startsWith("//")) {
+            return new DelimiterInfo(BASIC_DEFAULT, input);
+        }
+        Matcher m = CUSTOM_DELIMITER_HEADER.matcher(input);
+        if (!m.matches()) {
+            throw new IllegalArgumentException();
+        }
 
-        // TODO 미구현
-        return new DelimiterInfo(BASIC_DEFAULT, input);
+        return new DelimiterInfo(BASIC_DEFAULT + escapeForRegex(m.group(1).charAt(0)), m.group(2));
     }
 
     private static String[] tokenize(DelimiterInfo info) {
@@ -38,7 +44,7 @@ public final class StringCalculator {
     private static void validateTokens(String[] tokens) {
         for (String t : tokens) {
             if (t.isEmpty())  throw new IllegalArgumentException();
-            if (!t.matches("\\d+"))  throw new IllegalArgumentException();
+            if (!t.matches("[1-9]\\d*"))  throw new IllegalArgumentException();
         }
     }
 
@@ -48,6 +54,16 @@ public final class StringCalculator {
             sum += Integer.parseInt(t);
         }
         return sum;
+    }
+    private static String escapeForRegex(char c) {
+        return switch (c) {
+            case '\\' -> "\\\\";
+            case ']'  -> "\\]";
+            case '['  -> "\\[";
+            case '^'  -> "\\^";
+            case '-'  -> "\\-";
+            default   -> String.valueOf(c);
+        };
     }
 
     // Private constructor
