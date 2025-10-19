@@ -19,14 +19,12 @@ public class Application {
         if (!isValid(s, delimiters)) {
             throw new IllegalArgumentException("잘못된 입력입니다.");
         }
-
-        System.out.println("결과 : " + calculateSum(s, delimiters));
     }
     private static String checkDelimiters(String s, List<String> delimiters) {
         if (s == null) {
             return null;
         }
-        if (s.matches("^//.{1}\\\\n.*&")) {
+        if (s.matches("^//[^\\d]\\\\n.*$")) {
             delimiters.add(s.substring(2, 3));
             return s.substring(5);
         }
