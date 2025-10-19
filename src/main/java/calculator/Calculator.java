@@ -6,9 +6,6 @@ public class Calculator {
     public int calculateSum(String[] numberStrings) {
         Number sum = Number.ZERO;
         for (String number : numberStrings) {
-            if (isBlankOrNull(number)) {
-                continue;
-            }
             Number num = Number.of(number);
             sum = sum.add(num);
         }
