@@ -3,6 +3,7 @@ package calculator.parser;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -49,4 +50,36 @@ class DelimiterParserTest {
         List<String> tokens = parser.split(" 1 ,  2 : 3 ");
         assertEquals(List.of("1", "2", "3"), tokens);
     }
+
+    @Test
+    @DisplayName("잘못된 커스텀 헤더 형식: \\n 또는 \\\\n 이 없는 경우 예외 발생")
+    void 잘못된_커스텀_헤더_형식() {
+        IllegalArgumentException e = Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> parser.splitAllowMixing("//;\r1;2")
+        );
+        Assertions.assertTrue(
+                e.getMessage().contains("커스텀 구분자 헤더 형식이 올바르지 않습니다")
+        );
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자가 단일 문자가 아닐 경우 예외 발생")
+    void 커스텀_구분자_단일문자_아닐때_예외() {
+        IllegalArgumentException e = Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> parser.splitAllowMixing("//$;\n1;2;3")
+        );
+        Assertions.assertTrue(
+                e.getMessage().contains("커스텀 구분자는 단일 문자여야 합니다")
+        );
+    }
+
+    @Test
+    @DisplayName("정상 커스텀 구분자 입력은 예외 없이 토큰 분리")
+    void 정상_커스텀_헤더는_예외없음() {
+        List<String> tokens = parser.splitAllowMixing("//;\n1;2;3");
+        assertEquals(List.of("1", "2", "3"), tokens);
+    }
+
 }
