@@ -1,12 +1,26 @@
 package calculator;
 
 
+import camp.nextstep.edu.missionutils.Console;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
+
+        System.out.print("input : ");
+        String input = Console.readLine();
+
+        input = input.replace("\\n", "\n");
+
+        try {
+            int result = calculate(input);
+            System.out.println("result : " + result);
+        } catch (IllegalArgumentException e) {
+            System.out.println("error : " + e.getMessage());
+            throw e;
+        }
     }
 
     public static int calculate(String input) {
