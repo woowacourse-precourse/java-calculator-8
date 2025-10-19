@@ -54,7 +54,7 @@ public class InputParser {
         }
 
         int endIndex = findHeaderEndIndex(input);
-        return input.substring(endIndex);
+        return input.substring(endIndex + CUSTOM_HEADER_POSTFIX.length());
     }
 
     private boolean hasNoCustomHeader(String input) {
