@@ -51,4 +51,14 @@ public class Calculator {
             throw new IllegalArgumentException("숫자만 쓰세요!");
         }
     }
+
+    // 문자열 검증
+    public static void valid(int[] numbers){
+
+        for (int number : numbers) {
+            if(number < 0) throw new IllegalArgumentException("음수는 허용하지 않습니다.");
+        }
+
+        //TODO 추가 검증 로직 구현
+    }
 }
