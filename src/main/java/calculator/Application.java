@@ -7,8 +7,15 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-        // TODO: 계산 기능 구현
+        int result = add(input);
+        System.out.println("결과 : " + result);
+    }
 
-        System.out.println("결과 : " + 0);
+    private static int add(String text) {
+        if (text == null || text.isEmpty()) {
+            return 0;
+        }
+        // TODO: 숫자 덧셈 로직 구현
+        return 0;
     }
 }
