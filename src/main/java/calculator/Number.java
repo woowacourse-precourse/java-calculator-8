@@ -12,7 +12,7 @@ public class Number {
 
     static Number of(String raw) {
         if (isBlankOrNull(raw)) {
-            throw new IllegalArgumentException("빈 문자열은 숫자로 변환할 수 없습니다.");
+            return ZERO;
         }
         int v = parseIntOrThrow(raw);
         return new Number(v);
