@@ -1,7 +1,10 @@
 package calculator;
 
+import config.AppConfig;
+
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        AppConfig.calculatorController().run();
     }
 }
