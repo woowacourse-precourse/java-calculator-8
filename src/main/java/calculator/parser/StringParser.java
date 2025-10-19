@@ -19,6 +19,7 @@ public class StringParser {
 
         // 커스텀 구분자 처리
         if (input.startsWith("//")) {
+            input = input.replace("\\n", "\n");
             Matcher matcher = Pattern.compile("//(.)\n(.*)").matcher(input);
             if (matcher.find()) {
                 delimiter = DEFAULT_DELIMITER + matcher.group(1);
@@ -34,6 +35,7 @@ public class StringParser {
             array.add(number);
         }
 
+        System.out.println(array);
         return array;
     }
 
