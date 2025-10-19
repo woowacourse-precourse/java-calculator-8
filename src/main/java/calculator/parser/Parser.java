@@ -35,7 +35,19 @@ public class Parser {
 
         int[] result = new int[numbers.length];
         for (int i = 0; i < numbers.length; i++) {
-            result[i] = Integer.parseInt(numbers[i]);
+            String number = numbers[i].trim();
+            if (number.isEmpty()) {
+                throw new IllegalArgumentException("빈 문자열이 포함되었습니다.");
+            }
+            try {
+                result[i] = Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("잘못된 숫자가 입력되었습니다: " + number);
+            }
+
+            if (result[i] < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + result[i]);
+            }
         }
 
         return result;
