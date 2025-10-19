@@ -53,7 +53,7 @@ public class StringCalculator {
             String trimmed = number.trim();
 
             if (trimmed.isEmpty())
-                continue; // 비어있는 경우 어떻게 해야할까
+                throw new IllegalArgumentException("빈 값이 포함되어 있습니다.");
 
             try {
                 int value = Integer.parseInt(trimmed);
