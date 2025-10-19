@@ -18,5 +18,11 @@ public class Application {
             numbers[i] = Integer.parseInt(tokens[i]);
         }
 
+        // 숫자들 더하기
+        int total = 0;
+        for (int number : numbers) {
+            total += number;
+        }
+        System.out.println("결과: " + total);
     }
 }
