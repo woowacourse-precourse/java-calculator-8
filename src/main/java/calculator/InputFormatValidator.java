@@ -25,6 +25,6 @@ public class InputFormatValidator {
             throw new IllegalArgumentException("//와 \\n 사이에 단일 문자의 구분자가 있어야 합니다.");
         }
 
-        return input.substring(CUSTOM_DELIMITER_PREFIX.length());
+        return input.substring(CUSTOM_DELIMITER_PREFIX.length(), suffixIndex);
     }
 }
