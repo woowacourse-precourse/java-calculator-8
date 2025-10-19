@@ -6,5 +6,6 @@ public class CalculatorController {
 
         MessagePrinter.printUserInputGuide();
 
+        String userInput = UserInputHandler.getUserInput();
     }
 }
