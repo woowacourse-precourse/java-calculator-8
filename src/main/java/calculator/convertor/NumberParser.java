@@ -2,33 +2,53 @@ package calculator.convertor;
 
 import calculator.io.ConsoleOutput;
 import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class NumberParser {
-    private BigInteger[] numbers;
-    private ConsoleOutput output;
-    private CustomCommand cm;
-    private String sb;
-    private String[] number;
+    private BigInteger[] bigintNumbers;
+    private Set<String> Delims;
+    private ConsoleOutput Output;
+    private CustomCommand Cm;
+    private List<String> numberList;
+
     public NumberParser(ConsoleOutput output){
-        this.output = output;
-        this.cm = new CustomCommand();
+        this.Output = output;
+        this.Delims= new HashSet<>(Set.of(",",":"));
+        this.Cm = new CustomCommand();
+
+
+    }
+    
+    private List<String> splitByDelims(String input, Set<String> delims) {
+        String regex = String.join("|", delims);
+        String[] parts = input.split(regex);
+        List<String> tokens = new ArrayList<>();
+
+        for (String p : parts) {
+            tokens.add(p.trim());
+        }
+        return tokens;
     }
 
     public BigInteger[] parser(String line){
         if(line.startsWith("//")){
-            String cmd = this.cm.findCommand(line);
-            this.sb = line.substring(4+cmd.length());
-            this.number = sb.split(cmd);
+            String cmd = this.Cm.findCommand(line);
+            Delims.add(cmd);
+            String lastString = line.substring(4+cmd.length());
+            numberList = this.splitByDelims(lastString,Delims);
         }
-        else{
-            this.sb = line;
-            this.number = sb.split("[:,]");
+        else if(Character.isDigit(line.charAt(0))){
+            numberList = this.splitByDelims(line,Delims);
         }
-        this.numbers = new BigInteger[number.length];
-        for(int i =0; i<number.length; i++){
-            numbers[i] = new BigInteger(number[i]);
+
+        this.bigintNumbers = new BigInteger[numberList.size()];
+        for(int i = 0; i< numberList.size(); i++){
+            bigintNumbers[i] = new BigInteger(numberList.get(i));
         }
-        return this.numbers;
+        return this.bigintNumbers;
 
     }
 
