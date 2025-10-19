@@ -44,9 +44,13 @@ public class Application {
 
     private static void validateNumber(String[] numbers) {
         for (String s : numbers) {
-            int number = Integer.parseInt(s);
-            if (number <= 0) {
-                throw new IllegalArgumentException("[C4] 숫자는 양수만 입력할 수 있습니다.");
+            try {
+                int number = Integer.parseInt(s);
+                if (number <= 0) {
+                    throw new IllegalArgumentException("[C4] 숫자는 양수만 입력할 수 있습니다.");
+                }
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("[C5] 숫자가 아닌 값이 포함되어 있습니다: " + s);
             }
         }
     }
