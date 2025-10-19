@@ -27,4 +27,8 @@ public class Number {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + s + "'");
         }
     }
+
+    private static boolean isBlankOrNull(String s) {
+        return s == null || s.trim().isEmpty();
+    }
 }
