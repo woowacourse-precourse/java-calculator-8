@@ -52,21 +52,26 @@ public class Application {
         return sumValidated(tokens);
     }
 
-    // 공통 검증/합산: 빈 토큰, 숫자 여부, 양수 조건 체크
+    // 숫자 검증 및 변환 메서드
+    private static int parsePositiveInt(String token) {
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("비어 있는 숫자 토큰이 있습니다.");
+        }
+        if (!token.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + token);
+        }
+        int value = Integer.parseInt(token);
+        if (value <= 0) {
+            throw new IllegalArgumentException("양수만 허용됩니다: " + value);
+        }
+        return value;
+    }
+
+    // 공통 합산 메서드 (parsePositiveInt 사용)
     private static int sumValidated(String[] tokens) {
         int sum = 0;
         for (String t : tokens) {
-            if (t.isEmpty()) {
-                throw new IllegalArgumentException("비어 있는 숫자 토큰이 있습니다.");
-            }
-            if (!t.chars().allMatch(Character::isDigit)) {
-                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + t);
-            }
-            int value = Integer.parseInt(t);
-            if (value <= 0) {
-                throw new IllegalArgumentException("양수만 허용됩니다: " + value);
-            }
-            sum += value;
+            sum += parsePositiveInt(t);
         }
         return sum;
     }
