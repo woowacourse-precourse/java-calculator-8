@@ -1,6 +1,7 @@
 package calculator.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.math.BigDecimal;
 
 public class CalculatorView {
     public String input() {
@@ -9,5 +10,7 @@ public class CalculatorView {
     }
 
 
-    public void output() {}
+    public void output(BigDecimal number) {
+        System.out.println("결과 : " + number);
+    }
 }
