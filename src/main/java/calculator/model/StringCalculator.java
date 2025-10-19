@@ -1,5 +1,6 @@
 package calculator.model;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 
 public class StringCalculator {
@@ -7,7 +8,7 @@ public class StringCalculator {
     private static final String DEFAULT_DELIMITER = ",:";
     private static final String DEFAULT_CUSTOM_DELIMITER = "";
     private static final int MAX_LENGTH_OF_CUSTOM_DELIMITER = 1;
-    private static final long MIN_OPERAND = 1;
+    private static final BigDecimal MIN_OPERAND = BigDecimal.ONE;
 
     private final ExpressionTokenizer expressionTokenizer;
 
@@ -15,11 +16,11 @@ public class StringCalculator {
         this.expressionTokenizer = expressionTokenizer;
     }
 
-    public long calculate(String expression, String customDelimiter) {
+    public BigDecimal calculate(String expression, String customDelimiter) {
         String validatedDelimiter = validateAndGetCustomDelimiter(customDelimiter);
 
         String[] operands = expressionTokenizer.getOperands(expression, DEFAULT_DELIMITER + validatedDelimiter);
-        long[] numbers = parseStringsToLongs(operands);
+        BigDecimal[] numbers = parseStringsToBigDecimals(operands);
         validateNumbers(numbers);
 
         return addAllNumbers(numbers);
@@ -37,32 +38,28 @@ public class StringCalculator {
         return customDelimiter;
     }
 
-    private long[] parseStringsToLongs(String[] strings) {
+    private BigDecimal[] parseStringsToBigDecimals(String[] strings) {
         try {
             return Arrays.stream(strings)
-                    .mapToLong(Long::parseLong)
-                    .toArray();
+                    .map(BigDecimal::new)
+                    .toArray(BigDecimal[]::new);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자 형식이 올바르지 않습니다.", e);
         }
     }
 
-    private void validateNumbers(long[] numbers) {
-        for (long number : numbers) {
-            if (number < MIN_OPERAND) {
+    private void validateNumbers(BigDecimal[] numbers) {
+        for (BigDecimal number : numbers) {
+            if (number.compareTo(MIN_OPERAND) < 0) {
                 throw new IllegalArgumentException("숫자들은 양수여야 합니다.");
             }
         }
     }
 
-    private long addAllNumbers(long[] numbers) {
-        long sum = 0;
-        try {
-            for (long number : numbers) {
-                sum = Math.addExact(sum, number);
-            }
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException("숫자가 너무 큽니다.", e);
+    private BigDecimal addAllNumbers(BigDecimal[] numbers) {
+        BigDecimal sum = BigDecimal.ZERO;
+        for (BigDecimal number : numbers) {
+            sum = sum.add(number);
         }
         return sum;
     }

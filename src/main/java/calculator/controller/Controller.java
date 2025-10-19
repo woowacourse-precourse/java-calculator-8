@@ -3,6 +3,7 @@ package calculator.controller;
 import calculator.model.StringCalculator;
 import calculator.view.InputView;
 import calculator.view.ResultView;
+import java.math.BigDecimal;
 
 public class Controller {
 
@@ -18,7 +19,7 @@ public class Controller {
         String input = InputView.readInput();
         ParsedInput parsedInput = inputParser.parse(input);
 
-        long result = calculator.calculate(parsedInput.expression(), parsedInput.customDelimiter());
+        BigDecimal result = calculator.calculate(parsedInput.expression(), parsedInput.customDelimiter());
 
         ResultView.printResult(result);
     }
