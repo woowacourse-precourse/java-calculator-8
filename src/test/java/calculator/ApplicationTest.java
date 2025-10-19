@@ -33,6 +33,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 커스텀구분자에_숫자를_포함하면_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//1\\n"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 빈_문자열_처리_without_커스텀구분자() {
         assertSimpleTest(() -> {
             run("\n");
