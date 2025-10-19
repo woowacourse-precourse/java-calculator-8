@@ -16,7 +16,7 @@ public class DelimiterParser {
 
     private static boolean hasCustomDelimiter(String userInput) {
         return userInput.startsWith(CUSTOM_DELIMITER_COMMAND_PREFIX)
-                && userInput.contains("\\n");
+                && userInput.contains(CUSTOM_DELIMITER_COMMAND_POSTFIX);
     }
 
     private static String extractCustomDelimiter(String userInput) {
@@ -26,6 +26,7 @@ public class DelimiterParser {
     }
 
     private static void validateCustomDelimiter(String customDelimiter) {
+        validateCustomDelimiterEmpty(customDelimiter);
         validateCustomDelimiterBlank(customDelimiter);
         validateCustomDelimiterLength(customDelimiter);
         validateDigit(customDelimiter);
@@ -44,18 +45,20 @@ public class DelimiterParser {
                 .anyMatch(delimiter -> ('0' <= delimiter) && (delimiter <= '9'));
     }
 
-    private static void validateCustomDelimiterBlank(String customDelimiter) {
-        if (customDelimiter.isBlank()) {
-            String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
+    private static void validateCustomDelimiterEmpty(String customDelimiter) {
+        if (customDelimiter.isEmpty()) {
+            String message = "커스텀 구분자 지정 문자가 입력되지 않았습니다.";
             throw new IllegalArgumentException(message);
         }
+    }
+
+    private static void validateCustomDelimiterBlank(String customDelimiter) {
         for (int i = 0; i < customDelimiter.length(); i++) {
             if (Character.isWhitespace(customDelimiter.charAt(i))) {
                 String message = "커스텀 구분자는 공백문자로 지정할 수 없습니다.";
                 throw new IllegalArgumentException(message);
             }
         }
-
     }
 
     private static void validateCustomDelimiterLength(String customDelimiter) {
