@@ -1,7 +1,22 @@
 package calculator;
 
+import calculator.Controller.CalculatorController;
+import calculator.service.CalculateService;
+import calculator.view.ExceptionView;
+import calculator.view.InputView;
+import calculator.view.OutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        ExceptionView exceptionView = new ExceptionView();
+
+        CalculateService calculateService = new CalculateService();
+
+        CalculatorController controller =
+                new CalculatorController(inputView, outputView, exceptionView, calculateService);
+
+        controller.run();
     }
 }
