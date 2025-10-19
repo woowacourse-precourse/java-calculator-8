@@ -17,8 +17,21 @@ public class Calculator {
     private int sum(String[] numbers) {
         int total = 0;
         for (String number : numbers) {
-            total += Integer.parseInt(number);
+            int parsedInt = parseValidatedInt(number);
+            total += parsedInt;
         }
         return total;
+    }
+
+    private int parseValidatedInt(String number) {
+        try {
+            int parsedNumber = Integer.parseInt(number);
+            if (parsedNumber < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
+            }
+            return parsedNumber;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자 형식이 올바르지 않습니다: " + number);
+        }
     }
 }
