@@ -13,8 +13,8 @@ public class CalculatorController {
     public void calculate(){
         String input = inputHandler.getInput();
 
-        StringCalculator stringCalculator = new StringCalculator();
+        StringCalculator stringCalculator = new StringCalculator(input);
 
-        stringCalculator.calculate(input);
+        stringCalculator.calculate();
     }
 }

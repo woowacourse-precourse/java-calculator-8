@@ -6,14 +6,26 @@ import java.util.List;
 // 핵심 로직 클래스.
 public class StringCalculator {
     private final DelimiterExtracter extracter = new DelimiterExtracter();
+    private String input = "";
 
-    public int calculate(String input){
+    public StringCalculator(String input) {
+        this.input = input;
+    }
+
+    public int calculate(){
         if (input != null && !input.isBlank()){
 //            System.out.println("input is not empty.");
             List<String> delimiters = new ArrayList<>(List.of(",", ":"));   // 구분자 리스트.
 
             if (extracter.hasCustomDelimiter(input)){
-                System.out.println("has a custom delimiter");
+                String customDelimiter = "";
+
+                customDelimiter = extracter.getCustomDelimiter(input);
+                System.out.println(customDelimiter);
+
+                input = extracter.stripCustomDelimiterHeader(input);
+                System.out.println(input);
+
             } else {
                 System.out.println("there isn't any custom delimiter");
             }
