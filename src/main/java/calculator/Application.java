@@ -33,11 +33,11 @@ public class Application {
         if(value.contains("\\n")){
             String[] custom = value.split("\\\\n");
             char customDelimiter = custom[0].charAt(custom[0].length()-1);
-            String[] customNumbers = custom[1].split(String.valueOf(customDelimiter));
+            String[] customNumbers = custom[1].split(String.valueOf(customDelimiter)+ "+");
             result = sumNumber(customNumbers);
         }
         else if(value.contains(",") || value.contains(":")){
-            String[] numbers = value.split(",|:");
+            String[] numbers = value.split(",+|:+");
             result = sumNumber(numbers);
         }
         else{
