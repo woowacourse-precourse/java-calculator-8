@@ -1,7 +1,13 @@
 package calculator;
 
+import calculator.controller.CalculatorController;
+import calculator.model.StringCalculator;
+import calculator.view.InOutView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        CalculatorController calculatorController =
+            new CalculatorController(new StringCalculator(), new InOutView());
+        calculatorController.process();
     }
 }
