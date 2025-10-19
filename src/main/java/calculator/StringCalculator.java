@@ -5,32 +5,25 @@ import calculator.io.ConsoleOutputHandler;
 
 public class StringCalculator {
 
-
-    public void startCalculator(){
+    public void run(){
         ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
         ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
 
         consoleOutputHandler.showCaculatorStart();
+        String userString = consoleInputHandler.getUserInput();
 
-        calculateByString(getCalculatingValue(consoleInputHandler));
-    }
 
-    private String getCalculatingValue(ConsoleInputHandler consoleInputHandler) {
-        return consoleInputHandler.getUserInput();
-    }
-
-    private void calculateByString(String calculatingString) {
         // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자 / 잘못된 구분자
-        Seperator type = extractValidType(calculatingString);
+        Seperator type = extractValidSeperator(userString);
         System.out.println(type);
-
-
     }
 
-    private Seperator extractValidType(String userString) {
-        boolean isComma = normalParseAsInteger(userString, ",");
-        boolean isColon = normalParseAsInteger(userString, ":");
-        boolean isCustom = customParseAsInteger(userString);
+
+    // 사용자가 입력한 문자열이 어떤 Seprator를 가지고 있는지 확인
+    private Seperator extractValidSeperator(String userString) {
+        boolean isComma = isNormalSeperator(userString, ",");
+        boolean isColon = isNormalSeperator(userString, ":");
+        boolean isCustom = isCustomSeperator(userString);
 
         if (isComma) {
             return Seperator.COMMA;
@@ -47,8 +40,8 @@ public class StringCalculator {
         return Seperator.WRONG_SEPERATOR;
     }
 
-
-    private boolean customParseAsInteger(String userString) {
+    // 구분자가 Comma, Colon 인지 확인하는 함수
+    private boolean isCustomSeperator(String userString) {
         char[] userStringArr = userString.toCharArray();
         boolean front = false;
         boolean back = false;
@@ -88,8 +81,8 @@ public class StringCalculator {
         return false;
     }
 
-
-    private boolean normalParseAsInteger(String userString, String Seperator) {
+    // 구분자가
+    private boolean isNormalSeperator(String userString, String Seperator) {
         String[] seperatedStr = userString.split(Seperator);
 
         try {
