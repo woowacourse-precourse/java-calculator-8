@@ -9,13 +9,14 @@ public class Application {
 
     private void run() {
         View view = new View();
+
         try {
             String input = view.readInput();
-            int result = 1; // TODO: 계산 로직 연결
+            int result = Calculator.calculate(input);
             view.printResult(result);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+            throw e;
         }
     }
 }
-
