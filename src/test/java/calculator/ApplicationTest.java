@@ -18,9 +18,8 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트() {
-        DigitSum digitSum = new StringCalculator();
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> digitSum.sum("-1,2,3"))
+                assertThatThrownBy(() -> runException("-1,2,3"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
