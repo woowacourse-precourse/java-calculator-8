@@ -7,9 +7,10 @@ public class DelimiterParser {
 
     public String parseDelimiter(String input) {
         if (input.startsWith(CUSTOM_PREFIX)) {
-            int newlineIndex = input.indexOf("\n");
+            int newlineIndex = findNewlineIndex(input);
             if (newlineIndex == -1) {
-                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
+                // 개행이 없으면 커스텀 구분자 형식이 아니므로 기본 구분자
+                return DEFAULT_DELIMITERS;
             }
             return input.substring(2, newlineIndex);
         }
@@ -18,12 +19,30 @@ public class DelimiterParser {
 
     public String extractNumbersPart(String input) {
         if (input.startsWith(CUSTOM_PREFIX)) {
-            int newlineIndex = input.indexOf("\n");
+            int newlineIndex = findNewlineIndex(input);
             if (newlineIndex == -1) {
-                throw new IllegalArgumentException("잘못된 입력 형식입니다.");
+                // 커스텀 구분자 구문이 올바르지 않으면 그대로 반환
+                return input;
             }
-            return input.substring(newlineIndex + 1);
+            int offset = isLiteralNewline(input) ? 2 : 1; // "\\n"이면 2글자
+            return input.substring(newlineIndex + offset);
         }
         return input;
+    }
+
+    // ------------------------------------------------------------------------
+
+    /** 실제 개행(\n) 또는 리터럴 \\n 중 하나를 찾음 */
+    private int findNewlineIndex(String input) {
+        int idx = input.indexOf("\n");
+        if (idx == -1) {
+            idx = input.indexOf("\\n");
+        }
+        return idx;
+    }
+
+    /** "\\n" 리터럴을 포함하는지 확인 */
+    private boolean isLiteralNewline(String input) {
+        return input.contains("\\n") && !input.contains("\n");
     }
 }
