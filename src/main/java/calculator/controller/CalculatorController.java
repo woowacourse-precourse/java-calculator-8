@@ -16,6 +16,7 @@ public class CalculatorController {
             OutputView.printResult(result);
         } catch (IllegalArgumentException e) {
             OutputView.printError(e.getMessage());
+            throw e;
         }
     }
 }
