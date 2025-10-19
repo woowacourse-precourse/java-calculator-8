@@ -58,11 +58,29 @@ public class Calculator {
     private String[] separate(String userInput) {
         if (userInput.startsWith("//")) {
             String[] separated = userInput.split("\\\\n", 2);
-            String custom = separated[0].substring(2);
+            String custom = validateCustom(separated[0].substring(2));// 빈칸이면 지정이 안됨
             String tail = separated[1];
             String delimiterRegex = "[,:" + custom + "]+";
             return new String[]{delimiterRegex, tail};
         }
         return new String[]{"[,:]+", userInput};
+    }
+
+    private String validateCustom(String custom) {
+        // 한개보다 많은 구분자 입력
+        if(custom.length() > 1) {
+            throw new IllegalArgumentException("커스텀 구분자는 한 자리의 문자를 입력해주세요.");
+        }
+        // 기본 구분문자
+        if(custom.equals(":") || custom.equals(",")) {
+            throw new IllegalArgumentException("기본 구분자 이외의 문자를 커스텀 구분자로 지정해 주세요.");
+        }
+        if(custom.isBlank() || custom.equals(" ")) {
+            throw new IllegalArgumentException("커스텀 구분자를 지정해 주세요. 빈 칸은 지정할 수 없습니다.");
+        }
+        if(custom.matches("[0-9]")) {
+            throw new IllegalArgumentException("숫자는 커스텀 구분자로 사용할 수 없습니다. 다시 입력해 주세요.");
+        }
+        return custom.replaceAll("[\\\\\\[\\]]", "\\\\$0");
     }
 }
