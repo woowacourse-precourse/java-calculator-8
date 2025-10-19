@@ -5,7 +5,7 @@ import calculator.io.ConsoleOutputHandler;
 
 public class StringCalculator {
 
-    public void run() throws Exception {
+    public void run() throws IllegalArgumentException {
         ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
         ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
 
@@ -23,7 +23,7 @@ public class StringCalculator {
     }
 
     // 음수 처리
-    private static int calculateBySeperator(Seperator type, String userString) throws Exception {
+    private static int calculateBySeperator(Seperator type, String userString) throws IllegalArgumentException {
         int sum = 0;
 
         if(type == Seperator.NORMAL){
@@ -84,8 +84,8 @@ public class StringCalculator {
 
     // 사용자가 입력한 문자열이 어떤 Seprator를 가지고 있는지 확인
     private Seperator extractValidSeperator(String userString) {
-        boolean isNormal = isNormalSeperator(userString, "[,:]");
-        boolean isCustom = isCustomSeperator(userString);
+        boolean isNormal = isValidNormalSeperator(userString, "[,:]");
+        boolean isCustom = isValidCustomSeperator(userString);
 
         if (isNormal) {
             return Seperator.NORMAL;
@@ -99,7 +99,7 @@ public class StringCalculator {
     }
 
     // 구분자가 Comma, Colon 인지 확인하는 함수
-    private boolean isCustomSeperator(String userString) {
+    private boolean isValidCustomSeperator(String userString) {
         char[] userStringArr = userString.toCharArray();
         boolean front = false;
         boolean back = false;
@@ -116,7 +116,7 @@ public class StringCalculator {
             }
         }
 
-
+        String seperator = "";
         // 커스텀 구분자 구하기(여러 문자로 이루어졌을 경우 반영)
         if(secondBoarderIndex != 0) {
             int sepratorLength = secondBoarderIndex - 2;
@@ -124,12 +124,36 @@ public class StringCalculator {
             for (int i = 0; i < seperatorCharArray.length; i++) {
                 seperatorCharArray[i] = userStringArr[i + 2];
             }
-            String seperator = new String(seperatorCharArray);
+            seperator = new String(seperatorCharArray);
 
             // 문자열 마지막에 커스텀 문자가 오는지 검증하기
             if(userString.endsWith(seperator)) {
                 return false;
             }
+        }
+
+        // / / a \ n 1 a 2 a 3
+        // 10
+        //
+
+
+        // 커스텀 문자 속 정수형 문자열 구하기
+        int targetLength = userStringArr.length - (secondBoarderIndex + 2);
+        char[] seperatorArray = new char[targetLength];
+        for (int i = 0; i < targetLength; i++) {
+            seperatorArray[i] = userStringArr[i + secondBoarderIndex+2];
+        }
+        String targetString = new String(seperatorArray);
+
+        String[] seperatedStr = targetString.split(seperator);
+        try {
+            for (String s : seperatedStr) {
+                if (Integer.parseInt(s) < 0) {
+                    return false;
+                }
+            }
+        } catch (NumberFormatException e) {
+            return false;
         }
 
         if(front && back){
@@ -140,12 +164,14 @@ public class StringCalculator {
     }
 
     // 구분자가
-    private boolean isNormalSeperator(String userString, String Seperator) {
-        String[] seperatedStr = userString.split(Seperator);
+    private boolean isValidNormalSeperator(String userString, String seperator) {
+        String[] seperatedStr = userString.split(seperator);
 
         try {
             for (String s : seperatedStr) {
-                Integer.parseInt(s);
+                if(Integer.parseInt(s) < 0){
+                    return false;
+                }
             }
         } catch (NumberFormatException e) {
             return false;
@@ -157,7 +183,7 @@ public class StringCalculator {
         String firstUserStr = String.valueOf(userStringArr[0]);
         String lastUserStr = String.valueOf(userStringArr[userStringArr.length-1]);
 
-        if(firstUserStr.equals(Seperator) || lastUserStr.equals(Seperator)){
+        if(firstUserStr.equals(",") || lastUserStr.equals(",") || firstUserStr.equals(":") || lastUserStr.equals(":")){
             return false;
         }
 

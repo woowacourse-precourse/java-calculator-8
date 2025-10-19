@@ -7,8 +7,8 @@ public class Application {
 
         try {
             calculator.run();
-        } catch (Exception e) {
-            System.out.println("잘못된 값을 입력했습니다");
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException();
         }
     }
 
