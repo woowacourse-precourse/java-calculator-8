@@ -33,3 +33,12 @@ out/
 
 ### Mac OS ###
 .DS_Store
+
+### husky 설정 ###
+.husky/
+package.json
+package-lock.json
+node_modules/
+
+### pr 템플릿 설정 ###
+.github/
