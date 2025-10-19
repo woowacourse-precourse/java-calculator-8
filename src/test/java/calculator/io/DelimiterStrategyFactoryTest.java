@@ -20,11 +20,11 @@ class DelimiterStrategyFactoryTest {
     }
 
     @Test
-    @DisplayName("기본 전략 리스트에 2개의 전략이 포함된다")
+    @DisplayName("기본 전략 리스트에 3개의 전략이 포함된다")
     void 기본_전략_개수_테스트() {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
-        assertThat(strategies).hasSize(2);
+        assertThat(strategies).hasSize(3);
     }
 
     @Test
@@ -57,6 +57,22 @@ class DelimiterStrategyFactoryTest {
         List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
 
         assertThat(strategies.get(1)).isInstanceOf(JsonDelimiterStrategy.class);
+    }
+
+    @Test
+    @DisplayName("기본 전략 리스트에 CsvDelimiterStrategy가 포함된다")
+    void CsvDelimiterStrategy_포함_테스트() {
+        List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
+
+        assertThat(strategies).anyMatch(s -> s instanceof CsvDelimiterStrategy);
+    }
+
+    @Test
+    @DisplayName("CsvDelimiterStrategy가 세 번째 전략이다")
+    void CsvDelimiterStrategy_세_번째_테스트() {
+        List<DelimiterStrategy> strategies = DelimiterStrategyFactory.defaultStrategies();
+
+        assertThat(strategies.get(2)).isInstanceOf(CsvDelimiterStrategy.class);
     }
 
     @Test

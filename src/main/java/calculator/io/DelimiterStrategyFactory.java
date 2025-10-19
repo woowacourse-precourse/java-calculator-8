@@ -6,7 +6,8 @@ public class DelimiterStrategyFactory {
     public static List<DelimiterStrategy> defaultStrategies() {
         return List.of(
                 new DelimiterExtractor(),
-                new JsonDelimiterStrategy()
+                new JsonDelimiterStrategy(),
+                new CsvDelimiterStrategy()
         );
     }
 }
