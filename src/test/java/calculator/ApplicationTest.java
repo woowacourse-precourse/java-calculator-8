@@ -90,6 +90,63 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 구분자_처리_쉼표로_구분() {
+        assertSimpleTest(() -> run("1,2,3"));
+    }
+
+    @Test
+    void 구분자_처리_콜론으로_구분() {
+        assertSimpleTest(() -> run("1:2:3"));
+    }
+
+    @Test
+    void 구분자_처리_쉼표와_콜론_혼합() {
+        assertSimpleTest(() -> run("1,2:3"));
+    }
+
+    @Test
+    void 구분자_처리_커스텀_구분자_세미콜론() {
+        assertSimpleTest(() -> run("//;\\n1;2;3"));
+    }
+
+    @Test
+    void 구분자_처리_커스텀_구분자_다른_문자() {
+        assertSimpleTest(() -> run("//|\\n1|2|3"));
+    }
+
+    @Test
+    void 구분자_처리_잘못된_커스텀_형식_구분자없음() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n1,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 구분자_처리_커스텀_형식인데_개행없음() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;1;2;3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 구분자_처리_커스텀_구분자_두_글자_이상_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;;\\n1;;2;;3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 구분자_처리_커스텀_구분자_중복_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\\n//[\\n1;2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
 
     @Override
     public void runMain() {
