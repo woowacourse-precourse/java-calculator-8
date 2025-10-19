@@ -5,6 +5,7 @@ public class Delimiter {
     private static final String DEFAULT1 = ",";
     private static final String DEFAULT2 = ":";
     private static final int CUSTOM_DELIMITER_INDEX = 2;
+
     private final String[] delimiter;
 
     public Delimiter(String delimiter) {
@@ -18,6 +19,10 @@ public class Delimiter {
 
     private void validate(String delimiter) {
         if (delimiter.length() != 1) {
+            throw new IllegalArgumentException();
+        }
+
+        if (delimiter.matches("[\\da-zA-Z가-힣]")) {
             throw new IllegalArgumentException();
         }
     }

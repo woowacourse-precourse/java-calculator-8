@@ -31,13 +31,20 @@ class ExtractorTest {
     }
 
 
-    @Test
-    void 커스텀_구분자는_규칙을_지켜야한다() throws Exception {
-        //given
+    @ParameterizedTest
+    @ValueSource(strings = {"//--\\n1", "//11\\n1", "//+=\\n"})
+    void 커스텀_구분자의_길이는_1이다(String input) throws Exception {
+        Extractor extractor = new Extractor();
 
-        //when
+        assertThrows(IllegalArgumentException.class, () -> extractor.extractDelimiter(input));
+    }
 
-        //then
+    @ParameterizedTest
+    @ValueSource(strings = {"//1\\n1", "//a\\n1", "//균\\n1"})
+    void 커스텀_구분자는_숫자나_영문_한글이_될_수_없다(String input) throws Exception {
+        Extractor extractor = new Extractor();
+
+        assertThrows(IllegalArgumentException.class, () -> extractor.extractDelimiter(input));
     }
 
     @Test

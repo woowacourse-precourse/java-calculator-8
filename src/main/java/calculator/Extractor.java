@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public class Extractor {
 
-    private final Pattern pattern = Pattern.compile("(//.\\\\n).*");
+    private final Pattern pattern = Pattern.compile("(//[^\\da-zA-Z가-힣]\\\\n).*");
 
     public Delimiter extractDelimiter(String input) {
         validate(input);
