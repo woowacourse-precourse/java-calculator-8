@@ -13,4 +13,13 @@ public class Calculator {
 
         return 1;
     }
+
+    // 숫자만 걸러내기
+    public static String filterNumbers(String input) {
+        if(input.startsWith("//") && input.contains("\n")){
+            int customEndIndex = input.indexOf("\n");
+            return input.substring(customEndIndex + 1);
+        }
+        return input;
+    }
 }
