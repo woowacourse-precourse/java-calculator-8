@@ -5,8 +5,12 @@ import java.util.NoSuchElementException;
 
 public class Application {
     public static void main(String[] args) {
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = readInput();
-        validateInput(input);
+        String[] tokens = splitByDelimiter(input);
+        validateTokens(tokens);
+        long result = sum(tokens);
+        System.out.println("결과 : " + result);
     }
     
     private static String readInput() {
@@ -17,19 +21,7 @@ public class Application {
         }
     }
     
-    private static void validateInput(String input) {
-        if (input == null || input.isEmpty()) {
-            return;
-        }
-        
-        input = input.trim();
-        
-        if (input.isEmpty()) {
-            return;
-        }
-        
-        String[] tokens = splitByDelimiter(input);
-        
+    private static void validateTokens(String[] tokens) {
         for (String token : tokens) {
             String trimmed = token.trim();
             
@@ -46,6 +38,17 @@ public class Application {
                 throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
             }
         }
+    }
+    
+    private static long sum(String[] tokens) {
+        long sum = 0;
+        for (String token : tokens) {
+            String trimmed = token.trim();
+            if (!trimmed.isEmpty()) {
+                sum += Integer.parseInt(trimmed);
+            }
+        }
+        return sum;
     }
 
     private static String[] splitByDelimiter(String input) {
