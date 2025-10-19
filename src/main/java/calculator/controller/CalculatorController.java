@@ -1,10 +1,10 @@
 package calculator.controller;
 
-import calculator.domain.Delimiter;
+import calculator.domain.NumbersParser;
 import calculator.domain.Numbers;
 import calculator.input.ConsoleInput;
 import calculator.output.ConsoleOutput;
-import calculator.util.DelimiterParser;
+import calculator.util.NumbersParserGenerator;
 
 public class CalculatorController {
 
@@ -30,8 +30,8 @@ public class CalculatorController {
     }
 
     private int calculate(String input) {
-        Delimiter delimiter = DelimiterParser.parseDelimiter(input);
-        Numbers numbers = delimiter.parseNumbers();
+        NumbersParser numbersParser = NumbersParserGenerator.generate(input);
+        Numbers numbers = numbersParser.parseNumbers();
         return numbers.sum();
     }
 }

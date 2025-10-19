@@ -8,7 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class DelimiterTest {
+class NumbersParserTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
@@ -20,10 +20,10 @@ class DelimiterTest {
     void parseNumbersFromCustomDelimiter(String numberString) {
         // given
         List<Integer> numList = Arrays.stream(numberString.split(";")).map(Integer::parseInt).toList();
-        Delimiter delimiter = new CustomDelimiter(";", numberString);
+        NumbersParser numbersParser = new CustomNumbersParser(";", numberString);
 
         // when
-        Numbers numbers = delimiter.parseNumbers();
+        Numbers numbers = numbersParser.parseNumbers();
 
         // then
         assertThat(numbers).isEqualTo(new Numbers(numList));
@@ -39,10 +39,10 @@ class DelimiterTest {
     void parseNumbersFromDefaultDelimiter(String numberString) {
         // given
         List<Integer> numList = Arrays.stream(numberString.split("[,:]")).map(Integer::parseInt).toList();
-        Delimiter delimiter = new DefaultDelimiter(numberString);
+        NumbersParser numbersParser = new DefaultNumbersParser(numberString);
 
         // when
-        Numbers numbers = delimiter.parseNumbers();
+        Numbers numbers = numbersParser.parseNumbers();
 
         // then
         assertThat(numbers).isEqualTo(new Numbers(numList));

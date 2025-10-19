@@ -3,14 +3,14 @@ package calculator.util;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import calculator.domain.CustomDelimiter;
-import calculator.domain.DefaultDelimiter;
-import calculator.domain.Delimiter;
+import calculator.domain.CustomNumbersParser;
+import calculator.domain.DefaultNumbersParser;
+import calculator.domain.NumbersParser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class DelimiterParserTest {
+class NumbersParserGeneratorTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
@@ -22,10 +22,10 @@ class DelimiterParserTest {
     void parseCustomDelimiterTest(String input) {
         // given
         // when
-        Delimiter delimiter = DelimiterParser.parseDelimiter(input);
+        NumbersParser numbersParser = NumbersParserGenerator.generate(input);
 
         // then
-        assertThat(delimiter).isExactlyInstanceOf(CustomDelimiter.class);
+        assertThat(numbersParser).isExactlyInstanceOf(CustomNumbersParser.class);
     }
 
     @ParameterizedTest
@@ -39,10 +39,10 @@ class DelimiterParserTest {
     void parseDefaultDelimiterTest(String input) {
         // given
         // when
-        Delimiter delimiter = DelimiterParser.parseDelimiter(input);
+        NumbersParser numbersParser = NumbersParserGenerator.generate(input);
 
         // then
-        assertThat(delimiter).isExactlyInstanceOf(DefaultDelimiter.class);
+        assertThat(numbersParser).isExactlyInstanceOf(DefaultNumbersParser.class);
     }
 
     @ParameterizedTest
@@ -54,6 +54,6 @@ class DelimiterParserTest {
     })
     @DisplayName("구분자 파싱 실패")
     void parseDelimiterFailTest(String input) {
-        assertThatThrownBy(() -> DelimiterParser.parseDelimiter(input)).isExactlyInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> NumbersParserGenerator.generate(input)).isExactlyInstanceOf(IllegalArgumentException.class);
     }
 }

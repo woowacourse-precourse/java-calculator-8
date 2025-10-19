@@ -4,12 +4,12 @@ import calculator.exception.ErrorCode;
 import java.util.Arrays;
 import java.util.List;
 
-public abstract class Delimiter {
+public abstract class NumbersParser {
 
     private final String delimiter;
     private final String numbers;
 
-    public Delimiter(String delimiter, String numbers) {
+    public NumbersParser(String delimiter, String numbers) {
         this.delimiter = delimiter;
         this.numbers = numbers;
     }
