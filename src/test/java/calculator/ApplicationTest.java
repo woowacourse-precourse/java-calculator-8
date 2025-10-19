@@ -101,10 +101,10 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 커스텀_구분자로_개행문자_입력() {
-        assertSimpleTest(() -> {
-            run("//\\n\\n1\\n2\\n3");
-            assertThat(output()).contains("결과 : 6");
-        });
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n\\n1\\n2\\n3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
     }
 
 
