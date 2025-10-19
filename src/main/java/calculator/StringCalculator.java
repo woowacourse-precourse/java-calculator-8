@@ -5,17 +5,15 @@ public class StringCalculator {
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
     private static final int CUSTOM_DELIMITER_SUFFIX_LENGTH = 2;
 
-    public static int calculate(String input) {
+    public int calculate(String input) {
         if (input.isEmpty()) {
             return 0;
         }
-        String[] numbers;
-        numbers = parse(input);
-
+        String[] numbers = parse(input);
         return sum(numbers);
     }
 
-    private static int sum(String[] numbers) {
+    private int sum(String[] numbers) {
         int sum = 0;
         for (String numberString : numbers) {
             sum += validate(numberString);
@@ -23,7 +21,7 @@ public class StringCalculator {
         return sum;
     }
 
-    private static String[] parse(String input) {
+    private String[] parse(String input) {
         if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
             return parseCustom(input);
         } else {
@@ -31,7 +29,7 @@ public class StringCalculator {
         }
     }
 
-    private static String[] parseCustom(String input) {
+    private String[] parseCustom(String input) {
 
         int delimiterEndIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
         if (delimiterEndIndex <= 2) {
@@ -47,7 +45,7 @@ public class StringCalculator {
         return numbersString.split(delimiter);
     }
 
-    private static int validate(
+    private int validate(
             String numberString) {
         try {
             int num = Integer.parseInt(numberString);
