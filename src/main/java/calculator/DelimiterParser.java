@@ -54,13 +54,9 @@ class DelimiterParser {
      * @return 추출한 숫자로 이루어진 List
      */
     public static List<BigInteger> parse(String line) {
-        Optional<String> customDelimiters = getCustomDelimiters(line);
-
-        if (customDelimiters.isPresent()) {
-            return parse(removeCustomDelimiterPattern(line), customDelimiters.get());
-        }
-
-        return parse(line, DEFAULT_DELIMITERS);
+        return getCustomDelimiters(line)
+                .map(d -> parseWithDelimiter(removeCustomDelimiterPattern(line), d))
+                .orElseGet(() -> parseWithDelimiter(line, DEFAULT_DELIMITERS));
     }
 
     /**
@@ -70,7 +66,7 @@ class DelimiterParser {
      * @param delimiter
      * @return 추출한 숫자로 이루어진 List
      */
-    private static List<BigInteger> parse(String line, String delimiter) {
+    private static List<BigInteger> parseWithDelimiter(String line, String delimiter) {
         String[] numbers = line.split("[" + delimiter + "]", -1);
 
         List<BigInteger> result = new ArrayList<>();
