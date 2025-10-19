@@ -1,48 +1,74 @@
 package calculator.parser;
 
 import static calculator.constants.ExceptionMessage.CUSTOM_DELIMITER_CANNOT_BE_NUMBER;
+import static calculator.constants.ExceptionMessage.INVALID_INPUT_FORMAT;
 
 import calculator.domain.NumberValue;
 import calculator.domain.NumberValues;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DelimiterStringParser implements Parser {
-    private static final String CHECK_CUSTOM_DELIMITER_REGEX = "^//.\\\\n.*";
-    private static final String DELIMITER_REGEX_PREFIX = "[,|:|";
-    private static final String DELIMITER_REGEX_SUFFIX = "]";
-    private static final Integer CUSTOM_DELIMITER_INDEX = 2;
-    private static final Integer CUSTOM_DELIMITER_END_INDEX = 5;
+    private static final String SPLIT_DELIMITER_REGEX_PREFIX = "[,|:";
+    private static final String SPLIT_DELIMITER_REGEX_SUFFIX = "]";
+    private static final String SPLIT_CUSTOM_DELIMITER_REGEX_PREFIX = "|";
+    private static final String CUSTOM_DELIMITER = "customDelimiter";
+    private static final String EXPRESSION = "expression";
+    private static final Pattern INPUT_PARSE_REGEX = Pattern.compile
+            ("(^//(?<" + CUSTOM_DELIMITER + ">.)\\\\n)?(?<" + EXPRESSION + ">.*)");
 
     public NumberValues parse(String input) {
-        input = input.trim();
-        String DELIMITER_REGEX = DELIMITER_REGEX_PREFIX + DELIMITER_REGEX_SUFFIX;
+        input = normalizeInput(input);
+        Matcher matcher = buildMatcher(input);
 
-        if (checkIsCustomDelimiter(input)) {
-            char customDelimiter = input.charAt(CUSTOM_DELIMITER_INDEX);
+        String expression = matcher.group(EXPRESSION);
 
-            validateIsNotNumber(customDelimiter);
+        String splitRegex = buildSplitRegex(matcher);
+        String[] split = expression.split(splitRegex);
+        return toNumberValues(split);
+    }
 
-            input = input.substring(CUSTOM_DELIMITER_END_INDEX);
-            DELIMITER_REGEX = combineCustomRegex(customDelimiter);
+    private static String normalizeInput(String input) {
+        return input.trim();
+    }
+
+    private Matcher buildMatcher(String input) {
+        Matcher matcher = INPUT_PARSE_REGEX.matcher(input);
+        if (!matcher.find()) {
+            throw new IllegalArgumentException(INVALID_INPUT_FORMAT.getMessage());
         }
-
-        String[] tokens = input.split(DELIMITER_REGEX);
-        List<NumberValue> numberValues = Arrays.stream(tokens).map(NumberValue::new).toList();
-        return new NumberValues(numberValues);
+        return matcher;
     }
 
-    private boolean checkIsCustomDelimiter(String input) {
-        return input.matches(CHECK_CUSTOM_DELIMITER_REGEX);
+    private String buildSplitRegex(Matcher matcher) {
+        StringBuilder splitRegex = new StringBuilder();
+        splitRegex.append(SPLIT_DELIMITER_REGEX_PREFIX);
+        setCustomRegexIfExists(matcher, splitRegex);
+        splitRegex.append(SPLIT_DELIMITER_REGEX_SUFFIX);
+        return splitRegex.toString();
     }
 
-    private void validateIsNotNumber(char customDelimiter) {
-        if (Character.isDigit(customDelimiter)) {
+    private void setCustomRegexIfExists(Matcher matcher, StringBuilder splitRegex) {
+        String customDelimiter = matcher.group(CUSTOM_DELIMITER);
+        if (customDelimiter != null) {
+            validateIsNotNumber(customDelimiter);
+            splitRegex.append(SPLIT_CUSTOM_DELIMITER_REGEX_PREFIX).append(customDelimiter);
+        }
+    }
+
+    private void validateIsNotNumber(String customDelimiter) {
+        if (customDelimiter.chars().anyMatch(Character::isDigit)) {
             throw new IllegalArgumentException(CUSTOM_DELIMITER_CANNOT_BE_NUMBER.getMessage());
         }
     }
 
-    private String combineCustomRegex(char customDelimiter) {
-        return DELIMITER_REGEX_PREFIX + customDelimiter + DELIMITER_REGEX_SUFFIX;
+    private NumberValues toNumberValues(String[] split) {
+        return new NumberValues(toNumberValueList(split));
+    }
+
+    private List<NumberValue> toNumberValueList(String[] split) {
+        return Arrays.stream(split).map(NumberValue::new).toList();
     }
 }

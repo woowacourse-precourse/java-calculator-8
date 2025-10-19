@@ -1,6 +1,6 @@
 package calculator.domain;
 
-import static calculator.constants.ExceptionMessage.INVALID_INPUT_FORMAT;
+import static calculator.constants.ExceptionMessage.INVALID_TOKEN_FORMAT;
 
 import java.math.BigInteger;
 import java.util.Objects;
@@ -26,6 +26,11 @@ public class NumberValue {
         return new NumberValue(number.add(target.number));
     }
 
+    private void validateNumeric(String value) {
+        if (!value.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException(INVALID_TOKEN_FORMAT.getMessage());
+        }
+    }
 
     private BigInteger parseOrZero(String string) {
         if (isBlank(string)) {
@@ -36,12 +41,6 @@ public class NumberValue {
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
-    }
-
-    private void validateNumeric(String value) {
-        if (!value.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException(INVALID_INPUT_FORMAT.getMessage());
-        }
     }
 
     @Override
