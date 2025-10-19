@@ -11,8 +11,9 @@ public class Application {
 
         // 2) 사용자 입력 받기
         String input = Console.readLine();
+        input = input.replace("\\n", "\n");  // '\n' 문자열을 실제 개행처럼 인식하게 변환
 
-        // 3) 빈 입력 처리
+// 3) 빈 입력 처리
         if (input == null || input.isEmpty()) {
             System.out.println("결과 : 0");
             return;
