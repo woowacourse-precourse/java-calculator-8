@@ -22,13 +22,8 @@ public class InputParser {
                 continue;
             }
 
-            if (!tokens[i].matches("\\d+")) {
-                throw new IllegalArgumentException("문자열에 설정하지 않은 구분자 문자가 존재합니다.");
-            }
+            validateToken(tokens[i]);
 
-            if (tokens[i].length() > 9) {
-                throw new IllegalArgumentException("더하기에 사용될 숫자는 9자리 이내로 입력해주세요.");
-            }
             result[i] = Integer.parseInt(tokens[i]);
         }
         return result;
@@ -61,5 +56,15 @@ public class InputParser {
         }
 
         return input.charAt(CUSTOM_DELIMITERS_IDX);
+    }
+
+    private static void validateToken(String token) {
+        if (!token.matches("\\d+")) {
+            throw new IllegalArgumentException("문자열에 설정하지 않은 구분자 문자가 존재합니다.");
+        }
+
+        if (token.length() > 9) {
+            throw new IllegalArgumentException("더하기에 사용될 숫자는 9자리 이내로 입력해주세요.");
+        }
     }
 }
