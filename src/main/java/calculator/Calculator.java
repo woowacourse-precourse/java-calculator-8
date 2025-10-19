@@ -35,4 +35,20 @@ public class Calculator {
 
         return "[,:]";
     }
+
+    // 문자열 자르기
+    public static int[] split(String input, String separator){
+
+        String[] stringSplit = input.split(separator);
+
+        try{
+            return Arrays.stream(stringSplit)
+                    .filter(e -> !e.isBlank())
+                    .mapToInt(Integer::parseInt)
+                    .toArray();
+        }catch(NumberFormatException e){
+            // 숫자 외에 다른게 들어가 있을 시
+            throw new IllegalArgumentException("숫자만 쓰세요!");
+        }
+    }
 }
