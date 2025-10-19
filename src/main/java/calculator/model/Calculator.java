@@ -1,11 +1,12 @@
 package calculator.model;
 
+import java.math.BigInteger;
 import java.util.HashSet;
 import java.util.Set;
 
 public class Calculator {
 
-    public int calculateSum(String input) {
+    public BigInteger calculateSum(String input) {
         if (input == null) {
             throw new IllegalArgumentException("입력값이 null일 수 없습니다.");
         }
@@ -42,24 +43,24 @@ public class Calculator {
         }
 
         // 현재 문자가 기본 구분자일 경우 result에 합, 숫자일 경우 자릿수 확장 ex) "11,2:3"
-        int result = 0;
-        int currentNumber = 0;
+        BigInteger result = BigInteger.ZERO;
+        BigInteger currentNumber = BigInteger.ZERO;
         for (int i = index; i < input.length(); i++) {
             char ch = input.charAt(i);
             // 현재 문자가 구분자일 경우
             if (delimiters.contains(ch)) {
-                result += currentNumber;
-                currentNumber = 0;
+                result = result.add(currentNumber);
+                currentNumber = BigInteger.ZERO;
             } else if (Character.isDigit(ch)) {
-                if (ch - '0' == 0 && currentNumber == 0) {
+                if (ch - '0' == 0 && currentNumber.equals(BigInteger.ZERO)) {
                     throw new IllegalArgumentException("숫자는 양수만 입력할 수 있습니다. index: " + i + ", value: " + ch);
                 }
-                currentNumber = currentNumber * 10 + (ch - '0');
+                currentNumber = currentNumber.multiply(BigInteger.TEN).add(BigInteger.valueOf(ch - '0'));
             } else {
                 throw new IllegalArgumentException("존재하지 않는 구분자입니다. index: " + i + ", value: " + ch);
             }
         }
-        result += currentNumber;
+        result = result.add(currentNumber);
 
         return result;
     }
