@@ -1,6 +1,13 @@
 package calculator.validator;
 
+import java.util.List;
 
+/**
+ * 검증 메소드
+ * 1. 비어있는지 검증
+ * 2. 입력값에 허용된 문자 외 다른 문자가 포함되어있는지 검증
+ * 3. 숫자가 음수인지 검증
+ */
 public class Validator {
 
     // 입력값이 null이거나 빈 문자열일경우 true를 반환

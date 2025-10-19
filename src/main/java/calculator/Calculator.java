@@ -7,7 +7,13 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-
+/**
+ * 문자열 덧셈 계산기의 메인 로직을 담당하는 클래스
+ * 계산기 실행 로직
+ * 1. 구분자 추출
+ * 2. 입력값 조건 검증 (숫자 및 구분자 외 문자 검증, 숫자가 음수 여부 검증)
+ * 3. 덧셈값 반환
+ */
 public class Calculator {
 
     // 기본 구분자
