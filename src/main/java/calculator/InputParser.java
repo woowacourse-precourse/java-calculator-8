@@ -17,6 +17,10 @@ public class InputParser {
         String[] tokens = numbers.split(regex);
         int[] result = new int[tokens.length];
         for (int i = 0; i < tokens.length; i++) {
+            if (tokens[i].isEmpty()) {
+                result[i] = 0;
+                continue;
+            }
             result[i] = Integer.parseInt(tokens[i]);
         }
         return result;

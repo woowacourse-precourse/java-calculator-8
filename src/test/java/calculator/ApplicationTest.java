@@ -70,6 +70,15 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("파싱된 문자열이 빈 문자열일 경우 0 반환")
+    void inputIsNull() {
+        assertSimpleTest(() -> {
+            run(",");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
 
     @Override
     public void runMain() {
