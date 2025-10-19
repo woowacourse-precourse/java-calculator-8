@@ -71,7 +71,7 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//;1,2"))
                         .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessage("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다.")
+                        .hasMessage("커스텀 헤더가 시작됐지만 종료 토큰을 찾지 못했습니다")
         );
     }
 
@@ -89,7 +89,7 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//;\\n"))
                         .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessage("구분자만 입력되었습니다. 숫자 본문이 없습니다.")
+                        .hasMessage("구분자만 입력되었습니다. 숫자 본문이 없습니다")
         );
     }
 
@@ -107,7 +107,7 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//\\n\\n1\\n2\\n3"))
                         .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessage("\\n은 구분자로 사용할 수 없습니다.")
+                        .hasMessage("\\n은 구분자로 사용할 수 없습니다")
         );
     }
 
