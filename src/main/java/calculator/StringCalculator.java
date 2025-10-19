@@ -18,6 +18,13 @@ public final class StringCalculator {
 
         ParseResult parsed = parse(input);
 
+        if (parsed.isCustom) {
+            if (parsed.numbers.contains(",") || parsed.numbers.contains(":")) {
+                throw new IllegalArgumentException("커스텀 구분자 사용 시 기본 구분자 혼용은 불가합니다.");
+            }
+        }
+
+
         String[] tokens = parsed.numbers.split(parsed.delimitersRegex, -1);
         return Arrays.stream(tokens)
                 .map(StringCalculator::toPositiveInt)
