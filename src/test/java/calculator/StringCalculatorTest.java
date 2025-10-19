@@ -54,4 +54,10 @@ class StringCalculatorTest {
         assertThatThrownBy(() -> StringCalculator.calculate("1,2,a"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 음수가_포함되면_예외가_발생한다() {
+        assertThatThrownBy(() -> StringCalculator.calculate("1,-2,3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
