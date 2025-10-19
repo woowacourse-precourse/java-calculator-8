@@ -16,7 +16,7 @@ class DelimiterParser {
     private static final String DEFAULT_DELIMITERS = ",:";
 
     // 커스텀 구분자 패턴
-    private static final Pattern Custom_DELIMITERS_PATTERN = Pattern.compile("^//(.*?)\\\\n");
+    private static final Pattern CUSTOM_DELIMITERS_PATTERN = Pattern.compile("^//(.*?)\\\\n");
 
     // 유틸리티 클래스 객체 생성 및 상속 방지
     private DelimiterParser() {
@@ -30,7 +30,7 @@ class DelimiterParser {
      * @return Optional로 감싼 커스텀 구분자
      */
     public static Optional<String> getCustomDelimiters(String line) {
-        Matcher matcher = Custom_DELIMITERS_PATTERN.matcher(line);
+        Matcher matcher = CUSTOM_DELIMITERS_PATTERN.matcher(line);
         if (matcher.find()) {
             return Optional.of(matcher.group(1));
         }
@@ -45,7 +45,7 @@ class DelimiterParser {
      * @return 패턴 부분을 제거한 line
      */
     public static String removeCustomDelimiterPattern(String line) {
-        return line.replaceFirst(Custom_DELIMITERS_PATTERN.pattern(), "");
+        return line.replaceFirst(CUSTOM_DELIMITERS_PATTERN.pattern(), "");
     }
 
     /**
