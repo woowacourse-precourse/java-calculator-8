@@ -22,7 +22,7 @@ public class Calculator {
 
     private int makeSum(List<Integer> numbers) {
         int result = 0;
-        for(int n : numbers) {
+        for (int n : numbers) {
             result += n;
         }
         return result;
@@ -31,18 +31,22 @@ public class Calculator {
     private List<Integer> convert(String[] numberParts) {
         List<Integer> numbers = new ArrayList<>();
         for (String part : numberParts) {
-            try {
-                int n = Integer.parseInt(part.trim());
-                if (n < 1) {
-                    throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 0 또는 음의 정수입니다. 양의 정수를 입력해 주세요.");
-                }
-                numbers.add(n);
-
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
-            }
+            numbers.add(parse(part));
         }
         return numbers;
+    }
+
+    private int parse(String part) {
+        try {
+            int n = Integer.parseInt(part.trim());
+            if (n < 1) {
+                throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 0 또는 음의 정수입니다. 양의 정수를 입력해 주세요.");
+            }
+            return n;
+
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력하신 [" + part + "] 은(는) 양의 정수가 아닙니다. 다시 입력해 주세요.");
+        }
     }
 
     private String[] splitInput(String delimiterRegex, String numbersInput) {
@@ -68,17 +72,17 @@ public class Calculator {
 
     private String validateCustom(String custom) {
         // 한개보다 많은 구분자 입력
-        if(custom.length() > 1) {
+        if (custom.length() > 1) {
             throw new IllegalArgumentException("커스텀 구분자는 한 자리의 문자를 입력해주세요.");
         }
         // 기본 구분문자
-        if(custom.equals(":") || custom.equals(",")) {
+        if (custom.equals(":") || custom.equals(",")) {
             throw new IllegalArgumentException("기본 구분자 이외의 문자를 커스텀 구분자로 지정해 주세요.");
         }
-        if(custom.isBlank() || custom.equals(" ")) {
+        if (custom.isBlank() || custom.equals(" ")) {
             throw new IllegalArgumentException("커스텀 구분자를 지정해 주세요. 빈 칸은 지정할 수 없습니다.");
         }
-        if(custom.matches("[0-9]")) {
+        if (custom.matches("[0-9]")) {
             throw new IllegalArgumentException("숫자는 커스텀 구분자로 사용할 수 없습니다. 다시 입력해 주세요.");
         }
         return custom.replaceAll("[\\\\\\[\\]]", "\\\\$0");
