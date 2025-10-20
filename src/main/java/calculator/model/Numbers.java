@@ -9,6 +9,7 @@ public class Numbers {
 
     public Numbers(String [] stringNumbers) {
         this.numbers = Arrays.stream(stringNumbers)
+                .filter(text -> !text.trim().isEmpty())
                 .map(this::toInt)
                 .collect(Collectors.toList());
     }

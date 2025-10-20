@@ -13,6 +13,7 @@ public class StringParser {
         SplitResult splitResult = delimiterExtractor.extract(input);
         String[] stringNumbers = splitResult.numberString().split(splitResult.delimiter());
 
+
         return new Numbers(stringNumbers);
     }
 }
