@@ -6,22 +6,24 @@ import java.util.regex.Pattern;
 public class Calculator {
 
     public static final Pattern CUSTOM_PATTERN = Pattern.compile("^//(.)\\\\n(.*)$");
-    public static String delimiters = "[,:]|";
+    public static final String DEFAULT_DELIMITERS = "[,:]";
 
     public static int calculate(String input) {
-        int result = 0;
         if (input == null || input.isBlank()) {
-            return result;
+            return 0;
         }
 
+        String delimiters = DEFAULT_DELIMITERS;
         String numbersStr = input;
+
         Matcher matcher = CUSTOM_PATTERN.matcher(numbersStr);
         if (matcher.find()) {
             String customDelimiter = Pattern.quote(matcher.group(1));
+            delimiters += "|" + customDelimiter;
             numbersStr = matcher.group(2);
-            delimiters = delimiters + customDelimiter;
         }
 
+        int result = 0;
         String[] numbers = numbersStr.split(delimiters);
         for (String numStr : numbers) {
             result += Integer.parseInt(numStr);
