@@ -21,7 +21,8 @@ public class Parser {
         return strArr;
     }
 
-    public void validateDelimiter(String input){
+    // 연속된 구분자의 개수를 확인하는 함수. (예외)
+    public void validateNumberOfDelimiter(String input){
 
         for (int i=0; i<input.length() - 1; i++){
             char current = input.charAt(i);
@@ -29,6 +30,19 @@ public class Parser {
 
             if (isDelimiter(current) && isDelimiter(next)){
                 throw new IllegalArgumentException("[Error] 연속된 구분자가 있습니다.");
+            }
+        }
+
+    }
+
+    // 구분자 외의 문자를 사용했는지 확인하는 함수. (예외)
+    public void validateUsageOfDelimiter(String input){
+
+        for (int i=0; i<input.length(); i++){
+            char current = input.charAt(i);
+
+            if (!isDelimiter(current) || current <= '0' || current > '9'){
+                throw new IllegalArgumentException("[Error] 숫자와 구분자 외의 다른 문자를 입력했습니다.");
             }
         }
 
