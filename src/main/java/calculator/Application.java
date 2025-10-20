@@ -18,11 +18,20 @@ public class Application {
             return 0;
         }
 
-        // 기본 구문자 파싱
-        String[] numbers = input.split("[,:]");
+        String delimiter = "[,:]";  // 구분자
+        String numbers = input;
+
+        if (input.startsWith("//")) {
+            int delimiterEnd = input.indexOf("\n");
+            String customDelimiter = input.substring(2, delimiterEnd);
+            delimiter = "[,:" + customDelimiter + "]";  //  기본 구분자에 커스텀 구분자 추가
+            numbers = input.substring(delimiterEnd + 1);    // '\n' 이후 문자열 파싱
+        }
+
+        String[] numberArray = numbers.split(delimiter);
 
         int sum = 0;
-        for (String number : numbers) {
+        for (String number : numberArray) {
             sum += Integer.parseInt(number);
         }
 
