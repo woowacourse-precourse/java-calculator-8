@@ -30,9 +30,11 @@ public class StringParser {
         if (!matcher.matches()) {
             throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
         }
-        String delimiter = matcher.group(1);
+        String customDelimiter = matcher.group(1);
         String numbers = matcher.group(2);
 
-        return numbers.split(Pattern.quote(delimiter));
+        String combinedDelimiterPattern = DEFAULT_DELIMITER + "|" + Pattern.quote(customDelimiter);
+
+        return numbers.split(combinedDelimiterPattern);
     }
 }
