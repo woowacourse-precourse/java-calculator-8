@@ -7,15 +7,11 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
 
-        try {
-            String input = Console.readLine();
-            input = input.replace("\\n", "\n");
+        String input = Console.readLine();
+        input = input.replace("\\n", "\n");
 
-            int result = calculate(input);
-            System.out.println("결과 : " + result);
-        } catch (IllegalArgumentException e) {
-            System.out.println("에러 : " + e.getMessage());
-        }
+        int result = calculate(input);
+        System.out.println("결과 : " + result);
     }
 
     private static int calculate(String input) {
@@ -45,21 +41,22 @@ public class Application {
         int sum = 0;
 
         for (String number : numbers) {
-            try {
-                int n = Integer.parseInt(number);
-                if (n < 0) {
-                    throw new IllegalArgumentException(
-                            "음수는 허용되지 않습니다: " + n
-                    );
-                }
-                sum += n;
-            } catch (NumberFormatException e) {
+            if (!number.matches("-?\\d+")) {
                 throw new IllegalArgumentException(
                         "숫자가 아닌 값이 포함되어 있습니다: " + number
                 );
             }
-        }
 
+            int n = Integer.parseInt(number);
+
+            if (n < 0) {
+                throw new IllegalArgumentException(
+                        "음수는 허용되지 않습니다: " + n
+                );
+            }
+
+            sum += n;
+        }
         return sum;
     }
 }
