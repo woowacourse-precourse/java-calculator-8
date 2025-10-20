@@ -21,3 +21,8 @@ public class Application {
             dbg("첫 줄 입력 실패 → 빈 문자열");
             input = "";
         }
+
+        if (input != null && input.contains("\\n")) {
+            input = input.replace("\\n", "\n");
+            dbg("리터럴 \\n → 실제 개행 변환: \"" + show(input) + "\"");
+        }
