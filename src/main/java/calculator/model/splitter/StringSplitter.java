@@ -20,21 +20,21 @@ public class StringSplitter {
     }
 
     private List<Integer> toPositiveIntegers(String[] tokens) {
-        List<Integer> out = new ArrayList<>(tokens.length);
-        for (String tk : tokens) {
-            String t = requireNonBlankToken(tk);
-            out.add(parseStrictPositive(t));
+        List<Integer> numbers = new ArrayList<>(tokens.length);
+        for (String token : tokens) {
+            String validatedToken = requireNonBlankToken(token);
+            numbers.add(parseStrictPositive(validatedToken));
         }
-        return out;
+        return numbers;
     }
 
     private int parseStrictPositive(String token) {
         try {
-            int v = Integer.parseInt(token);
-            if (v <= 0) {
-                throw new IllegalArgumentException("양수만 허용됩니다: " + v);
+            int number = Integer.parseInt(token);
+            if (number <= 0) {
+                throw new IllegalArgumentException("양수만 허용됩니다: " + number);
             }
-            return v;
+            return number;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + token);
         }
@@ -44,10 +44,10 @@ public class StringSplitter {
         if (token == null) {
             throw new IllegalArgumentException("빈 토큰이 포함되어 있습니다.");
         }
-        String t = token.trim();
-        if (t.isEmpty()) {
+        String trimmedToken = token.trim();
+        if (trimmedToken.isEmpty()) {
             throw new IllegalArgumentException("빈 토큰이 포함되어 있습니다.");
         }
-        return t;
+        return trimmedToken;
     }
 }
