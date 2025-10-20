@@ -6,7 +6,7 @@
    - camp.nextstep.edu.missionutils.Console.readLine() 을 통해 사용자 입력 받음
    - 최종 계산 결과 반환시, "결과 : {숫자}" 형식에 맞춰 출력한다.
    
-2. 문자열 파싱 및 덧셈(Parsing and Calculation)
+2. 문자열 파싱 및 덧셈(Parsing and   Calculation)
    - 쉼표(,) 또는 콜론(:)을 구분자로 가지는 문자열을 입력받은 경우, 구분자(쉼표, 콜론)를 기준으로 문자열을 분리하고, 각 숫자의 함을 반환
    - //와 \n 사이의 문자를 커스텀 구분자 지정
    
