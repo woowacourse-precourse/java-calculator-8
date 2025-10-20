@@ -11,31 +11,34 @@ public class Delimiter {
     private Delimiter() {
     }
 
-    private Delimiter(String customDelimiter) {
-        this.delimiters.add(customDelimiter);
+    private Delimiter(Set<String> customDelimiter) {
+        this.delimiters.addAll(customDelimiter);
     }
 
     static Delimiter from(String input) {
-        String customDelimiter = parse(input);
-        if (customDelimiter == null) {
+        Set<String> customDelimiter = parse(input);
+        if (customDelimiter.isEmpty()) {
             return new Delimiter();
         }
         return new Delimiter(customDelimiter);
     }
 
-    static private String parse(String input) {
-        if (input.startsWith("//")) {
-            int endIndex = input.indexOf("\\n");
+    static private Set<String> parse(String input) {
+        Set<String> customDelimiters = new HashSet<>();
+        int index = 0;
+        while (index + 2 <= input.length() && input.startsWith("//", index)) {
+            int endIndex = input.indexOf("\\n", index);
             if (endIndex == -1) {
                 throw new IllegalArgumentException("커스텀 구분자 설정 형식이 잘못되었습니다.");
             }
-            String customDelimiter = input.substring(2, endIndex);
+            String customDelimiter = input.substring(index + 2, endIndex);
             if (!isValid(customDelimiter)) {
                 throw new IllegalArgumentException("커스텀 구분자를 등록할 수 없는 형식입니다.");
             }
-            return customDelimiter;
+            customDelimiters.add(customDelimiter);
+            index = endIndex + 2;
         }
-        return null;
+        return customDelimiters;
     }
 
     static boolean isValid(String delimiter) {
@@ -74,9 +77,5 @@ public class Delimiter {
             result.add(token.toString());
         }
         return result;
-    }
-
-    Set<String> getDelimiters() {
-        return delimiters;
     }
 }
