@@ -20,6 +20,10 @@ dependencies {
     implementation 'com.github.woowacourse-projects:mission-utils:1.2.0'
 }
 
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
 test {
     useJUnitPlatform()
 }
