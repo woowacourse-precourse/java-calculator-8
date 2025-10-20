@@ -10,19 +10,21 @@ public final class StringCalculator {
 
     public static int add(String input) {
         if (input == null || input.trim().isEmpty()) {
-            return 0;
+            return 0; // 공백만 입력 포함
         }
         String s = input.trim();
 
-        ParseSpec spec = parseSpec(s);   // 커스텀 구분자 헤더만 파싱
+        ParseSpec spec = parseSpec(s);   // 커스텀 구분자 헤더 파싱
+        validateCustomDelimiter(spec);   // 커스텀 구분자 유효성 검사
+
         if (spec.numbers.trim().isEmpty()) {
             return 0;
         }
 
-        List<String> tokens = split(spec);  // 분리 및 trim
+        List<String> tokens = split(spec);  // 토큰 분리 및 trim
+        validateTokens(tokens);             // 토큰 유효성 검사
 
-        // 다음 커밋에서 검증/합산 추가
-        throw new UnsupportedOperationException("Validation/sum not implemented yet.");
+        return sum(tokens);                 // 합산
     }
 
     // --- helper: header parsing ---
@@ -43,6 +45,17 @@ public final class StringCalculator {
         return new ParseSpec(true, d, numbers);
     }
 
+    // --- helper: custom delimiter validation ---
+    private static void validateCustomDelimiter(ParseSpec spec) {
+        if (!spec.hasCustom) {
+            return;
+        }
+        char d = spec.delimiter;
+        if (Character.isDigit(d) || Character.isWhitespace(d) || d == '\n' || d == '\r') {
+            throw new IllegalArgumentException("invalid custom delimiter");
+        }
+    }
+
     // --- helper: splitting ---
     private static List<String> split(ParseSpec spec) {
         String s = spec.numbers;
@@ -58,6 +71,37 @@ public final class StringCalculator {
             }
         }
         return out;
+    }
+
+    // --- helper: token validation ---
+    private static void validateTokens(List<String> tokens) {
+        for (String t : tokens) {
+            if (t.isEmpty()) {
+                throw new IllegalArgumentException("empty token");
+            }
+            // 정수만 허용(부호/소수점/문자 불가)
+            if (!t.chars().allMatch(Character::isDigit)) {
+                throw new IllegalArgumentException("non-integer: " + t);
+            }
+            int v;
+            try {
+                v = Integer.parseInt(t);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("invalid integer: " + t);
+            }
+            if (v <= 0) {
+                throw new IllegalArgumentException("only positive integers (>0) allowed: " + t);
+            }
+        }
+    }
+
+    // --- helper: summation ---
+    private static int sum(List<String> tokens) {
+        int acc = 0;
+        for (String t : tokens) {
+            acc += Integer.parseInt(t);
+        }
+        return acc;
     }
 
     // --- data holder ---
