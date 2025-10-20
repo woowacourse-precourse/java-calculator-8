@@ -15,42 +15,40 @@ public class StringCalculator {
     }
 
     public int calculate(){
+
+        if (input == null || input.isBlank()){
+            throw new IllegalArgumentException("[Error] 입력값이 없습니다.");
+        }
+
         String[] strArr;
         int sum = 0;
 
-        if (input != null && !input.isBlank()){
-
-            if (extractor.hasCustomDelimiter(input)){
-                customDelimiter = extractor.getCustomDelimiter(input);
-                input = extractor.stripCustomDelimiterHeader(input);
-            }
-
-            strArr = parser.splitByDelimiters(input, customDelimiter);
-
-            for (String s : strArr){
-                if (s.isEmpty()){
-                    continue;
-                }
-
-                int temp = Integer.parseInt(s);
-
-                try {
-                    validatePositiveNumber(temp);
-                } catch (IllegalArgumentException error){
-                    System.out.println(error.getMessage());
-                    throw error;
-                }
-
-                sum += Integer.parseInt(s);
-            }
-
-            return sum;
-
-        } else {
-            System.out.println("input is empty");
+        if (extractor.hasCustomDelimiter(input)){
+            customDelimiter = extractor.getCustomDelimiter(input);
+            input = extractor.stripCustomDelimiterHeader(input);
         }
 
-        return 0;
+        strArr = parser.splitByDelimiters(input, customDelimiter);
+
+        for (String s : strArr){
+            if (s.isEmpty()){
+                continue;
+            }
+
+            int temp = Integer.parseInt(s);
+
+            try {
+                validatePositiveNumber(temp);
+            } catch (IllegalArgumentException error){
+                System.out.println(error.getMessage());
+                throw error;
+            }
+
+            sum += Integer.parseInt(s);
+        }
+
+        return sum;
+
     }
 
     public void validatePositiveNumber(int number){
