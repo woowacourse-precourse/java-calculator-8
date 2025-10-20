@@ -20,7 +20,7 @@ public class CalculateDomainImpl implements CalculateDomain {
             }
 
             delimiter = Pattern.quote(input.substring(2, delimiterEndIdx));
-            numbers = input.substring(delimiterEndIdx + 2); // 숫자 부분만 추출
+            numbers = input.substring(delimiterEndIdx + 2);
         }
 
         String[] tokens = numbers.split(delimiter);

@@ -9,16 +9,12 @@ public class CalculatorRunner {
         ConsoleInput consoleInput = new ConsoleInput();
         ConsoleOutput consoleOutput = new ConsoleOutput();
 
-        try {
-            System.out.println("덧셈할 문자열을 입력해 주세요.");
-            String input = consoleInput.readLine();
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
+        String input = consoleInput.readLine();
 
-            CalculateService service = new CalculateService();
-            int calculate = service.calculate(input);
+        CalculateService service = new CalculateService();
+        int calculate = service.calculate(input);
 
-            consoleOutput.println("결과 : " + calculate);
-        } catch (IllegalArgumentException e) {
-            consoleOutput.println("오류: " + e.getMessage());
-        }
+        consoleOutput.println("결과 : " + calculate);
     }
 }
