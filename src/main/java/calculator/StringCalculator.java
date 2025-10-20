@@ -31,7 +31,18 @@ public class StringCalculator {
         String[] numbers = numbersText.split(delimiter);
         int sum = 0;
         for (String numberStr : numbers) {
-            sum += Integer.parseInt(numberStr);
+            //예외 처리
+            try {
+                int number = Integer.parseInt(numberStr);
+                // 음수인지 확인
+                if (number < 0) {
+                    throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+                }
+                sum += number;
+            } catch (NumberFormatException e) {
+                // 숫자로 변환할 수 없는 경우
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
         }
 
         return sum;

@@ -3,6 +3,7 @@ package calculator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class StringCalculatorTest {
 
@@ -34,5 +35,26 @@ class StringCalculatorTest {
         // "//;\n1;2;3"를 입력하면 6을 반환해야 함
         assertEquals(6, cal.add("//;\n1;2;3"));
     }
+
+    @Test
+    @DisplayName("음수를 전달하는 경우 IllegalArgumentException 예외를 던진다.")
+    void add_with_negative_number_then_throw_exception() {
+        StringCalculator cal = new StringCalculator();
+
+        assertThatThrownBy(() -> {
+            cal.add("-1,2:3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("숫자가 아닌 문자를 전달하는 경우 IllegalArgumentException 예외를 던진다.")
+    void add_with_non_numeric_then_throw_exception() {
+        StringCalculator cal = new StringCalculator();
+
+        assertThatThrownBy(() -> {
+            cal.add("1,a,3");
+        }).isInstanceOf(IllegalArgumentException.class);
+    }
+
 
 }
