@@ -12,14 +12,15 @@ public final class StringParser {
     private static final String MSG_NOT_NUMBER_PREFIX = "[형식오류] 숫자만 입력: '";
     private static final String MSG_CUSTOM_FORMAT = "[형식오류] 커스텀 구분자 형식: //<d>\\n";
 
-    private record SplitPlan(Pattern delimiters, String body) { }
+    private record SplitPlan(Pattern delimiters, String body) {}
 
     public List<Integer> parse(String rawInput) {
-        if (rawInput == null) return List.of();
-        final String trimmed = rawInput.trim();
-        if (trimmed.isEmpty()) return List.of();
+        if (rawInput == null || rawInput.isBlank()) return List.of();
 
-        final SplitPlan plan = planFor(trimmed);
+        final String s = rawInput.replace("\r\n", "\n");
+
+        final SplitPlan plan = planFor(s);
+
         if (plan.body.isEmpty()) return List.of();
 
         final List<String> tokens = tokenize(plan.body, plan.delimiters);
@@ -38,11 +39,9 @@ public final class StringParser {
             final Pattern custom = Pattern.compile(Pattern.quote(delimiterChar));
             return new SplitPlan(custom, body);
         }
-
         if (s.startsWith("//")) {
             throw new IllegalArgumentException(MSG_CUSTOM_FORMAT);
         }
-
         return new SplitPlan(DEFAULT_DELIMITERS, s);
     }
 
