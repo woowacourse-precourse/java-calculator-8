@@ -30,4 +30,8 @@ public class CustomSeparatorHandler {
         if (customSeparator.length() > 1)
             throw new IllegalArgumentException("커스텀 구분자는 하나의 문자여야 합니다.");
     }
+
+    public static String removeCustomSeparatorPattern(String input, String customSeparator) {
+        return input.replaceFirst(CUSTOM_SEPARATOR_PATTERN, "");
+    }
 }
