@@ -1,5 +1,7 @@
 package calculator.controller;
 
+import calculator.domain.Calculator;
+import calculator.domain.impl.StringCalculator;
 import calculator.view.IOHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,15 +16,46 @@ class CalculatorControllerTest {
         // given
         String input = "1,2,3";
         MockIOHandler mockIOHandler = new MockIOHandler(input);
-        CalculatorController controller = new CalculatorController(mockIOHandler);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
 
         // when
         controller.run();
 
         // then
-        // 현재 계산 로직이 없어서 0이 나오므로, 이 테스트는 실패해야 정상입니다.
-        // 최종적으로 6이 출력되는지 확인해야 합니다.
         assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("입력값이 null일 경우 0을 반환한다")
+    void nullInput() {
+        // given
+        String input = null;
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when
+        controller.run();
+
+        // then
+        assertThat(mockIOHandler.getPrintedResult()).isEqualTo(0);
+    }
+
+    @Test
+    @DisplayName("입력값이 빈 문자열일 경우 0을 반환한다")
+    void emptyInput() {
+        // given
+        String input = "";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when
+        controller.run();
+
+        // then
+        assertThat(mockIOHandler.getPrintedResult()).isEqualTo(0);
     }
 
     // 테스트를 위한 가짜 IOHandler 구현체
