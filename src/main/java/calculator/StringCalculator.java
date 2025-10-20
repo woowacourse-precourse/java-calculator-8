@@ -12,14 +12,17 @@ public class StringCalculator {
         consoleOutputHandler.showCaculatorStart();
         String userString = consoleInputHandler.getUserInput();
 
+        if(userString.isEmpty()){
+            System.out.println("결과 : 0");
+            return;
+        }
 
-        // Validate Case 함수 -> 콤마 / 콜론 / 커스텀 구분자 / 잘못된 구분자
+        // Validate Case 함수 -> 콤마&콜론 / 커스텀 구분자 / 잘못된 구분자
         Seperator type = extractValidSeperator(userString);
 
 
         int result = calculateBySeperator(type, userString);
         System.out.println("결과 : " + result);
-
     }
 
     // 음수 처리
@@ -100,6 +103,10 @@ public class StringCalculator {
 
     // 구분자가 Comma, Colon 인지 확인하는 함수
     private boolean isValidCustomSeperator(String userString) {
+        if(userString.length() < 5){
+            return false;
+        }
+
         char[] userStringArr = userString.toCharArray();
         boolean front = false;
         boolean back = false;
@@ -131,10 +138,6 @@ public class StringCalculator {
                 return false;
             }
         }
-
-        // / / a \ n 1 a 2 a 3
-        // 10
-        //
 
 
         // 커스텀 문자 속 정수형 문자열 구하기
