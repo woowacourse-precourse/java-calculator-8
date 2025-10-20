@@ -12,4 +12,8 @@ public class SeparatorRepository {
         separators.add(";");
     }
 
+    public boolean checkingSeparator(String separator) {
+        return separators.contains(separator);
+    }
+
 }
