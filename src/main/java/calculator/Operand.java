@@ -1,10 +1,10 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class Operands {
-    private List<Operand> operands = new ArrayList<>();
+    private final static String NOT_STRING_MESSAGE = "숫자가 아닌 문자열이 입력되었습니다.";
+    private final static String NOT_POSITIVE_MESSAGE = "입력된 숫자가 양수가 아닙니다.";
+
 
     public Operands(String[] splitInput) {
         for (String elem : splitInput) {
