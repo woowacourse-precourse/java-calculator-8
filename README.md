@@ -26,3 +26,4 @@
 
 - java style guide와 angular git commit message 규칙을 따른다.
 - 프로그램 종료시 `System.exit()`를 호출하지 않는다.
+- `build.gradle` 파일을 수정하지 않는다.
