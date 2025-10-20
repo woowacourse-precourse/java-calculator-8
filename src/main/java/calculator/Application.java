@@ -43,7 +43,7 @@ public class Application {
             for (String operand : operands) {
                 // operand 처리
                 String trimmed = operand.trim();
-                if (!trimmed.isEmpty()) {
+                if (!trimmed.isEmpty() && trimmed.matches("\\d+")) {
                     int trimmed_num = Integer.parseInt(trimmed);
 
                     if (trimmed_num <= 0) {
@@ -53,7 +53,7 @@ public class Application {
                     result += trimmed_num; // 덧셈
 
                 } else {
-                    throw new IllegalArgumentException("값에 공백은 존재할 수 없습니다.");
+                    throw new IllegalArgumentException("값에 공백 혹은 문자열은 존재할 수 없습니다.");
                 }
             }
 
