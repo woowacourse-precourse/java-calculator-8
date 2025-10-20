@@ -37,6 +37,10 @@ public class Calculator {
                 throw new IllegalArgumentException("커스텀 구분자가 없습니다.");
             }
 
+            if (customDelimiter.matches(".*\\d.*")) {
+                throw new IllegalArgumentException("커스텀 구분자에 숫자를 포함할 수 없습니다: " + customDelimiter);
+            }
+
 
             delimiters.add(customDelimiter);
 
