@@ -1,5 +1,8 @@
 package calculator.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Extractor {
     private static final String[] STANDARD_DELIMITERS = {",", ":"};
     private static final String CUSTOM_DELIMITER_START_POINT = "//";
@@ -9,21 +12,35 @@ public class Extractor {
 
     private String customDelimiter;
 
-    public String returnExpression(String expression){
-        if(hasCustomDelimiter(expression)){
-            return decideCustomDelimiter(expression);
+    public List<Integer> extractNumbers(String expression){
+        if (hasCustomDelimiter(expression)) {
+            expression = extractCustomDelimiter(expression);
         }
-        return expression;
+
+        String[] expressionTokens = tokenizeExpression(expression);
     }
 
-    public String decideCustomDelimiter(String expression){
-        expression = expression.replace(CUSTOM_DELIMITER_START_POINT,"");
+    private boolean hasCustomDelimiter(String expression) {
+        return expression.contains(CUSTOM_DELIMITER_START_POINT)
+                && expression.contains(CUSTOM_DELIMITER_END_POINT);
+    }
+
+    private String extractCustomDelimiter(String expression) {
+        expression = expression.replace(CUSTOM_DELIMITER_START_POINT, "");
         String[] splitParts = expression.split(CUSTOM_DELIMITER_END_POINT);
         customDelimiter = splitParts[DELIMITER_POSITION_INDEX];
         return splitParts[EXPRESSION_POSITION_INDEX];
     }
 
-    public boolean hasCustomDelimiter(String expression) {
-        return expression.contains(CUSTOM_DELIMITER_START_POINT) && expression.contains(CUSTOM_DELIMITER_END_POINT);
+    public String[] tokenizeExpression(String expression) {;
+        String delimiter = decideDelimiter();
+        return expression.split(delimiter);
+    }
+
+    private String decideDelimiter(){
+        if (customDelimiter.isEmpty()){
+            return String.join("|", STANDARD_DELIMITERS);
+        }
+        return customDelimiter;
     }
 }
