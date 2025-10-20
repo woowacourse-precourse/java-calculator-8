@@ -73,9 +73,25 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 이중_슬래시_커스텀_구분자_사용() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("////\\n1//2//3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 숫자_커스텀_구분자_사용() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("//6\\n16263"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 숫자_포함_커스텀_구분자_사용() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//6!\\n16!26!3"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
