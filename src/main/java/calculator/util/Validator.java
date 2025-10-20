@@ -1,4 +1,4 @@
-package calculator;
+package calculator.util;
 
 public class Validator {
 
@@ -14,4 +14,3 @@ public class Validator {
         }
     }
 }
-
