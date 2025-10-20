@@ -30,7 +30,11 @@ public class Application {
                 continue;
             }
             try {
-                sum += Integer.parseInt(number);
+                int num = Integer.parseInt(number);
+                if (num <= 0) {
+                    throw new IllegalArgumentException();
+                }
+                sum += num;
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException();
             }
@@ -39,4 +43,5 @@ public class Application {
         // 4. 출력
         System.out.println("결과 : " + sum);
     }
+
 }
