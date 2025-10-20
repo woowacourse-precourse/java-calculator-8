@@ -32,7 +32,19 @@ public class InputValidate {
     }
 
     private boolean matchesSeparator(String input, String separator) {
-        String regex = "^[" + Pattern.quote(separator) + "0-9.]+$";
-        return input.matches(regex);
+        final String NUMBER = "-?\\d+(\\.\\d+)?";
+        String sep = "[" + Pattern.quote(separator) + "]";
+
+        // 구분자에 '.' 포함되면 불허
+        if (separator.contains(".")) {
+            return false;
+        }
+
+        String numberOnly = "^" + NUMBER + "$"; // 숫자만
+        String separatorOnly = "^" + sep + "+$"; // 구분자만
+        // 숫자/구분자 혼합 (시작·끝 구분자, 연속 구분자 허용)
+        String mixed = "^" + sep + "*" + NUMBER + "(" + sep + "+" + NUMBER + ")*" + sep + "*$";
+
+        return input.matches(numberOnly) || input.matches(separatorOnly) || input.matches(mixed);
     }
 }
