@@ -13,7 +13,7 @@ class DelimitersTest {
         String customizeDelimiters = ",):";
         // when
         // then
-        assertThatThrownBy(() -> Delimiters.of(customizeDelimiters))
+        assertThatThrownBy(() -> Delimiters.from(customizeDelimiters))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

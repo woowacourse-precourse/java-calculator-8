@@ -42,9 +42,9 @@ class SplitterTest {
 
     private void assertValue(String customizeDelimiters, String inputValue,
                              List<String> expected) {
-        Delimiters delimiters = Delimiters.of(customizeDelimiters);
+        Delimiters delimiters = Delimiters.from(customizeDelimiters);
         // when
-        List<String> split = Splitter.split(inputValue, delimiters.getDelimiters());
+        List<String> split = Splitter.split(inputValue, delimiters.getPattern());
         // then
         assertThat(split).isEqualTo(expected);
     }

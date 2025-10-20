@@ -2,7 +2,10 @@ package calculator.model;
 
 import java.util.List;
 
-public record Numbers(List<Integer> values) {
+public class Numbers {
+
+    private final List<Integer> values;
+
     public Numbers(List<Integer> values) {
         this.values = List.copyOf(values);
     }

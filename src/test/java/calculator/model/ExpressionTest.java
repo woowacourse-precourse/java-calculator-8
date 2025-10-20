@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 class ExpressionTest {
     @Test
-    @DisplayName("입력값의 //와 \\n사이에 문자는 헤더로 구분된다.")
+    @DisplayName("입력값의 //와 \\n사이에 문자는 커스텀 구분자로 구분된다.")
     void customDelimiterParsedTest() {
         // given
         String inputValue = "//;\n1;2;3";
@@ -20,7 +20,7 @@ class ExpressionTest {
     }
 
     @Test
-    @DisplayName("입력값의 //와 \\n사이에 문자의 길이가 2이상일때 헤더로 구분된다")
+    @DisplayName("입력값의 //와 \\n사이에 문자의 길이가 2이상일때 커스텀 구분자로 구분된다")
     void multiCharDelimiterParsedTest() {
         // given
         String inputValue = "//;)\n1;)2;)3";
@@ -51,7 +51,7 @@ class ExpressionTest {
     }
 
     @Test
-    @DisplayName("커스텀 구분자가 없을 경우 빈 헤더를 반환한다.")
+    @DisplayName("커스텀 구분자가 없을 경우 빈 커스텀 구분자를 반환한다.")
     void noCustomDelimiterReturnEmptyHeaderTest() {
         // given
         String inputValue = "1;2;3";
@@ -60,7 +60,7 @@ class ExpressionTest {
 
         // then
         assertNotNull(expression);
-        assertThat(expression.header()).isEmpty();
+        assertThat(expression.getCustomDelimiter()).isEmpty();
     }
 
     private void assertValue(String inputValue, String expectedValue) {
@@ -68,7 +68,7 @@ class ExpressionTest {
         Expression expression = Expression.parse(inputValue);
         // then
         assertNotNull(expression);
-        assertThat(expression.header()).isEqualTo(expectedValue);
+        assertThat(expression.getCustomDelimiter()).isEqualTo(expectedValue);
     }
 
     private void assertThrownException(String inputValue) {
