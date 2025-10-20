@@ -30,9 +30,10 @@ public class Add {
     // 상수 변환
     private List<Integer> toIntegers(List<String> tokens) {
         return tokens.stream()
-            .map(String::trim)
-            .filter(t -> !t.isEmpty())
+            .map(this::isEmpty)
+            .map(this::isNumber)
             .map(Integer::parseInt)
+            .map(this::isNegative)
             .toList();
     }
     private int sum(List<Integer> nums) {
@@ -71,6 +72,48 @@ public class Add {
             this.body = body;
             this.pattern = pattern;
         }
+    }
+
+    private char isVaildDelimeter(String header) {
+        if (header == null || header.length() != 1) {
+            throw new IllegalArgumentException("구분자는 한 글자여야 합니다.");
+        }
+        char d = header.charAt(0);
+        if (Character.isDigit(d)) {
+            throw new IllegalArgumentException("구분자는 숫자일 수 없습니다.");
+        }
+        if (Character.isWhitespace(d)) {
+            throw new IllegalArgumentException("구분자는 공백일 수 없습니다.");
+        }
+        if (d == '-') {
+            throw new IllegalArgumentException("구분자는 '-'일 수 없습니다.");
+        }
+        return d;
+    }
+    private String isEmpty(String token) {
+        if (token == null) {
+            throw new IllegalArgumentException("빈 토큰입니다.");
+        }
+        String t = token.trim();
+        if (!t.isEmpty()) {
+            return t;
+        }
+        throw new IllegalArgumentException("빈 토큰입니다.");
+    }
+    private String isNumber(String token) {
+        for (int i = 0; i < token.length(); i++) {
+            char ch = token.charAt(i);
+            if (ch < '0' || ch > '9') {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되었습니다: " + token);
+            }
+        }
+        return token;
+    }
+    private int isNegative(int n) {
+        if (n >= 0) {
+            return n;
+        }
+        throw new IllegalArgumentException("음수는 허용되지 않습니다: " + n);
     }
 }
 
