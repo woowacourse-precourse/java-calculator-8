@@ -26,8 +26,11 @@ final class StringCalculator {
             }
 
             String delimiter = input.substring(2, splitPos);
-            String body = input.substring(splitPos + markerLen);
+            if (delimiter.length() != 1) {
+                throw new IllegalArgumentException("구분자는 한 글자만 허용");
+            }
 
+            String body = input.substring(splitPos + markerLen);
             tokens = body.split(Pattern.quote(delimiter), -1);
         } else {
             tokens = input.split("[,:]", -1);
