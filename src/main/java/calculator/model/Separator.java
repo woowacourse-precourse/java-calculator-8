@@ -37,4 +37,8 @@ public class Separator {
     public boolean isCustom() {
         return isCustom;
     }
+
+    public String toRegex() {
+        return String.join("|", delimiters);
+    }
 }

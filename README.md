@@ -15,12 +15,12 @@
 
 3. 사용자의 문자열에서 **숫자를 추출**한다.
 
-- [ ] 2단계에서 얻은 구분자를 기준으로 문자를 추출한다.
-    - [ ] 구분자가 문자열을 올바르게 분리하지 못하는 경우, `IllegalArgumentException` 발생 ex. "1", ":", "1::2"
-- [ ] 추출한 문자열을 양수로 변환한다.
-    - [ ] 숫자가 아닌 문자가 포함된 경우, `IllegalArgumentException` 발생 ex. "1,a"
+- [x] 2단계에서 얻은 구분자를 기준으로 문자를 추출한다.
+    - [ x 구분자가 문자열을 올바르게 분리하지 못하는 경우, `IllegalArgumentException` 발생 ex. "1", ":", "1::2"
+- [x] 추출한 문자열을 양수로 변환한다.
+    - [x] 숫자가 아닌 문자가 포함된 경우, `IllegalArgumentException` 발생 ex. "1,a"
     - [x] 음수가 포함된 경우, `IllegalArgumentException` 발생 ex. ex. "1,-2", "-1,-2"
-    - [ ] 숫자가 Integer 범위를 벗어나는 경우, `IllegalArgumentException` 발생 ex. "1,2147483648"
+    - [x] 숫자가 Integer 범위를 벗어나는 경우, `IllegalArgumentException` 발생 ex. "1,2147483648"
 
 4. 추출한 숫자들을 **계산**한다.
 
