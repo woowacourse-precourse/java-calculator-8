@@ -9,7 +9,7 @@ import static calculator.CustomSeparatorHandler.*;
 public class OperandExtractor {
     private static final String OPERAND_PATTERN = "^-?\\d+$";
 
-    private static String separator = ",|;";
+    private static String separator = ",|:";
 
     public static List<Integer> extractOperand (String input) {
         if(hasCustomSeparator(input)) {
