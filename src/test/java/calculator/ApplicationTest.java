@@ -47,13 +47,27 @@ class ApplicationTest extends NsTest {
             run("//.\\n100,20..30");
             assertThat(output()).contains("결과 : 150");
 
-            // 커스텀 구분자(백슬래시: 상수로 사용) 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            // 커스텀 구분자(이스케이프 시퀀스 \") 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
             run("//\"\\n100,20\"\"30");
             assertThat(output()).contains("결과 : 150");
 
-            // 커스텀 구분자 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
-            run("//\n\\n100,20\n\n30");
+            // 커스텀 구분자(이스케이프 시퀀스 \t) 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("// \\n100,20       30");
             assertThat(output()).contains("결과 : 150");
+
+            // 커스텀 구분자(이스케이프 시퀀스 \b) 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//\b\\n100:20\b\b30");
+            assertThat(output()).contains("결과 : 150");
+
+            // 커스텀 구분자(이스케이프 시퀀스 \f) 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//\f\\n100:20\f\f30");
+            assertThat(output()).contains("결과 : 150");
+
+            // 커스텀 구분자(이스케이프 시퀀스 \111) 선언 후  기본 구분자, 커스텀 구분자를 입력했을 경우
+            run("//\111\\n100,20\111\11130");
+            assertThat(output()).contains("결과 : 150");
+
+
         });
     }
 
@@ -123,6 +137,22 @@ class ApplicationTest extends NsTest {
 
             // 선언한 커스텀 구분자가 '-'일 경우
             assertThatThrownBy(() -> runException("//-\\n1-2-3"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 '\r'일 경우
+            assertThatThrownBy(() -> runException("//\r\\n100,20\r\r30"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 '\n'일 경우
+            assertThatThrownBy(() -> runException("//\n\\n100,20\n\n30"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 리터럴 문자열(\\n)일 경우
+            assertThatThrownBy(() -> runException("//\\n\\n100,20\\n\\n30"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 선언한 커스텀 구분자가 리터럴 문자열(\\t)일 경우
+            assertThatThrownBy(() -> runException("//\\t\\n100,20\\t\\t30"))
                     .isInstanceOf(IllegalArgumentException.class);
         });
     }
