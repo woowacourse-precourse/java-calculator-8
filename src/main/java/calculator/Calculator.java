@@ -4,19 +4,19 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Calculator {
+    private final InputValidator validator = new InputValidator();
+
     public int add(String input) {
         if (input == null || input.isEmpty()) {
             return 0;
         }
 
         String[] numbers = split(input);
+        validator.validate(numbers);
+
         int sum = 0;
         for (String num : numbers) {
-            int value = Integer.parseInt(num);
-            if (value < 0) {
-                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
-            }
-            sum += value;
+            sum += Integer.parseInt(num);
         }
         return sum;
     }
