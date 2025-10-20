@@ -19,7 +19,7 @@ public class Application {
         }
 
         // 기본 구문자 파싱
-        String[] numbers = input.split(",");
+        String[] numbers = input.split("[,:]");
 
         int sum = 0;
         for (String number : numbers) {
