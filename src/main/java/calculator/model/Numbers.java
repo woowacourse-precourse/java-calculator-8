@@ -16,6 +16,9 @@ public class Numbers {
     private int toInt(String text) {
         int number = Integer.parseInt(text.trim());
         // 음수인 경우 IllegalArgumentException 발생
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
 
         return number;
     }
