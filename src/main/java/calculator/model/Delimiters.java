@@ -1,4 +1,4 @@
-package calculator.domain;
+package calculator.model;
 
 import java.util.regex.Pattern;
 
@@ -16,17 +16,25 @@ public final class Delimiters {
     public static Delimiters from(String input) {
         if (hasCustomDelimiter(input)) {
             validateCustomDelimiterFormat(input);
-            return new Delimiters(extractCustomDelimiter(input));
+            String customDelimiter = extractCustomDelimiter(input);
+            String combinedRegex = "[" + customDelimiter.replaceAll("\\[|\\]", "") + 
+                    ",:]";
+            return new Delimiters(combinedRegex);
         }
         return new Delimiters(DEFAULT_DELIMITER);
     }
     
     private static boolean hasCustomDelimiter(String input) {
-        return input != null && input.startsWith(CUSTOM_PREFIX) && input.contains(CUSTOM_SUFFIX);
+        return input != null && input.startsWith(CUSTOM_PREFIX) && 
+                (input.contains(CUSTOM_SUFFIX) || input.contains("\r"));
     }
     
     private static void validateCustomDelimiterFormat(String input) {
         if (!input.startsWith(CUSTOM_PREFIX)) {
+            throw new IllegalArgumentException("커스텀 구분자 형식 오류");
+        }
+        
+        if (input.contains("\r")) {
             throw new IllegalArgumentException("커스텀 구분자 형식 오류");
         }
         

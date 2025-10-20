@@ -1,4 +1,4 @@
-package calculator.domain;
+package calculator.model;
 
 import java.util.Arrays;
 import java.util.List;
@@ -20,8 +20,7 @@ public final class Tokens {
         List<PositiveNumber> numbers = Arrays.stream(tokens)
             .map(String::trim)
             .filter(token -> !token.isEmpty())
-            .filter(token -> !token.matches("\\s*"))
-            .map(PositiveNumber::new)
+            .map(PositiveNumber::from)
             .collect(Collectors.toList());
             
         return new Tokens(numbers);
@@ -31,21 +30,5 @@ public final class Tokens {
         return numbers.stream()
             .mapToInt(PositiveNumber::value)
             .sum();
-    }
-    
-    public List<PositiveNumber> getNumbers() {
-        return List.copyOf(numbers);
-    }
-    
-    public boolean isEmpty() {
-        return numbers.isEmpty();
-    }
-    
-    public int size() {
-        return numbers.size();
-    }
-    
-    public PositiveNumber get(int index) {
-        return numbers.get(index);
     }
 }

@@ -1,30 +1,21 @@
 package calculator;
 
-import calculator.domain.Expression;
+import calculator.controller.CalculatorController;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
 public class Application {
-    private final InputView inputView;
-    private final OutputView outputView;
-    
-    public Application(InputView inputView, OutputView outputView) {
-        this.inputView = inputView;
-        this.outputView = outputView;
-    }
-    
-    public void run() {
-        String input = inputView.readExpression();
-        Expression expression = new Expression(input);
-        int result = expression.sum();
-        outputView.printResult(result);
-    }
-    
     public static void main(String[] args) {
-        InputView inputView = new InputView();
-        OutputView outputView = new OutputView();
-        Application app = new Application(inputView, outputView);
-        
-        app.run();
+        try {
+            InputView inputView = new InputView();
+            OutputView outputView = new OutputView();
+            CalculatorController controller = new CalculatorController(inputView, outputView);
+            
+            controller.run();
+        } catch (IllegalArgumentException e) {
+            System.err.println("오류: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("예상치 못한 오류가 발생했습니다: " + e.getMessage());
+        }
     }
 }
