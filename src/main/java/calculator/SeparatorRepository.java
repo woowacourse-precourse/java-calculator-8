@@ -4,17 +4,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class SeparatorRepository {
-    private Set<String> separatos;
+    private final Set<String> separators;
 
-    SeparatoRepository() {
-        separatos = new HashSet<>();
-        separatos.add(",");
-        separatos.add(";");
-    }
-
-
-    public boolean checkingSeparator() {
-        return separatos;
+    SeparatorRepository() {
+        separators = new HashSet<>();
+        separators.add(",");
+        separators.add(";");
     }
 
 }
