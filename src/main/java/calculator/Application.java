@@ -5,7 +5,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("덧셈할 문자열을 입력해주세요.");
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
 
@@ -22,6 +22,20 @@ public class Application {
         }
 
         String delimiter = ",|:";
+
+        if (input.startsWith("//")) {
+            input = input.replace("\\n", "\n");
+
+            int lastDelimiterIndex = input.indexOf("\n");
+            String customDelimiter = input.substring(2,lastDelimiterIndex);
+            input = input.substring(lastDelimiterIndex+1);
+
+            input = input.replace(customDelimiter,",");
+            delimiter = ",";
+
+        }
+
+
         String[] numbers = input.split(delimiter);
 
         int sum = 0;
@@ -37,8 +51,7 @@ public class Application {
                 throw new IllegalArgumentException("숫자만 입력가능합니다");
             }
         }
-            return "" + sum;
+        return "" + sum;
 
     }
 }
-
