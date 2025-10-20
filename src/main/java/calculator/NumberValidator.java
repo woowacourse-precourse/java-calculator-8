@@ -15,7 +15,7 @@ public class NumberValidator {
 					throw new IllegalArgumentException("숫자 추출 중 예외 발생. 음수인 숫자 : " + number);
 				}
 			} catch (NumberFormatException e) {
-				throw new IllegalArgumentException("숫자 추출 중 예외 발생. 숫자가 아닌 문자 : " + splitNumber);
+				throw new IllegalArgumentException("숫자 추출 중 예외 발생. 정수 범위를 벗어났거나 숫자가 아님 : " + splitNumber);
 			}
 		}
 	}
