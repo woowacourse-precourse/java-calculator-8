@@ -15,6 +15,10 @@ public class Calculator {
         String[] numbers = splitNumbers(input);
         int sum = 0;
 
+        for (String num : numbers) {
+            int number = isValidateNumber(num);
+            sum += number;
+        }
 
         return sum;
     }
@@ -63,6 +67,20 @@ public class Calculator {
     }
 
 
+    private int isValidateNumber(String num) {
+        if (num.isEmpty()) {
+            throw new IllegalArgumentException("빈 값이 포함되어 있습니다.");
+        }
 
+        try {
+            int number = Integer.parseInt(num);
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + num);
+            }
+            return number;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + num);
+        }
+    }
 
 }
