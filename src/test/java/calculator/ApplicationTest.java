@@ -72,6 +72,94 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 커스텀_구분자_사용_6() {
+        assertSimpleTest(() -> {
+            run("////\\n2//100");
+            assertThat(output()).contains("결과 : 102");
+        });
+    }
+
+    @Test
+    void 예외_테스트_1() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n\\n1\\n2\\n3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_2() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("wow\\n1wow2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_3() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//123"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_4() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(" // \\n1 2 3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_5() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("-1,2,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_6() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//-\\n-1,2,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_7() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n "))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_8() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("// \\n "))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_9() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",:,"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_테스트_10() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("// \\nmy name is"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
 //    @Test
 //    void 커스텀_구분자_사용() {
 //        assertSimpleTest(() -> {
@@ -83,8 +171,8 @@ class ApplicationTest extends NsTest {
 //    @Test
 //    void 예외_테스트() {
 //        assertSimpleTest(() ->
-//            assertThatThrownBy(() -> runException("-1,2,3"))
-//                .isInstanceOf(IllegalArgumentException.class)
+//                assertThatThrownBy(() -> runException("-1,2,3"))
+//                        .isInstanceOf(IllegalArgumentException.class)
 //        );
 //    }
 
