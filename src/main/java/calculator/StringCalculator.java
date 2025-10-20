@@ -6,11 +6,11 @@ import java.util.regex.Pattern;
 
 public class StringCalculator {
 
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\\\\n(.*)");
 
     public int add(final String text) {
         // 1. 입력값이 null 이거나 비어있으면 0을 반환합니다.
-        if(text == null || text.isBlank()){
+        if(text == null || text.trim().isEmpty()){
             return 0;
         }
 
@@ -19,9 +19,9 @@ public class StringCalculator {
         if (matcher.find()) {
             String customDelimiter = matcher.group(1); // 커스텀 구분자
             String numbersPart = matcher.group(2); // 숫자 구분
-            return splitAndSum(numbersPart, customDelimiter);
+            return splitAndSum(numbersPart, Pattern.quote(customDelimiter));
         }
-        // 커스첨 구분자가 없으면 기본 구분자를 사용하여 계산
+        // 커스텀 구분자가 없으면 기본 구분자를 사용하여 계산
         return splitAndSum(text, "[,:]");
     }
 
