@@ -19,7 +19,7 @@ public class Separator {
             if (customSeparator.contains(BACKSLASH)) {
                 customSeparator = customSeparator.replace(BACKSLASH, BACKSLASH + BACKSLASH);
             }
-            return defaultSeparator + customSeparator;
+            return customSeparator;
         }
         return defaultSeparator;
     }
