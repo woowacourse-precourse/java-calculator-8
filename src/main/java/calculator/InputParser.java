@@ -3,6 +3,7 @@ package calculator;
 import calculator.strategy.CustomDelimiterStrategy;
 import calculator.strategy.DefaultDelimiterStrategy;
 import calculator.strategy.DelimiterStrategy;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -10,7 +11,6 @@ import java.util.List;
  */
 public class InputParser {
     private static final String DELIMITER_PREFIX = "//";
-    private static final String DELIMITER_SUFFIX = "\n";
 
     public List<Integer> parseInput(String input) {
 
@@ -18,17 +18,24 @@ public class InputParser {
             return List.of(0);
         }
 
+        // 구분자 처리 전략 선택
         DelimiterStrategy strategy = selectStrategy(input);
 
-        return null;
+        return convertToInteger(strategy.split(input));
     }
 
     private DelimiterStrategy selectStrategy(String input) {
         if(input.startsWith(DELIMITER_PREFIX)){
-            String delimiter = input.substring(DELIMITER_PREFIX.length(), input.indexOf(DELIMITER_SUFFIX));
-            return new CustomDelimiterStrategy(delimiter);
+            return new CustomDelimiterStrategy();
         }
         return new DefaultDelimiterStrategy();
+    }
+
+    private List<Integer> convertToInteger(String[] numbers) {
+        return Arrays.stream(numbers)
+                .map(String::trim)
+                .map(Integer::parseInt)
+                .toList();
     }
 
 

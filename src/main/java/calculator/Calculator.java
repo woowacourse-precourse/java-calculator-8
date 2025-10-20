@@ -1,5 +1,7 @@
 package calculator;
 
+import calculator.strategy.DelimiterStrategy;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -7,7 +9,21 @@ import java.util.List;
  */
 public class Calculator {
 
-    public int sum(List<Integer> numList){
+    private InputParser parser;
+    private String input;
+    public Calculator(String input) {
+        this.parser = new InputParser();
+        this.input = input;
+    }
+
+    private List<Integer> getNumbers(String input){
+        return parser.parseInput(input);
+    }
+
+
+    public int calc(){
+
+        List<Integer> numList = getNumbers(input);
         return numList.stream().mapToInt(Integer::intValue).sum();
     }
 }
