@@ -5,7 +5,8 @@ import calculator.Domain.UserInput;
 public class InputValidation {
 
     public void validateInput(String input) throws IllegalArgumentException{
-        if(input.startsWith("//")){
+        if(input.isEmpty()) return;
+        else if(input.startsWith("//")){
             if(input.indexOf("\\n") != 3) {
                 throw new IllegalArgumentException("올바르지 않은 입력입니다.");
             }

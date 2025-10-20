@@ -20,6 +20,7 @@ public class UserInputController {
     public UserInputDTO getUserInput(){
         InputView.printInputMessage();  //안내문 출력
         String userInput = Console.readLine();
+        if(userInput.isEmpty()) return new UserInputDTO("");
         inputValidation.validateInput(userInput);
         UserInputDTO userInputDTO = new UserInputDTO(userInput);
 

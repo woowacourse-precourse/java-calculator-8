@@ -35,7 +35,7 @@ public class UserInputService {
 
     public String[] parseNumbers(UserInput userInput, String regex){
         String input = userInput.getUserInput();
-
+        if(input.isEmpty()) return new String[0];
         if(input.startsWith("//")) input = input.substring(input.indexOf("\\n")+2);
         String[] splitNum = input.split(regex);
 
