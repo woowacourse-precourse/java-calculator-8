@@ -2,8 +2,8 @@
 
 1. 사용자의 문자열을 **입력**받는다.
 
-- [ ] `덧셈할 문자열을 입력해 주세요.` 시작 안내 문자열 출력한다.
-- [ ] 사용자로부터 입력 받는다. - `camp.nextstep.edu.missionutils.Console의 readLine()` 활용할 것
+- [x] `덧셈할 문자열을 입력해 주세요.` 시작 안내 문자열 출력한다.
+- [x] 사용자로부터 입력 받는다. - `camp.nextstep.edu.missionutils.Console의 readLine()` 활용할 것
 
 2. 사용자의 문자열에서 **구분자를 설정**한다.
 
