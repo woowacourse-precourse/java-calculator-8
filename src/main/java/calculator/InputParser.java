@@ -5,10 +5,10 @@ import java.util.List;
 
 public class InputParser {
 
-    private final static List<String> DEFAULT_DELIMITERS = List.of(":", ",");
-    private final static String STANDARD_DELIMITER = DEFAULT_DELIMITERS.get(0);
-    private final static String CUSTOM_DELIMITER_PREFIX = "//";
-    private final static String CUSTOM_DELIMITER_SUFFIX = "\\n";
+    private static final List<String> DEFAULT_DELIMITERS = List.of(":", ",");
+    private static final String STANDARD_DELIMITER = DEFAULT_DELIMITERS.get(0);
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     /**
      * 입력받은 문자열에서 숫자를 파싱하여 양수 리스트로 반환한다.

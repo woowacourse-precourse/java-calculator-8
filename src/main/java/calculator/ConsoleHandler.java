@@ -5,8 +5,8 @@ import java.util.List;
 
 public class ConsoleHandler {
 
-    private final static String INPUT_PROMPT = "덧셈할 문자열을 입력해 주세요.";
-    private final static String OUTPUT_PROMPT = "결과 : ";
+    private static final String INPUT_PROMPT = "덧셈할 문자열을 입력해 주세요.";
+    private static final String OUTPUT_PROMPT = "결과 : ";
     private final InputParser inputParser = new InputParser();
     private final Calculator calculator = new Calculator();
 
