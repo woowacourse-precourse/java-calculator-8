@@ -1,6 +1,6 @@
 package calculator;
 
-import java.util.Scanner;
+import camp.nextstep.edu.missionutils.Console;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -8,10 +8,9 @@ public class Application {
     static String input;
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         // 문자열 입력 받기
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        input = sc.nextLine();
+        input = Console.readLine();
         String delimiter = getDelimiter();
         int sum = add(delimiter);
 
