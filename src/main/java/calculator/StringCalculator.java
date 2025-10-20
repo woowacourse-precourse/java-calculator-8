@@ -11,28 +11,29 @@ public class StringCalculator {
         if (input.isEmpty()) {
             return 0;
         }
-        String[] numbers = parse(input);
-        return sum(numbers);
+        String[] numberTokens = parseNumbers(input);
+        return calculateSum(numberTokens);
     }
 
-    private int sum(String[] numbers) {
+    private int calculateSum(String[] numberTokens) {
         int sum = 0;
-        for (String numberString : numbers) {
-            validate(numberString);
-            sum += Integer.parseInt(numberString);
+        for (String numberToken : numberTokens) {
+            validateNumberFormat(numberToken);
+            int parsedNumber = Integer.parseInt(numberToken);
+            sum += parsedNumber;
         }
         return sum;
     }
 
-    private String[] parse(String input) {
+    private String[] parseNumbers(String input) {
         if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
-            return parseCustom(input);
+            return parseCustomDelimiter(input);
         } else {
             return input.split(",|:");
         }
     }
 
-    private String[] parseCustom(String input) {
+    private String[] parseCustomDelimiter(String input) {
 
         int delimiterEndIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
         if (delimiterEndIndex <= 2) {
@@ -48,7 +49,7 @@ public class StringCalculator {
         return numbersString.split(Pattern.quote(delimiter));
     }
 
-    private void validate(String numberString) {
+    private void validateNumberFormat(String numberString) {
         if (numberString.isEmpty()) {
             throw new IllegalArgumentException("구분자 사이에 빈 값이 있습니다.");
         }
