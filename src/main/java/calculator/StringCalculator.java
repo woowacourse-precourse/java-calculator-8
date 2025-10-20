@@ -23,15 +23,6 @@ public class StringCalculator {
         return Integer.parseInt(input);
     }
 
-    private int sum(String[] numbers) {
-        int total = 0;
-        for (String number : numbers) {
-            int num = Integer.parseInt(number);
-            validatePositive(num);
-            total += num;
-        }
-        return total;
-    }
 
     private int calculateWithCustomDelimiter(String input) {
         int endIndex = input.indexOf("\n");
