@@ -3,6 +3,8 @@ package calculator.model;
 import static calculator.exception.ErrorMessages.INVALID_CUSTOM_DELIMITER;
 
 import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * 문자열 계산기의 구분자를 나타내는 클래스
@@ -39,6 +41,8 @@ public class Separator {
     }
 
     public String toRegex() {
-        return String.join("|", delimiters);
+        return delimiters.stream()
+                .map(Pattern::quote) // 정규식 특수문자 자동 이스케이프
+                .collect(Collectors.joining("|"));
     }
 }
