@@ -12,10 +12,6 @@ public class DelimiterParser {
             delimiterEndIndex = input.indexOf("\\n");
         }
 
-        if (delimiterEndIndex == -1) {
-            throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
-        }
-
         return input.substring(2, delimiterEndIndex);
     }
 
@@ -26,9 +22,6 @@ public class DelimiterParser {
         if (delimiterEndIndex == -1) {
             delimiterEndIndex = input.indexOf("\\n");
             skipLength = 2;
-        }
-        if (delimiterEndIndex == -1) {
-            throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
         }
 
         return input.substring(delimiterEndIndex + skipLength);

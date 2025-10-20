@@ -13,4 +13,10 @@ public class InputValidator {
             throw new IllegalArgumentException("양수만 입력할 수 있습니다.");
         }
     }
+
+    public void validateCustomDelimiterFormat(String input) {
+        if (!input.contains("\n") && !input.contains("\\n")) {
+            throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
+        }
+    }
 }

@@ -19,6 +19,7 @@ public class StringCalculator {
         }
 
         if (parser.hasCustomDelimiter(input)) {
+            validator.validateCustomDelimiterFormat(input);
             return calculateWithCustomDelimiter(input);
         }
 
