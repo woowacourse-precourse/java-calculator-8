@@ -1,10 +1,14 @@
 package calculator.controller;
 
 import calculator.model.CalculatorValue;
+import calculator.model.CustomSeparatorFactory;
+import calculator.model.DefaultSeparatorFactory;
 import calculator.model.Numbers;
+import calculator.model.SeparatorFactory;
 import calculator.model.Separators;
 import calculator.view.InputView;
 import calculator.view.OutputView;
+import java.util.ArrayList;
 import java.util.List;
 
 public class CalculatorController {
@@ -27,7 +31,10 @@ public class CalculatorController {
     }
 
     private List<String> separate(CalculatorValue value) {
-        Separators separators = Separators.from(value);
+        List<SeparatorFactory> factories = new ArrayList<>();
+        factories.add(new DefaultSeparatorFactory());
+        factories.add(CustomSeparatorFactory.from(value));
+        Separators separators = Separators.from(factories);
         return separators.separate(value);
     }
 

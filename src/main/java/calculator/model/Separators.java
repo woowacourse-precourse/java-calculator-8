@@ -1,6 +1,5 @@
 package calculator.model;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -15,10 +14,7 @@ public class Separators {
         this.separators = separators;
     }
 
-    public static Separators from(CalculatorValue value) {
-        List<SeparatorFactory> factories = new ArrayList<>();
-        factories.add(new DefaultSeparatorFactory());
-        factories.add(CustomSeparatorFactory.from(value));
+    public static Separators from(List<SeparatorFactory> factories) {
         List<Separator> separators = mapToSeparators(factories);
         return new Separators(separators);
     }

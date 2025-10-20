@@ -15,7 +15,8 @@ class SeparatorsTest {
     void 커스텀_구분자가_없는_문자열을_분리합니다(String input, List<String> expected) {
         //given
         CalculatorValue value = CalculatorValue.from(input);
-        Separators separators = Separators.from(value);
+        List<SeparatorFactory> factories = createFactories(value);
+        Separators separators = Separators.from(factories);
 
         //when
         List<String> actual = separators.separate(value);
@@ -31,7 +32,8 @@ class SeparatorsTest {
     void 커스텀_구분자가_있는_문자열을_분리합니다(String input, List<String> expected) {
         //given
         CalculatorValue value = CalculatorValue.from(input);
-        Separators separators = Separators.from(value);
+        List<SeparatorFactory> factories = createFactories(value);
+        Separators separators = Separators.from(factories);
 
         //when
         List<String> actual = separators.separate(value);
@@ -59,6 +61,13 @@ class SeparatorsTest {
                         List.of("1", "2", "3")),
                 Arguments.arguments("//;^\\n1;2^3:4",
                         List.of("1", "2", "3", "4"))
+        );
+    }
+
+    private List<SeparatorFactory> createFactories(CalculatorValue value) {
+        return List.of(
+                new DefaultSeparatorFactory(),
+                CustomSeparatorFactory.from(value)
         );
     }
 }
