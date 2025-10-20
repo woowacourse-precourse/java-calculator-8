@@ -5,6 +5,15 @@ public class StringCalculator {
         if (input == null || input.isEmpty()) {
             return 0;
         }
-        return 0; // 일단 0 반환
+        
+        // 쉼표로 분리
+        String[] numbers = input.split(",");
+        int sum = 0;
+        
+        for (String number : numbers) {
+            sum += Integer.parseInt(number.trim());
+        }
+        
+        return sum;
     }
 }
