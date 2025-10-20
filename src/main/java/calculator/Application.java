@@ -12,28 +12,33 @@ public class Application {
         Application app = new Application();
         String result = app.calculate(input);
 
-        System.out.println("결과: " + result);
+        System.out.println("결과 : " + result);
 
     }
-        String calculate (String input) {
 
-            if (input == null || input.isEmpty()) {
-                return "0";
-            }
-
-
-            String delimiter = ",|:";
-
-
-            String[] numbers = input.split(delimiter);
-
-
-            int sum = 0;
-            for (String number : numbers) {
-                sum += Integer.parseInt(number);
-            }
-            return ""+sum;
-
+    String calculate(String input) {
+        if (input == null || input.isEmpty()) {
+            return "0";
         }
+
+        String delimiter = ",|:";
+        String[] numbers = input.split(delimiter);
+
+        int sum = 0;
+
+        for (String number : numbers) {
+            try {
+                int num = Integer.parseInt(number);
+                if (num < 0) {
+                    throw new IllegalArgumentException("음수를 사용할수 없습니다");
+                }
+                sum += num;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자만 입력가능합니다");
+            }
+        }
+            return "" + sum;
+
+    }
 }
 
