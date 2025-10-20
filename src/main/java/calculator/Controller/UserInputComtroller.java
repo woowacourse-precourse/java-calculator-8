@@ -1,0 +1,27 @@
+package calculator.Controller;
+
+import calculator.DTO.UserInputDTO;
+import calculator.Service.InputValidation;
+import calculator.Service.UserInputService;
+import calculator.View.InputView;
+import camp.nextstep.edu.missionutils.Console;
+
+public class UserInputComtroller {
+    private final UserInputService userInputService;
+    private final InputValidation inputValidation;
+
+    public UserInputComtroller(UserInputService userInputService, InputValidation inputValidation) {
+        this.userInputService = userInputService;
+        this.inputValidation = inputValidation;
+    }
+
+    public UserInputDTO getUserInput(){
+        InputView.printInputMessage();  //안내문 출력
+        String userInput = Console.readLine();
+        if(userInput.length() == 0) throw new IllegalStateException("아무것도 입력되지 않았습니다.");
+
+        UserInputDTO userInputDTO = new UserInputDTO(userInput);
+
+        return userInputDTO;
+    }
+}
