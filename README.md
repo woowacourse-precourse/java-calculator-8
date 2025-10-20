@@ -53,9 +53,9 @@
 ---
 
 ## 🚀 실행 방법
-1. 프로젝트 빌드  
+1. 프로젝트 빌드하는 법  
    ```bash
    ./gradlew clean build
-2. 프로젝트 실행
+2. 프로젝트 실행하는 법
    ```bash
    ./gradlew run
