@@ -53,6 +53,14 @@ public class TextParser {
         String customDelimiter = this.inputText.substring(2, 3);
         this.inputText = this.inputText.substring(5);
 
+        // 커스텀 구분자가 숫자인지 확인
+        try {
+            Integer.parseInt(customDelimiter);
+            throw new IllegalArgumentException("커스텀 구분자로 숫자는 지정할 수 없습니다.");
+        } catch (NumberFormatException e) {
+            // 정상 케이스
+        }
+
         // 구분자 list에 추가
         this.delimiters.add(customDelimiter);
     }
