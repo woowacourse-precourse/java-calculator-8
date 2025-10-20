@@ -11,25 +11,16 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요. ");
         String input = Console.readLine();
 
-        // 커스텀 구분자 확인하기
         String regex = "^//(.+)\\\\n([\\s\\S]*)";
         Matcher matcher = Pattern.compile(regex).matcher(input);
-        String[] tokens;
-        String delimeters = ",|:";
+        String delimiters = ",|:";
         if (matcher.find()) {
-            String customDelimeter = matcher.group(1);
-            if (customDelimeter.chars().anyMatch(Character::isDigit)) {
-                throw new IllegalArgumentException();
-            }
-            if (customDelimeter.equals("//")) {
-                throw new IllegalArgumentException();
-            }
-            delimeters += "|" + customDelimeter;
+            String customDelimiter = getCustomDelimiter(matcher);
             input = matcher.group(2);
-            System.out.println("customDelimeter = " + customDelimeter);
+            delimiters += "|" + customDelimiter;
         }
-        tokens = input.split(delimeters);
-        System.out.println("delimeters = " + delimeters);
+        String[] tokens = input.split(delimiters);
+        System.out.println("delimiters = " + delimiters);
         System.out.println("tokens = " + Arrays.stream(tokens).toList());
 
         // 잘못된 값 검증 & 숫자로 변환
@@ -51,5 +42,17 @@ public class Application {
 
         // 결과 출력하기
         System.out.println("결과 : " + sum);
+    }
+
+    private static String getCustomDelimiter(Matcher matcher) {
+        String customDelimiter = matcher.group(1);
+        if (customDelimiter.chars().anyMatch(Character::isDigit)) {
+            throw new IllegalArgumentException();
+        }
+        if (customDelimiter.equals("//")) {
+            throw new IllegalArgumentException();
+        }
+        System.out.println("customDelimiter = " + customDelimiter);
+        return customDelimiter;
     }
 }

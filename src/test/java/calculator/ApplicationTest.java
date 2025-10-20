@@ -65,6 +65,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 공백_커스텀_구분자_사용() {
+        assertSimpleTest(() -> {
+            run("// \\n1 2 3");
+            assertThat(output().contains("결과 : 6"));
+        });
+    }
+
+    @Test
     void 줄바꿈_커스텀_구분자_사용() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("//\\n\\n1\\n2\\n3"))
@@ -101,6 +109,14 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             run("");
             assertThat(output().contains("결과 : 0"));
+        });
+    }
+
+    @Test
+    void 단일_숫자_입력() {
+        assertSimpleTest(() -> {
+            run("1");
+            assertThat(output().contains("결과 : 1"));
         });
     }
 
