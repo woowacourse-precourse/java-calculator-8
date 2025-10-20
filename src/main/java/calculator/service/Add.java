@@ -51,6 +51,7 @@ public class Add {
         int nl = s.indexOf('\n');
         if (nl >= 0) {
             String header = s.substring(2, nl);
+            char d = isVaildDelimeter(header);
             Pattern p = Pattern.compile(Pattern.quote(header));
             String body = s.substring(nl + 1);
             return new Parsed(body, p);
@@ -58,6 +59,7 @@ public class Add {
         int end = s.indexOf("\\n");
         if (end >= 0) {
             String header = s.substring(2, end);
+            char d = isVaildDelimeter(header);
             Pattern p = Pattern.compile(Pattern.quote(header));
             String body = s.substring(end + 2);
             return new Parsed(body, p);
