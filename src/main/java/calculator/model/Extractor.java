@@ -7,6 +7,7 @@ public class Extractor {
     private static final String[] STANDARD_DELIMITERS = {",", ":"};
     private static final String CUSTOM_DELIMITER_START_POINT = "//";
     private static final String CUSTOM_DELIMITER_END_POINT = "\\n";
+    private static final String SPLIT_POINT = "\\\\n";
     private static final int DELIMITER_POSITION_INDEX = 0;
     private static final int EXPRESSION_POSITION_INDEX = 1;
 
@@ -36,13 +37,12 @@ public class Extractor {
 
     private String extractCustomDelimiter(String expression) {
         expression = expression.replace(CUSTOM_DELIMITER_START_POINT, "");
-        String[] splitParts = expression.split(CUSTOM_DELIMITER_END_POINT);
+        String[] splitParts = expression.split(SPLIT_POINT);
         customDelimiter = splitParts[DELIMITER_POSITION_INDEX];
         return splitParts[EXPRESSION_POSITION_INDEX];
     }
 
     private String[] tokenizeExpression(String expression) {
-        ;
         String delimiter;
         if (customDelimiter==null) {
             delimiter = String.join("|", STANDARD_DELIMITERS);
