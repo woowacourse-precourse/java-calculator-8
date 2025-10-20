@@ -119,7 +119,7 @@ class InputParserTest {
 
         assertThatThrownBy(parser::parseAndCompute)
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("음수는 입력할 수 없습니다");
+                .hasMessageContaining("양수만 입력할 수 있습니다.");
     }
 
     @Test
@@ -134,14 +134,13 @@ class InputParserTest {
     }
 
     @Test
-    @DisplayName("연속된 구분자를 처리한다")
+    @DisplayName("연속된 구분자를 처리하지 않는다")
     void 연속_구분자_테스트() {
         ParseContext context = new ParseContext(new InputRecord("1,,2"));
         InputParser parser = new InputParser(context, numberParser);
 
-        int result = parser.parseAndCompute();
-
-        assertThat(result).isEqualTo(3);
+        assertThatThrownBy(parser::parseAndCompute)
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test

@@ -57,9 +57,10 @@ class NumberValidatorTest {
 
     @Test
     @DisplayName("0은 예외를 발생시키지 않는다")
-    void 영_검증_테스트() {
-        assertThatCode(() -> validator.validate(0))
-                .doesNotThrowAnyException();
+    void 영_예외_테스트() {
+        assertThatThrownBy(() -> validator.validate(0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("양수만 입력할 수 있습니다.");
     }
 
     @Test
@@ -67,6 +68,6 @@ class NumberValidatorTest {
     void 음수_예외_테스트() {
         assertThatThrownBy(() -> validator.validate(-1))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("음수는 입력할 수 없습니다");
+                .hasMessageContaining("양수만 입력할 수 있습니다.");
     }
 }

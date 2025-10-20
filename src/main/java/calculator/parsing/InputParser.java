@@ -13,7 +13,7 @@ public class InputParser {
     }
 
     private String getRegex() {
-        return "[" + parseContext.regexRecord().regex() + "]";
+        return parseContext.regexRecord().regex();
     }
 
     public int parseAndCompute() {
@@ -23,13 +23,22 @@ public class InputParser {
             return 0;
         }
 
-        int result = Arrays.stream(raw.split(getRegex()))
+        String[] tokens = raw.split(getRegex());
+        validateTokens(tokens);
+
+        return Arrays.stream(tokens)
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .mapToInt(numberParser::parse)
                 .sum();
-
-        return result;
     }
 
+    private void validateTokens(String[] tokens) {
+        for (int i = 0; i < tokens.length; i++) {
+            String token = tokens[i].trim();
+            if (token.isEmpty() && i != 0 && i != tokens.length - 1) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
+        }
+    }
 }
