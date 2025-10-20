@@ -6,7 +6,7 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         // 사용자 입력
-        String s= Console.readLine();
+        String s= "//;\\n-1;2;3";
 
         // 정규표현식 지정
         String regex = null;
@@ -14,10 +14,10 @@ public class Application {
 
         // 커스텀 구분자 입력되었는지 확인
         if (s.startsWith("//")){
-            int endIdx = s.indexOf("\n"); // 커스텀 구분자 지정 마지막 부분의 인덱스
+            int endIdx = s.indexOf("n"); // 커스텀 구분자 지정 마지막 부분의 인덱스
 
-            if(endIdx > 2){ // "//;\n"의 형식이 맞는지 확인
-                customDelimiter = s.substring(2, endIdx);
+            if(endIdx > 3){ // "//;\n"의 형식이 맞는지 확인
+                customDelimiter = s.substring(2, endIdx-1);
                 regex = ",|:|" + customDelimiter;
                 s = s.substring(endIdx + 1); // 커스텀 문자 입력 부분 제외하고 원본 문자열 변경
             }else {
@@ -44,5 +44,4 @@ public class Application {
 
         System.out.println("결과 : " + result);
     }
-
 }
