@@ -30,7 +30,9 @@ public class Application {
         float sum = 0;
         for (String part : parts) {
             if (part.isEmpty()) continue;
-
+            if (!part.matches("\\d+(\\.\\d+)?")) {
+                throw new IllegalArgumentException("Invalid input");
+            }
             sum += Float.parseFloat(part);
         }
 
