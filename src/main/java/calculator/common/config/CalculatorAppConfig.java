@@ -1,8 +1,9 @@
 package calculator.common.config;
 
+import calculator.common.delimiter.DelimiterResolver;
 import calculator.controller.CalculatorApplication;
 import calculator.model.service.StringAddCalculator;
-import calculator.common.StringSplitter;
+import calculator.common.delimiter.StringSplitter;
 import calculator.model.service.ExpressionCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
@@ -35,6 +36,10 @@ public final class CalculatorAppConfig {
     }
 
     private StringSplitter getStringSplitter() {
-        return new StringSplitter();
+        return new StringSplitter(getDelimiterResolver());
+    }
+
+    private DelimiterResolver getDelimiterResolver() {
+        return new DelimiterResolver();
     }
 }
