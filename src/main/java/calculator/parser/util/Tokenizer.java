@@ -1,5 +1,8 @@
 package calculator.parser.util;
 
+import calculator.exception.ExceptionUtils;
+import calculator.exception.IllegalArgumentExceptionEnum;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -19,22 +22,23 @@ public class Tokenizer {
     private String removeCustomDelimiterInfo(String expression) {
         if (expression == null || expression.isEmpty()) return expression;
 
-        String s = expression.replace("\r\n", "\n"); // CRLF → LF
-
-        while (true) {
+        String s = expression.replace("\r\n", "\n");
+        int cursor = 0;
+        while (cursor <= s.length() - delimiterPrefix.length()
+                && s.startsWith(delimiterPrefix, cursor)) {
             int start = s.indexOf(delimiterPrefix);
             if (start == -1) break;
 
-            int lfEnd  = s.indexOf("\n",  start + delimiterPrefix.length()); // 실제 개행
-            int litEnd = s.indexOf("\\n", start + delimiterPrefix.length()); // 리터럴 \n
+            int lfEnd  = s.indexOf("\n",  start + delimiterPrefix.length());
+            int litEnd = s.indexOf("\\n", start + delimiterPrefix.length());
 
             int end, addLen;
             if (lfEnd != -1 && (litEnd == -1 || lfEnd < litEnd)) {
-                end = lfEnd;  addLen = 1;  // '\n'
+                end = lfEnd;  addLen = 1;
             } else if (litEnd != -1) {
-                end = litEnd; addLen = 2;  // "\\n"
+                end = litEnd; addLen = 2;
             } else {
-                break; // 끝 토큰을 못 찾음 → 더 이상 제거하지 않음
+                break;
             }
 
             s = s.substring(0, start) + s.substring(end + addLen);
@@ -46,6 +50,9 @@ public class Tokenizer {
         if (expression == null || expression.isEmpty()) return new ArrayList<>();
 
         String body = removeCustomDelimiterInfo(expression);
+        if(body.contains(delimiterPrefix)) {
+            ExceptionUtils.throwIllegalArgumentException(IllegalArgumentExceptionEnum.INVALID_CHARACTER);
+        }
 
         List<String> parts = new ArrayList<>();
 
