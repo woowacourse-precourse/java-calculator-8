@@ -6,6 +6,20 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
-        System.out.println("결과 : " + input);
+        int result = add(input);
+        System.out.println("결과 : " + result);
+    }
+
+    private static int add(String input) {
+        if (input == null || input.isBlank()) {
+            return 0;
+        }
+
+        String[] numbers = input.split("[,:]");
+        int sum = 0;
+        for (String number : numbers) {
+            sum += Integer.parseInt(number);
+        }
+        return sum;
     }
 }
