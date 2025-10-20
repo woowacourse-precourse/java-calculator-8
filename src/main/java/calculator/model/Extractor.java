@@ -19,8 +19,7 @@ public class Extractor {
 
         List<Integer> numbers = new ArrayList<>();
         for (String token : expressionTokens) {
-            int number = isNumber(token);
-            isPositiveNumber(number);
+            int number = convertToNumber(token);
             numbers.add(number);
         }
 
@@ -50,6 +49,14 @@ public class Extractor {
             delimiter = customDelimiter;
         }
         return expression.split(delimiter);
+    }
+
+    private int convertToNumber(String token){
+        if (token.isEmpty()) return 0;
+
+        int number = isNumber(token);
+        isPositiveNumber(number);
+        return number;
     }
 
     private Integer isNumber(String token) {
