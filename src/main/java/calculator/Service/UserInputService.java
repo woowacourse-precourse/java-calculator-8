@@ -35,7 +35,6 @@ public class UserInputService {
     }
 
     public String[] parseNumbers(UserInput userInput, String regex){
-        double sum = 0;
         String input = userInput.getUserInput();
 
         if(input.startsWith("//")) input.substring(input.indexOf("\n")+2);
@@ -44,4 +43,12 @@ public class UserInputService {
         return splitNum;
     }
 
+    public Double addNumbers(String[] splitNum){
+        double sum = 0;
+
+        for(String nums : splitNum){
+            sum += Double.parseDouble(nums);
+        }
+        return sum;
+    }
 }
