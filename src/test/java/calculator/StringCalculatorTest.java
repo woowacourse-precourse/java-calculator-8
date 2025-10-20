@@ -30,5 +30,30 @@ class StringCalculatorTest {
         assertEquals(6, sum);
     }
 
+    @Test
+    void 콜론_구분자_합산() {
+        // given
+        String input = "1:2:3";
+
+        // when
+        int sum = StringCalculator.add(input);
+
+        // then
+        assertEquals(6, sum);
+    }
+
+    @Test
+    void 혼합_구분자_합산() {
+
+        // given
+        String input = "1,2:3";
+
+        // when
+        int sum = StringCalculator.add(input);
+
+        // then
+        assertEquals(6, sum);
+    }
+
 
 }
