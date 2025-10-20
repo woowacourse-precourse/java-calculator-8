@@ -19,11 +19,9 @@ public class Application {
         }
 
 
-        int sum = 0;
-        for (int number : numbers) {
-            sum += number;
-        }
+        Calculator calculator = new Calculator();
+        int result = calculator.sum(numbers);
 
-        System.out.println("결과 : " + sum);
+        System.out.println("결과 : " + result);
     }
 }
