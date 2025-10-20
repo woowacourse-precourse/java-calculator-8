@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 public class Application {
 
-    private static final String DEFAULT_DELIMITERS = ",|:"; // 기본 구분자
+    private static final String DEFAULT_DELIMITERS = "[,:]"; // 기본 구분자
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
