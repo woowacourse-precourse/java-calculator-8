@@ -20,11 +20,19 @@ public class DelimiterExtractor {
             return Delimiter.from(DEFAULT_DELIMITER);
         }
 
+        String header = getHeader(expression);
+        List<String> delimiters = extractDelimiters(header);
+
+        return Delimiter.from(String.join("|", delimiters));
+    }
+
+    private static String getHeader(String expression) {
         String normalized = expression.replace("\\n", "\n");
         String[] parts = normalized.split("\n", 2);
+        return parts[0].substring(2);
+    }
 
-        String header = parts[0].substring(2);
-
+    private static List<String> extractDelimiters(String header) {
         List<String> delimiters = new ArrayList<>();
         Matcher matcher = Pattern.compile(REGEX).matcher(header);
 
@@ -36,21 +44,21 @@ public class DelimiterExtractor {
             delimiters.add(Pattern.quote(header));
         }
 
-        return Delimiter.from(String.join("|", delimiters));
+        return delimiters;
     }
 
     public static String getOperandPart(String expression) {
-        if (expression.startsWith("//")) {
-            String normalized = expression.replace("\\n", "\n");
-            String[] parts = normalized.split("\n", 2);
-
-            if (parts.length < 2) {
-                throw new IllegalArgumentException();
-            }
-
-            return parts[1];
+        if (!expression.startsWith("//")) {
+            return expression;
         }
 
-        return expression;
+        String normalized = expression.replace("\\n", "\n");
+        String[] parts = normalized.split("\n", 2);
+
+        if (parts.length < 2) {
+            throw new IllegalArgumentException();
+        }
+
+        return parts[1];
     }
 }
