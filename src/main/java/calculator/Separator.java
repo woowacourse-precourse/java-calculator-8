@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.Objects;
+
 public class Separator {
     private final char value;
 
@@ -16,5 +18,19 @@ public class Separator {
         if (Character.isDigit(value)) {
             throw new IllegalArgumentException("숫자는 구분자가 될 수 없습니다.");
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Separator separator = (Separator) o;
+        return value == separator.value;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(value);
     }
 }
