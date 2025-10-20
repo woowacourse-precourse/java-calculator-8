@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import static calculator.CustomSeparatorHandler.*;
@@ -9,7 +11,7 @@ public class OperandExtractor {
 
     private static String separator = ",|;";
 
-    public static void extractOperand (String input) {
+    public static List<Integer> extractOperand (String input) {
         if(hasCustomSeparator(input)) {
             String customSeparator = getCustomSeparator(input);
             addCustomSeparator(customSeparator);
@@ -17,6 +19,7 @@ public class OperandExtractor {
         }
 
         validateOperands(input);
+        return splitOperandsAndConvertToInteger(input);
     }
 
 
@@ -32,4 +35,12 @@ public class OperandExtractor {
         if(!pattern.matcher(operands).matches())
             throw new IllegalArgumentException("구분자 앞 뒤로 숫자가 있지 않거나 피연산자가 숫자가 아닙니다");
     }
+
+    private static List<Integer> splitOperandsAndConvertToInteger(String input) {
+        String[] operands = input.split(separator);
+        return Arrays.stream(operands)
+                .map(Integer::parseInt)
+                .toList();
+    }
+
 }
