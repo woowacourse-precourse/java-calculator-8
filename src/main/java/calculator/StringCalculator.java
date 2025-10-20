@@ -40,7 +40,11 @@ public class StringCalculator {
         int result = 0;
         for (String number : numbers) {
             if (!number.isEmpty()) {
-                result += Integer.parseInt(number);
+                int value = Integer.parseInt(number);
+                if (value < 0) {
+                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                }
+                result += value;
             }
         }
         return result;
