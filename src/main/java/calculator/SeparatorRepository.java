@@ -7,13 +7,17 @@ public class SeparatorRepository {
     private final Set<String> separators;
 
     SeparatorRepository() {
-        separators = new HashSet<>();
-        separators.add(",");
-        separators.add(";");
+        this.separators = new HashSet<>();
+        this.separators.add(",");
+        this.separators.add(":");
     }
 
     public boolean checkingSeparator(String separator) {
         return separators.contains(separator);
+    }
+
+    public void setSeparators(String separator) {
+        this.separators.add(separator);
     }
 
 }
