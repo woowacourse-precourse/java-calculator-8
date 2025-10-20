@@ -6,7 +6,7 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         // 사용자 입력
-        String s= "//;\\n-1;2;3";
+        String s= Console.readLine();
 
         // 정규표현식 지정
         String regex = null;
