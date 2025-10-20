@@ -14,6 +14,7 @@ public class CalculatorController {
     public void run() {
         try {
             String input = inputView.readInput();
+
             validator.validate(input); // 1. 기본 유효성 검사
             String[] numbers = validator.validateDelimiter(input); // 2. 구분자 유효성 검사
             validator.validateNumbers(numbers); // 3. 숫자 유효성 검사
@@ -23,8 +24,8 @@ public class CalculatorController {
 
             // 출력 로직 추가
             outputView.printResult(result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            throw new IllegalArgumentException("유효성 검사 실패: " + e.getMessage(), e);
         }
 
     }

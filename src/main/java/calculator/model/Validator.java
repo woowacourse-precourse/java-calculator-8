@@ -87,6 +87,9 @@ public class Validator {
 
         String[] cleaned = copiedInput.split(splitPattern);
 
+        if (cleaned.length == 1 && cleaned[0].isEmpty()) {
+            return new String[0];
+        }
         for (String part : cleaned) {
             if (!part.matches("\\d+")) { // 숫자가 아닌 경우
                 throw new IllegalArgumentException("커스텀 구분자, 기본 구분자, 숫자 외 문자가 포함되어 있습니다.");
