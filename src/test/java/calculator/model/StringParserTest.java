@@ -17,4 +17,12 @@ class StringParserTest {
         assertThat(parser.parse("1,2:3")).containsExactly(1, 2, 3);
         assertThat(parser.parse("0,10:20")).containsExactly(0, 10, 20);
     }
+
+    @Test
+    void custom_single_char_delimiter_parsing() {
+        var parser = new StringParser();
+
+        assertThat(parser.parse("//;\n1;2;3"))
+                .containsExactly(1, 2, 3);
+    }
 }
