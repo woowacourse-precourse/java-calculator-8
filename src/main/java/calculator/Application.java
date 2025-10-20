@@ -9,7 +9,7 @@ public class Application {
         String s = Console.readLine();
         Calculator calculator = new Calculator();
         int result = calculator.str(s);
-        System.out.println(result);
+        System.out.println("결과 : " + result);
         // TODO: 프로그램 구현
     }
 }

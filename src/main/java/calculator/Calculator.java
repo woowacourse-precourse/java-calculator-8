@@ -8,9 +8,9 @@ public class Calculator {
         }
         String delimiter = "[,:]";
         if (a.startsWith("//")) {
-            int index = a.indexOf("\\n");
-            delimiter = a.substring(2, index);
-            a = a.substring(index + 1);
+            int index = a.indexOf("n");
+            delimiter = a.substring(2, index-1);
+            a = a.substring(index +1);
         }
         for (String b : a.split(delimiter)) {
             int c = Integer.parseInt(b);
