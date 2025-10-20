@@ -12,6 +12,10 @@ public class TextParser {
     public int[] parseNumbers(String inputText) {
         this.inputText = inputText;
 
+        if (this.inputText.trim().isEmpty() || this.inputText == null) {
+            return new int[]{0};
+        }
+
         // 커스텀 구분자 추출
         extractCustomDelimiter();
 
