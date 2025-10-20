@@ -16,7 +16,7 @@ public class Application {
         // 쉼표 또는 콜론으로 분리
         String[] numbers = input.split("[,:]");
 
-        // 숫자 변환 및 합계 계산
+        // 모든 숫자의 합 계산
         int sum = 0;
         for (String number : numbers) {
             sum += Integer.parseInt(number.trim());
