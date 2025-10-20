@@ -22,7 +22,7 @@ public class UserInputService {
     public void parseCustomDelimiter(UserInput userInput) {
         if (containsCustomDelimiter(userInput)) {
             String input = userInput.getUserInput();
-            String customDelimiter = input.substring(input.indexOf("//" + 2), input.indexOf("\\n"));
+            String customDelimiter = input.substring(input.indexOf("//") + 2, input.indexOf("\\n"));
             userInput.addDelimiter(customDelimiter);
         }
     }
