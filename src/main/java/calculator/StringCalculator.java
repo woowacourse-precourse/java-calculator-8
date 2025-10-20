@@ -6,8 +6,17 @@ public class StringCalculator {
             return 0;
         }
         
-        // 쉼표와 콜론으로 분리
-        String[] numbers = input.split("[,:]");
+        String delimiter = "[,:]";
+        String numbersString = input;
+        
+        // 커스텀 구분자 처리
+        if (input.startsWith("//")) {
+            int delimiterEndIndex = input.indexOf("\n");
+            delimiter = input.substring(2, delimiterEndIndex);
+            numbersString = input.substring(delimiterEndIndex + 1);
+        }
+        
+        String[] numbers = numbersString.split(delimiter);
         int sum = 0;
         
         for (String number : numbers) {
