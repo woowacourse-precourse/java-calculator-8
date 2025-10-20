@@ -3,6 +3,11 @@ package calculator;
 public class StringCalculator {
 
     public int calculate(String input) {
-        return 0;
+
+        if (input.isEmpty()) {
+            return 0;
+        }
+
+        return Integer.parseInt(input);
     }
 }

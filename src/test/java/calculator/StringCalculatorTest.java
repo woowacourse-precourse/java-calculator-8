@@ -17,4 +17,17 @@ class StringCalculatorTest {
         // then
         assertThat(result).isEqualTo(0);
     }
+
+    @Test
+    void 입력이_하나라면_그_숫자를_반환한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "1";
+
+        // when
+        int result = calculator.calculate(input);
+
+        // then
+        assertThat(result).isEqualTo(1);
+    }
 }
