@@ -17,7 +17,7 @@ public class CalculatorController {
     /**
      * 컨트롤러 생성자.
      *
-     * @param ioHandler 입출력을 담당할 핸들러
+     * @param ioHandler  입출력을 담당할 핸들러
      * @param calculator 계산을 담당할 계산기
      */
     public CalculatorController(IOHandler ioHandler, Calculator calculator) {
