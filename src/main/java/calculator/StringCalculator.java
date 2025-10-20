@@ -1,13 +1,29 @@
 package calculator;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class StringCalculator {
     private static final String DEFAULT_DELIMITER = ",|:";
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\n(.*)", Pattern.DOTALL);
 
     public int calculate(String input) {
         if (input == null || input.isEmpty()) {
             return 0;
         }
-        String[] tokens = split(input, DEFAULT_DELIMITER);
+
+        String delimiter = DEFAULT_DELIMITER;
+        String numbersString = input;
+
+        if (input.startsWith("//")) {
+            Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
+            if (matcher.find()) {
+                delimiter = Pattern.quote(matcher.group(1));
+                numbersString = matcher.group(2);
+            }
+        }
+
+        String[] tokens = split(numbersString, delimiter);
         return sum(tokens);
     }
 
@@ -19,7 +35,7 @@ public class StringCalculator {
         int result = 0;
         for (String number : numbers) {
             if (!number.isEmpty()) {
-                result += Integer.parseInt(number); // 음수/비숫자 검증은 이후 단계
+                result += Integer.parseInt(number);
             }
         }
         return result;
