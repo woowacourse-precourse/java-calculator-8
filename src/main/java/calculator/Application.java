@@ -7,6 +7,12 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
+        // 종료
+        if (input.equals("종료")) {
+            System.out.println("계산기를 종료합니다.");
+            return;
+        }
+
         String delimiter = ",|:";
         String numbers="";
 
