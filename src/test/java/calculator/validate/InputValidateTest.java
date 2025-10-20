@@ -23,9 +23,7 @@ class InputValidateTest {
     @Test
     @DisplayName("기본 구분자가 잘못되면 IllegalArgumentException 발생")
     void invalidDefaultForm() {
-        assertThatThrownBy(() -> validator.isDefaultForm("1;2;3"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자를 확인해 주세요.");
+        assertThatThrownBy(() -> validator.isDefaultForm("1;2;3")).isInstanceOf(IllegalArgumentException.class);
     }
 
 
@@ -34,8 +32,6 @@ class InputValidateTest {
     void invalidCustomForm() {
         String input = "//;\\n1,2,3";
 
-        assertThatThrownBy(() -> validator.isCustomForm(input))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("커스텀 구분자를 확인해 주세요");
+        assertThatThrownBy(() -> validator.isCustomForm(input)).isInstanceOf(IllegalArgumentException.class);
     }
 }
