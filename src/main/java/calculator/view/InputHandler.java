@@ -2,8 +2,6 @@ package calculator.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.Scanner;
-
 public class InputHandler {
 
     public String getInput(){
