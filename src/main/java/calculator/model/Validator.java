@@ -53,15 +53,18 @@ public class Validator {
         return null;
     }
 
-    // Delimiter(3) : 커스텀 구분자 외 다른 구분자가 포함되어 있는지 검사
+    // Delimiter(3) : 커스텀 구분자 외 기본 구분자가 포함되어 있는지 검사
     public void validateMixedDelimiters(String input, String customDelimiter) {
         String notCustomDelimiterSection = input.substring(input.indexOf("\n") + 1); // 커스텀 구분자 선언부를 제외한 나머지 부분
 
-        String[] defaultDelimiters = {",", ":"};
-        for (String delimiter : defaultDelimiters) {
-            if (notCustomDelimiterSection.contains(delimiter)) {
-                throw new IllegalArgumentException("커스텀 구분자 외에 다른 구분자가 포함되어 있습니다.");
+        // 커스텀 구분자 전부 제거
+        String[] cleaned = notCustomDelimiterSection.split(customDelimiter);
+
+        for (String part : cleaned) {
+            if (part.contains(",") || part.contains(":")) {
+                throw new IllegalArgumentException("커스텀 구분자 외 다른 구분자가 포함되어 있습니다.");
             }
         }
     }
+
 }
