@@ -1,11 +1,23 @@
 package calculator;
+
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
-        int answer = Calculator.add(input);
-        System.out.println("결과 : " + answer);
+        String first = Console.readLine();
+
+        String input = first;
+        if (first != null && first.contains("\\n")) {
+            input = first.replace("\\n", "\n");
+        }
+
+        else if (first != null && first.startsWith("//")) {
+            String numbers = Console.readLine();
+            input = first + "\n" + (numbers == null ? "" : numbers);
+        }
+
+        int result = Calculator.add(input);
+        System.out.println("결과 : " + result);
     }
 }
