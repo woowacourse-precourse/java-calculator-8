@@ -42,7 +42,9 @@ public class Delimiter {
         if (delimiter.isEmpty()) {
             return false;
         }
-        Set<String> reservedFormat = new HashSet<>(List.of("//", "\\n"));
+        if (delimiter.chars().anyMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("숫자가 포함된 커스텀 구분자는 등록할 수 없습니다.");
+        }
         return true;
     }
 
