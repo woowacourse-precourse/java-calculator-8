@@ -32,6 +32,46 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 커스텀_구분자_사용_1() {
+        assertSimpleTest(() -> {
+            run("//;\\n1");
+            assertThat(output()).contains("결과 : 1");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_사용_2() {
+        assertSimpleTest(() -> {
+            run("//123\\n312351231212323");
+            assertThat(output()).contains("결과 : 43");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_사용_3() {
+        assertSimpleTest(() -> {
+            run("//\\n");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_사용_4() {
+        assertSimpleTest(() -> {
+            run("//\\n111");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_사용_5() {
+        assertSimpleTest(() -> {
+            run("//!\\n1:2,3!100");
+            assertThat(output()).contains("결과 : 106");
+        });
+    }
+
 //    @Test
 //    void 커스텀_구분자_사용() {
 //        assertSimpleTest(() -> {
