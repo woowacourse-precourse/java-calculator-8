@@ -46,13 +46,21 @@ public class Application {
 
     private static String getCustomDelimiter(Matcher matcher) {
         String customDelimiter = matcher.group(1);
-        if (customDelimiter.chars().anyMatch(Character::isDigit)) {
-            throw new IllegalArgumentException();
-        }
+        checkOnlyWithChars(customDelimiter);
+        checkForbiddenDelimiter(customDelimiter);
+        System.out.println("customDelimiter = " + customDelimiter);
+        return customDelimiter;
+    }
+
+    private static void checkForbiddenDelimiter(String customDelimiter) {
         if (customDelimiter.equals("//")) {
             throw new IllegalArgumentException();
         }
-        System.out.println("customDelimiter = " + customDelimiter);
-        return customDelimiter;
+    }
+
+    private static void checkOnlyWithChars(String customDelimiter) {
+        if (customDelimiter.chars().anyMatch(Character::isDigit)) {
+            throw new IllegalArgumentException();
+        }
     }
 }
