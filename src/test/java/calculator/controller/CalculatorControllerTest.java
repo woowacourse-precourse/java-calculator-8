@@ -119,6 +119,22 @@ class CalculatorControllerTest {
                 .isExactlyInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    @DisplayName("커스텀 구분자와 기본 구분자를 함께 사용한다")
+    void useCustomAndDefaultDelimiters() {
+        // given
+        String input = "//;\\n3;1,2";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when
+        controller.run();
+
+        // then
+        assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
+    }
+
     // 테스트를 위한 가짜 IOHandler 구현체
     private static class MockIOHandler implements IOHandler {
         private final String input;
