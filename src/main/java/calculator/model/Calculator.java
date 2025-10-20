@@ -8,7 +8,6 @@ public class Calculator {
         for (int i = 0; i < numbers.size(); i++) {
             sum+=numbers.get(i);
         }
-        System.out.println(sum);
         return sum;
     }
 }
