@@ -39,8 +39,15 @@ public class TextParser {
     }
 
     private void extractCustomDelimiter() {
-        if (!(this.inputText.startsWith("//")) || !(this.inputText.indexOf("\\n") == 3)) {
+        // 커스텀 구분자가 없는 경우 종료
+        if (!this.inputText.startsWith("//")) {
             return;
+        }
+
+        int newLineIndex = this.inputText.indexOf("\\n");
+
+        if (newLineIndex == -1 || newLineIndex != 3) {
+            throw new IllegalArgumentException("잘못된 커스텀 구분자 지정 문법입니다.");
         }
         // 커스텀 구분자를 splice하고 입력값의 prefix(구분자 지정) 제거
         String customDelimiter = this.inputText.substring(2, 3);
