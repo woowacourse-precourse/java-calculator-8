@@ -34,9 +34,20 @@ public class InputParser {
     private List<Integer> convertToInteger(String[] numbers) {
         return Arrays.stream(numbers)
                 .map(String::trim)
-                .map(Integer::parseInt)
+                .map(this::parseAndValidate)
                 .toList();
     }
 
+    private Integer parseAndValidate(String numString) {
+        try {
+            int number = Integer.parseInt(numString);
+            if(number < 0){
+                throw new IllegalArgumentException("음수 입력 불가");
+            }
+            return number;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값 포함");
+        }
+    }
 
 }

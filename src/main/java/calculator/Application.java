@@ -9,9 +9,7 @@ public class Application {
         String input = Console.readLine();
 
         Calculator calculator = new Calculator(input);
-
         int res = calculator.calc();
-
 
         System.out.println("결과 : " + res);
     }
