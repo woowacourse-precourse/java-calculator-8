@@ -14,7 +14,7 @@ public class Application {
 
         if (matcher.find()) {
             String splitter = matcher.group(1).trim();
-            if(splitter.isEmpty()) {
+            if (splitter.isEmpty()) {
                 throw new IllegalArgumentException("splitter.empty");
             }
             return splitter;
@@ -23,26 +23,26 @@ public class Application {
     }
 
     private static List<Integer> findNumbers(String input, String customSplitter) {
-       String numbersPart = input.replaceAll("//.*?\\\\n", "");
+        String numbersPart = input.replaceAll("//.*?\\\\n", "");
 
-       if (numbersPart.isEmpty()) {
-           return List.of(0);
-       }
+        if (numbersPart.isEmpty()) {
+            return List.of(0);
+        }
 
-       String[] split;
+        String[] split;
 
-       if (customSplitter != null) {
-           split = numbersPart.split(Pattern.quote(customSplitter));
-       } else {
-           split = numbersPart.replaceAll(":", ",").split(",");
-       }
+        if (customSplitter != null) {
+            split = numbersPart.split(Pattern.quote(customSplitter));
+        } else {
+            split = numbersPart.replaceAll(":", ",").split(",");
+        }
 
-       List<Integer> list = new ArrayList<>();
-       for (String string : split) {
-           Integer apply = getInteger(string);
-           list.add(apply);
-       }
-       return list;
+        List<Integer> list = new ArrayList<>();
+        for (String string : split) {
+            Integer apply = getInteger(string);
+            list.add(apply);
+        }
+        return list;
     }
 
     private static Integer getInteger(String string) {
@@ -53,7 +53,7 @@ public class Application {
 
         int i;
 
-        try{
+        try {
             i = Integer.parseInt(string);
         } catch (Exception e) {
             throw new IllegalArgumentException("splitNumber.parse.fail");
