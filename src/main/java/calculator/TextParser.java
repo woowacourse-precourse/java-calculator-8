@@ -14,7 +14,7 @@ public class TextParser {
     public int[] parseNumbers(String inputText) {
         this.inputText = inputText;
 
-        if (this.inputText.trim().isEmpty() || this.inputText == null) {
+        if (this.inputText == null || this.inputText.trim().isEmpty()) {
             return new int[]{0};
         }
 
