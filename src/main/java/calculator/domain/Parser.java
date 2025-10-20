@@ -13,6 +13,43 @@ public class Parser {
         requirement = new HashSet<>();
         requirement.add(",");
         requirement.add(":");
+
+        // 커스텀 구분자 추가
+        addRequirement();
+    }
+
+    public void addRequirement() {
+        if (input.startsWith("//")) {
+            input = input.replace("\\n", "\n");
+
+            String[] parts = input.split("\n", 2);
+
+            // \n이 없거나 2개 이상이라 header / body로 나눠지지 않는 경우
+            if (parts.length != 2) {
+                throw new IllegalArgumentException();
+            }
+
+            String header = parts[0];
+            String body = parts[1];
+
+            // 커스텀 구분자 값이 올바르지 않은 경우
+            // //X가 아닌경우
+            if (header.length() != 3) {
+                throw new IllegalArgumentException();
+            }
+
+            // 구분자 값이 숫자인 경우
+            if (Character.isDigit(header.charAt(2))) {
+                throw new IllegalArgumentException();
+            }
+
+            // 헤더는 requirement 추가
+            char customRequirement = header.charAt(2);
+            requirement.add(String.valueOf(customRequirement));
+
+            // input은 업데이트
+            input = body;
+        }
     }
 
     public List<String> parseInput() throws IllegalArgumentException{
