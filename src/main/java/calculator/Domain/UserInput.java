@@ -1,10 +1,12 @@
 package calculator.Domain;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class UserInput {
     private String userInput;
-    private List<String> delimiters;
+    private List<String> delimiters = Arrays.asList(",",":");   //기본 구분자 삽입
 
     public String getUserInput() {
         return userInput;
@@ -20,5 +22,9 @@ public class UserInput {
 
     public void setDelimiters(List<String> delimiters) {
         this.delimiters = delimiters;
+    }
+
+    public void addDelimiter(String customDelimiter){
+        delimiters.add(customDelimiter);
     }
 }
