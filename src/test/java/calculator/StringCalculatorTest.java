@@ -78,6 +78,43 @@ class StringCalculatorTest {
         // then
         assertEquals(1, sum);
     }
+    @Test
+    void 음수면_예외() {
+        // given
+        String input = "1,-2,3";
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> StringCalculator.add(input));
+    }
 
+    @Test
+    void 영이_포함되면_예외() {
+        // given
+        String input = "0,1";
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> StringCalculator.add(input));
+    }
 
+    @Test
+    void 비숫자면_예외() {
+        // given
+        String input = "1,a";
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> StringCalculator.add(input));
+    }
+
+    @Test
+    void 빈토큰_예외() {
+        // given
+        String input = "1,,2";
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> StringCalculator.add(input));
+    }
+
+    @Test
+    void 내부공백_예외() {
+        // given
+        String input = "1, 2";
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> StringCalculator.add(input));
+    }
 }
