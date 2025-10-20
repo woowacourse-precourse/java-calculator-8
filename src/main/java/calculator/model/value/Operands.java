@@ -12,7 +12,7 @@ public record Operands(List<Integer> values) {
 
     private void validate(List<Integer> values) {
         for (int value : values) {
-            if (value < 0) {
+            if (value <= 0) {
                 throw new IllegalArgumentException("양수만 허용됩니다: " + value);
             }
         }
