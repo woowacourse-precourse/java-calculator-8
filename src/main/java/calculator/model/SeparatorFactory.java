@@ -12,7 +12,7 @@ public class SeparatorFactory {
 
     public static Separator createSeparator(String input) {
         if (input == null || input.isEmpty()) {
-            return new Separator(DEFAULT_DELIMITERS);
+            return new Separator(DEFAULT_DELIMITERS, false);
         }
 
         if (input.startsWith("//")) {
@@ -22,10 +22,10 @@ public class SeparatorFactory {
                 throw new IllegalArgumentException(INVALID_CUSTOM_DELIMITER_FORMAT);
             }
             String rawDelimiter = parts[0].substring(2); // "//;" -> ";"
-            Separator separator = new Separator(List.of(rawDelimiter));
+            Separator separator = new Separator(List.of(rawDelimiter), true);
             return separator;
         }
 
-        return new Separator(DEFAULT_DELIMITERS);
+        return new Separator(DEFAULT_DELIMITERS, false);
     }
 }

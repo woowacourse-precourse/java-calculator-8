@@ -9,10 +9,12 @@ import java.util.List;
  */
 public class Separator {
     private final List<String> delimiters;
+    private final boolean isCustom;
 
-    public Separator(List<String> delimiters) {
+    public Separator(List<String> delimiters, boolean isCustom) {
         validate(delimiters);
         this.delimiters = delimiters;
+        this.isCustom = isCustom;
     }
 
     private void validate(List<String> delimiters) {
@@ -30,5 +32,9 @@ public class Separator {
 
     public List<String> getDelimiters() {
         return delimiters;
+    }
+
+    public boolean isCustom() {
+        return isCustom;
     }
 }
