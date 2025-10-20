@@ -17,6 +17,15 @@ public class Application {
         if (input.isEmpty()) {
             return 0;
         }
-        return 0;
+
+        // 기본 구문자 파싱
+        String[] numbers = input.split(",");
+
+        int sum = 0;
+        for (String number : numbers) {
+            sum += Integer.parseInt(number);
+        }
+
+        return sum;
     }
 }
