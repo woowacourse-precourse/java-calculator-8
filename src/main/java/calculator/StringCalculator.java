@@ -31,16 +31,29 @@ public final class StringCalculator {
         }
 
         // 구분자 분리
-        String[] tokens = input.split(DEFAULT_DELIMITERS);
+        // 빈 토큰 검출을 위해 -1 지정
+        String[] tokens = numbers.split(delimiterRegex, -1);
+
+        // 헤더만 있고 숫자 전혀 없는 경우: 예외 (예: "//;\n")
+        if (tokens.length == 1 && tokens[0].isEmpty()) {
+            throw new IllegalArgumentException("숫자 입력이 필요합니다.");
+        }
 
         // 숫자 형식 검증
         for (String token : tokens) {
             String trimmed = token.trim();
+
+            // 빈 값/공백만 있는 값 예외 (예: "1,,2", " //;\n ")
+            if (trimmed.isEmpty()) {
+                throw new IllegalArgumentException("빈 값은 허용되지 않습니다.");
+            }
+
+            // 숫자 형식이 아니면 예외
             if (!DIGITS_ONLY.matcher(trimmed).matches()) {
                 throw new IllegalArgumentException("숫자 형식이 아닙니다: " + trimmed);
             }
         }
-        
+
         return 0;
     }
 }
