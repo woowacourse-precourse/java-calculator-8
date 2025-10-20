@@ -2,6 +2,8 @@ package calculator.domain.impl;
 
 import calculator.domain.Calculator;
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * {@link Calculator} 인터페이스의 표준 구현체.
@@ -12,18 +14,30 @@ import java.util.Arrays;
  */
 public class StringCalculator implements Calculator {
     private static final String DEFAULT_DELIMITERS = ",|:";
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\\n(.*)");
 
     /**
      * {@inheritDoc}
      * <p>
-     * 쉼표(,) 또는 콜론(:)을 구분자로 사용하여 분리한 숫자들의 합을 계산합니다.
+     * 쉼표(,), 콜론(:), 또는 커스텀 구분자를 사용하여 분리한 숫자들의 합을 계산합니다.
      */
     @Override
     public int calculate(String text) {
         if (text == null || text.isEmpty()) {
             return 0;
         }
-        return sum(text.split(DEFAULT_DELIMITERS));
+        String[] numbers = split(text);
+        return sum(numbers);
+    }
+
+    private String[] split(String text) {
+        Matcher m = CUSTOM_DELIMITER_PATTERN.matcher(text);
+        if (m.find()) {
+            String customDelimiter = m.group(1);
+            String numbersText = m.group(2);
+            return numbersText.split(customDelimiter);
+        }
+        return text.split(DEFAULT_DELIMITERS);
     }
 
     /**

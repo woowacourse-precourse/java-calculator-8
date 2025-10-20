@@ -74,6 +74,22 @@ class CalculatorControllerTest {
         assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
     }
 
+    @Test
+    @DisplayName("커스텀 구분자를 사용하여 덧셈을 수행한다")
+    void customDelimiter() {
+        // given
+        String input = "//;\n1;2;3";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when
+        controller.run();
+
+        // then
+        assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
+    }
+
     // 테스트를 위한 가짜 IOHandler 구현체
     private static class MockIOHandler implements IOHandler {
         private final String input;
