@@ -5,14 +5,12 @@ import java.util.List;
 
 public class InputValidator {
 
-    public static void validateUserInput(String userInput, List<Character> delimiter) {
+    public static void validateUserInput(String userInput) {
         if (userInput.trim().isEmpty()) {
             return;
         }
 
-        List<Character> delimiters = new ArrayList<>();
-        delimiters.add(',');
-        delimiters.add(':');
+        List<Character> delimiters = initDelimiter();
 
         if (userInput.contains("\\n")) {
             String[] splitUserInput = userInput.split("\\\\n");
@@ -63,5 +61,9 @@ public class InputValidator {
                 throw new IllegalArgumentException("구분자 앞 뒤에는 숫자만 허용됩니다.");
             }
         }
+    }
+
+    private static List<Character> initDelimiter() {
+        return new ArrayList<>(List.of(',', ':'));
     }
 }
