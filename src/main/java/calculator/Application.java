@@ -1,7 +1,20 @@
 package calculator;
 
+import calculator.service.CalculatorService;
+import calculator.view.InputView;
+import calculator.view.OutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        String input = InputView.readInput();
+        CalculatorService service = new CalculatorService();
+
+        try {
+            int result = service.sum(input);
+            OutputView.printResult(result);
+        } catch (IllegalArgumentException e) {
+            OutputView.printError(e.getMessage());
+            throw e;
+        }
     }
 }
