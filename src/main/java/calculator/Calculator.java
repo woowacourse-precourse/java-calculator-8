@@ -21,6 +21,11 @@ public class Calculator {
 
         validator.validateCustomDelimiterFormat(input);
 
+        if (stringParser.hasCustomDelimiter(input)) {
+            String customDelimiter = stringParser.extractCustomDelimiter(input);
+            validator.validateDelimiterCharacter(customDelimiter);
+        }
+
         List<Double> numbers = stringParser.split(input);
 
         for (double number : numbers) {
