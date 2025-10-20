@@ -1,6 +1,7 @@
 package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Application {
@@ -11,9 +12,16 @@ public class Application {
         }
 
         String delimiter = ",|:";
+        String numbersText = input;
 
 
-        String[] numbers = input.split(delimiter);
+        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
+        if (matcher.find()) {
+            delimiter = Pattern.quote(matcher.group(1));
+            numbersText = matcher.group(2);
+        }
+
+        String[] numbers = numbersText.split(delimiter);
         int sum = 0;
 
         for (String numStr : numbers) {
