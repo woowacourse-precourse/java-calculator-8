@@ -1,4 +1,4 @@
-package calculator;
+package calculator.model;
 
 public class CalculatorValue {
     private static final String CUSTOM_SEPARATOR_PREFIX = "//";
@@ -23,8 +23,17 @@ public class CalculatorValue {
         return value.substring(beginIndex, endIndex);
     }
 
+    public String getNumberPart() {
+        if (!hasCustomSeparatorPart()) {
+            return value;
+        }
+        int beginIndex = value.indexOf(CUSTOM_SEPARATOR_SUFFIX) + CUSTOM_SEPARATOR_SUFFIX.length();
+        return value.substring(beginIndex);
+    }
+
     public boolean hasCustomSeparatorPart() {
         return value.startsWith(CUSTOM_SEPARATOR_PREFIX) &&
                 value.contains(CUSTOM_SEPARATOR_SUFFIX);
     }
+
 }

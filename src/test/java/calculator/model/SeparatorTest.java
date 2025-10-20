@@ -1,4 +1,4 @@
-package calculator;
+package calculator.model;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -13,7 +13,7 @@ class SeparatorTest {
     })
     void 문자로_구분자를_생성할_수_있습니다(char value) {
         // expected
-        assertThatCode(() ->Separator.of(value))
+        assertThatCode(() -> Separator.of(value))
                 .doesNotThrowAnyException();
     }
 
