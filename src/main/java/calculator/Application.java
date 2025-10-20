@@ -49,3 +49,6 @@ public class Application {
             dbg("계산 중 IllegalArgumentException");
             throw e;
         }
+
+        System.out.println("결과 : " + result);
+        dbg("프로그램 종료");
