@@ -43,11 +43,8 @@ public class StringCalculator {
 
             int temp = Integer.parseInt(s);
 
-            try {
-                validatePositiveNumber(temp);
-            } catch (IllegalArgumentException error){
-                System.out.println(error.getMessage());
-                throw error;
+            if (temp <= 0){
+                throw new IllegalArgumentException("[Error] 양수만 입력할 수 있습니다.");
             }
 
             sum += Integer.parseInt(s);
@@ -55,12 +52,6 @@ public class StringCalculator {
 
         return sum;
 
-    }
-
-    public void validatePositiveNumber(int number){
-        if (number <= 0){
-            throw new IllegalArgumentException("[Error] 양수만 입력할 수 있습니다.");
-        }
     }
 
 }
