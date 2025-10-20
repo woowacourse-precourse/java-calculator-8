@@ -2,7 +2,7 @@
 
 ---
 
-# 문자열 덧셈 계산기 (String Addition Calculator)
+## 문자열 덧셈 계산기 (String Addition Calculator)
 
 ---
 
@@ -89,7 +89,7 @@ src
 
 ---
 
-## 🧠 예외 처리 기준
+## 예외 처리 기준
 | 상황 | 동작 |
 |------|------|
 | 빈 문자열 입력 | 0 반환 |
