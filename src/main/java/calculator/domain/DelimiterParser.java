@@ -12,7 +12,7 @@ public class DelimiterParser {
 
     public String[] parse(String input) {
         if (input.isEmpty()) {
-            throw new IllegalArgumentException(ErrorMessage.EMPTY_INPUT);
+            return new String[0];
         }
         if (!input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
             return input.split(BASIC_DELIMITERS);

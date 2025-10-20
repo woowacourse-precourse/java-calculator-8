@@ -68,14 +68,15 @@ public class StringCalculatorTest {
     }
 
     @Test
-    void 입력이_없는경우_예외를_발생시킨다(){
+    void 입력이_없는경우_0을_반환한다(){
         // given
         String input = "";
 
-        // when & then
-        assertThatThrownBy(() -> calculator.calculate(input))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessage.EMPTY_INPUT);
+        // when
+        int result = calculator.calculate(input);
+
+        //then
+        assertThat(result).isEqualTo(0);
     }
 
     @Test

@@ -69,14 +69,15 @@ public class DelimiterParserTest {
     }
 
     @Test
-    void 빈_문자열이_들어올_경우_예외를_발생시킨다(){
+    void 빈_문자열이_들어올_경우_빈_배열을_반환한다(){
         // given
         String input = "";
 
-        // when & then
-        assertThatThrownBy(() -> delimiterParser.parse(input))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ErrorMessage.EMPTY_INPUT);
+        // when
+        String[] result = delimiterParser.parse(input);
+
+        // then
+        assertThat(result).isEmpty();
     }
 
     @Test
