@@ -38,6 +38,8 @@ public final class StringCalculator {
             throw new IllegalArgumentException("숫자 입력이 필요합니다.");
         }
 
+        int sum = 0;
+
         // 검증
         for (String token : tokens) {
             String trimmed = token.trim();
@@ -62,8 +64,11 @@ public final class StringCalculator {
             if (value <= 0) {
                 throw new IllegalArgumentException("0 또는 음수는 허용되지 않습니다: " + value);
             }
+
+            // 합산
+            sum += value;
         }
 
-        return 0;
+        return sum;
     }
 }
