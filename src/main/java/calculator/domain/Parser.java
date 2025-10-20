@@ -1,8 +1,6 @@
 package calculator.domain;
 
-import java.util.HashSet;
-import java.util.LinkedList;
-import java.util.Set;
+import java.util.*;
 
 public class Parser {
     String input;
@@ -17,8 +15,8 @@ public class Parser {
         requirement.add(":");
     }
 
-    public LinkedList<String> parseInput() throws IllegalArgumentException{
-        LinkedList<String> result = new LinkedList<>();
+    public List<String> parseInput() throws IllegalArgumentException{
+        List<String> result = new ArrayList<>();
         StringBuilder buffer = new StringBuilder();
 
         // 빈 입력인 경우
@@ -38,7 +36,7 @@ public class Parser {
             // 구분자인 경우
             if (requirement.contains(String.valueOf(c))) {
                 // 구분자가 연속되는 경우
-                if (buffer.length() == 0) {
+                if (buffer.isEmpty()) {
                     throw new IllegalArgumentException();
                 }
 
@@ -52,7 +50,7 @@ public class Parser {
         }
 
         // 마지막이 숫자 -> 숫자 추가
-        if (buffer.length() > 0) {
+        if (!buffer.isEmpty()) {
             result.add(buffer.toString());
         }
 

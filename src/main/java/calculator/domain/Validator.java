@@ -1,20 +1,23 @@
 package calculator.domain;
 
-public class Validator {
-    private final String[] input;
+import java.util.ArrayList;
+import java.util.List;
 
-    public Validator(String[] input) {
+public class Validator {
+    private final List<String> input;
+
+    public Validator(List<String> input) {
         this.input = input;
     }
 
-    public String[] validateValue() {
+    public List<String> validateValue() {
         // 입력이 비어있는 경우
-        if (input.length == 0) {
-            return new String[0];
+        if (input.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        for (int i = 0; i < input.length; i++) {
-            String s = input[i];
+        for (int i = 0; i < input.size(); i++) {
+            String s = input.get(i);
 
             // String이 비어있는 경우
             if (s.isBlank()) {
