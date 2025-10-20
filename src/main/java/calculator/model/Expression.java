@@ -13,11 +13,11 @@ public class Expression {
     public Expression(String expression) {
         this.separator = new Separator(expression);
         validateExpression(expression);
-        this.terms = new Terms(parseFormularExpression(expression), separator);
+        this.terms = new Terms(extractFormulaPart(expression), separator);
     }
 
     private void validateExpression(String expression) {
-        expression = parseFormularExpression(expression);
+        expression = extractFormulaPart(expression);
         if (hasInvalidinput(expression)) {
             throw new IllegalArgumentException(ERROR_MESSAGE);
         }
@@ -33,7 +33,7 @@ public class Expression {
         return expression.startsWith(CUSTOM_DELIMITER_PREFIX) && expression.contains(CUSTOM_DELIMITER_SUFFIX);
     }
 
-    private String parseFormularExpression(String expression) {
+    private String extractFormulaPart(String expression) {
         if (hasCustomSeparator(expression)) {
             return extractCustomExpression(expression);
         }

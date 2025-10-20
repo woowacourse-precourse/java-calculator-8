@@ -6,12 +6,12 @@ import calculator.view.InputView;
 import calculator.view.OutputView;
 
 public class CalculatorController {
-    private final OutputView outputview;
+    private final OutputView outputView;
     private final InputView inputView;
 
     public CalculatorController(InputView inputView, OutputView outputView) {
         this.inputView = inputView;
-        this.outputview = outputView;
+        this.outputView = outputView;
     }
 
     public void run() {
@@ -30,6 +30,6 @@ public class CalculatorController {
     }
 
     private void outputResult(Integer result) { // 결과를 출력한다.
-        outputview.printResult(result);
+        outputView.printResult(result);
     }
 }
