@@ -12,22 +12,25 @@ public class Extractor {
 
     private String customDelimiter;
 
-    public List<Integer> extractNumbers(String expression){
-        if (hasCustomDelimiter(expression)) {
-            expression = extractCustomDelimiter(expression);
+    public List<Integer> extractNumbers(String expression) {
+        expression = preprocessExpression(expression);
+        String[] expressionTokens = tokenizeExpression(expression);
+
+        List<Integer> numbers = new ArrayList<>();
+        for (String token : expressionTokens) {
+            int number = isNumber(token);
+            numbers.add(number);
         }
 
-        String[] expressionTokens = tokenizeExpression(expression);
-        List<Integer> numbers = new ArrayList<>();
-        for (int i = 0; i < expressionTokens.length; i++) {
-            numbers.add(Integer.parseInt(expressionTokens[i]));
-        }
         return numbers;
     }
 
-    private boolean hasCustomDelimiter(String expression) {
-        return expression.contains(CUSTOM_DELIMITER_START_POINT)
-                && expression.contains(CUSTOM_DELIMITER_END_POINT);
+    private String preprocessExpression(String expression){
+        if (expression.contains(CUSTOM_DELIMITER_START_POINT)
+                && expression.contains(CUSTOM_DELIMITER_END_POINT)) {
+            return extractCustomDelimiter(expression);
+        }
+        return expression;
     }
 
     private String extractCustomDelimiter(String expression) {
@@ -38,14 +41,23 @@ public class Extractor {
     }
 
     public String[] tokenizeExpression(String expression) {;
-        String delimiter = decideDelimiter();
+        String delimiter;
+        if (customDelimiter.isEmpty()) {
+            delimiter = String.join("|", STANDARD_DELIMITERS);
+        }
+        else {
+            delimiter = customDelimiter;
+        }
         return expression.split(delimiter);
     }
 
-    private String decideDelimiter(){
-        if (customDelimiter.isEmpty()){
-            return String.join("|", STANDARD_DELIMITERS);
+    private Integer isNumber(String token){
+        try {
+            return Integer.parseInt(token);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자가 아닌 값이 포함되어 있습니다: " + token);
         }
-        return customDelimiter;
     }
+
+
 }
