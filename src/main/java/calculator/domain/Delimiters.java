@@ -9,7 +9,7 @@ public class Delimiters {
     private static final Set<Character> DEFAULT_DELIMITERS = Set.of(',', ':');
 
     private static final String CUSTOM_DELIMITER_PATTERN_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_PATTERN_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_PATTERN_SUFFIX = "\\n";
 
     private Delimiters(Set<Character> delimiters) {
         this.delimiters = Set.copyOf(delimiters);
@@ -57,7 +57,7 @@ public class Delimiters {
     }
 
     public String getNumberPart(String userInput) {
-        String regex = "//.*?\n";
+        String regex = "//.*?\\\\n";
 
         String result = userInput.replaceAll(regex, "");
 

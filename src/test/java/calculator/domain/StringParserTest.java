@@ -13,7 +13,7 @@ class StringParserTest {
     @Test
     void parse() {
         String userInput1 = "1,2:3";
-        String userInput2 = "//t\n1,2t3";
+        String userInput2 = "//t\\n1,2t3";
 
         StringParser stringParser = new StringParser();
 
