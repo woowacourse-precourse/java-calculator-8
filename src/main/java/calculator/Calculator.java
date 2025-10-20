@@ -12,12 +12,51 @@ public class Calculator {
             return 0;
         }
 
+        String[] numbers = splitNumbers(input);
+        int sum = 0;
 
 
         return sum;
     }
 
 
+    private String[] splitNumbers(String input) {
+
+        List<String> delimiters = new ArrayList<>(List.of(",", ":"));
+
+        while (input.startsWith("//")) {
+            int endCustomIndex = input.indexOf("\\n");
+
+            if (endCustomIndex == -1) {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.(\\n 없음)");
+            }
+
+            String customDelimiter = input.substring(2, endCustomIndex);
+
+            if (customDelimiter.isEmpty()) {
+                throw new IllegalArgumentException("커스텀 구분자가 없습니다.");
+            }
+
+
+            delimiters.add(customDelimiter);
+
+            input = input.substring(endCustomIndex + 2);
+
+        }
+
+        List<String> tokens = new ArrayList<>();
+        tokens.add(input);
+
+        for (String delimiter : delimiters) {
+            List<String> temp = new ArrayList<>();
+            for (String token : tokens) {
+                temp.addAll(Arrays.asList(token.split(Pattern.quote(delimiter))));
+            }
+            tokens = temp;
+        }
+
+        return tokens.toArray(new String[0]);
+    }
 
 
 
