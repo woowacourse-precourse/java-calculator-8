@@ -44,8 +44,14 @@ public class TextParser {
 
     private int[] convertToIntArray(String[] strArr) {
         // 문자열 배열을 정수 배열로 변환
-        return Arrays.stream(strArr)
-                .mapToInt(Integer::parseInt)
-                .toArray();
+        int [] results;
+        try {
+            results = Arrays.stream(strArr)
+                    .mapToInt(Integer::parseInt)
+                    .toArray();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("압력 문자열에 숫자, 구분자가 아닌 문자가 포함되어 있습니다.");
+        }
+        return results;
     }
 }
