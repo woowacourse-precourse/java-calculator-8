@@ -9,6 +9,6 @@ public class Application {
 
         String input = readLine();
         int result = stringCalculator.calculate(input);
-        System.out.println(result);
+        System.out.println("결과 : " + result);
     }
 }
