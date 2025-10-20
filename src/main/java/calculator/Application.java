@@ -7,7 +7,11 @@ public class Application {
         System.out.println("계산할 문자열 입력 : ");
         String input = Console.readLine();
 
+        Validator.validateInput(input);
+
         String[] numbers = Parser.parseNumbers(input);
+
+        Validator.validateNumber(numbers);
 
         int sum = Calculator.calculate(numbers);
 
