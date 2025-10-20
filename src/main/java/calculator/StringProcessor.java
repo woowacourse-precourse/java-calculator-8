@@ -32,10 +32,14 @@ public class StringProcessor {
     }
 
     private int parse(String part) {
-        validator.validateNumber(part.trim());
-        int n = Integer.parseInt(part.trim());
-        validator.validatePositive(n);
-        return n;
+        try {
+            validator.validateNumber(part.trim());
+            int n = Integer.parseInt(part.trim());
+            validator.validatePositive(n);
+            return n;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력하신 수는 정수(int)의 최대 범위를 넘어 섭니다. 더 작은 수를 입력 해 주세요.");
+        }
     }
 
     private String[] splitInput(String delimiterRegex, String numbersInput) {

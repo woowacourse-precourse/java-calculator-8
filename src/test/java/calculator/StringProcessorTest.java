@@ -232,7 +232,8 @@ public class StringProcessorTest {
     @Test
     void 단일숫자_입력이_int_최대범위를_넘어섬() {
         assertThatThrownBy(() -> {
-            stringProcessorTest.process(maxInt + 1 + "");
+            long supermax = maxInt + 1;
+            stringProcessorTest.process(supermax + "");
         }).isInstanceOf(IllegalArgumentException.class);
     }
 }
