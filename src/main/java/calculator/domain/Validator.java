@@ -16,9 +16,7 @@ public class Validator {
             return new ArrayList<>();
         }
 
-        for (int i = 0; i < input.size(); i++) {
-            String s = input.get(i);
-
+        for (String s : input) {
             // String이 비어있는 경우
             if (s.isBlank()) {
                 throw new IllegalArgumentException();

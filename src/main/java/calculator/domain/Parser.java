@@ -3,25 +3,23 @@ package calculator.domain;
 import java.util.*;
 
 public class Parser {
-    String input;
-    Set<String> requirement;
+    private String input;
+    private final Set<Character> requirement;
 
     public Parser(String input) {
-        this.input = input;
+        this.input = input.replace("\\n", "\n");
 
         // 기본 구분자 조건
         requirement = new HashSet<>();
-        requirement.add(",");
-        requirement.add(":");
+        requirement.add(',');
+        requirement.add(':');
 
         // 커스텀 구분자 추가
         addRequirement();
     }
 
-    public void addRequirement() {
+    private void addRequirement() {
         if (input.startsWith("//")) {
-            input = input.replace("\\n", "\n");
-
             String[] parts = input.split("\n", 2);
 
             // \n이 없거나 2개 이상이라 header / body로 나눠지지 않는 경우
@@ -45,14 +43,14 @@ public class Parser {
 
             // 헤더는 requirement 추가
             char customRequirement = header.charAt(2);
-            requirement.add(String.valueOf(customRequirement));
+            requirement.add(customRequirement);
 
             // input은 업데이트
             input = body;
         }
     }
 
-    public List<String> parseInput() throws IllegalArgumentException{
+    public List<String> parse() throws IllegalArgumentException{
         List<String> result = new ArrayList<>();
         StringBuilder buffer = new StringBuilder();
 
@@ -71,7 +69,7 @@ public class Parser {
             }
 
             // 구분자인 경우
-            if (requirement.contains(String.valueOf(c))) {
+            if (requirement.contains(c)) {
                 // 구분자가 연속되는 경우
                 if (buffer.isEmpty()) {
                     throw new IllegalArgumentException();
