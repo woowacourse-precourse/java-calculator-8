@@ -32,7 +32,7 @@ public class Application {
        String[] split;
 
        if (customSplitter != null) {
-           split = numbersPart.split(customSplitter);
+           split = numbersPart.split(Pattern.quote(customSplitter));
        } else {
            split = numbersPart.replaceAll(":", ",").split(",");
        }
@@ -56,7 +56,7 @@ public class Application {
         try{
             i = Integer.parseInt(string);
         } catch (Exception e) {
-            throw new IllegalArgumentException("splitNumber.parse.invalid");
+            throw new IllegalArgumentException("splitNumber.parse.fail");
         }
 
         if (i < 0) {
@@ -71,6 +71,11 @@ public class Application {
         String input = sc.nextLine();
         String customSplitter = findCustomSplitter(input);
         List<Integer> numbers = findNumbers(input, customSplitter);
-        System.out.println(numbers);
+
+        int result = numbers.stream()
+                .mapToInt(Integer::intValue)
+                .sum();
+
+        System.out.println("결과 : " + result);
     }
 }
