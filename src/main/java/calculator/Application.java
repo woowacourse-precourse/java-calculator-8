@@ -27,10 +27,17 @@ public class Application {
         input = input.replace("\\n", "\n");
         if (input.startsWith("//")) {
             int newlineIndex = input.indexOf("\n");
+            if (newlineIndex == -1) {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
+            }
 
             String customDelimiter = input.substring(2, newlineIndex);
             String calculatePart = input.substring(newlineIndex + 1);
-            return calculatePart.split(customDelimiter);
+
+            if (!calculatePart.matches("[0-9" + customDelimiter + "]*")) {
+                throw new IllegalArgumentException("커스텀 구분자 외의 허용되지 않은 문자가 포함되어 있습니다.");
+            }
+            return calculatePart.split(Pattern.quote(customDelimiter));
         }
 
         if (!input.matches("[0-9,:]*")) {
