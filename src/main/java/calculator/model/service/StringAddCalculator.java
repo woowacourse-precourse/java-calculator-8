@@ -1,7 +1,5 @@
 package calculator.model.service;
 
-import static calculator.common.constant.CalculatorConstant.DEFAULT_VALUE;
-
 import calculator.model.splitter.StringSplitter;
 import calculator.model.value.Operands;
 
@@ -9,6 +7,8 @@ import java.util.List;
 
 
 public class StringAddCalculator implements ExpressionCalculator {
+
+    private static final int DEFAULT_VALUE = 0;
 
     private final StringSplitter stringSplitter;
 
