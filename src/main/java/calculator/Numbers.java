@@ -26,6 +26,10 @@ public class Numbers {
     }
 
     private static BigInteger parseTokenToBigInteger(String token) {
+        if (token.isEmpty()) {
+            String message = "구분자를 올바르게 입력해주세요.";
+            throw new IllegalArgumentException(message);
+        }
         try {
             return new BigInteger(token);
         } catch (NumberFormatException e) {

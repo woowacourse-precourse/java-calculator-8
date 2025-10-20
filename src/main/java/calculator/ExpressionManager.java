@@ -28,7 +28,9 @@ public class ExpressionManager {
         String delimiterRegex = REGEX_OPEN_BRACKET
                 + delimiters
                 + REGEX_CLOSE_BRACKET;
-        List<String> tokens = Arrays.stream(expression.split(delimiterRegex)).toList();
+        List<String> tokens = Arrays
+                .stream(expression.split(delimiterRegex, -1))
+                .toList();
         Numbers numbers = Numbers.of(tokens);
 
         return numbers;
