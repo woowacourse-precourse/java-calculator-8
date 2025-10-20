@@ -42,12 +42,12 @@ public class InputParser {
             this.content = input;
 
             if (input.startsWith(CalculatorConstants.CUSTOM_START)) {
-                String[] parse = input.split(CalculatorConstants.CUSTOM_SPILT_STRING);
+                String[] parse = input.split(CalculatorConstants.CUSTOM_SPILT_STRING, 2);
 
                 this.separator = parse[0].substring(CalculatorConstants.CUSTOM_START.length());
                 this.content = parse[1].trim();
 
-                if (separator.length() > CalculatorConstants.CUSTOM_SEPARATOR_SIZE) {
+                if (separator.length() > CalculatorConstants.CUSTOM_SEPARATOR_SIZE || separator.isEmpty()) {
                     throw new IllegalArgumentException(ErrorType.INPUT_CUSTOM_SEPARATOR_SIZE_ERROR.getMessage());
                 }
             }

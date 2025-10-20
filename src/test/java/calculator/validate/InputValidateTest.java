@@ -17,6 +17,7 @@ class InputValidateTest {
     @Test
     void validCustomForm() {
         assertThat(validator.isCustomForm("//;\\n1;2;3")).isTrue();
+        assertThat(validator.isCustomForm("//;\\n")).isTrue();
     }
 
     @Test

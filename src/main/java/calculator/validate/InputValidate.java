@@ -43,7 +43,7 @@ public class InputValidate {
         String numberOnly = "^" + NUMBER + "$"; // 숫자만
         String separatorOnly = "^" + sep + "+$"; // 구분자만
         // 숫자/구분자 혼합 (시작·끝 구분자, 연속 구분자 허용)
-        String mixed = "^" + sep + "*" + NUMBER + "(" + sep + "+" + NUMBER + ")*" + sep + "*$";
+        String mixed = "^(" + sep + "*(" + NUMBER + "(" + sep + "+" + NUMBER + ")*)?" + sep + "*)$";
 
         return input.matches(numberOnly) || input.matches(separatorOnly) || input.matches(mixed);
     }
