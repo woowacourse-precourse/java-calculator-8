@@ -4,13 +4,13 @@ import calculator.model.service.ExpressionCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
-public class CalculatorApplication {
+public class CalculatorController {
 
     private final InputView inputView;
     private final OutputView outputView;
     private final ExpressionCalculator calculator;
 
-    public CalculatorApplication(InputView inputView, OutputView outputView, ExpressionCalculator calculator) {
+    public CalculatorController(InputView inputView, OutputView outputView, ExpressionCalculator calculator) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.calculator = calculator;
