@@ -72,4 +72,37 @@ class ExpressionTest {
         
         assertThat(result).isEqualTo(7);
     }
+
+    @Test
+    @DisplayName("커스텀 구분자로 구분된 숫자들의 합을 반환")
+    void 커스텀_구분자_숫자_합산() {
+        String input = "//;\n1;2;3";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("다문자 커스텀 구분자로 구분된 숫자들의 합을 반환")
+    void 다문자_커스텀_구분자_숫자_합산() {
+        String input = "//***\n2***3***4";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(9);
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자와 기본 구분자가 혼합된 경우 커스텀 구분자만 사용")
+    void 커스텀_구분자_혼합_처리() {
+        String input = "//#\n1,2:3#4";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(10);
+    }
 }
