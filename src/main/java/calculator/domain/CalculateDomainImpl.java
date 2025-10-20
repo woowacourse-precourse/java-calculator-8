@@ -2,69 +2,61 @@ package calculator.domain;
 
 import calculator.exception.IllegalArgumentException;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CalculateDomainImpl implements CalculateDomain {
 
+    // 패턴은 메서드 내부에 지역 변수로 선언해도 되고,
+    // static final로 외부에 빼도 됩니다. 여기서는 외부에 두겠습니다.
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\r?\n(.*)");
-    private static final Pattern DEFAULT_SPLIT = Pattern.compile("[,:]");
+    private static final String DEFAULT_DELIMITERS_REGEX = "[,:]";
 
     /**
-     * 입력된 문자열을 파싱하여 구분자 기준으로 숫자를 분리하고 합산합니다.
+     * 문자열을 입력받아 덧셈 결과를 반환합니다.
+     * 모든 파싱, 검증, 합산 로직이 이 메서드 내에 포함됩니다.
      *
-     * @param text 구분자와 숫자 문자열
-     * @return 숫자의 총합
-     * @throws IllegalArgumentException 입력 형식이 잘못되거나 음수가 포함된 경우
+     * @param text 덧셈할 문자열
+     * @return 덧셈 결과
+     * @throws IllegalArgumentException 숫자가 아닌 값, 음수가 포함된 경우
      */
     @Override
     public int calculate(String text) {
-        if (text == null || text.isEmpty()) {
+        if (text == null || text.trim().isEmpty()) {
             return 0;
         }
 
-        String normalized = text.replace("\\n", "\n");
-
         String[] tokens;
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(normalized);
 
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(text);
         if (matcher.matches()) {
-            String custom = matcher.group(1);
-            String body = matcher.group(2);
+            String customDelimiter = matcher.group(1); // 구분자
+            String numbersText = matcher.group(2);    // 숫자 문자열
 
-            if (custom.length() != 1) {
-                throw new IllegalArgumentException("커스텀 구분자는 단일 문자여야 합니다: " + custom);
-            }
-            if (body.isEmpty()) {
-                throw new IllegalArgumentException("숫자 목록이 비어 있습니다");
-            }
-
-            tokens = body.split(Pattern.quote(custom), -1);
+            tokens = numbersText.split(Pattern.quote(customDelimiter));
         } else {
-            tokens = DEFAULT_SPLIT.split(normalized, -1);
+            tokens = text.split(DEFAULT_DELIMITERS_REGEX);
         }
 
-        int[] numbers;
-        try {
-            numbers = Arrays.stream(tokens)
-                    .map(String::trim)
-                    .mapToInt(Integer::parseInt)
-                    .toArray();
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("입력 문자열에 숫자가 아닌 값이 포함되어 있습니다", e);
+        int sum = 0;
+        for (String token : tokens) {
+            String trimmedToken = token.trim(); // 앞뒤 공백 제거
+
+            int number;
+            try {
+                number = Integer.parseInt(trimmedToken);
+
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
+
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
+
+            sum += number;
         }
 
-        List<Integer> nonPositives = Arrays.stream(numbers)
-                .filter(n -> n < 0)
-                .boxed()
-                .toList();
-
-        if (!nonPositives.isEmpty()) {
-            throw new IllegalArgumentException("양수만 허용됩니다: " + nonPositives);
-        }
-
-        return Arrays.stream(numbers).sum();
+        return sum;
     }
 }
