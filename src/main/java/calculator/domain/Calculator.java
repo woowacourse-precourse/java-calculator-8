@@ -9,9 +9,7 @@ public class Calculator {
     private List<Character> delimiterList;
 
     public Calculator() {
-        this.delimiterList = new ArrayList<>();
-        this.delimiterList.add(',');
-        this.delimiterList.add(':');
+        this.delimiterList = new ArrayList<>(List.of(',', ':'));
     }
 
     public List<Character> getDelimiterList() {
