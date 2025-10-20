@@ -21,6 +21,7 @@ public class Application {
         String delimiter = "[,:]";  // 구분자
         String numbers = input;
 
+        // 커스텀 구분자 추가
         if (input.startsWith("//")) {
             int delimiterEnd = input.indexOf("\n");
             String customDelimiter = input.substring(2, delimiterEnd);
@@ -30,9 +31,15 @@ public class Application {
 
         String[] numberArray = numbers.split(delimiter);
 
+        // 숫자 파싱 및 연산
         int sum = 0;
         for (String number : numberArray) {
-            sum += Integer.parseInt(number);
+            int num = Integer.parseInt(number);
+            // 음수 예외 처리
+            if (num < 0) {
+                throw new IllegalArgumentException();
+            }
+            sum += num;
         }
 
         return sum;
