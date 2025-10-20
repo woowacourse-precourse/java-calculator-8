@@ -6,8 +6,8 @@ public class StringCalculator {
             return 0;
         }
         
-        // 쉼표로 분리
-        String[] numbers = input.split(",");
+        // 쉼표와 콜론으로 분리
+        String[] numbers = input.split("[,:]");
         int sum = 0;
         
         for (String number : numbers) {
