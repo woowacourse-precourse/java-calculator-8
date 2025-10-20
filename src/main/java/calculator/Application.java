@@ -5,6 +5,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         // 사용자 입력
         String s= Console.readLine();
 
@@ -16,7 +17,7 @@ public class Application {
             result += Integer.parseInt(nums[i]);
         }
 
-        System.out.println(result);
+        System.out.println("결과 : " + result);
     }
 
 }
