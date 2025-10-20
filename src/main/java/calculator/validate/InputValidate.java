@@ -36,4 +36,10 @@ public class InputValidate {
             throw new IllegalArgumentException("커스텀 구분자는 반드시 문자열 맨 앞에 위치해야 합니다.");
         }
     }
+
+    public static void isBlankUserInput(String userInput){
+        if(userInput.isBlank()){
+            throw new IllegalArgumentException("입력을 해주세요!");
+        }
+    }
 }

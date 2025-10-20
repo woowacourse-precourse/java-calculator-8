@@ -4,6 +4,10 @@ public class Application {
     public static void main(String[] args) {
 
         Calculator calculator = new Calculator();
-        calculator.startCalculator();
+        try{
+            calculator.startCalculator();
+        }catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

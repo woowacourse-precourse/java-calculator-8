@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static calculator.validate.InputValidate.validateCustomSeparator;
-import static calculator.validate.InputValidate.validateCustomSeparatorIndex;
+import static calculator.validate.InputValidate.*;
 
 public class InputParser {
 
@@ -20,6 +19,8 @@ public class InputParser {
 
     public static List<BigInteger> converToIntegerList(String userInput){
         userInput = trimUserInput(userInput);
+
+        isBlankUserInput(userInput);
 
         validateCustomSeparatorIndex(userInput);
 
