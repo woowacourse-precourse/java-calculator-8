@@ -12,7 +12,6 @@ public class Application {
     private static final Pattern ARGUMENT_VALIDATION_REGEX = Pattern.compile("^\\d+|^/");
 
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
         start();
     }
 
