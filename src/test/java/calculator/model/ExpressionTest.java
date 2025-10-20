@@ -12,7 +12,7 @@ class ExpressionTest {
     @DisplayName("입력값의 //와 \\n사이에 문자는 헤더로 구분된다.")
     void customDelimiterParsedTest() {
         // given
-        String inputValue = "//;\\n1;2;3";
+        String inputValue = "//;\n1;2;3";
         String expectedValue = ";";
         // when
         // then
@@ -23,7 +23,7 @@ class ExpressionTest {
     @DisplayName("입력값의 //와 \\n사이에 문자의 길이가 2이상일때 헤더로 구분된다")
     void multiCharDelimiterParsedTest() {
         // given
-        String inputValue = "//;)\\n1;)2;)3";
+        String inputValue = "//;)\n1;)2;)3";
         String expectedValue = ";)";
         // when
         // then

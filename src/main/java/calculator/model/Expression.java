@@ -9,7 +9,7 @@ public record Expression(String header, String body) {
 
     private static Expression getExpression(final String inputValue) {
         if (inputValue.startsWith("//")) {
-            final int lastIndexOf = inputValue.lastIndexOf("\\n");
+            final int lastIndexOf = inputValue.indexOf("\n");
             validateExistLastIndex(lastIndexOf);
             return extractExpression(inputValue, lastIndexOf);
         }
