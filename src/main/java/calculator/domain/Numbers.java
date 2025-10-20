@@ -37,7 +37,7 @@ public class Numbers {
         return new Numbers(
                 Arrays.stream(input.split(delimiter))
                         .map(Number::from)
-                        .collect(Collectors.toList())
+                        .toList()
         );
     }
 
