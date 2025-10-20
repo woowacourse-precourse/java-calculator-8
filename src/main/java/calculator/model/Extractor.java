@@ -19,7 +19,7 @@ public class Extractor {
 
         List<Integer> numbers = new ArrayList<>();
         for (String token : expressionTokens) {
-            int number = convertToNumber(token);
+            int number = convertToNumber(token.trim());
             numbers.add(number);
         }
 
