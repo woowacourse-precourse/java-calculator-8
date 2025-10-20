@@ -10,7 +10,7 @@ public class Application {
         // TODO: 프로그램 구현
         String input = inputLine();
         String customDelimiter = findCustomDelimiter(input);
-        input = input.replaceAll("//.*?\\\\n", "");
+
         int[] numbers = splitToNumbers(input, customDelimiter);
         outputLine(calculate(numbers));
     }
@@ -27,6 +27,7 @@ public class Application {
             regex += "|" + Pattern.quote(delimiter);
         }
 
+        input = input.replaceAll("//.*?\\\\n", "");
         String[] inputNumbers = input.split(regex);
         int[] numbers = new int[inputNumbers.length];
         for (int i = 0; i < numbers.length; i++) {
