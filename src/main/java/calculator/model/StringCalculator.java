@@ -4,6 +4,7 @@ package calculator.model;
 public class StringCalculator {
     private final DelimiterExtractor extractor = new DelimiterExtractor();
     private final Parser parser = new Parser();
+
     private String input = "";
     private String customDelimiter = "";
 
@@ -25,9 +26,11 @@ public class StringCalculator {
             input = extractor.stripCustomDelimiterHeader(input);
         }
 
-        if (!Character.isDigit(input.charAt(0))){
+        if (!input.matches("-?\\d.*")){
             throw new IllegalArgumentException("[Error] 입력이 숫자로 시작하지 않습니다.");
         }
+
+        parser.validateDelimiter(input);
 
         strArr = parser.splitByDelimiters(input, customDelimiter);
 
@@ -57,5 +60,7 @@ public class StringCalculator {
             throw new IllegalArgumentException("[Error] 양수만 입력할 수 있습니다.");
         }
     }
+
+
 
 }
