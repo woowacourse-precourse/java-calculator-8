@@ -23,6 +23,13 @@ class ApplicationTest extends NsTest {
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
+    @Test
+    void 공백_테스트() {
+        assertSimpleTest(() -> 
+           assertThatThrownBy(() -> runException("-1,2,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+    );
+    }
 
     @Override
     public void runMain() {
