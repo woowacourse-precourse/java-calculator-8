@@ -8,11 +8,13 @@ public class StringCalculator {
             return 0;
         }
 
+        // 기본 구분자
         if (input.contains(",") || input.contains(":")) {
             String[] numbers = input.split("[,:]");
             return sum(numbers);
         }
 
+        // 커스텀 구분자
         if (input.startsWith("//")) {
             return calculateWithCustomDelimiter(input);
         }
@@ -23,7 +25,9 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int total = 0;
         for (String number : numbers) {
-            total += Integer.parseInt(number);
+            int num = Integer.parseInt(number);
+            validatePositive(num);
+            total += num;
         }
         return total;
     }
@@ -35,5 +39,11 @@ public class StringCalculator {
 
         String[] numbers = num.split(customDelimiter);
         return sum(numbers);
+    }
+
+    private void validatePositive(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
     }
 }

@@ -2,6 +2,7 @@ package calculator;
 
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class StringCalculatorTest {
 
@@ -68,5 +69,16 @@ class StringCalculatorTest {
 
         // then
         assertThat(result).isEqualTo(6);
+    }
+
+    @Test
+    void 음수를_입력하면_예외가_발생한다() {
+        //given
+        StringCalculator calculator = new StringCalculator();
+        String input = "-1,2,3";
+
+        // when then
+        assertThatThrownBy(() -> calculator.calculate(input))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
