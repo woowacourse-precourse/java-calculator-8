@@ -4,7 +4,7 @@ import calculator.util.Validator;
 
 public class StringCalculator {
 
-    public int add(String input) {
+    public static int add(String input) {
         if (input == null || input.isEmpty()) {
             return 0;
         }
