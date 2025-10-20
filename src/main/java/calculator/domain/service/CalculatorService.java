@@ -5,6 +5,9 @@ import calculator.io.Input;
 import calculator.io.Output;
 import calculator.util.DefaultDelimiterConstant;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class CalculatorService {
 
     public void calculateSum() {
@@ -19,10 +22,8 @@ public class CalculatorService {
 
         // 입력이 빈 문자열이 아닌 경우
         if (!input.isBlank()) {
-            // 기본 구분자(콤마, 콜론)로 문자열 분리
-            String[] numbers = input.split(DefaultDelimiterConstant.DEFAULT_DELIMITERS);
+            String[] numbers = tokenize(input);
 
-            // 각 숫자 문자열을 더하기
             for (String number : numbers) {
                 calculator = calculator.sum(number);
             }
@@ -30,6 +31,48 @@ public class CalculatorService {
 
         // 결과 출력
         Output.printResult(calculator.getValue());
+    }
+
+    // 입력 문자열을 토큰화
+    private String[] tokenize(String input) {
+        // 커스텀 구분자 패턴 매칭
+        Matcher matcher = DefaultDelimiterConstant.CUSTOM_INPUT_PATTERN.matcher(input);
+
+        // 커스텀 구분자가 있는 경우
+        if (matcher.matches()) {
+            String customDelimiter = matcher.group(1);
+            String numbersPart = matcher.group(2);
+
+            // 커스텀 구분자가 빈 문자열인 경우 예외 처리
+            if (customDelimiter.isBlank()) {
+                throw new IllegalArgumentException("커스텀 구분자는 빈 문자열일 수 없습니다.");
+            }
+
+            // 커스텀 구분자를 기준으로 토큰화
+            String[] tokens = numbersPart.split(Pattern.quote(customDelimiter));
+
+            // 토큰 중 정수가 아닌 값 존재 여부 확인
+            validateTokens(tokens);
+
+            return tokens;
+        }
+
+        // 기본 구분자 사용
+        String[] tokens = input.split(DefaultDelimiterConstant.DEFAULT_DELIMITERS);
+
+        // 토큰 중 정수가 아닌 값 존재 여부 확인
+        validateTokens(tokens);
+
+        return tokens;
+    }
+
+    // 토큰 유효성 검사 (정수 형식 확인)
+    private void validateTokens(String[] tokens) {
+        for (String token : tokens) {
+            if (!token.matches(DefaultDelimiterConstant.NUMBER_REGEX)) {
+                throw new IllegalArgumentException("유효하지 않은 숫자 형식이 포함되어 있습니다.");
+            }
+        }
     }
 
 }
