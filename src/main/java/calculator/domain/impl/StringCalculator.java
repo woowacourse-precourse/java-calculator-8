@@ -2,15 +2,17 @@ package calculator.domain.impl;
 
 import calculator.domain.Calculator;
 import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * {@link Calculator} 인터페이스의 표준 구현체.
  *
  * @author JBumLee
  * @version 1.0.0
- * @since 2025.10.20
+ * @since 2025.10.16
  */
 public class StringCalculator implements Calculator {
     private static final String DEFAULT_DELIMITERS = ",|:";
@@ -26,7 +28,8 @@ public class StringCalculator implements Calculator {
         if (text == null || text.isEmpty()) {
             return 0;
         }
-        String[] numbers = split(text);
+        String[] numberStrings = split(text);
+        int[] numbers = parseAndValidate(numberStrings);
         return sum(numbers);
     }
 
@@ -40,15 +43,29 @@ public class StringCalculator implements Calculator {
         return text.split(DEFAULT_DELIMITERS);
     }
 
+    private int[] parseAndValidate(String[] numberStrings) {
+        int[] numbers = Arrays.stream(numberStrings)
+                .mapToInt(Integer::parseInt)
+                .toArray();
+
+        List<Integer> negativeNumbers = Arrays.stream(numbers)
+                .filter(n -> n < 0)
+                .boxed()
+                .collect(Collectors.toList());
+
+        if (!negativeNumbers.isEmpty()) {
+            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + negativeNumbers);
+        }
+        return numbers;
+    }
+
     /**
-     * 문자열 배열을 정수 배열로 변환하여 총합을 구한다.
+     * 숫자 배열의 총합을 구한다.
      *
-     * @param numbers 합산할 숫자 문자열 배열
+     * @param numbers 합산할 숫자 배열
      * @return 숫자들의 총합
      */
-    private int sum(String[] numbers) {
-        return Arrays.stream(numbers)
-                .mapToInt(Integer::parseInt)
-                .sum();
+    private int sum(int[] numbers) {
+        return Arrays.stream(numbers).sum();
     }
 }

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class CalculatorControllerTest {
 
@@ -88,6 +89,20 @@ class CalculatorControllerTest {
 
         // then
         assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("입력값에 음수가 포함되어 있을 경우 예외를 발생시킨다")
+    void throwExceptionOnNegativeNumber() {
+        // given
+        String input = "1,-2,3";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when & then
+        assertThatThrownBy(() -> controller.run())
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     // 테스트를 위한 가짜 IOHandler 구현체
