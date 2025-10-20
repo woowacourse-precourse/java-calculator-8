@@ -18,6 +18,8 @@ public class CalculatorController {
         String input = inputAddition();
         Expression expression = new Expression(input);
         Calculator calculator = new Calculator(expression);
+        int result = calculator.calculate();
+        outputView.printResult(result);
     }
 
     private String inputAddition() {
