@@ -55,14 +55,15 @@ public class StringCalculator {
         String[] seperatedStr = userString.split(seperator);
 
         try {
-            if (isNotTransformedToInt(seperatedStr)){
-                return false;
+            for (String s : seperatedStr) {
+                if (Integer.parseInt(s) < 0) {
+                    return false;
+                }
             }
         } catch (NumberFormatException e) {
             return false;
         }
 
-        // split()이 맨 앞/뒤 구분자를 못잡는 경우를 대응
         char[] userStringArr = userString.toCharArray();
         String firstUserStr = String.valueOf(userStringArr[0]);
         String lastUserStr = String.valueOf(userStringArr[userStringArr.length-1]);
@@ -127,23 +128,16 @@ public class StringCalculator {
         String[] seperatedStr = targetString.split(seperator);
 
         try {
-            if (isNotTransformedToInt(seperatedStr)){
-                return false;
+            for (String s : seperatedStr) {
+                if (Integer.parseInt(s) < 0) {
+                    return false;
+                }
             }
         } catch (NumberFormatException e) {
             return false;
         }
 
-        return false;
-    }
-
-    private boolean isNotTransformedToInt(String[] seperatedStr) {
-        for (String s : seperatedStr) {
-            if (Integer.parseInt(s) < 0) {
-                return true;
-            }
-        }
-        return false;
+        return true;
     }
 
 
