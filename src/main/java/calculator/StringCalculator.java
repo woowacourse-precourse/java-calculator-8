@@ -1,5 +1,9 @@
 package calculator;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
 public final class StringCalculator {
 
     private StringCalculator() { }
@@ -14,8 +18,11 @@ public final class StringCalculator {
         if (spec.numbers.trim().isEmpty()) {
             return 0;
         }
-        // 다음 커밋에서 실제 분리/검증/합산 추가
-        throw new UnsupportedOperationException("Token splitting not implemented yet.");
+
+        List<String> tokens = split(spec);  // 분리 및 trim
+
+        // 다음 커밋에서 검증/합산 추가
+        throw new UnsupportedOperationException("Validation/sum not implemented yet.");
     }
 
     // --- helper: header parsing ---
@@ -36,6 +43,24 @@ public final class StringCalculator {
         return new ParseSpec(true, d, numbers);
     }
 
+    // --- helper: splitting ---
+    private static List<String> split(ParseSpec spec) {
+        String s = spec.numbers;
+        List<String> out = new ArrayList<>();
+        if (spec.hasCustom) {
+            String regex = Pattern.quote(String.valueOf(spec.delimiter));
+            for (String t : s.split(regex, -1)) {
+                out.add(t.trim());
+            }
+        } else {
+            for (String t : s.split("[,:]", -1)) {
+                out.add(t.trim());
+            }
+        }
+        return out;
+    }
+
+    // --- data holder ---
     private static final class ParseSpec {
         final boolean hasCustom;
         final char delimiter;
