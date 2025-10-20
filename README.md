@@ -58,7 +58,7 @@
 1. 기본 덧셈 기능 / ``feat(calculator): bascin stirng sum``
    - `,`또는 `;`구분자로 합산
    - 빈 문자열 또는 null일 때 0 반환
-2. 커스텀 구분자 기능
+2. 커스텀 구분자 기능 / ``feat(calculator): Implement custom delimiter``
     - `//`와`₩n` 커스텀 구분자 구현
     - 특수문자 구분자 처리
     - 연속된 구분자 처리

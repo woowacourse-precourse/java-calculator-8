@@ -6,7 +6,8 @@ import java.util.regex.Pattern;
 
 public class Application {
 
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)?\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN =
+            Pattern.compile("//(.)?(?:\\n|\\\\n)(.*)");
     private static final String DEFAULT_DELIMITERS = ",|:";
 
     public static void main(String[] args) {
@@ -26,7 +27,9 @@ public class Application {
 
         for (String numStr : numbers) {
             int number = parseNumber(numStr);
-
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
             sum += number;
         }
         return sum;
@@ -55,6 +58,10 @@ public class Application {
             return 0;
         }
 
-        return Integer.parseInt(numStr);
+        try {
+            return Integer.parseInt(numStr);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("잘못된 값 입력");
+        }
     }
 }
