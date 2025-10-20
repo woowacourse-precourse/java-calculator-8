@@ -11,6 +11,14 @@ public class CalculatingController {
 
     public void run() {
         String input = inputView.inputValue();
+        String delimiterRegex = ",|:";
+
+        String[] tokens = input.split(delimiterRegex);
+        long sum = 0L;
+
+        for (String token : tokens) {
+            sum += Long.parseLong(token);
+        }
     }
 }
 
