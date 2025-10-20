@@ -1,7 +1,7 @@
 package calculator;
 
 public class StringValidator {
-    public boolean validateNumber(Character character, NumberRepository numberRepository) {
+    public boolean validateNumber(Character character) {
 
         return true;
     }

@@ -6,15 +6,13 @@ public class CalculationService {
     NumberRepository numberRepository = new NumberRepository();
 
     public int calculate(String formula) {
-        if (checkingFormula(formula)) {
 
-        }
         return 0;
     }
 
     public boolean checkingFormula(String formula) {
         for (int i = 0; i < formula.length(); i++) {
-            if (validator.validateNumber(formula.charAt(i), numberRepository)) {
+            if (validator.validateNumber(formula.charAt(i))) {
                 continue;
             }
             if (!validator.validateSeparator(formula.charAt(i), spRepository)) {
