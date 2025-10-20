@@ -44,7 +44,7 @@ public class Extractor {
     private String[] tokenizeExpression(String expression) {
         ;
         String delimiter;
-        if (customDelimiter.isEmpty()) {
+        if (customDelimiter==null) {
             delimiter = String.join("|", STANDARD_DELIMITERS);
         } else {
             delimiter = customDelimiter;
