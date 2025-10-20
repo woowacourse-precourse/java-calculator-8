@@ -1,11 +1,13 @@
 package calculator.controller;
 
+import calculator.model.Calculator;
 import calculator.model.Validator;
 import calculator.view.InputView;
 
 public class CalculatorController {
     InputView inputView = new InputView();
     Validator validator = new Validator();
+    Calculator calculator = new Calculator();
 
     public void run() {
         try {
@@ -15,6 +17,8 @@ public class CalculatorController {
             validator.validateNumbers(numbers); // 3. 숫자 유효성 검사
 
             // 계산 로직 추가
+            int result = calculator.sum(numbers);
+            System.out.print(result);
 
             // 출력 로직 추가
 
