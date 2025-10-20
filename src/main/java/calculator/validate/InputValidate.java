@@ -1,6 +1,7 @@
 package calculator.validate;
 
 import calculator.constant.CalculatorConstants;
+import calculator.error.ErrorType;
 import calculator.model.parser.InputParser;
 import java.util.regex.Pattern;
 
@@ -8,7 +9,7 @@ import java.util.regex.Pattern;
 public class InputValidate {
     public boolean isDefaultForm(String input) {
         if (!matchesSeparator(input, CalculatorConstants.DEFAULT_SEPARATOR)) {
-            throw new IllegalArgumentException("구분자를 확인해 주세요.");
+            throw new IllegalArgumentException(ErrorType.INPUT_DEFAULT_ERROR.getMessage());
         }
         return true;
     }
@@ -16,7 +17,7 @@ public class InputValidate {
     public boolean isCustomForm(String input) {
         if (input.matches(CalculatorConstants.CUSTOM_REGEX)) {
             if (!isCorrectCustom(input)) {
-                throw new IllegalArgumentException("커스텀 구분자를 확인해 주세요");
+                throw new IllegalArgumentException(ErrorType.INPUT_CUSTOM_ERROR.getMessage());
             }
         }
         return true;

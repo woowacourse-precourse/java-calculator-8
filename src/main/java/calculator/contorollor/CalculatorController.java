@@ -18,7 +18,6 @@ public class CalculatorController {
             String input = calculatorView.input().trim();
             List<BigDecimal> numbers;
 
-
             if (input.isEmpty()) {
                 calculatorView.output(BigDecimal.ZERO);
                 return;

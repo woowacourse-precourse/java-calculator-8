@@ -1,6 +1,7 @@
 package calculator.model;
 
 import calculator.constant.CalculatorConstants;
+import calculator.error.ErrorType;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class CalculatorModel {
 
     private boolean isOverLimit(BigDecimal number) {
         if (number.precision() > CalculatorConstants.MAX_NUMBER_LENGTH) {
-            throw new IllegalArgumentException("계산기의 허용 자리수를 초과하였습니다.");
+            throw new IllegalArgumentException(ErrorType.CALCULATOR_OVER_LENGTH_ERROR.getMessage());
         }
         return true;
     }
