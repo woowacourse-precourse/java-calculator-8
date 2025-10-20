@@ -1,5 +1,6 @@
 package calculator.model;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
@@ -16,5 +17,15 @@ class NumbersTest {
         // then
         assertThatThrownBy(() -> Numbers.from(splitValue))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void numbersSumTest() {
+        // given
+        Numbers numbers = new Numbers(List.of(1, 2, 3, 4));
+        // when
+        Integer sum = numbers.getSum();
+        // then
+        assertThat(sum).isEqualTo(10);
     }
 }
