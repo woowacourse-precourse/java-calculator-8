@@ -13,9 +13,7 @@ public class UserInputService {
     }
 
     public boolean containsCustomDelimiter(UserInput userInput){   //커스텀 구분자가 입력에 존재하는지 확인하는 메소드
-        if(userInput.getUserInput().indexOf("//") == 0) {
-            if (userInput.getUserInput().indexOf("//") + 3 == userInput.getUserInput().indexOf("\\n")) return true;
-        }
+        if(userInput.getUserInput().indexOf("//") == 0 && userInput.getUserInput().indexOf("\\n") == 3) return true;
         return false;
     }
 
@@ -37,7 +35,7 @@ public class UserInputService {
     public String[] parseNumbers(UserInput userInput, String regex){
         String input = userInput.getUserInput();
 
-        if(input.startsWith("//")) input.substring(input.indexOf("\n")+2);
+        if(input.startsWith("//")) input = input.substring(input.indexOf("\\n")+2);
         String[] splitNum = input.split(regex);
 
         return splitNum;

@@ -17,10 +17,9 @@ public class UserInputController {
         this.inputValidation = inputValidation;
     }
 
-    public UserInputDTO getUserInput() throws IllegalArgumentException{
+    public UserInputDTO getUserInput(){
         InputView.printInputMessage();  //안내문 출력
         String userInput = Console.readLine();
-        if(userInput.length() == 0) throw new IllegalStateException("아무것도 입력되지 않았습니다.");
         inputValidation.validateInput(userInput);
         UserInputDTO userInputDTO = new UserInputDTO(userInput);
 
@@ -29,6 +28,7 @@ public class UserInputController {
 
     public Double calculateResult(UserInputDTO userInputDTO){
         UserInput userInput = new UserInput();
+        userInput.setUserInput(userInputDTO.getUserInput());
         userInputService.parseCustomDelimiter(userInput);
         String regex = userInputService.makeRegex(userInput);
         String[] splitNum = userInputService.parseNumbers(userInput, regex);
