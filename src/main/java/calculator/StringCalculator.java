@@ -32,16 +32,24 @@ public final class StringCalculator {
         if (!s.startsWith("//")) {
             return new ParseSpec(false, '\0', s);
         }
+
+        // 실제 개행 '\n' 또는 리터럴 "\\n" 모두 허용
         int idx = s.indexOf('\n');
+        int sepLen = 1; // 구분 문자열 길이
+        if (idx < 0) {
+            idx = s.indexOf("\\n");
+            sepLen = 2;
+        }
         if (idx < 0) {
             throw new IllegalArgumentException("custom delimiter format must contain newline");
         }
+
         String header = s.substring(2, idx);
         if (header.length() != 1) {
             throw new IllegalArgumentException("custom delimiter must be single character");
         }
         char d = header.charAt(0);
-        String numbers = s.substring(idx + 1);
+        String numbers = s.substring(idx + sepLen);
         return new ParseSpec(true, d, numbers);
     }
 
