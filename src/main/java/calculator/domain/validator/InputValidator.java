@@ -7,7 +7,9 @@ public class InputValidator {
 
     public InputValidator() {
         this.validators = List.of(
-                new NegativeNumberValidator()
+                new NegativeNumberValidator(),
+                new RedefinedDelimiterValidator()
+
         );
     }
 
