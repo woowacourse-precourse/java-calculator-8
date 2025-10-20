@@ -1,13 +1,14 @@
+
 package calculator;
+
+import camp.nextstep.edu.missionutils.Console;
+import java.util.NoSuchElementException;
 
 public class Application {
     private static final boolean DEBUG = false;
-    private static void dbg(String msg) { 
-        if (DEBUG) System.err.println("[DEBUG] " + msg);
-    }
-    private static String show(String s) {
-        return s == null ? "null" : s.replace("\r","\\r").replace("\n","\\n");
-    }
+    private static void dbg(String msg) { if (DEBUG) System.err.println("[DEBUG] " + msg); }
+    private static String show(String s) { return s == null ? "null" : s.replace("\r","\\r").replace("\n","\\n"); }
+
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         dbg("프로그램 시작");
@@ -52,3 +53,5 @@ public class Application {
 
         System.out.println("결과 : " + result);
         dbg("프로그램 종료");
+    }
+}
