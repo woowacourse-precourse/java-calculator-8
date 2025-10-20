@@ -16,4 +16,11 @@ public class Numbers {
                 .toList();
         return new Numbers(numbers);
     }
+
+    public String sum() {
+        return numbers.stream()
+                .reduce(Number::add)
+                .orElse(Number.ZERO)
+                .getStringValue();
+    }
 }
