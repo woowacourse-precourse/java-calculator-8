@@ -7,12 +7,26 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-
         String delimiter = ",|:";
+        String numbers="";
 
+        // 커스텀 구분자 처리
+        if (input.startsWith("//")) {
+            int idx = input.indexOf("\\n"); // '\n' 문자열 기준
+            String custom = input.substring(2, idx); // //와 \n 사이가 구분자
+            String[] customs=custom.split(",");
+            numbers = input.substring(idx + 2);// \n 이후가 숫자 부분
+
+            for (String d: customs) {
+                delimiter += "|" + java.util.regex.Pattern.quote(d);
+            }
+        }
+        else {
+            numbers = input;
+        }
 
         // split & sum
-        String[] parts = input.split(delimiter);
+        String[] parts = numbers.split(delimiter);
         float sum = 0;
         for (String part : parts) {
             if (part.isEmpty()) continue;
