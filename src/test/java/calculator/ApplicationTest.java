@@ -52,6 +52,30 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 잘못된_커스텀_구분자_지정_문법() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//;1;2;3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 숫자가_아닌_문자_입력() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("1,a,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 커스텀_구분자로_숫자_지정() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//1\\n21314"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
