@@ -23,7 +23,11 @@ public class StringCalculator {
         String[] numbers = input.split(delimiter);
         int sum = 0;
         for (String number : numbers) {
-            sum += Integer.parseInt(number.trim());
+            int parsedNumber = Integer.parseInt(number.trim());
+            if (parsedNumber < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다. : " + number);
+            }
+            sum += parsedNumber;
         }
 
         return sum;
