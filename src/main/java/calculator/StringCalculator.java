@@ -13,6 +13,10 @@ public class StringCalculator {
             return sum(numbers);
         }
 
+        if (input.startsWith("//")) {
+            return calculateWithCustomDelimiter(input);
+        }
+
         return Integer.parseInt(input);
     }
 
@@ -22,5 +26,14 @@ public class StringCalculator {
             total += Integer.parseInt(number);
         }
         return total;
+    }
+
+    private int calculateWithCustomDelimiter(String input) {
+        int endIndex = input.indexOf("\n");
+        String customDelimiter = input.substring(2, endIndex);
+        String num = input.substring(endIndex + 1);
+
+        String[] numbers = num.split(customDelimiter);
+        return sum(numbers);
     }
 }

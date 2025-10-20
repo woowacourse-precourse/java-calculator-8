@@ -56,4 +56,17 @@ class StringCalculatorTest {
         // then
         assertThat(result).isEqualTo(6);
     }
+
+    @Test
+    void 커스텀_구분자로_구분하여_합을_반환한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "//;\n1;2;3";
+
+        // when
+        int result = calculator.calculate(input);
+
+        // then
+        assertThat(result).isEqualTo(6);
+    }
 }
