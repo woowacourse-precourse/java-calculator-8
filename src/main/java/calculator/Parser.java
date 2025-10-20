@@ -10,7 +10,7 @@ public class Parser {
     private static final String DEFAULT_DELIMITERS_REGEX = ",|:";
 
     public List<PositiveNumber> parse(String inputString) {
-        String regex = "^//(.+)\\n";
+        String regex = "^//(.+)\\\\n";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(inputString);
 
