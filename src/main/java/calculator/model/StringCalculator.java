@@ -31,11 +31,11 @@ public class StringCalculator {
         try {
             int number = Integer.parseInt(token.trim());
             if (number < 0) {
-                throw new IllegalArgumentException(ErrorMessages.NON_POSITIVE_NUMBER + number);
+                throw new IllegalArgumentException(ErrorMessages.NON_POSITIVE_NUMBER);
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessages.INVALID_NUMBER + token);
+            throw new IllegalArgumentException(ErrorMessages.INVALID_NUMBER);
         }
     }
 }
