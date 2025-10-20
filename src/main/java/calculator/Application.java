@@ -13,12 +13,10 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-        try {
-            int result = calculate(input);
-            System.out.println("결과 : " + result);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+
+        int result = calculate(input);
+        System.out.println("결과 : " + result);
+
 
     }
 
@@ -34,7 +32,7 @@ public class Application {
 
     private static String[] delimiter(String input) {
         // 커스텀 구분자 정규식 처리(어떤 구분자가 들어와도 사용 가능)
-        Matcher matcher = Pattern.compile("//(.*)\n(.*)").matcher(input);
+        Matcher matcher = Pattern.compile("//(.+)\\\\n(.*)").matcher(input);
         if (matcher.matches()) {
             String customDel = Pattern.quote(matcher.group(1));// 특수문자 포함 안전 처리
             String numbers = matcher.group(2);
@@ -60,11 +58,11 @@ public class Application {
         try {
             int number = Integer.parseInt(str);
             if (number < 0){
-                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + number);
+                throw new IllegalArgumentException();
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다 : " + str);
+            throw new IllegalArgumentException();
         }
 
     }
