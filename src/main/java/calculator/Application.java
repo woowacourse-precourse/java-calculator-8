@@ -39,3 +39,13 @@ public class Application {
                 dbg("둘째 줄 없음 → 결합 생략");
             }
         }
+
+        int result;
+        try {
+            dbg("계산 시작(최종 입력): \"" + show(input) + "\"");
+            result = MyCalculator.add(input);
+            dbg("계산 완료: " + result);
+        } catch (IllegalArgumentException e) {
+            dbg("계산 중 IllegalArgumentException");
+            throw e;
+        }
