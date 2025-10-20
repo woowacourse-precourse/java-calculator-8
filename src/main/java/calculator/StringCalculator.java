@@ -1,8 +1,8 @@
 package calculator;
 
-/**
- * 문자열 덧셈 계산 로직을 담당하는 클래스
- */
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class StringCalculator {
 
     public static int calculate(String input) {
@@ -10,10 +10,18 @@ public class StringCalculator {
             return 0;
         }
 
-        // 기본 구분자: 쉼표(,) 또는 콜론(:)
-        String[] numbers = input.split(",|:");
-        int sum = 0;
+        String delimiter = ",|:";
 
+        Matcher matcher = Pattern.compile("//(.)\\\\n(.*)").matcher(input);
+        if (matcher.matches()) {
+            delimiter = matcher.group(1);
+            input = matcher.group(2);
+        } else if (input.startsWith("//")) {
+            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식");
+        }
+
+        String[] numbers = input.split(delimiter);
+        int sum = 0;
         for (String number : numbers) {
             sum += Integer.parseInt(number.trim());
         }
