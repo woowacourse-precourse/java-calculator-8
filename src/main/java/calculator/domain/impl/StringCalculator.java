@@ -12,11 +12,11 @@ import java.util.stream.Collectors;
  *
  * @author JBumLee
  * @version 1.0.0
- * @since 2025.10.16
+ * @since 2025.10.20
  */
 public class StringCalculator implements Calculator {
     private static final String DEFAULT_DELIMITERS = ",|:";
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\\\\n(.*)");
 
     /**
      * {@inheritDoc}
@@ -38,7 +38,7 @@ public class StringCalculator implements Calculator {
         if (m.find()) {
             String customDelimiter = m.group(1);
             String numbersText = m.group(2);
-            return numbersText.split(customDelimiter);
+            return numbersText.split(Pattern.quote(customDelimiter));
         }
         return text.split(DEFAULT_DELIMITERS);
     }

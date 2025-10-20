@@ -79,7 +79,7 @@ class CalculatorControllerTest {
     @DisplayName("커스텀 구분자를 사용하여 덧셈을 수행한다")
     void customDelimiter() {
         // given
-        String input = "//;\n1;2;3";
+        String input = "//;\\n1;2;3";
         MockIOHandler mockIOHandler = new MockIOHandler(input);
         Calculator calculator = new StringCalculator();
         CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
