@@ -8,8 +8,6 @@ public final class StringCalculator {
     private static final Pattern CUSTOM_DELIMITER_PATTERN =
             Pattern.compile("^//(.+)\\\\n(.*)$");
 
-    private StringCalculator() {}
-
     public static int add(String input) {
         if (input == null || input.isBlank()) {
             return 0;
@@ -17,7 +15,7 @@ public final class StringCalculator {
 
         String numbers = input;
         String delimiterRegex = DEFAULT_DELIMITER_REGEX;
-        return 0;
-    }
 
+        return sum(numbers, delimiterRegex);
+    }
 }
