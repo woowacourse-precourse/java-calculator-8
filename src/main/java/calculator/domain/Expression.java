@@ -1,4 +1,4 @@
-﻿package calculator.domain;
+package calculator.domain;
 
 public record Expression(
         String value
@@ -8,6 +8,7 @@ public record Expression(
         if (value == null || value.isEmpty()) {
             throw new IllegalArgumentException();
         }
+
         if (!value.equals(value.trim())) {
             throw new IllegalArgumentException();
         }
