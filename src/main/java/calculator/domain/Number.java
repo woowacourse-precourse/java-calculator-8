@@ -3,6 +3,9 @@ package calculator.domain;
 import static calculator.utils.ErrorMessage.*;
 
 public class Number {
+
+    private final static int ZERO = 0;
+
     private final int number;
 
     public Number(int number) {
@@ -12,7 +15,7 @@ public class Number {
 
     public static Number from(String textNumber) {
         if (textNumber == null || textNumber.isEmpty()) {
-            return new Number(0);
+            return new Number(ZERO);
         }
 
         if (textNumber.isBlank()) {
@@ -32,10 +35,9 @@ public class Number {
     }
 
     private static void numberValidate(int number) {
-        if (number < 0) {
+        if (number < ZERO) {
             throw new IllegalArgumentException(NEGATIVE_NUMBER);
         }
     }
-
 
 }
