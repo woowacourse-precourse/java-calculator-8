@@ -12,6 +12,8 @@ public class DelimiterParser {
             return Map.entry(DEFAULT_DELIMITERS, "");
         }
 
+        input = input.replace("\\n", "\n");
+
         if (input.startsWith("//")) {
             int endIndex = input.indexOf("\n");
             if (endIndex == -1) {
