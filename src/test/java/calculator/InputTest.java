@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class InputTest {
     private final InputStream standardIn = System.in;
-    private Input inputTest = new Input();
+    private final Input inputTest = new Input();
 
     @AfterEach
     void tearDown() {

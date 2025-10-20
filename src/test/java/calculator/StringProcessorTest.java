@@ -7,6 +7,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class StringProcessorTest {
+    private final int maxInt = Integer.MAX_VALUE;
+
     private final Validator validatorTest = new Validator();
     private final Calculator calculatorTest = new Calculator();
     private final StringProcessor stringProcessorTest = new StringProcessor(validatorTest, calculatorTest);
@@ -218,5 +220,12 @@ public class StringProcessorTest {
         int expected = 6;
 
         assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void 숫자의_합이_int_최대범위를_넘어설때() {
+        assertThatThrownBy(() -> {
+            stringProcessorTest.process("1," + maxInt);
+        }).isInstanceOf(IllegalArgumentException.class);
     }
 }
