@@ -13,17 +13,31 @@ public class Application {
 
     private static int calculate(String input) {
         int result=0;
+        String delimiterPattern = "[,:]";
 
-        String delimiterPattern="[,:]";
-        if(input.startsWith("//")){
-            int delimiterEndIndex=input.indexOf("\n");
-            delimiterPattern=Pattern.quote(input.substring(2,delimiterEndIndex));
-            input=input.substring(delimiterEndIndex+1);
+        if (input.startsWith("//")) {
+            int delimiterEndIndex = input.indexOf("\\n");
+            if (delimiterEndIndex == -1) {
+                throw new IllegalArgumentException();
+            }
+            delimiterPattern = Pattern.quote(input.substring(2, delimiterEndIndex));
+            input = input.substring(delimiterEndIndex + 2);
         }
 
-        String [] numbers=input.split(delimiterPattern);
-        for (String number : numbers) {
-            result+=Integer.parseInt(number);
+        if (!input.isEmpty()) {
+
+            String[] numbers = input.split(delimiterPattern);
+            for (String number : numbers) {
+                try {
+                    int num = Integer.parseInt(number);
+                    if (num <= 0) {
+                        throw new IllegalArgumentException();
+                    }
+                    result += num;
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException();
+                }
+            }
         }
 
         return result;
