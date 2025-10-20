@@ -11,7 +11,7 @@ class CustomSeparatorFactoryTest {
 
     @ParameterizedTest
     @MethodSource("커스텀_생성자가_없는_입력")
-    void 커스텀_생성자가_없는_입력이면_빈_구분자_리스트를_생성합니다(String value) {
+    void 커스텀_생성자가_없는_입력이면_빈_구분자_리스트를_생성합니다(CalculatorValue value) {
         //given
         CustomSeparatorFactory result = CustomSeparatorFactory.from(value);
 
@@ -25,7 +25,7 @@ class CustomSeparatorFactoryTest {
 
     @ParameterizedTest
     @MethodSource("커스텀_생성자가_있는_입력")
-    void 커스텀_생성자가_있는_입력이면_커스텀_구분자_리스트를_생성합니다(String value, List<Character> exptected) {
+    void 커스텀_생성자가_있는_입력이면_커스텀_구분자_리스트를_생성합니다(CalculatorValue value, List<Character> exptected) {
         //given
         CustomSeparatorFactory result = CustomSeparatorFactory.from(value);
 
@@ -40,15 +40,15 @@ class CustomSeparatorFactoryTest {
 
     private static Stream<Arguments> 커스텀_생성자가_없는_입력() {
         return Stream.of(
-                Arguments.arguments("//\\n1"),
-                Arguments.arguments("1:2:3")
+                Arguments.arguments(CalculatorValue.from("//\\n1")),
+                Arguments.arguments(CalculatorValue.from("1:2:3"))
         );
     }
 
     private static Stream<Arguments> 커스텀_생성자가_있는_입력() {
         return Stream.of(
-                Arguments.arguments("//;\\n1", List.of(';')),
-                Arguments.arguments("//;:^\\n1", List.of(';', ':', '^'))
+                Arguments.arguments(CalculatorValue.from("//;\\n1"), List.of(';')),
+                Arguments.arguments(CalculatorValue.from("//;:^\\n1"), List.of(';', ':', '^'))
         );
     }
 }
