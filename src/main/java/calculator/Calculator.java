@@ -23,12 +23,20 @@ public class Calculator {
             numbersStr = matcher.group(2);
         }
 
-        return sumNumbers(numbersStr.split(delimiters));
+        try {
+            return sumNumbers(numbersStr.split(delimiters));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력한 문자열은 구분자와 양수로 구성되어야한다", e);
+        }
     }
 
     private static int sumNumbers(String[] numbers) {
         int result = 0;
         for (String numStr : numbers) {
+            int num = Integer.parseInt(numStr);
+            if (num <= 0) {
+                throw new IllegalArgumentException("입력한 숫자는 양수이어야 한다");
+            }
             result += Integer.parseInt(numStr);
         }
         return result;
