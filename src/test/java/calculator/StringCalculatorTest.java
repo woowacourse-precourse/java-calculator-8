@@ -92,4 +92,15 @@ class StringCalculatorTest {
         assertThatThrownBy(() -> calculator.calculate(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void null을_입력하면_예외가_발생한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = null;
+
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
