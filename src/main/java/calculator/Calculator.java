@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Calculator {
 
-    public int addAll(List<Integer> nums) {
+    public int sumOf(List<Integer> nums) {
         int sum = 0;
         for (Integer num : nums) {
             validate(sum, num);

@@ -19,7 +19,7 @@ class CalculatorTest {
         Calculator calculator = new Calculator();
 
         //when
-        int sum = calculator.addAll(nums);
+        int sum = calculator.sumOf(nums);
 
         //then
         assertEquals(answer, sum);
@@ -30,7 +30,7 @@ class CalculatorTest {
         Calculator calculator = new Calculator();
         List<Integer> bigNums = List.of(1_000_000_000, 1_000_000_000, 1_000_000_000);
 
-        assertThrows(IllegalArgumentException.class, () -> calculator.addAll(bigNums));
+        assertThrows(IllegalArgumentException.class, () -> calculator.sumOf(bigNums));
     }
 
     // return 총합, 숫자 리스트

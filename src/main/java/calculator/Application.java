@@ -14,7 +14,7 @@ public class Application {
         List<Integer> numbers = extractor.extractNumbers(input, delimiter);
 
         Calculator calculator = new Calculator();
-        int result = calculator.addAll(numbers);
+        int result = calculator.sumOf(numbers);
 
         System.out.println("결과 : " + result);
     }
