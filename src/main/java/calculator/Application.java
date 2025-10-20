@@ -23,14 +23,14 @@ public class Application {
 
         // 커스텀 구분자 추가
         if (input.startsWith("//")) {
-            int delimiterEnd = input.indexOf("\n");
+            int delimiterEnd = input.indexOf("\\n");
             // 커스텀 구분자가 제대로 닫혀있지 않을 시 예외 처리
             if (delimiterEnd == -1) {
                 throw new IllegalArgumentException();
             }
             String customDelimiter = input.substring(2, delimiterEnd);
             delimiter = "[,:" + customDelimiter + "]";  //  기본 구분자에 커스텀 구분자 추가
-            numbers = input.substring(delimiterEnd + 1);    // '\n' 이후 문자열 파싱
+            numbers = input.substring(delimiterEnd + 2);    // '\\n' 이후 문자열 파싱 (2글자)
         }
 
         String[] numberArray = numbers.split(delimiter);
