@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 
 public class Calculator {
 
+    public static final Pattern CUSTOM_PATTERN = Pattern.compile("^//(.)\\\\n(.*)$");
     public static String delimiters = "[,:]|";
 
     public static int calculate(String input) {
@@ -14,7 +15,7 @@ public class Calculator {
         }
 
         String numbersStr = input;
-        Matcher matcher = Pattern.compile("^//(.)\\\\n(.*)$").matcher(input);
+        Matcher matcher = CUSTOM_PATTERN.matcher(numbersStr);
         if (matcher.find()) {
             String customDelimiter = Pattern.quote(matcher.group(1));
             numbersStr = matcher.group(2);
