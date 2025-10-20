@@ -5,7 +5,6 @@ public class Application {
         Input input = new Input();
         String rawInput = input.readInput();
 
-
         Validator validator = new Validator();
         String[] tokens = validator.validInput(rawInput);
 
@@ -14,6 +13,7 @@ public class Application {
 
         Calculator calculator = new Calculator();
         int result = calculator.sum(numbers);
+
         System.out.println("결과 : " + result);
     }
 }
