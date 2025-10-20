@@ -1,5 +1,7 @@
 package calculator.parser;
 
+import calculator.validate.InputValidate;
+
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -7,11 +9,12 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static calculator.validate.InputValidate.validateCustomSeparator;
+
 public class InputParser {
 
     public static final Pattern CUSTOM_SEPARATOR_PATTERN = Pattern.compile("//(.)[\\n](.*)", Pattern.DOTALL);
     public static final List<String> SEPARATORS = Arrays.asList(",", ":");
-    private static final Pattern SEPARATOR_POSSIBLE = Pattern.compile("[^a-zA-Z0-9]");
 
 
     public static List<BigInteger> converToIntegerList(String userInput){
@@ -20,10 +23,10 @@ public class InputParser {
         var customSeparator = customSeparatorParser(userInput);
         var extractNumber = customSeparator.isEmpty() ? userInput:extractNumber(userInput);
 
-        validateCustomSeparator(customSeparator);
         List<String> separators = new ArrayList<>(SEPARATORS);
 
         if(!customSeparator.isEmpty()){
+            validateCustomSeparator(customSeparator);
             separators.add(customSeparator);
         }
 
@@ -31,17 +34,7 @@ public class InputParser {
 
         return Arrays.stream(extractNumber.split(regex))
                 .filter(s -> !s.isEmpty())
-                .map(s -> {
-                    try {
-                        BigInteger num = new BigInteger(s);
-                        if (num.compareTo(BigInteger.ZERO) < 0) {
-                            throw new IllegalArgumentException("음수는 입력할 수 없습니다");
-                        }
-                        return num;
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("문자는 입력 불가능합니다");
-                    }
-                })
+                .map(InputValidate::validateUserInput)
                 .toList();
     }
 
@@ -76,15 +69,5 @@ public class InputParser {
                 .map(Pattern::quote)
                 .reduce((a, b) -> a + "|" + b)
                 .orElse(",");
-    }
-
-    private static void validateCustomSeparator(String separator) {
-        if (separator.length() != 1) {
-            throw new IllegalArgumentException("커스텀 구분자는 한 글자만 가능합니다.");
-        }
-
-        if (!SEPARATOR_POSSIBLE.matcher(separator).matches()) {
-            throw new IllegalArgumentException("커스텀 구분자는 특수문자만 가능합니다.");
-        }
     }
 }
