@@ -44,6 +44,17 @@ public final class StringCalculator {
         return total;
     }
 
+    private static void validateCustomDelimiter(String delimiter) {
+        if (delimiter.isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자는 비어있을 수 없습니다.");
+        }
+        if (delimiter.trim().isEmpty()) {
+            throw new IllegalArgumentException("커스텀 구분자는 공백만으로 구성될 수 없습니다.");
+        }
+        if (delimiter.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("커스텀 구분자는 숫자를 포함할 수 없습니다.");
+        }
+    }
     private static int parsePositiveInteger(String token) {
         try {
             int n = Integer.parseInt(token);
