@@ -24,6 +24,10 @@ public class Application {
         // 커스텀 구분자 추가
         if (input.startsWith("//")) {
             int delimiterEnd = input.indexOf("\n");
+            // 커스텀 구분자가 제대로 닫혀있지 않을 시 예외 처리
+            if (delimiterEnd == -1) {
+                throw new IllegalArgumentException();
+            }
             String customDelimiter = input.substring(2, delimiterEnd);
             delimiter = "[,:" + customDelimiter + "]";  //  기본 구분자에 커스텀 구분자 추가
             numbers = input.substring(delimiterEnd + 1);    // '\n' 이후 문자열 파싱
@@ -34,12 +38,16 @@ public class Application {
         // 숫자 파싱 및 연산
         int sum = 0;
         for (String number : numberArray) {
-            int num = Integer.parseInt(number);
-            // 음수 예외 처리
-            if (num < 0) {
+            try {
+                int num = Integer.parseInt(number.trim());  // trim()으로 공백 제거
+                // 음수 예외 처리
+                if (num < 0) {
+                    throw new IllegalArgumentException();
+                }
+                sum += num;
+            } catch (NumberFormatException e) { // 숫자가 아닌 값 입력 시
                 throw new IllegalArgumentException();
             }
-            sum += num;
         }
 
         return sum;
