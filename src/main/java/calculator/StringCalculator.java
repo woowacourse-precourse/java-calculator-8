@@ -4,9 +4,6 @@ public class StringCalculator {
 
     public int calculate(String input) {
 
-        if (input == null) {
-            throw new IllegalArgumentException("입력값이 null입니다.");
-        }
 
         if (input.isEmpty()) {
             return 0;
@@ -45,9 +42,4 @@ public class StringCalculator {
         return sum(numbers);
     }
 
-    private void validatePositive(int number) {
-        if (number <= 0) {
-            throw new IllegalArgumentException("양수만 입력할 수 있습니다.");
-        }
-    }
 }
