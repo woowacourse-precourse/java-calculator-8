@@ -5,11 +5,14 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public final class StringParser {
+    private static final Pattern DEFAULT_DELIMITERS = Pattern.compile("[,:]");
+    private static final Pattern HDR = Pattern.compile("^//(.)\n(.*)$", Pattern.DOTALL);
+
     private static final String MSG_BAD_DELIMITER = "[형식오류] 잘못된 구분자 배치";
     private static final String MSG_NOT_NUMBER_PREFIX = "[형식오류] 숫자만 입력: '";
-    private static final Pattern DEFAULT_DELIMITERS = Pattern.compile("[,:]");
+    private static final String MSG_CUSTOM_FORMAT = "[형식오류] 커스텀 구분자 형식: //<d>\\n";
 
-    private record SplitPlan(Pattern delimiters, String body) {}
+    private record SplitPlan(Pattern delimiters, String body) { }
 
     public List<Integer> parse(String rawInput) {
         if (rawInput == null) return List.of();
@@ -17,6 +20,8 @@ public final class StringParser {
         if (trimmed.isEmpty()) return List.of();
 
         final SplitPlan plan = planFor(trimmed);
+        if (plan.body.isEmpty()) return List.of();
+
         final List<String> tokens = tokenize(plan.body, plan.delimiters);
         final List<Integer> numbers = new ArrayList<>(tokens.size());
         for (String token : tokens) {
@@ -25,14 +30,20 @@ public final class StringParser {
         return numbers;
     }
 
-    private SplitPlan planFor(String trimmed) {
-        if (trimmed.startsWith("//")) {
-            final char delimiter = trimmed.charAt(2);
-            final String body = trimmed.substring(4);
-            final Pattern custom = Pattern.compile(Pattern.quote(String.valueOf(delimiter)));
+    private SplitPlan planFor(String s) {
+        var m = HDR.matcher(s);
+        if (m.matches()) {
+            final String delimiterChar = m.group(1);
+            final String body = m.group(2);
+            final Pattern custom = Pattern.compile(Pattern.quote(delimiterChar));
             return new SplitPlan(custom, body);
         }
-        return new SplitPlan(DEFAULT_DELIMITERS, trimmed);
+
+        if (s.startsWith("//")) {
+            throw new IllegalArgumentException(MSG_CUSTOM_FORMAT);
+        }
+
+        return new SplitPlan(DEFAULT_DELIMITERS, s);
     }
 
     private List<String> tokenize(String text, Pattern delimiters) {
