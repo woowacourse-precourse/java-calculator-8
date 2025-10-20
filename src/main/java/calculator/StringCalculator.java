@@ -8,6 +8,7 @@ public final class StringCalculator {
     // 기존 "[,:]" 대신, 혼합 사용을 만들기 쉬운 non-capturing 그룹으로 변경
     private static final String DEFAULT_DELIMITERS = "(?:,|:)";
     private static final Pattern CUSTOM_HEADER = Pattern.compile("^//(.)\\n(.*)$", Pattern.DOTALL);
+    private static final Pattern DIGITS_ONLY = Pattern.compile("\\d+"); // 숫자 형식 확인용
 
     private StringCalculator() {
     }
@@ -32,6 +33,14 @@ public final class StringCalculator {
         // 구분자 분리
         String[] tokens = input.split(DEFAULT_DELIMITERS);
 
+        // 숫자 형식 검증
+        for (String token : tokens) {
+            String trimmed = token.trim();
+            if (!DIGITS_ONLY.matcher(trimmed).matches()) {
+                throw new IllegalArgumentException("숫자 형식이 아닙니다: " + trimmed);
+            }
+        }
+        
         return 0;
     }
 }
