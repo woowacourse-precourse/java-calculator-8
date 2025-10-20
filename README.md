@@ -19,12 +19,13 @@
     - [ ] 구분자가 문자열을 올바르게 분리하지 못하는 경우, `IllegalArgumentException` 발생 ex. "1", ":", "1::2"
 - [ ] 추출한 문자열을 양수로 변환한다.
     - [ ] 숫자가 아닌 문자가 포함된 경우, `IllegalArgumentException` 발생 ex. "1,a"
-    - [ ] 음수가 포함된 경우, `IllegalArgumentException` 발생 ex. ex. "1,-2", "-1,-2"
+    - [x] 음수가 포함된 경우, `IllegalArgumentException` 발생 ex. ex. "1,-2", "-1,-2"
     - [ ] 숫자가 Integer 범위를 벗어나는 경우, `IllegalArgumentException` 발생 ex. "1,2147483648"
 
 4. 추출한 숫자들을 **계산**한다.
 
-- [ ] 추출한 숫자들을 모두 더한다.
+- [x] 추출한 숫자들을 모두 더한다.
+    - [x] 계산 결과가 정수 범위를 넘어갈 경우, `IllegalArgumentException` 발생한다.
 
 5. 계산 결과를 **출력**한다.
 
