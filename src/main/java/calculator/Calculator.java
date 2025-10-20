@@ -13,17 +13,20 @@ public class Calculator {
         printWelcome();
 
         while(true){
-            String input = getUserInput();
 
-            if(input.equals("guide")){
-                printGuideLine();
+            var input = getUserInput();
+
+            switch (input.toLowerCase()) {
+                case "guide" -> { printGuideLine(); continue;}
+                case "custom" -> {printCustomSeparator(); continue;}
+                case "exit" -> {printExit(); return;}
             }
-            else if(input.equals("custom")){
-                printCustomSeparator();
-            }
-            else {
+
+            try {
                 var res = Calculate.sum(InputParser.converToIntegerList(input));
                 printResult(res);
+            } catch(IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
