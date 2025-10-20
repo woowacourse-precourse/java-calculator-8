@@ -25,7 +25,16 @@ public class Application {
         int sum = 0;
 
         for (String number : numbers) {
-            sum += Integer.parseInt(number); // 예외처리는 3단계에서 처리
+            try {
+                int n = Integer.parseInt(number);
+                if (n < 0) {
+                    throw new IllegalArgumentException("음수는 허용되지 않습니다: " + n);
+                }
+
+                sum += n;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + number);
+            }
         }
 
         return sum;
