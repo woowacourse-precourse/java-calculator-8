@@ -1,7 +1,5 @@
 package calculator.domain;
 
-import calculator.exception.IllegalArgumentException;
-
 import java.util.Arrays;
 import java.util.regex.Pattern;
 
@@ -15,8 +13,8 @@ public class CalculateDomainImpl implements CalculateDomain {
         }
 
         if (text.startsWith("//")) {
-            int idxLiteral = text.indexOf("\\n");
-            int idxReal = text.indexOf('\n');
+            int idxLiteral = text.indexOf("\\n"); // 역슬래시+n
+            int idxReal = text.indexOf('\n');     // 실제 개행
             int sepEnd = idxLiteral >= 0 ? idxLiteral : idxReal;
 
             if (sepEnd != -1) {
