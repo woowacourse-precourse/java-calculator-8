@@ -1,33 +1,68 @@
 package calculator;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import static camp.nextstep.edu.missionutils.Console.readLine;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Calculator {
     private String input;
-    private List<Integer> numbers = new ArrayList<>();
-    private Delimiter delimiter
+    private List<Integer> numbers;
+    private Delimiter delimiter;
+    private int result;
 
-    private Calculator(String input) {
+    private Calculator(String input, Delimiter delimiter) {
         this.input = input;
+        this.delimiter = delimiter;
+        this.result = 0;
+        this.numbers = new ArrayList<>();
     }
 
-    static Calculator on() throws IOException {
+    static Calculator on() {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        return new Calculator(br.readLine());
+        String input = readLine();
+        Calculator calculator = new Calculator(input, Delimiter.from(input));
+        calculator.extractNumbers();
+        return calculator;
+    }
+
+    private boolean isValid(String token) {
+        try {
+            int number = Integer.parseInt(token);
+            if (number < 0) {
+                throw new IllegalArgumentException("음의 정수는 입력할 수 없습니다.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("양의 정수가 아닌 값은 입력할 수 없습니다.");
+        }
+        return true;
     }
 
     void extractNumbers() {
-        // TODO: 입력 문자열에서 구분자에 의해 숫자 추출
+        String input = this.input;
+        if (input.startsWith("//")) {
+            int endIndex = input.indexOf("\\n");
+            input = input.substring(endIndex + 2);
+        }
+        List<String> tokens = delimiter.split(input);
+        for (String token : tokens) {
+            System.out.println("분리된 수: " + token);
+            if (token.isEmpty()) {
+                this.numbers.add(0);
+            } else {
+                if (isValid(token)) {
+                    this.numbers.add(Integer.parseInt(token));
+                }
+            }
+        }
     }
 
     int calculate() {
-        //TODO: numbers 합산하기
-        return 0;
+        for (int number : numbers) {
+            result += number;
+        }
+        System.out.println("결과 : " + result);
+        return this.result;
     }
 
 }
