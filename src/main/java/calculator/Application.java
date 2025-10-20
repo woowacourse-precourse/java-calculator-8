@@ -11,24 +11,31 @@ public class Application {
         String input = Console.readLine();
 
         //덧셈 계산
-        int result = StringAdder(input);
+        int result = stringAdder(input);
 
 
         //확인용(임시)
         System.out.println("Result: " + result);
 
     }
+
     // 입력값 처리 + 덧셈 계산
-    private static int StringAdder(String input) {
+    private static int stringAdder(String input) {
         //기능 1: 빈 문자열이면 0 반환
         if (input.isEmpty()) {
             return 0;
+        } else {
+            //기본 구분자: 쉼표(,) or 콜론(:)
+            String[] tokens = input.split(",|:");
+
+            int sum = 0;
+            for (String t : tokens) {
+
+                sum += Integer.parseInt(t);
+
+            }
+
+            return sum;
         }
-
-        //구분자 기능 추가 예정
-        return 1;
-
-    };
-
-
+    }
 }
