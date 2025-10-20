@@ -1,6 +1,5 @@
 package calculator;
 
-
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
@@ -9,10 +8,27 @@ public class Application {
         // 사용자 입력
         String s= Console.readLine();
 
-        // ","와 ":"로 구분자 지정
-        String[] nums = s.split(",|:");
+        // 정규표현식 지정
+        String regex = null;
+        String customDelimiter = "";
+
+        // 커스텀 구분자 입력되었는지 확인
+        if (s.startsWith("//")){
+            int endIdx = s.indexOf("\n"); // 커스텀 구분자 지정 마지막 부분의 인덱스
+
+            if(endIdx > 2){ // "//;\n"의 형식이 맞는지 확인
+                customDelimiter = s.substring(2, endIdx);
+                regex = ",|:|" + customDelimiter;
+                s = s.substring(endIdx + 1); // 커스텀 문자 입력 부분 제외하고 원본 문자열 변경
+            }
+        }else{ // 없을경우 구분자는 ","와 ":"로만
+            regex = ",|:";
+        }
+
+        String[] nums = s.split(regex);
         int result = 0;
 
+        // 배열 비어있을 경우, 구분된 숫자안에 이물질 섞여있을 경우
         for(int i = 0; i < nums.length; i++){
             result += Integer.parseInt(nums[i]);
         }
