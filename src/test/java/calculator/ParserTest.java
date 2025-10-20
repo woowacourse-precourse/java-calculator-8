@@ -11,7 +11,7 @@ public class ParserTest {
     @Test
     void parseCustomDelimiter() {
         Parser parser = new Parser();
-        String input = "//;\n1;2;3";
+        String input = "//;\\n1;2;3";
 
         List<PositiveNumber> result = parser.parse(input);
 
