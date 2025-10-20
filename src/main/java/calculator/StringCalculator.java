@@ -12,6 +12,7 @@ public class StringCalculator {
 
         String delimiter = ",|:";
         String numbers = input;
+        boolean isCustomDelimiter = false;
 
         if (input.startsWith("//")) {
             int delimiterIndex = input.indexOf("\n");
@@ -25,12 +26,19 @@ public class StringCalculator {
 
             delimiter = input.substring(2, delimiterIndex);
             numbers = input.substring(delimiterIndex + (input.charAt(delimiterIndex) == '\\' ? 2 : 1));
+            isCustomDelimiter = true;
         }
 
         try {
-            String[] tokens = numbers.split(Pattern.quote(delimiter));
-            int sum = 0;
+            String[] tokens;
 
+            if (isCustomDelimiter) {
+                tokens = numbers.split(Pattern.quote(delimiter));
+            } else {
+                tokens = numbers.split(delimiter);
+            }
+
+            int sum = 0;
             for (String token : tokens) {
                 token = token.trim();
                 if (token.isEmpty()) continue;

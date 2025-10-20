@@ -6,7 +6,6 @@ import java.io.InputStreamReader;
 
 public class Application {
     public static void main(String[] args) throws IOException {
-        // TODO: 프로그램 구현
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         System.out.println("덧셈할 문자열을 입력해 주세요.");
