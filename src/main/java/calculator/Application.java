@@ -1,7 +1,6 @@
 package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
-import java.awt.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -14,8 +13,13 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-        int result = calculate(input);
-        System.out.println("결과 : " + result);
+        try {
+            int result = calculate(input);
+            System.out.println("결과 : " + result);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 
     private static int calculate(String input) {
@@ -24,11 +28,11 @@ public class Application {
             return 0;
         }
 
-        String[] numbers = Delimiter(input);
+        String[] numbers = delimiter(input);
         return sum(numbers);
     }
 
-    private static String[] Delimiter(String input) {
+    private static String[] delimiter(String input) {
         // 커스텀 구분자 정규식 처리(어떤 구분자가 들어와도 사용 가능)
         Matcher matcher = Pattern.compile("//(.*)\n(.*)").matcher(input);
         if (matcher.matches()) {
@@ -45,14 +49,23 @@ public class Application {
         int total = 0;
 
         for (String num : numbers) {
-            total += PositiveNumber(num);
+            total += positiveNumber(num);
         }
 
         return total;
     }
 
-    private static int PositiveNumber(String str) {
-        int number = Integer.parseInt(str);
-        return number;
+    private static int positiveNumber(String str) {
+        // 음수거나 숫자가 아닌 값 예외 처리
+        try {
+            int number = Integer.parseInt(str);
+            if (number < 0){
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + number);
+            }
+            return number;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다 : " + str);
+        }
+
     }
 }
