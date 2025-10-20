@@ -5,4 +5,8 @@ public class StringValidator {
 
         return true;
     }
+
+    public boolean validateComma(Character character) {
+        return true;
+    }
 }
