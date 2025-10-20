@@ -1,36 +1,39 @@
 package calculator;
 
 public class StringCalculator {
+    private final InputValidator validator;
+    private final DelimiterParser parser;
+    private final Calculator calculator;
+
+    public StringCalculator() {
+        this.validator = new InputValidator();
+        this.parser = new DelimiterParser();
+        this.calculator = new Calculator();
+    }
 
     public int calculate(String input) {
-
+        validator.validate(input);
 
         if (input.isEmpty()) {
             return 0;
         }
 
-        // 기본 구분자
-        if (input.contains(",") || input.contains(":")) {
-            String[] numbers = input.split("[,:]");
-            return sum(numbers);
+        if (parser.hasCustomDelimiter(input)) {
+            return calculateWithCustomDelimiter(input);
         }
 
-        // 커스텀 구분자
-        if (input.startsWith("//")) {
-            return calculateWithCustomDelimiter(input);
+        if (input.contains(",") || input.contains(":")) {
+            String[] numbers = parser.splitByDefaultDelimiters(input);
+            return calculator.sum(numbers);
         }
 
         return Integer.parseInt(input);
     }
 
-
     private int calculateWithCustomDelimiter(String input) {
-        int endIndex = input.indexOf("\n");
-        String customDelimiter = input.substring(2, endIndex);
-        String num = input.substring(endIndex + 1);
-
-        String[] numbers = num.split(customDelimiter);
-        return sum(numbers);
+        String customDelimiter = parser.extractCustomDelimiter(input);
+        String numbersText = parser.extractNumbers(input);
+        String[] numbers = parser.splitByCustomDelimiter(numbersText, customDelimiter);
+        return calculator.sum(numbers);
     }
-
 }
