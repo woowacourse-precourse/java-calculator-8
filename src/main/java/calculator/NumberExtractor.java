@@ -9,6 +9,8 @@ public class NumberExtractor {
         StringBuilder current = new StringBuilder();
         boolean previousIsDelimiter = false;
 
+        input = input.replace("\\n", "\n");
+
         for (int i = 0; i < input.length(); i++) {
             char c = input.charAt(i);
 
@@ -17,9 +19,10 @@ public class NumberExtractor {
             }
 
             if (isDelimiter(c, delimiters)) {
-                if (previousIsDelimiter) {
+                if (previousIsDelimiter && i != 0) {
                     throw new IllegalArgumentException("구분자가 연속으로 사용되었습니다.");
                 }
+
                 addCurrentNumber(numbers, current);
                 current.setLength(0);
                 previousIsDelimiter = true;
@@ -49,7 +52,7 @@ public class NumberExtractor {
     }
 
     private void addCurrentNumber(List<Integer> numbers, StringBuilder current) {
-        if (current.length() > 0) {
+        if (!current.isEmpty()) {
             numbers.add(Integer.parseInt(current.toString()));
         }
     }
