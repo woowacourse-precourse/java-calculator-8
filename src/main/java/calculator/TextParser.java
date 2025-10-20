@@ -2,6 +2,8 @@ package calculator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class TextParser {
     private String inputText;
@@ -29,8 +31,10 @@ public class TextParser {
     }
 
     private String[] splitByDelimiter() {
-        // Split 위한 정규 표현식
-        String re = String.join("|", delimiters);
+        // Split 위한 정규 표현식 -> 구분자들을 '|'로 연결, 각 구분자는 Pattern.quote로 이스케이프 처리
+        String re = this.delimiters.stream()
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|"));
         return this.inputText.split(re);
     }
 
