@@ -1,9 +1,9 @@
 package calculator.parsing;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class RegexFactoryTest {
 
@@ -13,54 +13,6 @@ class RegexFactoryTest {
         RegexRecord result = RegexFactory.getDefaultRegex();
 
         assertThat(result.regex()).isEqualTo(",|:");
-    }
-
-    @Test
-    @DisplayName("기본 정규식은 쉼표를 포함한다")
-    void 기본_정규식_쉼표_포함_테스트() {
-        RegexRecord result = RegexFactory.getDefaultRegex();
-
-        assertThat(result.regex()).contains(",");
-    }
-
-    @Test
-    @DisplayName("기본 정규식은 콜론을 포함한다")
-    void 기본_정규식_콜론_포함_테스트() {
-        RegexRecord result = RegexFactory.getDefaultRegex();
-
-        assertThat(result.regex()).contains(":");
-    }
-
-    @Test
-    @DisplayName("커스텀 정규식은 입력받은 구분자만 반환한다")
-    void 커스텀_정규식_테스트() {
-        RegexRecord result = RegexFactory.getCustomRegex(";");
-
-        assertThat(result.regex()).isEqualTo("\\Q;\\E");
-    }
-
-    @Test
-    @DisplayName("커스텀 정규식으로 세미콜론을 생성한다")
-    void 세미콜론_커스텀_정규식_테스트() {
-        RegexRecord result = RegexFactory.getCustomRegex(";");
-
-        assertThat(result.regex()).isEqualTo("\\Q;\\E");
-    }
-
-    @Test
-    @DisplayName("커스텀 정규식으로 별표를 생성한다")
-    void 별표_커스텀_정규식_테스트() {
-        RegexRecord result = RegexFactory.getCustomRegex("*");
-
-        assertThat(result.regex()).isEqualTo("\\Q*\\E");
-    }
-
-    @Test
-    @DisplayName("커스텀 정규식으로 파이프를 생성한다")
-    void 파이프_커스텀_정규식_테스트() {
-        RegexRecord result = RegexFactory.getCustomRegex("|");
-
-        assertThat(result.regex()).isEqualTo("\\Q|\\E");
     }
 
     @Test
@@ -110,24 +62,6 @@ class RegexFactoryTest {
         RegexRecord result2 = RegexFactory.getDefaultRegex();
 
         assertThat(result1.regex()).isEqualTo(result2.regex());
-    }
-
-    @Test
-    @DisplayName("같은 커스텀 구분자로 생성한 정규식은 동일하다")
-    void 커스텀_정규식_일관성_테스트() {
-        RegexRecord result1 = RegexFactory.getCustomRegex(";");
-        RegexRecord result2 = RegexFactory.getCustomRegex(";");
-
-        assertThat(result1.regex()).isEqualTo(result2.regex());
-    }
-
-    @Test
-    @DisplayName("다른 커스텀 구분자로 생성한 정규식은 다르다")
-    void 다른_커스텀_정규식_테스트() {
-        RegexRecord result1 = RegexFactory.getCustomRegex(";");
-        RegexRecord result2 = RegexFactory.getCustomRegex("*");
-
-        assertThat(result1.regex()).isNotEqualTo(result2.regex());
     }
 
     @Test

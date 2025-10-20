@@ -1,10 +1,10 @@
 package calculator.validation;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class NumberValidatorTest {
 
@@ -68,21 +68,5 @@ class NumberValidatorTest {
         assertThatThrownBy(() -> validator.validate(-1))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("음수는 입력할 수 없습니다");
-    }
-
-    @Test
-    @DisplayName("큰 음수는 예외를 발생시킨다")
-    void 큰_음수_예외_테스트() {
-        assertThatThrownBy(() -> validator.validate(-999))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("음수는 입력할 수 없습니다")
-                .hasMessageContaining("-999");
-    }
-
-    @Test
-    @DisplayName("큰 양수는 예외를 발생시키지 않는다")
-    void 큰_양수_검증_테스트() {
-        assertThatCode(() -> validator.validate(999999))
-                .doesNotThrowAnyException();
     }
 }

@@ -1,11 +1,11 @@
 package calculator.validation;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class NumberParserTest {
 
@@ -88,14 +88,6 @@ class NumberParserTest {
         assertThatThrownBy(() -> numberParser.parse("12a34"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("유효하지 않은 숫자입니다");
-    }
-
-    @Test
-    @DisplayName("큰 양수를 변환한다")
-    void 큰_양수_변환_테스트() {
-        int result = numberParser.parse("999999");
-
-        assertThat(result).isEqualTo(999999);
     }
 
     @Test

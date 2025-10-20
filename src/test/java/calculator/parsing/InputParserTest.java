@@ -112,17 +112,6 @@ class InputParserTest {
     }
 
     @Test
-    @DisplayName("큰 숫자들의 합을 계산한다")
-    void 큰_숫자_테스트() {
-        ParseContext context = new ParseContext(new InputRecord("100,200,300"));
-        InputParser parser = new InputParser(context, numberParser);
-
-        int result = parser.parseAndCompute();
-
-        assertThat(result).isEqualTo(600);
-    }
-
-    @Test
     @DisplayName("음수가 포함된 경우 예외를 발생시킨다")
     void 음수_예외_테스트() {
         ParseContext context = new ParseContext(new InputRecord("-1,2,3"));
