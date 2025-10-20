@@ -20,6 +20,8 @@ public class Application {
                 customDelimiter = s.substring(2, endIdx);
                 regex = ",|:|" + customDelimiter;
                 s = s.substring(endIdx + 1); // 커스텀 문자 입력 부분 제외하고 원본 문자열 변경
+            }else {
+                throw new IllegalArgumentException();
             }
         }else{ // 없을경우 구분자는 ","와 ":"로만
             regex = ",|:";
@@ -28,9 +30,16 @@ public class Application {
         String[] nums = s.split(regex);
         int result = 0;
 
-        // 배열 비어있을 경우, 구분된 숫자안에 이물질 섞여있을 경우
         for(int i = 0; i < nums.length; i++){
-            result += Integer.parseInt(nums[i]);
+            try{
+                int number = Integer.parseInt(nums[i]);
+                if (number < 0) { // 음수일시 에러 발생
+                    throw new IllegalArgumentException();
+                }
+                result += number;
+            }catch(Exception e) { // 숫자안에 문자열 포함된 경우 에러 발생
+                throw new IllegalArgumentException();
+            }
         }
 
         System.out.println("결과 : " + result);
