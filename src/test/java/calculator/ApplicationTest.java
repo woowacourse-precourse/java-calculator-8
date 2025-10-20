@@ -49,14 +49,6 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 커스텀_구분자_앞뒤_허용() {
-        assertSimpleTest(() -> {
-            run("//;\n;1;2;");
-            assertThat(output()).contains("결과 : 3");
-        });
-    }
-
-    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("-1,2,3"))
@@ -121,12 +113,36 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 구분자_시작_또는_끝_위치_오류() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",1,2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,2,"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\n;1;2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\n1;2;"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 숫자_없음() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(",:"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
+
 
     @Override
     public void runMain() {
