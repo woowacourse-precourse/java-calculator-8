@@ -14,7 +14,13 @@ public class Numbers {
     }
 
     private int toInt(String text) {
-        int number = Integer.parseInt(text.trim());
+        int number;
+
+        try {
+            number = Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자만 입력할 수 있습니다.");
+        }
         // 음수인 경우 IllegalArgumentException 발생
         if (number < 0) {
             throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
