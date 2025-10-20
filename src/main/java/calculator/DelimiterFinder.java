@@ -16,10 +16,18 @@ public class DelimiterFinder {
                 isValid = (inputArr[i] == ',') ||
                         (inputArr[i] == ':') ||
                         ('0' <= inputArr[i] && inputArr[i] <= '9');
+
+                if((inputArr[i] == ',' || inputArr[i] == ':') && i+1 < inputArr.length){
+                    haveDelimiter = true;
+                    if(inputArr[i] == inputArr[i+1]
+                            || (inputArr[i] == ',' && inputArr[i+1] ==':')
+                            || (inputArr[i] == ':' && inputArr[i+1] ==','))
+                        isValid = false;
+                }
+
                 if(!isValid)
                     throw new IllegalArgumentException("유효하지 않은 입력입니다.");
-                if((inputArr[i] == ',') || (inputArr[i] == ':'))
-                    haveDelimiter = true;
+
             }
             if(haveDelimiter)
                 ans = ",";

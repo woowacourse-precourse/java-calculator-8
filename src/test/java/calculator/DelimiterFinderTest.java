@@ -113,4 +113,43 @@ class DelimiterFinderTest {
 
     }
 
+    @Test
+    @DisplayName("구분자 ,와 :가 연속되는 경우 예외를 던진다")
+    void is_consecutive_delimiters_1(){
+        //given
+        String delimiter = "1,2:,::3,4";
+
+        //when & then
+        assertThatThrownBy(() -> delimiterFinder.getDelimiter(delimiter))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("유효하지 않은 입력입니다.");
+
+    }
+
+    @Test
+    @DisplayName("구분자 ,가 연속되는 경우 예외를 던진다")
+    void is_consecutive_delimiters_2(){
+        //given
+        String delimiter = "1,2,,3,4";
+
+        //when & then
+        assertThatThrownBy(() -> delimiterFinder.getDelimiter(delimiter))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("유효하지 않은 입력입니다.");
+
+    }
+
+    @Test
+    @DisplayName("구분자 :가 연속되는 경우 예외를 던진다")
+    void is_consecutive_delimiters_3(){
+        //given
+        String delimiter = "1,2::3,4";
+
+        //when & then
+        assertThatThrownBy(() -> delimiterFinder.getDelimiter(delimiter))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("유효하지 않은 입력입니다.");
+
+    }
+
 }
