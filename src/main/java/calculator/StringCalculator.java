@@ -17,7 +17,7 @@ public class StringCalculator {
 
         // 커스텀 구분자 패턴
         if (text.startsWith("//")) {
-            Matcher m = Pattern.compile("//(.)\n(.*)").matcher(text);
+            Matcher m = Pattern.compile("//(.)\\\\n(.*)").matcher(text);
 
             if (m.find()) {
                 // m.group(1) : 커스텀 구분자
