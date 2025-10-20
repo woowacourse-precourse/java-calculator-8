@@ -16,6 +16,21 @@ public final class StringCalculator {
         String numbers = input;
         String delimiterRegex = DEFAULT_DELIMITER_REGEX;
 
+        // 커스텀 구분자 처리
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
+        if (matcher.matches()) {
+            String rawDelimiter = matcher.group(1);
+            numbers = matcher.group(2);
+
+            validateCustomDelimiter(rawDelimiter);
+
+            // 메타문자 안전 처리
+            delimiterRegex = Pattern.quote(rawDelimiter);
+
+            if (numbers.isEmpty()) {
+                throw new IllegalArgumentException("숫자가 없습니다.");
+            }
+        }
         return sum(numbers, delimiterRegex);
     }
     private static int sum(String numbers, String delimiterRegex) {
