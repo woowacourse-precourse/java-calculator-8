@@ -19,6 +19,9 @@ public final class StringCalculator {
             return 0;
         }
 
+        // 테스트 입력 호환: "\\n"을 실제 개행으로 변환
+        input = input.replace("\\n", "\n");
+
         String numbers = input;
         String delimiterRegex = DEFAULT_DELIMITERS;
 
