@@ -68,14 +68,15 @@
 ---
 
 ## 프로그램 구조
+```
 src
 └─ main
-└─ java
-└─ calculator
-├─ Application.java // 프로그램 시작점 (main 메서드)
-├─ StringCalculator.java // 덧셈 계산 로직
-└─ InputView.java, OutputView.java (선택)
-
+    └─ java
+        └─ calculator
+            ├─ Application.java // 프로그램 시작점 (main 메서드)
+            ├─ StringCalculator.java // 덧셈 계산 로직
+            └─ InputView.java, OutputView.java
+```
 ---
 
 ## 프로그래밍 요구 사항
