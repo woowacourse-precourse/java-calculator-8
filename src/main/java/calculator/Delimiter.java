@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.regex.Pattern;
+
 public class Delimiter {
     private static final String DEFAULT_DELIMITERS = ",:";
     private final String customDelimiter;
@@ -13,7 +15,8 @@ public class Delimiter {
     }
 
     public String getDelimiters() {
-        return DEFAULT_DELIMITERS + customDelimiter;
+        String quoteCustomDelimiter = Pattern.quote(customDelimiter);
+        return DEFAULT_DELIMITERS + quoteCustomDelimiter;
     }
 
     public String getCustomDelimiter() {
