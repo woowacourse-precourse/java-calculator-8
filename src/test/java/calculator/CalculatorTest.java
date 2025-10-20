@@ -1,5 +1,6 @@
 package calculator;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,5 +32,12 @@ public class CalculatorTest {
     void calculate_comma_or_colon(String input) {
         int result = Calculator.calculate(input);
         assertThat(result).isEqualTo(3);
+    }
+
+    @Test
+    @DisplayName("입력한 문자열이 커스텀 구분자를 가질 경우 커스텀 구분자를 기준으로 분리한 각 숫자의 합을 반환")
+    void calculate_custom_delimiter() {
+        int result = Calculator.calculate("//;\\n1;2;3");
+        assertThat(result).isEqualTo(6);
     }
 }
