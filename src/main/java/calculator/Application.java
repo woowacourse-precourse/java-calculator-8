@@ -26,14 +26,15 @@ public class Application {
         String customDelimiters = "";
         String numbersText = processedText;
 
-        // 단일 커스텀 구분자 처리
-        if (numbersText.startsWith("//") && numbersText.contains("\n")) {
+        // 다중 커스텀 구분자를 처리하기 위해 반복적으로 파싱
+        while (numbersText.startsWith("//") && numbersText.contains("\n")) {
             int newlineIndex = numbersText.indexOf("\n");
             String customDelimiter = numbersText.substring(2, newlineIndex);
 
             if (customDelimiter.length() != 1) {
                 throw new IllegalArgumentException("커스텀 구분자는 한 글자여야 합니다.");
             }
+            // 찾은 구분자를 문자열에 추가
             customDelimiters += customDelimiter;
             numbersText = numbersText.substring(newlineIndex + 1);
         }
@@ -44,9 +45,9 @@ public class Application {
     private static int sumNumbers(String numbersText, String customDelimiters) {
         String normalizedText = numbersText.replace(':', ',');
 
-        // 커스텀 구분자를 쉼표로 치환
-        if (!customDelimiters.isEmpty()) {
-            char delimiter = customDelimiters.charAt(0);
+        // 누적된 커스텀 구분자 문자열을 순회하며 치환
+        for (int i = 0; i < customDelimiters.length(); i++) {
+            char delimiter = customDelimiters.charAt(i);
             normalizedText = normalizedText.replace(String.valueOf(delimiter), ",");
         }
 
@@ -56,7 +57,7 @@ public class Application {
         for (String token : numberTokens) {
             String trimmedToken = token.trim();
             if (trimmedToken.isEmpty()) {
-                continue; // 공백만 있는 경우 무시
+                continue;
             }
 
             int number;
