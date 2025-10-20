@@ -31,7 +31,12 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int sum = 0;
         for (String numberStr : numbers) {
-            sum += Integer.parseInt(numberStr);
+            int number = Integer.parseInt(numberStr);
+
+            if (number < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+            }
+            sum += number;
         }
         return sum;
     }
