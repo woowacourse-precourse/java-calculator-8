@@ -26,3 +26,16 @@ public class Application {
             input = input.replace("\\n", "\n");
             dbg("리터럴 \\n → 실제 개행 변환: \"" + show(input) + "\"");
         }
+        else if (input != null && input.startsWith("//") && !input.contains("\n")) {
+            try {
+                dbg("둘째 줄 입력 시도");
+                String second = Console.readLine();
+                dbg("둘째 줄 입력 성공: \"" + show(second) + "\"");
+                if (second != null && !second.isEmpty()) {
+                    input = input + "\n" + second;
+                    dbg("두 줄 결합 결과: \"" + show(input) + "\"");
+                }
+            } catch (NoSuchElementException ignored) {
+                dbg("둘째 줄 없음 → 결합 생략");
+            }
+        }
