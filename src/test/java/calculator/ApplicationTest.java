@@ -14,14 +14,25 @@ class ApplicationTest extends NsTest {
             run("//;\\n1");
             assertThat(output()).contains("결과 : 1");
         });
+
+        assertSimpleTest(() -> {
+            run("//\\\\n1\\2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
     }
-    // @Test
-    // void 커스텀_구분자_사용_다른예제() {
-    //     assertSimpleTest(() -> {
-    //         run("//\\n1\2,3");
-    //         assertThat(output()).contains("결과 : 6");
-    //     });
-    // }
+
+    @Test
+    void 연속된_구분자와_앞뒤_구분자_허용() {
+        assertSimpleTest(() -> {
+            run("1,,2:3:");
+            assertThat(output()).contains("결과 : 6");
+        });
+
+        assertSimpleTest(() -> {
+            run(",1:2:");
+            assertThat(output()).contains("결과 : 3");
+        });
+    }
 
     @Test
     void 예외_테스트() {
@@ -32,16 +43,13 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 연속된_구분자와_앞뒤_구분자_허용() {
-        assertSimpleTest(() -> {
-            run("1,,2:3:");
-            assertThat(output()).contains("결과 : 6");
-        });
-        assertSimpleTest(() -> {
-            run(",1:2:");
-            assertThat(output()).contains("결과 : 3");
-        });
+    void 예외_테스트_구분자_1개_입력() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("//-\\n1\\2,3"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
     }
+
     @Test
     void 숫자가_아닌_문자_예외() {
         assertSimpleTest(() ->
@@ -62,7 +70,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자에_없는_구분자_사용_예외() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("//;\\n1;2,3"))
+            assertThatThrownBy(() -> runException("//;\\n1-2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -70,7 +78,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자에_없는_구분자_사용_예외_2() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("//-\n1;2,3"))
+            assertThatThrownBy(() -> runException("1;2,3"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
