@@ -28,7 +28,7 @@ public class CalculateDomainImpl implements CalculateDomain {
         String numbersText = text;
 
         // 커스텀 구분자 확인
-        Matcher matcher = Pattern.compile("//(.)\n(.*)").matcher(text);
+        Matcher matcher = Pattern.compile("^//(.)\n(.*)").matcher(text);
         if (matcher.find()) {
             // 정규식 특수문자를 구분자로 사용할 경우를 대비해 Pattern.quote 사용
             delimiter = Pattern.quote(matcher.group(1));
@@ -40,11 +40,16 @@ public class CalculateDomainImpl implements CalculateDomain {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty()) // 빈 문자열이 생기는 경우 필터링
                 .mapToInt(s -> {
-                    int num = Integer.parseInt(s);
-                    if (num < 0) {
-                        throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                    try {
+                        int num = Integer.parseInt(s);
+                        if (num < 0) {
+                            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+                        }
+                        return num;
+                    } catch (NumberFormatException e) {
+                        // 요구사항에 따라 잘못된 값(숫자가 아닌 문자) 입력 시 IllegalArgumentException 발생
+                        throw new IllegalArgumentException("유효하지 않은 숫자가 문자열에 포함되어 있습니다.", e);
                     }
-                    return num;
                 })
                 .sum();
     }
