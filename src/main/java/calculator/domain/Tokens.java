@@ -20,6 +20,7 @@ public final class Tokens {
         List<PositiveNumber> numbers = Arrays.stream(tokens)
             .map(String::trim)
             .filter(token -> !token.isEmpty())
+            .filter(token -> !token.matches("\\s*"))
             .map(PositiveNumber::new)
             .collect(Collectors.toList());
             
@@ -34,5 +35,17 @@ public final class Tokens {
     
     public List<PositiveNumber> getNumbers() {
         return List.copyOf(numbers);
+    }
+    
+    public boolean isEmpty() {
+        return numbers.isEmpty();
+    }
+    
+    public int size() {
+        return numbers.size();
+    }
+    
+    public PositiveNumber get(int index) {
+        return numbers.get(index);
     }
 }

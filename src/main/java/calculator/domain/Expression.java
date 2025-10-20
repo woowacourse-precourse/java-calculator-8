@@ -13,4 +13,20 @@ public final class Expression {
     public int sum() {
         return tokens.sum();
     }
+    
+    public boolean isEmpty() {
+        return tokens.isEmpty();
+    }
+    
+    public int getTokenCount() {
+        return tokens.size();
+    }
+    
+    public Tokens getTokens() {
+        return tokens;
+    }
+    
+    public Delimiters getDelimiters() {
+        return delimiters;
+    }
 }

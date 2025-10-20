@@ -136,4 +136,48 @@ class ExpressionTest {
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("커스텀 구분자 형식 오류");
     }
+
+    @Test
+    @DisplayName("큰 숫자들의 합을 올바르게 계산")
+    void 큰_숫자_합산() {
+        String input = "100,200,300";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(600);
+    }
+
+    @Test
+    @DisplayName("0이 포함된 숫자들의 합을 올바르게 계산")
+    void 영_포함_숫자_합산() {
+        String input = "1,0,3";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(4);
+    }
+
+    @Test
+    @DisplayName("구분자 사이에 공백이 있는 경우 공백을 무시하고 계산")
+    void 구분자_사이_공백_처리() {
+        String input = "1, 2, 3";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("연속된 구분자가 있는 경우 빈 문자열을 무시하고 계산")
+    void 연속_구분자_처리() {
+        String input = "1,,3";
+        
+        Expression expression = new Expression(input);
+        int result = expression.sum();
+        
+        assertThat(result).isEqualTo(4);
+    }
 }
