@@ -9,4 +9,11 @@ public class UserInputService {
         }
         return false;   //가독성이 떨어질까 우려됨
     }
+
+    public void parseCustomDelimiter(String input, UserInput userInput) {
+        if (containsCustomDelimiter(input)) {
+            String customDelimiter = input.substring(input.indexOf("//" + 2), input.indexOf("\\n"));
+            userInput.addDelimiter(customDelimiter);
+        }
+    }
 }
