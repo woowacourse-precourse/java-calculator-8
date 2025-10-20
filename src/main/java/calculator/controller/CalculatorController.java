@@ -3,9 +3,11 @@ package calculator.controller;
 import calculator.model.Calculator;
 import calculator.model.Validator;
 import calculator.view.InputView;
+import calculator.view.OutputView;
 
 public class CalculatorController {
     InputView inputView = new InputView();
+    OutputView outputView = new OutputView();
     Validator validator = new Validator();
     Calculator calculator = new Calculator();
 
@@ -18,10 +20,9 @@ public class CalculatorController {
 
             // 계산 로직 추가
             int result = calculator.sum(numbers);
-            System.out.print(result);
 
             // 출력 로직 추가
-
+            outputView.printResult(result);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
