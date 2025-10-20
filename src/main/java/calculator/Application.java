@@ -10,9 +10,14 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
         String[] tokens = split(input);
+        int[] numbers = toIntArray(tokens);
+
 
         int result = 0;
 
+        for(int i = 0;i<numbers.length;i++){
+            result += numbers[i];
+        }
 
         System.out.println("결과 : " + result);
     }
@@ -29,5 +34,26 @@ public class Application {
 
         // 기본 구분자(, :)
         return input.split(",|:");
+    }
+
+    private static int[] toIntArray(String[] tokens) {
+        int[] result = new int[tokens.length];
+        for (int i = 0; i < tokens.length; i++) {
+            String token = tokens[i];
+            if (token.isEmpty()) {
+                result[i] = 0;
+                continue;
+            }
+
+            try {
+                int n = Integer.parseInt(token);
+                if (n < 0) throw new IllegalArgumentException("음수는 입력 불가: " + n);
+                result[i] = n;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + token);
+            }
+        }
+
+        return result;
     }
 }
