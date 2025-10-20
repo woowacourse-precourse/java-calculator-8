@@ -1,5 +1,7 @@
 package calculator.model;
 
+import java.util.regex.Pattern;
+
 public class Validator {
 
     // 기본 유효성 체크(Basic)
@@ -8,7 +10,7 @@ public class Validator {
     }
 
     // 구분자 유효성 체크(Delimiter)
-    public void validateDelimiter(String input) {
+    public String[] validateDelimiter(String input) {
         checkCustomDelimiterPosition(input);
         String customDelimiter = extractCustomDelimiter(input);
 
@@ -17,8 +19,13 @@ public class Validator {
             validateMixedDelimiters(input, customDelimiter);
         }
 
-        // 커스텀 구분자, 기본 구분자, 숫자 외 문자가 섞여있는지 검사
-        validateInvalidCharacters(input, customDelimiter);
+        // 커스텀 구분자, 기본 구분자, 숫자 외 문자가 섞여있는지 검사 후, 숫자만 추출
+        return validateInvalidCharacters(input, customDelimiter);
+    }
+
+    // 숫자 유효성 체크(Number)
+    public void validateNumbers(String[] numbers) {
+        validateNonPositiveNumbers(numbers);
     }
 
     // Basic(1) : 문자열 공백 포함 여부 검사
@@ -55,11 +62,11 @@ public class Validator {
     }
 
     // Delimiter(3) : 커스텀 구분자 외 기본 구분자가 포함되어 있는지 검사
-    public void validateMixedDelimiters(String input, String customDelimiter) {
+    private void validateMixedDelimiters(String input, String customDelimiter) {
         String notCustomDelimiterSection = input.substring(input.indexOf("\\n") + 2); // 커스텀 구분자 선언부를 제외한 나머지 부분
 
         // 커스텀 구분자 전부 제거
-        String[] cleaned = notCustomDelimiterSection.split(customDelimiter);
+        String[] cleaned = notCustomDelimiterSection.split(Pattern.quote(customDelimiter));
 
         for (String part : cleaned) {
             if (part.contains(",") || part.contains(":")) {
@@ -69,13 +76,13 @@ public class Validator {
     }
 
     // Delimiter(4) : 커스텀 구분자, 기본 구분자, 숫자 외 문자가 섞여있는지 검사
-    public void validateInvalidCharacters(String input, String customDelimiter) {
+    private String[] validateInvalidCharacters(String input, String customDelimiter) {
         String copiedInput = input;
         String splitPattern = ",|:"; // 기본 구분자(콤마, 콜론)
 
         if (customDelimiter != null) {
             copiedInput = copiedInput.substring(copiedInput.indexOf("\\n") + 2); // 커스텀 구분자 선언부를 제외한 나머지 부분
-            splitPattern = customDelimiter + "|" + splitPattern; // 커스텀 구분자 추가
+            splitPattern = Pattern.quote(customDelimiter) + "|" + splitPattern; // 커스텀 구분자 추가
         }
 
         String[] cleaned = copiedInput.split(splitPattern);
@@ -83,6 +90,17 @@ public class Validator {
         for (String part : cleaned) {
             if (!part.matches("\\d+")) { // 숫자가 아닌 경우
                 throw new IllegalArgumentException("커스텀 구분자, 기본 구분자, 숫자 외 문자가 포함되어 있습니다.");
+            }
+        }
+
+        return cleaned;
+    }
+
+    // Number(1) : 양수가 아닌 숫자가 포함되어 있는지 검사
+    private void validateNonPositiveNumbers(String[] numbers) {
+        for (String number : numbers) {
+            if (Integer.parseInt(number) <= 0) {
+                throw new IllegalArgumentException("양수가 아닌 숫자가 포함되어 있습니다.");
             }
         }
     }
