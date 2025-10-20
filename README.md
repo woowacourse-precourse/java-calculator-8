@@ -15,6 +15,7 @@
   - 결과를 ExtractedResult로 반환
 - 커스텀 구분자 검증 기능 : CustomDelimiterValidator - validate()
   - 빈문자열인지 확인하는 기능 (`//\n` 이거나 `// \n` 이면 계산 안됨) : isEmpty()
+  - 구분자에 한글 포함여부 확인 기능 : containsKorean()
   - 구분자가 숫자를 포함하는지 판단하는 기능 : containsNumber()
   - 구분자인 콜론이나 쉼표와 같은지 확인하는 기능 : isAlreadyRegistered()
 - 커스텀 구분자 인덱스 추출 기능 : DelimiterInfoProvider - provide()
