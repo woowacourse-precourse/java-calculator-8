@@ -38,16 +38,22 @@ public class Application {
         // 자르기
         String[] numbers = input.split(delimiter);
 
-        // 덧셈
+        // 덧셈 수행
         int sum = 0;
         for (String num : numbers) {
+            int numInt = 0;
             try {
-                sum += Integer.parseInt(num);
+                numInt = Integer.parseInt(num);
             } catch (NumberFormatException e) {
-                // 1. 지정된 구분자 이외의 구분자가 있는 경우
-                // 2. 숫자가 들어오지 않은 경우
+                // 지정된 구분자 이외의 구분자가 있는 경우
+                // 숫자가 들어오지 않은 경우
                 throw new IllegalArgumentException();
             }
+            if (numInt <= 0) {
+                // 양수 외의 값이 들어온 경우
+                throw new IllegalArgumentException();
+            }
+            sum += numInt;
         }
         return sum;
     }
