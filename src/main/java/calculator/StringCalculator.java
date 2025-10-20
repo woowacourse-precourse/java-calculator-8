@@ -31,11 +31,19 @@ public class StringCalculator {
     private int sum(String[] numbers) {
         int sum = 0;
         for (String numberStr : numbers) {
-            int number = Integer.parseInt(numberStr);
+
+            int number;
+
+            try {
+                number = Integer.parseInt(numberStr);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
+            }
 
             if (number < 0) {
                 throw new IllegalArgumentException("음수는 허용되지 않습니다.");
             }
+
             sum += number;
         }
         return sum;
