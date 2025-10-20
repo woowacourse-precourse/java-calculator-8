@@ -1,6 +1,7 @@
 package calculator.controller;
 
 
+import calculator.service.Seperator;
 import calculator.service.SumCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
@@ -18,5 +19,10 @@ public class CalculatorController {
 
     public void startCalculator() {
         outputView.printStartMessage();
+        
+        Seperator seperator = new Seperator(inputView.getString());
+
+        int result = sumCalculator.getResult(seperator.getInputNumber());
+        outputView.printResult(result);
     }
 }
