@@ -33,7 +33,7 @@ public class CalculatorController {
             calculatorView.output(calculatorModel.add(numbers));
 
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            System.err.println(e.getMessage());
             throw e;
         }
     }

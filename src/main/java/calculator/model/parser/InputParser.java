@@ -8,7 +8,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class InputParser {
-    private InputValidate inputValidate = new InputValidate();
     private String separator = CalculatorConstants.DEFAULT_SEPARATOR;
     private String content;
 
