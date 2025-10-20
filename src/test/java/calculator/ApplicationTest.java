@@ -24,6 +24,53 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 빈문자열_또는_null_입력시_0_반환() {
+        // given
+        String input1 = "";
+        String input2 = null;
+
+        // when
+        int result1 = Calculate.add(input1);
+        int result2 = Calculate.add(input2);
+
+        // then
+        assertThat(result1).isEqualTo(0);
+        assertThat(result2).isEqualTo(0);
+    }
+    
+    @Test
+    void 기본_구분자_분리_기능() {
+        //given
+        String input1 = "3,2:6";
+        //then
+        Calculate.splitString(input1);
+        //when
+        assertThat(Calculate.splitString(input1)).isEqualTo(new String[]{"3","2","6"});
+    }
+
+    @Test
+    void 커스텀_구분자_처리_기능(){
+        //given
+        String input1 = "//?\n6?2?4";
+
+        //when
+        Calculate.splitString(input1);
+
+        //then
+        assertThat(Calculate.splitString(input1)).isEqualTo(new String[]{"6","2","4"});
+    }
+
+    @Test
+    void 숫자_합산_기능(){
+        //given
+        String input1 = "//;\n8;12;6";
+        //when
+        Calculate.add(input1);
+        //then
+        assertThat(Calculate.add(input1)).isEqualTo(26);
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
