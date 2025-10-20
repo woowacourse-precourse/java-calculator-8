@@ -28,8 +28,7 @@ public class DelimiterExtractor {
     }
 
     public String stripCustomDelimiterHeader(String input){
-        input = input.replace(HEADER_PREFIX, "");
-        input = input.replace(HEADER_SUFFIX, "");
+        input = input.substring(4 + customDelimiter.length());
 
         return input;
     }

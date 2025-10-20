@@ -1,8 +1,5 @@
 package calculator.model;
 
-import java.util.Arrays;
-import java.util.stream.Collectors;
-
 // 핵심 로직 클래스.
 public class StringCalculator {
     private final DelimiterExtractor extractor = new DelimiterExtractor();
@@ -26,6 +23,10 @@ public class StringCalculator {
         if (extractor.hasCustomDelimiter(input)){
             customDelimiter = extractor.getCustomDelimiter(input);
             input = extractor.stripCustomDelimiterHeader(input);
+        }
+
+        if (!Character.isDigit(input.charAt(0))){
+            throw new IllegalArgumentException("[Error] 입력이 숫자로 시작하지 않습니다.");
         }
 
         strArr = parser.splitByDelimiters(input, customDelimiter);
