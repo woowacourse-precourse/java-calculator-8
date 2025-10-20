@@ -10,7 +10,8 @@ public class CalculatorController {
     public void run() {
         try {
             String input = inputView.readInput();
-            validator.validate(input);
+            validator.validate(input); // 1. 기본 유효성 검사
+            validator.validateDelimiter(input); // 2. 구분자 유효성 검사
 
             // 계산 로직 추가
 
