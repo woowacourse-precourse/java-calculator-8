@@ -11,6 +11,12 @@ public class Parser {
     public String[] splitByDelimiters(String input, String customDelimiter){
         String[] strArr;
 
+        for (String s : delimiters){
+            if (s.matches(customDelimiter)){
+                throw new IllegalArgumentException("[Error] 기본 구분자를 커스텀 구분자로 지정했습니다.");
+            }
+        }
+
         if (!customDelimiter.isEmpty()){
             delimiters.add(customDelimiter);
         }
@@ -41,7 +47,7 @@ public class Parser {
         for (int i=0; i<input.length(); i++){
             char current = input.charAt(i);
 
-            if (!isDelimiter(current) || current <= '0' || current > '9'){
+            if (!isDelimiter(current) && (current <= '0' || current > '9') && current != '-'){
                 throw new IllegalArgumentException("[Error] 숫자와 구분자 외의 다른 문자를 입력했습니다.");
             }
         }
