@@ -1,0 +1,10 @@
+feat(scope): 새로운 기능 추가
+fix(scope): 버그 수정
+docs(scope): 문서 수정
+style(scope): 코드 스타일 변경
+refactor(scope): 코드 리팩토링
+test(scope): 테스트 코드 추가/수정
+chore(scope): 자잘한 변경사항 (빌드, 설정 등)
+build(scope): 빌드 관련 작업
+ci(scope): CI 설정 변경
+perf(scope): 성능 개선
