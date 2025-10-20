@@ -1,6 +1,6 @@
 package calculator;
 
-public class strCalculator {
+public class StrCalculator {
     // 기능1 - 커스텀 구분자 파싱
     public static char setCustomDelimiter(String str) {
         // 빈 문자열이면 종료
