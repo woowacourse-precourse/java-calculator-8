@@ -19,13 +19,14 @@ public class Extractor {
         List<Integer> numbers = new ArrayList<>();
         for (String token : expressionTokens) {
             int number = isNumber(token);
+            isPositiveNumber(number);
             numbers.add(number);
         }
 
         return numbers;
     }
 
-    private String preprocessExpression(String expression){
+    private String preprocessExpression(String expression) {
         if (expression.contains(CUSTOM_DELIMITER_START_POINT)
                 && expression.contains(CUSTOM_DELIMITER_END_POINT)) {
             return extractCustomDelimiter(expression);
@@ -40,18 +41,18 @@ public class Extractor {
         return splitParts[EXPRESSION_POSITION_INDEX];
     }
 
-    public String[] tokenizeExpression(String expression) {;
+    public String[] tokenizeExpression(String expression) {
+        ;
         String delimiter;
         if (customDelimiter.isEmpty()) {
             delimiter = String.join("|", STANDARD_DELIMITERS);
-        }
-        else {
+        } else {
             delimiter = customDelimiter;
         }
         return expression.split(delimiter);
     }
 
-    private Integer isNumber(String token){
+    private Integer isNumber(String token) {
         try {
             return Integer.parseInt(token);
         } catch (NumberFormatException e) {
@@ -59,5 +60,9 @@ public class Extractor {
         }
     }
 
-
+    private void isPositiveNumber(int number) {
+        if (number < 0) {
+            throw new IllegalArgumentException("[ERROR] 음수는 입력할 수 없습니다: " + number);
+        }
+    }
 }
