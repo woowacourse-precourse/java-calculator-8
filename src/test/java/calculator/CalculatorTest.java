@@ -60,8 +60,8 @@ class CalculatorTest {
     void calculate_numberWithCustomDelimiter() {
         Calculator calculator = new Calculator();
 
-        assertThat(calculator.calculate("//;\n1;2;3")).isEqualTo(6);
-        assertThat(calculator.calculate("//$\n36$64")).isEqualTo(100);
+        assertThat(calculator.calculate("//;\\n1;2;3")).isEqualTo(6);
+        assertThat(calculator.calculate("//$\\n36$64")).isEqualTo(100);
     }
 
     @Test
@@ -69,7 +69,7 @@ class CalculatorTest {
     void calculate_numberWithDelimiterAndCustomDelimiter() {
         Calculator calculator = new Calculator();
 
-        assertThat(calculator.calculate("//;\n1,2:3")).isEqualTo(6);
-        assertThat(calculator.calculate("//?\n25:50?25")).isEqualTo(100);
+        assertThat(calculator.calculate("//;\\n1,2:3")).isEqualTo(6);
+        assertThat(calculator.calculate("//?\\n25:50?25")).isEqualTo(100);
     }
 }
