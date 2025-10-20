@@ -1,11 +1,9 @@
 package calculator;
 
-import java.io.IOException;
-
 import calculator.controller.CalcController;
 
 public class Application {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) {
         CalcController calcController = new CalcController();
         calcController.execute();
     }

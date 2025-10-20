@@ -7,8 +7,6 @@ import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.io.IOException;
-
 class ApplicationTest extends NsTest {
     @Test
     void 커스텀_구분자_사용() {
@@ -28,11 +26,6 @@ class ApplicationTest extends NsTest {
 
     @Override
     public void runMain() {
-        try {
-            Application.main(new String[]{});
-        } catch (IOException e) {
-            System.out.println("입출력 오류 발생");
-            e.printStackTrace();
-        }
+        Application.main(new String[]{});
     }
 }

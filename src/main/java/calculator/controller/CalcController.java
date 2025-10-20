@@ -1,6 +1,5 @@
 package calculator.controller;
 
-import java.io.IOException;
 import java.util.List;
 
 import calculator.model.Calculator;
@@ -15,7 +14,7 @@ public class CalcController {
     private final Calculator calculator = new Calculator();
     private final Separator separator = new Separator();
 
-    public void execute() throws IOException {
+    public void execute() {
         String input = inputView.readInput();
         List<Integer> numbers = separator.separate(input);
         int result = calculator.add(numbers);
