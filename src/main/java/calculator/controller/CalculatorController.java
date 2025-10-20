@@ -17,9 +17,14 @@ public class CalculatorController {
     }
 
     public void run() {
-        outputView.printPrompt();
-        String input = inputView.readExpression();
-        int result = calculator.calculate(input);
-        outputView.printResult(result);
+        try {
+            outputView.printPrompt();
+            String input = inputView.readExpression();
+            int result = calculator.calculate(input);
+            outputView.printResult(result);
+        } catch (IllegalArgumentException e) {
+            outputView.printError(e.getMessage());
+            throw e;
+        }
     }
 }
