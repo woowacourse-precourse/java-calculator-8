@@ -6,5 +6,11 @@ public class Application {
     public static void main(String[] args) {
         System.out.println("계산할 문자열 입력 : ");
         String input = Console.readLine();
+
+        String[] numbers = Parser.parseNumbers(input);
+
+        int sum = Calculator.calculate(numbers);
+
+        System.out.println("결과 : " + sum);
     }
 }
