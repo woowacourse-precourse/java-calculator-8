@@ -1,4 +1,5 @@
 package calculator;
+
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.regex.Matcher;
@@ -13,7 +14,6 @@ public class Application {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
         String input = Console.readLine();
 
-
         int result = calculate(input);
         System.out.println("결과 : " + result);
 
@@ -22,7 +22,7 @@ public class Application {
 
     private static int calculate(String input) {
         // input 값이 null 이거나 비어있을때 0을 반환
-        if (input == null || input.isEmpty()){
+        if (input == null || input.isEmpty()) {
             return 0;
         }
 
@@ -43,7 +43,7 @@ public class Application {
         return input.split(DEFAULT_DELIMITERS);
     }
 
-    private static int sum(String[] numbers){
+    private static int sum(String[] numbers) {
         int total = 0;
 
         for (String num : numbers) {
@@ -57,7 +57,7 @@ public class Application {
         // 음수거나 숫자가 아닌 값 예외 처리
         try {
             int number = Integer.parseInt(str);
-            if (number < 0){
+            if (number < 0) {
                 throw new IllegalArgumentException();
             }
             return number;
