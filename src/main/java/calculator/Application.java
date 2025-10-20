@@ -14,7 +14,7 @@ public class Application {
 
             int answer = calculator.add(input);
 
-            System.out.println("결과: " + answer);
+            System.out.println("결과 : " + answer);
 
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
