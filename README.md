@@ -17,3 +17,5 @@ docs : README.md 작성
 feat : 기능1 구현
 
 feat : 기능2 구현
+
+feat : 예외 구현

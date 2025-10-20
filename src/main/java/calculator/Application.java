@@ -23,14 +23,19 @@ public class Application {
 
         String[] numbers = numbersText.split(delimiter);
         int sum = 0;
-
-        for (String numStr : numbers) {
-            if (!numStr.trim().isEmpty()) {
-                int number = Integer.parseInt(numStr.trim());
-                sum += number;
+        try {
+            for (String numStr : numbers) {
+                if (!numStr.trim().isEmpty()) {
+                    int number = Integer.parseInt(numStr.trim());
+                    if (number < 0) {
+                        throw new IllegalArgumentException("입력값에 음수가 포함될 수 없습니다.");
+                    }
+                    sum += number;
+                }
             }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.", e);
         }
-
         return sum;
     }
 
