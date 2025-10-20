@@ -64,6 +64,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 커스텀_기본_구분자_혼합_입력() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2,3:4");
+            assertThat(output()).contains("결과 : 10");
+        });
+    }
+
+    @Test
     void 잘못된_구분자_형식_입력() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("//;1;2;3"))
@@ -77,9 +85,11 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("1,a,3"))
                         .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessageContaining("유효하지 않은 값이 포함되어 있습니다")
+                        .hasMessageContaining("숫자가 아닌 값이 포함되었습니다")
         );
     }
+
+
 
     @Override
     public void runMain() {
