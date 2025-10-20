@@ -3,6 +3,7 @@ package calculator.Service;
 import calculator.Domain.UserInput;
 
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class UserInputService {
@@ -27,9 +28,9 @@ public class UserInputService {
 
     public String makeRegex(UserInput userInput){ //구분자를 이용하여 정규식을 생성하는 메소드
         List<String> delimiters = userInput.getDelimiters();
-
-        String regex = String.join("|", delimiters);
-        return regex;
+        return delimiters.stream()
+                .map(Pattern::quote)
+                .collect(Collectors.joining("|"));
     }
 
     public String[] parseNumbers(UserInput userInput, String regex){
