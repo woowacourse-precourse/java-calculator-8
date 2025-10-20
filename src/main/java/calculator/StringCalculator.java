@@ -34,6 +34,15 @@ public final class StringCalculator {
         return sum(numbers, delimiterRegex);
     }
     private static int sum(String numbers, String delimiterRegex) {
+        // 형식 검증: 후행/선행/연속 구분자 차단
+        String valid = delimiterRegex.equals(DEFAULT_DELIMITER_REGEX)
+                ? "^[1-9]\\d*(?:[,:][1-9]\\d*)*$"
+                : "^[1-9]\\d*(?:" + delimiterRegex + "[1-9]\\d*)*$";
+
+        if (!Pattern.compile(valid).matcher(numbers).matches()) {
+            throw new IllegalArgumentException("형식이 올바르지 않습니다.");
+        }
+
         String[] tokens = numbers.split(delimiterRegex, -1); // 빈 토큰도 유지
         int total = 0;
         for (String token : tokens) {
