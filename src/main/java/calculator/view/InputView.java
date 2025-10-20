@@ -4,9 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class InputView {
 
-    // todo 사용자의 입력을 받는 공간입니다.
     public static String getUserInput() {
-        System.out.println("입력을 해주세요!");
+        System.out.println("덧셈할 문자열을 입력해 주세요.");
         return Console.readLine();
     }
 }
