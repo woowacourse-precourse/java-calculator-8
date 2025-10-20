@@ -40,13 +40,21 @@ public class StringCalculator {
         int result = 0;
         for (String number : numbers) {
             if (!number.isEmpty()) {
-                int value = Integer.parseInt(number);
-                if (value < 0) {
-                    throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
-                }
-                result += value;
+                result += parsePositiveNumber(number);
             }
         }
         return result;
+    }
+
+    private int parsePositiveNumber(String token) {
+        try {
+            int value = Integer.parseInt(token);
+            if (value < 0) {
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
+            return value;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 입력되었습니다.");
+        }
     }
 }
