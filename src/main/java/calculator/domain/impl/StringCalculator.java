@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 public class StringCalculator implements Calculator {
     private static final String DEFAULT_DELIMITERS = ",|:";
     private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\\\\n(.*)");
+    private static final Pattern VALID_DEFAULT_INPUT_PATTERN = Pattern.compile("^[0-9,:]*$");
 
     /**
      * {@inheritDoc}
@@ -39,6 +40,9 @@ public class StringCalculator implements Calculator {
             String customDelimiter = m.group(1);
             String numbersText = m.group(2);
             return numbersText.split(Pattern.quote(customDelimiter));
+        }
+        if (!VALID_DEFAULT_INPUT_PATTERN.matcher(text).matches()) {
+            throw new IllegalArgumentException("기본 구분자(쉼표, 콜론)와 숫자 외의 문자는 사용할 수 없습니다. 커스텀 구분자를 사용해 주세요.");
         }
         return text.split(DEFAULT_DELIMITERS);
     }
