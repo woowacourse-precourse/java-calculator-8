@@ -45,11 +45,14 @@ public final class StringCalculator {
 
         String[] tokens = numbers.split(delimiterRegex, -1); // 빈 토큰도 유지
         int total = 0;
+
         for (String token : tokens) {
-            if (!token.isEmpty()) {
-                total += Integer.parseInt(token);
+            if (token.isEmpty()) {
+                throw new IllegalArgumentException("구분자가 연속되었거나 위치가 잘못되었습니다.");
             }
+            total += parsePositiveInteger(token);
         }
+
         return total;
     }
 
