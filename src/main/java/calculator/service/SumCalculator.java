@@ -1,4 +1,4 @@
-package calculator.domain;
+package calculator.service;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ public class SumCalculator {
 
     private void calculateResult(List<Integer> inputNumber) {
         for (int num : inputNumber) {
-            this.result += num;
+            result += num;
         }
     }
 }
