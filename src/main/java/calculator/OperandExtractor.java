@@ -27,7 +27,7 @@ public class OperandExtractor {
         separator += "|" + customSeparator;
     }
 
-
+    //연속된 구분자는 올 수 없으며, 구분자의 앞 뒤로는 반드시 숫자가 와야한다. 또한 올바르지 않은 입력에 대해서 검증한다
     private static void validateOperands(String operands) {
         String operandSequencePattern = "^-?\\d+((" + separator + ")-?\\d+)*$";
         Pattern pattern = Pattern.compile(operandSequencePattern);
