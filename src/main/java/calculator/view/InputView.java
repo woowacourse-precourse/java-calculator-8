@@ -7,4 +7,8 @@ public class InputView {
     public String readInput(){
         return Console.readLine();
     }
+
+    public void close(){
+        Console.close();
+    }
 }
