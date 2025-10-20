@@ -8,7 +8,7 @@ public class Calculator {
         }
         String delimiter = "[,:]";
         if (a.startsWith("//")) {
-            int index = a.indexOf("\n");
+            int index = a.indexOf("\\n");
             delimiter = a.substring(2, index);
             a = a.substring(index + 1);
         }
