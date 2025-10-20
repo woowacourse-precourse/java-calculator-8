@@ -49,4 +49,13 @@ public class StringParserTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    @DisplayName("커스텀 구분자 구문이 틀렸을 경우 예외가 발생한다.")
+    void parse_wrongCustomDelimiter_throwException() {
+        assertThatThrownBy(() -> StringParser.parse("//\\n1;2:3"))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> StringParser.parse("//;\n1;2*3"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
