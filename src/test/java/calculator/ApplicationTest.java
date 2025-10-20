@@ -24,6 +24,46 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 기본_구분자_쉼표와_콜론_사용() {
+        assertSimpleTest(() -> {
+            run("1,2:3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 빈_문자열_입력시_0_반환() {
+        assertSimpleTest(() -> {
+            run("\n"); // 사용자 엔터 1회 입력
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
+    void 숫자x_입력시_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("1,a:3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 커스텀_구분자_여러_숫자_합산() {
+        assertSimpleTest(() -> {
+            run("//;\\n1;2;3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 잘못된_커스텀_구분자_형식_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;\n"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
