@@ -17,10 +17,10 @@
 - [x] JDK 21
 - [x] 프로그램 실행의 시작점은 Application의 main()
 - [x] build.gradle 변경 금지
-- [] 프로그램 종료 시 System.exit() 호출 금지
-- [] 파일, 패키지 등의 이름 수정 및 이동 금지
-- [] 자바 코드 컨벤션을 지키면서 프로그래밍
-  - [] 열 제한은 120자
+- [x] 프로그램 종료 시 System.exit() 호출 금지
+- [x] 파일, 패키지 등의 이름 수정 및 이동 금지
+- [x] 자바 코드 컨벤션을 지키면서 프로그래밍
+  - [x] 열 제한은 120자
 ### 라이브러리
 - <camp.nextstep.edu.missionutils>에서 제공하는 Console API를 사용하여 구현해야 한다.
   - 사용자가 입력하는 값은 <camp.nextstep.edu.missionutils.Console>의 <readLine()>을 활용한다.
