@@ -41,8 +41,8 @@ class CalculatorControllerTest {
     }
 
     @Test
-    void custom_two_line_input_is_assembled_and_printed() {
-        var input = new InputStub("//;", "1;2;3");
+    void custom_single_line_literal_newline_is_supported() {
+        var input = new InputStub("//;\\n1;2;3");
         var output = new OutputSpy();
         var controller = new CalculatorController(
                 input, output, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter()

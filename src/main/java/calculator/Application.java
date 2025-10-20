@@ -6,15 +6,16 @@ import calculator.model.StringAddCalculator;
 import calculator.model.StringParser;
 import calculator.view.KoreanMessageFormatter;
 
-public final class Application {
+public class Application {
     public static void main(String[] args) {
         var io = new MissionUtilsConsoleAdapter();
         var controller = new CalculatorController(
-                io, io,
-                new StringParser(),
-                new StringAddCalculator(),
-                new KoreanMessageFormatter()
-        );
-        controller.run(); // 예외는 전파, 자연 종료
+                io, io, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter());
+        try {
+            controller.run();
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            throw e;
+        }
     }
 }
