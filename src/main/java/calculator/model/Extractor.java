@@ -41,7 +41,7 @@ public class Extractor {
         return splitParts[EXPRESSION_POSITION_INDEX];
     }
 
-    public String[] tokenizeExpression(String expression) {
+    private String[] tokenizeExpression(String expression) {
         ;
         String delimiter;
         if (customDelimiter.isEmpty()) {
@@ -56,7 +56,7 @@ public class Extractor {
         try {
             return Integer.parseInt(token);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자가 아닌 값이 포함되어 있습니다: " + token);
+            throw new IllegalArgumentException("[ERROR] : 숫자가 아닌 문자가 포함되어 있습니다. " + token);
         }
     }
 
