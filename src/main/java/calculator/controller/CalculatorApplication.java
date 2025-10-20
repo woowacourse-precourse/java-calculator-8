@@ -19,5 +19,6 @@ public class CalculatorApplication {
     public void run() {
         outputView.printPrompt();
         String input = inputView.readExpression();
+        int result = calculator.calculate(input);
     }
 }
