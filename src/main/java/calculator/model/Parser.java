@@ -54,6 +54,7 @@ public class Parser {
 
     }
 
+    // 해당 문자가 구분자인지 판별하는 함수.
     private boolean isDelimiter(char c){
 
         if (c == ',' || c == '|'){

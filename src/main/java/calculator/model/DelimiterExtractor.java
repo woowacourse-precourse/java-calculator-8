@@ -26,6 +26,8 @@ public class DelimiterExtractor {
 
         if ('0' <= customDelimiter.charAt(0) && customDelimiter.charAt(0) <= '9'){
             throw new IllegalArgumentException("[Error] 구분자는 숫자가 될 수 없습니다.");
+        } else if (customDelimiter.isBlank()){
+            throw new IllegalArgumentException("[Error] 커스텀 구분자는 공백이 될 수 없습니다.");
         }
 
         return customDelimiter;
