@@ -18,4 +18,14 @@ public final class StringCalculator {
 
         return sum(numbers, delimiterRegex);
     }
+    private static int sum(String numbers, String delimiterRegex) {
+        String[] tokens = numbers.split(delimiterRegex, -1); // 빈 토큰도 유지
+        int total = 0;
+        for (String token : tokens) {
+            if (!token.isEmpty()) {
+                total += Integer.parseInt(token);
+            }
+        }
+        return total;
+    }
 }
