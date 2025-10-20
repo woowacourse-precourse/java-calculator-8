@@ -28,4 +28,20 @@ class ApplicationTest extends NsTest {
     public void runMain() {
         Application.main(new String[]{});
     }
+
+    @Test
+    void 커스텀_구분자_예외_테스트() {
+        assertSimpleTest(() -> {
+            run("////\\n1//2//3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    @Test
+    void 커스텀_구분자_테스트() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//\\n\\n1\\n2\\n3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 }
