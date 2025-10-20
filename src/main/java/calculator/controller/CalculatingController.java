@@ -36,7 +36,13 @@ public class CalculatingController {
                 Long.parseLong(s);
             }
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("구분자와 숫자를 제대로 구분하여 입력해 주세요.");
+        }
+
+        for (String s : values) {
+            if (Long.parseLong(s) < 0) {
+                throw new IllegalArgumentException("문자열은 음수를 포함하지 않아야 합니다.");
+            }
         }
     }
 }
