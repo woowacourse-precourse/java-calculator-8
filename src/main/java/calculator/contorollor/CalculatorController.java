@@ -29,7 +29,7 @@ public class CalculatorController {
                 validate.isDefaultForm(input);
             }
 
-            numbers = new InputParser(input).toBigDecimalNumbers();
+            numbers = new InputParser.Builder().from(input).build().toBigDecimalNumbers();
             calculatorView.output(calculatorModel.add(numbers));
 
         } catch (IllegalArgumentException e) {

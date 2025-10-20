@@ -24,7 +24,7 @@ public class InputValidate {
     }
 
     private boolean isCorrectCustom(String input) {
-        InputParser parser = new InputParser(input);
+        InputParser parser = new InputParser.Builder().from(input).build();
         String separator = parser.getSeparator();
         String content = parser.getContent();
 
