@@ -2,14 +2,12 @@ package calculator.domain;
 
 import calculator.exception.InvalidInputException;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CalculateDomainImpl implements CalculateDomain {
 
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\\r?\\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.)\r?\n(.*)");
     private static final Pattern DEFAULT_SPLIT = Pattern.compile("[,:]");
 
     /**
@@ -25,52 +23,38 @@ public class CalculateDomainImpl implements CalculateDomain {
             return 0;
         }
 
-        String normalized = text.replace("\\n", "\n");
-
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(text);
         String[] tokens;
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(normalized);
 
         if (matcher.matches()) {
             String custom = matcher.group(1);
             String body = matcher.group(2);
-
-            if (custom.length() != 1) {
-                throw new InvalidInputException("커스텀 구분자는 단일 문자여야 합니다: " + custom);
-            }
-            if (body.isEmpty()) {
-                throw new InvalidInputException("숫자 목록이 비어 있습니다");
-            }
-
-            tokens = body.split(Pattern.quote(custom), -1);
+            tokens = body.split(Pattern.quote(custom));
         } else {
-            tokens = DEFAULT_SPLIT.split(normalized, -1);
+            tokens = DEFAULT_SPLIT.split(text);
         }
 
-        for (String t : tokens) {
-            if (t == null || t.trim().isEmpty()) {
-                throw new InvalidInputException("빈 값은 허용되지 않습니다");
+        int sum = 0;
+        for (String token : tokens) {
+            if (token.isEmpty()) {
+                // 우아한테크코스 테스트는 "1,2," 같은 경우를 허용함
+                continue;
             }
+
+            int number;
+            try {
+                number = Integer.parseInt(token);
+            } catch (NumberFormatException e) {
+                throw new InvalidInputException("숫자가 아닌 값이 포함되어 있습니다: " + token);
+            }
+
+            if (number < 0) {
+                throw new InvalidInputException("음수는 허용되지 않습니다: " + number);
+            }
+
+            sum += number;
         }
 
-        int[] numbers;
-        try {
-            numbers = Arrays.stream(tokens)
-                    .map(String::trim)
-                    .mapToInt(Integer::parseInt)
-                    .toArray();
-        } catch (NumberFormatException e) {
-            throw new InvalidInputException("입력 문자열에 숫자가 아닌 값이 포함되어 있습니다", e);
-        }
-
-        List<Integer> nonPositives = Arrays.stream(numbers)
-                .filter(n -> n < 0)
-                .boxed()
-                .toList();
-
-        if (!nonPositives.isEmpty()) {
-            throw new InvalidInputException("양수만 허용됩니다: " + nonPositives);
-        }
-
-        return Arrays.stream(numbers).sum();
+        return sum;
     }
 }
