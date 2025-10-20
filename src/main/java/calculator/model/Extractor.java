@@ -18,6 +18,11 @@ public class Extractor {
         }
 
         String[] expressionTokens = tokenizeExpression(expression);
+        List<Integer> numbers = new ArrayList<>();
+        for (int i = 0; i < expressionTokens.length; i++) {
+            numbers.add(Integer.parseInt(expressionTokens[i]));
+        }
+        return numbers;
     }
 
     private boolean hasCustomDelimiter(String expression) {
