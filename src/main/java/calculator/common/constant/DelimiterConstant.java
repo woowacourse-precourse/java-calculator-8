@@ -5,5 +5,5 @@ public class DelimiterConstant {
     public static final String CUSTOM_DELIMITER_PREFIX = "//";
     public static final String CUSTOM_DELIMITER_SEPARATOR = "\\n";
 
-    private DelimiterConstant() { }
+    private DelimiterConstant() {}
 }
