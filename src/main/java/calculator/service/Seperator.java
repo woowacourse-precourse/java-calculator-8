@@ -6,20 +6,27 @@ import java.util.Collections;
 import java.util.List;
 
 public class Seperator {
+    private static final int CUSTOM_SEPARATOR_START_INDEX = 2;
+
     private String userInput;
     private String delimiters = ",|:";
     private ArrayList<Integer> operands = new ArrayList<>();
     private boolean isCustomSeparatorContained = false;
+    private int lastIndex = 0;
 
-    public Seperator(String inputString) {setInputString(inputString);}
+    public Seperator(String input) {setInputString(input);}
 
     private void setInputString(String input) {
         userInput = input;
         validateInputString();
-        separateUserInput();
+        setInputString();
+      
         if (isCustomSeparatorContained) {
-          
+            setCustomSeparator();
+            extractWithoutCustomDelimiters();
         }
+
+        separateUserInput();
     }
 
     private void validateInputString() {
@@ -41,6 +48,41 @@ public class Seperator {
     isCustomSeparatorContained = true;
     }
 
+    private void setInputString() {
+    userInput = userInput.replace("\n", "\\n");
+    }
+
+    private void setCustomSeparator() {
+        int startIndex = 0;
+
+        startIndex = userInput.indexOf("//") + CUSTOM_SEPARATOR_START_INDEX;
+        lastIndex = userInput.indexOf("\\n");
+
+        String customDelimiter = userInput.substring(startIndex, lastIndex);
+        delimiters += escapeSpecialChars(customDelimiter);
+    }
+
+    private String escapeSpecialChars(String separator) {
+    return separator.replace("\\", "\\\\")
+            .replace(".", "\\.")
+            .replace("(", "\\(")
+            .replace(")", "\\)")
+            .replace("[", "\\[")
+            .replace("]", "\\]")
+            .replace("{", "\\{")
+            .replace("}", "\\}")
+            .replace("?", "\\?")
+            .replace("+", "\\+")
+            .replace("*", "\\*")
+            .replace("|", "\\|")
+            .replace("^", "\\^")
+            .replace("$", "\\$");
+    }
+
+    private void extractWithoutCustomDelimiters() {
+        this.userInput = userInput.substring(lastIndex + 2);
+    }
+
     private void separateUserInput() {
         if (userInput == null || userInput.isEmpty()) {
             return;
@@ -54,7 +96,7 @@ public class Seperator {
                   try {
                       return Integer.parseInt(token);
                   } catch (NumberFormatException e) {
-                      throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: \"" + token + "\"");
+                      throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다(커스텀 구분자를 올바르게 입력하세요): \"" + token + "\"");
                   }
               })
               .peek(num -> {
