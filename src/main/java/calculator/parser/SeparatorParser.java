@@ -96,7 +96,7 @@ public final class SeparatorParser {
 
     private static String getRegex(Set<String> separators) {
         return String.join("|", separators.stream()
-                .map(Pattern::quote)
+                .map(Pattern::quote) // 정규식 특수 문자 이스케이프 처리
                 .toList());
     }
 
