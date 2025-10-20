@@ -43,4 +43,17 @@ class StringCalculatorTest {
         // then
         assertThat(result).isEqualTo(3);
     }
+
+    @Test
+    void 쉼표_또는_콜론_구분자로_구분하여_합을_반환한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "1,2:3";
+
+        // when
+        int result = calculator.calculate(input);
+
+        // then
+        assertThat(result).isEqualTo(6);
+    }
 }

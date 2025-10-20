@@ -8,8 +8,8 @@ public class StringCalculator {
             return 0;
         }
 
-        if (input.contains(",")) {
-            String[] numbers = input.split(",");
+        if (input.contains(",") || input.contains(":")) {
+            String[] numbers = input.split("[,:]");
             return sum(numbers);
         }
 
