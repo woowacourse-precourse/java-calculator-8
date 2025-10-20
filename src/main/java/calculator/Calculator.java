@@ -12,7 +12,11 @@ public class Calculator {
         String[] numbers = split(input);
         int sum = 0;
         for (String num : numbers) {
-            sum += Integer.parseInt(num);
+            int value = Integer.parseInt(num);
+            if (value < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + value);
+            }
+            sum += value;
         }
         return sum;
     }
