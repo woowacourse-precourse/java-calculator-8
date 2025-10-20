@@ -2,33 +2,35 @@ package calculator;
 
 import java.util.regex.Pattern;
 
-public class StringCalculator {
-
+final class StringCalculator {
+    private StringCalculator() {}
 
     static int add(String input) {
         if (input == null || input.isEmpty()) return 0;
 
+        String[] tokens;
         if (input.startsWith("//")) {
             int nl = input.indexOf('\n', 2);
+            if (nl < 0) throw new IllegalArgumentException("잘못된 커스텀 구분자 형식");
             String delimiter = input.substring(2, nl);
             String body = input.substring(nl + 1);
-
-            String[] tokens = body.split(Pattern.quote(delimiter));
-            int sum = 0;
-            for (String t : tokens) {
-                sum += Integer.parseInt(t); // 유효성 검증은 다음 단위
-            }
-            return sum;
+            tokens = body.split(Pattern.quote(delimiter), -1);
+        } else {
+            tokens = input.split("[,:]", -1);
         }
 
-        // 기본 구분자(, :)
-        String[] tokens = input.split("[,:]");
         int sum = 0;
-        for (String t : tokens) {
-            sum += Integer.parseInt(t);
+        for (String raw : tokens) {
+            if (!raw.equals(raw.strip())) throw new IllegalArgumentException("공백 금지");
+            if (raw.isEmpty()) throw new IllegalArgumentException("빈 토큰");
+
+            if (!raw.chars().allMatch(Character::isDigit)) throw new IllegalArgumentException("숫자만");
+
+            int n = Integer.parseInt(raw);
+            if (n <= 0) throw new IllegalArgumentException("양수만");
+
+            sum += n;
         }
         return sum;
     }
 }
-
-
