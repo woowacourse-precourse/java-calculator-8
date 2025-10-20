@@ -26,4 +26,13 @@ class StringCalculatorTest {
         assertEquals(6, cal.add("1,2:3"));
     }
 
+    @Test
+    @DisplayName("커스텀 구분자를 지정하여 덧셈을 수행한다.")
+    void add_with_custom_delimiter() {
+        StringCalculator cal = new StringCalculator();
+
+        // "//;\n1;2;3"를 입력하면 6을 반환해야 함
+        assertEquals(6, cal.add("//;\n1;2;3"));
+    }
+
 }

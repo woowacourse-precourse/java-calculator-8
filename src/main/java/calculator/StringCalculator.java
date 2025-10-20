@@ -1,4 +1,6 @@
 package calculator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class StringCalculator {
 
@@ -10,13 +12,28 @@ public class StringCalculator {
 
 
         // 쉼표(,) 또는 콜론(:)을 기준으로 문자열을 분리
-        String[] numbers = text.split("[,:]");
+        String delimiter = "[,:]";
+        String numbersText = text;
+
+        // 커스텀 구분자 패턴
+        if (text.startsWith("//")) {
+            Matcher m = Pattern.compile("//(.)\n(.*)").matcher(text);
+
+            if (m.find()) {
+                // m.group(1) : 커스텀 구분자
+                delimiter = m.group(1);
+                // m.group(2) : 숫자 부분
+                numbersText = m.group(2);
+            }
+        }
+
+        // 커스텀 구분자 + 쉼표(,) + 콜론(:)을 사용해 분리합니다.
+        String[] numbers = numbersText.split(delimiter);
         int sum = 0;
         for (String numberStr : numbers) {
-            // 문자열을 실제 숫자로 변환하여 sum에 더한다.
             sum += Integer.parseInt(numberStr);
         }
-        // 최종 합계를 반환
+
         return sum;
     }
 }
