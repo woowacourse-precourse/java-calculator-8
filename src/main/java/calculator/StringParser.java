@@ -20,6 +20,16 @@ public class StringParser {
             delimiter += "|" + Pattern.quote(customDelimiter);
         }
 
+        validate(stringNumber, delimiter);
         return new Numbers(stringNumber.split(delimiter));
+    }
+
+    private static void validate(String stringNumber, String delimiter) {
+        String validateString = stringNumber.replaceAll(delimiter, "")
+                .replaceAll("[0-9]", "");
+
+        if (!validateString.isEmpty()) {
+            throw new IllegalArgumentException("잘못된 구분자가 입력되었습니다.");
+        }
     }
 }
