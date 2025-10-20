@@ -19,7 +19,6 @@ public class CalculatorRunner {
             consoleOutput.println("결과 : " + calculate);
         } catch (IllegalArgumentException e) {
             consoleOutput.println("오류: " + e.getMessage());
-            System.exit(1);
         }
     }
 }

@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 public class CalculateDomainImpl implements CalculateDomain {
 
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\n(.*)");
+    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\\r?\\n(.*)");
     private static final Pattern DEFAULT_SPLIT = Pattern.compile("[,:]");
 
     /**
@@ -63,7 +63,7 @@ public class CalculateDomainImpl implements CalculateDomain {
         }
 
         List<Integer> nonPositives = Arrays.stream(numbers)
-                .filter(n -> n <= 0)
+                .filter(n -> n < 0)
                 .boxed()
                 .toList();
 
