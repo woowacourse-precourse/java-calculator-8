@@ -30,8 +30,7 @@ public final class StringCalculator {
             delimiterRegex = Pattern.quote(customDelimiter);
         }
 
-        // 구분자 분리
-        // 빈 토큰 검출을 위해 -1 지정
+        // 빈 토큰 보존
         String[] tokens = numbers.split(delimiterRegex, -1);
 
         // 헤더만 있고 숫자 전혀 없는 경우: 예외 (예: "//;\n")
@@ -39,7 +38,7 @@ public final class StringCalculator {
             throw new IllegalArgumentException("숫자 입력이 필요합니다.");
         }
 
-        // 숫자 형식 검증
+        // 검증
         for (String token : tokens) {
             String trimmed = token.trim();
 
@@ -51,6 +50,17 @@ public final class StringCalculator {
             // 숫자 형식이 아니면 예외
             if (!DIGITS_ONLY.matcher(trimmed).matches()) {
                 throw new IllegalArgumentException("숫자 형식이 아닙니다: " + trimmed);
+            }
+
+            // 0, 음수 금지
+            int value;
+            try {
+                value = Integer.parseInt(trimmed);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("정수 파싱 실패: " + trimmed);
+            }
+            if (value <= 0) {
+                throw new IllegalArgumentException("0 또는 음수는 허용되지 않습니다: " + value);
             }
         }
 
