@@ -23,6 +23,7 @@ public class CalculatorController {
             outputView.display(result);
         } catch (IllegalArgumentException e) {
             outputView.displayError(e.getMessage());
+            throw e;
         }
     }
 }
