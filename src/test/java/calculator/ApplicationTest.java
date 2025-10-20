@@ -23,7 +23,29 @@ class ApplicationTest extends NsTest {
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
-
+    @Test
+    void 커스텀_구분자_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("//;,\\n1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+    @Test
+    void 기본구분자_성공_테스트() {
+        assertSimpleTest(() -> {
+                    run("1,2:3");
+                    assertThat(output()).contains("결과 : 6");
+                }
+        );
+    }
+    @Test
+    void 기본구분자_중복_테스트() {
+        assertSimpleTest(() -> {
+                    run("1::2");
+                    assertThat(output()).contains("결과 : 3");
+                }
+        );
+    }
     @Override
     public void runMain() {
         Application.main(new String[]{});
