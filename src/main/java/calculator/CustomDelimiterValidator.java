@@ -9,6 +9,10 @@ public class CustomDelimiterValidator {
 			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
 		}
 
+		if (containsKorean(customDelimiter)) {
+			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
+		}
+
 		if (containsNumber(customDelimiter)) {
 			throw new IllegalArgumentException("잘못된 형식의 문자열입니다.");
 		}
@@ -20,6 +24,10 @@ public class CustomDelimiterValidator {
 
 	private boolean isEmpty(String s) {
 		return s.trim().isEmpty();
+	}
+
+	private static boolean containsKorean(String s) {
+		return s.matches(".*[ㄱ-ㅎㅏ-ㅣ가-힣]+.*");
 	}
 
 	private boolean containsNumber(String s) {
