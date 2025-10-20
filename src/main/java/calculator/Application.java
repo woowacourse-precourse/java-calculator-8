@@ -1,6 +1,7 @@
 package calculator;
 
-import camp.nextstep.edu.missionutils.Console;
+import calculator.view.InputView;
+import calculator.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -11,15 +12,16 @@ public class Application {
     private static List<String> escapeRegex(List<String> delimiters) {
         List<String> escaped = new ArrayList<>();
         for (String d : delimiters) {
-            escaped.add(Pattern.quote(d)); // ⚠️ 핵심 부분
+            escaped.add(Pattern.quote(d));
         }
         return escaped;
     }
 
     public static void main(String[] args) {
-        List<String> delimiters = new ArrayList<>(DEFAULT_DELIMITER);
+
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        String input = Console.readLine();
+        String input = InputView.read();
+        List<String> delimiters = new ArrayList<>(DEFAULT_DELIMITER);
 
         // 커스텀 구분자 존재 여부 확인
         if (input.startsWith("//")) {
@@ -45,6 +47,7 @@ public class Application {
         for (int number : numbers) {
             total += number;
         }
-        System.out.println("결과: " + total);
+        OutputView.print(total);
+
     }
 }
