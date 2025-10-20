@@ -9,8 +9,11 @@ import static calculator.view.OutputView.printResult;
 public class Calculator {
 
     public void startCalculator() {
+
         var input = getUserInput();
+
         var res = Calculate.sum(InputParser.converToIntegerList(input));
         printResult(res);
+
     }
 }
