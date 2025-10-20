@@ -7,11 +7,23 @@ public class Calculator {
             return 0;
         }
 
-        String[] numbers = input.split("[,:]");
+        String delimiter = "[,:]";
+        String numbers = input;
+
+        input = input.replace("\\n", "\n");
+
+        if (input.startsWith("//")) {
+            int delimiterIndex = input.indexOf("\n");
+
+            delimiter = input.substring(2, delimiterIndex);
+            numbers = input.substring(delimiterIndex + 1);
+        }
+
+        String[] tokens = numbers.split(delimiter);
         int sum = 0;
 
-        for (String number : numbers) {
-            sum += Integer.parseInt(number);
+        for (String token : tokens) {
+            sum += Integer.parseInt(token);
         }
 
         return sum;
