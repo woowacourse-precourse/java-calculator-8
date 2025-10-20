@@ -42,8 +42,7 @@ public class Application {
     }
 
     private static String getInput() {
-        String input = Console.readLine();
-        return input;
+      return Console.readLine();
     }
 
     private static String getCustomDelimiter(Matcher matcher) {
