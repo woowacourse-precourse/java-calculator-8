@@ -1,32 +1,34 @@
 package calculator.service;
 
+import calculator.exception.InvalidNumberException;
+import calculator.exception.NegativeNumberException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CalculatorService {
     private static final String DEFAULT_DELIMITER = "[:,]";
-    private static String DELIMITER = DEFAULT_DELIMITER;
+    private String delimiter = DEFAULT_DELIMITER;
 
 
-    public String caseOfSpecialDelimiter(String line) {
+    private String caseOfSpecialDelimiter(String line) {
+        delimiter = DEFAULT_DELIMITER;
         if (line.startsWith("//")) {
             int idx = line.indexOf("\\n");
-            DELIMITER = line.substring(2, idx);
-            line = line.substring(idx + 2);
+            delimiter = line.substring(2, idx);
+            return line.substring(idx + 2);
         }
-
         return line;
     }
 
     public List<Integer> splitDelimiter(String line) {
-        line = caseOfSpecialDelimiter(line);
+        String normalizedLine = caseOfSpecialDelimiter(line);
 
-        String[] numbers = line.split(DELIMITER);
+        String[] numbers = normalizedLine.split(delimiter);
 
         return saveNumbers(numbers);
     }
 
-    public List<Integer> saveNumbers(String[] splitNumbers) {
+    private List<Integer> saveNumbers(String[] splitNumbers) {
         List<Integer> numbers = new ArrayList<>();
 
         for (String str : splitNumbers) {
@@ -34,10 +36,10 @@ public class CalculatorService {
             try {
                 number = Integer.parseInt(str);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("숫자만 입력할 수 있습니다.");
+                throw new InvalidNumberException("숫자만 입력할 수 있습니다.", e);
             }
             if (number < 0) {
-                throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+                throw new NegativeNumberException("음수는 허용되지 않습니다.");
             }
             numbers.add(number);
         }
