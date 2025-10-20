@@ -32,16 +32,21 @@ public class Application {
         // 숫자 변환 및 합계 계산
         int sum = 0;
         for (String number : numbers) {
-            if (!number.trim().isEmpty()) {
-                try {
-                    int num = Integer.parseInt(number.trim());
-                    if (num < 0) {
-                        throw new IllegalArgumentException();
-                    }
-                    sum += num;
-                } catch (NumberFormatException e) {
+            String trimmed = number.trim();
+            // 테스트 과정에서 빈 값이 들어간 상태에서도 정상 작동되는 이슈 발견
+            // fix: 빈 값이면 예외 발생
+            if (trimmed.isEmpty()) {
+                throw new IllegalArgumentException();
+            }
+
+            try {
+                int num = Integer.parseInt(trimmed);
+                if (num < 0) {
                     throw new IllegalArgumentException();
                 }
+                sum += num;
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException();
             }
         }
 
