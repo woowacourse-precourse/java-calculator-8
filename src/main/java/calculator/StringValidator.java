@@ -11,4 +11,8 @@ public class StringValidator {
     public boolean validateSeparator(Character character, Set<String> set) {
         return true;
     }
+
+    public boolean validateCustom(Character character) {
+        return true;
+    }
 }
