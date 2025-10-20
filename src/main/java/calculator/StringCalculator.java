@@ -23,8 +23,9 @@ public class StringCalculator {
             splitInputs = getSplitNumbers(splitInputs, customDelimiter);
         }
 
-        splitInputs = getSplitNumbers(splitInputs, ":");
-        splitInputs = getSplitNumbers(splitInputs, ",");
+        for(String delimiter:Delimiter.DEFAULT){
+            splitInputs = getSplitNumbers(splitInputs, delimiter);
+        }
 
         List<Integer> splitIntegerNumbers = getSplitIntegerNumbers(splitInputs);
         checkNegativeNumbers(splitIntegerNumbers);
