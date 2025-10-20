@@ -33,12 +33,15 @@ public class Application {
         int sum = 0;
         for (String number : numbers) {
             if (!number.trim().isEmpty()) {
-                int num = Integer.parseInt(number.trim());
-                // 음수 체크
-                if (num < 0) {
+                try {
+                    int num = Integer.parseInt(number.trim());
+                    if (num < 0) {
+                        throw new IllegalArgumentException();
+                    }
+                    sum += num;
+                } catch (NumberFormatException e) {
                     throw new IllegalArgumentException();
                 }
-                sum += num;
             }
         }
 
