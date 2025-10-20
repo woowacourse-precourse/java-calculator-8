@@ -24,11 +24,6 @@ public class CalculatingController {
 
     private Long sum(List<String> numbers) {
         validateNumbers(numbers);
-
-        if (numbers.size() < 2) {
-            return 0L;
-        }
-
         return numbers.stream()
                 .map(Long::parseLong)
                 .mapToLong(i -> i)

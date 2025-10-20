@@ -22,6 +22,7 @@ public class SeparatingServices {
         String[] tokens = input.split(delimiterRegex);
 
         return Arrays.stream(tokens)
+                .filter(h -> !h.isEmpty())
                 .toList();
     }
 }
