@@ -16,7 +16,7 @@ public class OutputView {
         System.out.println("❌ 소수 사용 안됩니다!");
         System.out.println("❌ 단어 사용 안됩니다!");
         System.out.println("🗂️ 숫자는 반드시 구분자를 이용해서 구분해주세요!");
-        System.out.println("🗂 구분자는 :와 , 입니다!");
+        System.out.println("🗂 기본 구분자는 :와 , 입니다!");
         System.out.println("🛠️ 사용자께서 커스텀 구분자도 만드실수 있습니다!");
         System.out.println("🛠 커스텀 구분자 사용법을 알고 싶으시면 custom을 입력해주세요!");
         printExit();

@@ -19,7 +19,7 @@ public class Calculator {
             switch (input.toLowerCase()) {
                 case "guide" -> { printGuideLine(); continue;}
                 case "custom" -> {printCustomSeparator(); continue;}
-                case "exit" -> {printExit(); return;}
+                case "exit" -> {endCalculator(); return;}
             }
 
             try {
