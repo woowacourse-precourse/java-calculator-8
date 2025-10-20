@@ -6,11 +6,19 @@ public class StringCalculator {
             return 0;
         }
         
+        // 이스케이프된 개행 문자를 실제 개행으로 정규화
+        input = normalizeInput(input);
+        
         String delimiter = "[,:]";
         String numbersString = input;
         
         if (input.startsWith("//")) {
             int delimiterEndIndex = input.indexOf("\n");
+            
+            if (delimiterEndIndex == -1) {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
+            }
+            
             delimiter = input.substring(2, delimiterEndIndex);
             numbersString = input.substring(delimiterEndIndex + 1);
         }
@@ -25,6 +33,10 @@ public class StringCalculator {
         }
         
         return sum;
+    }
+    
+    private String normalizeInput(String input) {
+        return input.replace("\\n", "\n");
     }
     
     private int parseNumber(String number) {
