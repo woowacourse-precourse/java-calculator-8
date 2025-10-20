@@ -1,12 +1,12 @@
 package calculator.calculate;
 
+import java.math.BigInteger;
 import java.util.List;
 
 public class Calculate {
 
-    public static int sum(List<Integer> numbers) {
+    public static BigInteger sum(List<BigInteger> numbers) {
         return numbers.stream()
-                .mapToInt(n -> n)
-                .sum();
+                .reduce(BigInteger.ZERO, BigInteger::add);
     }
 }
