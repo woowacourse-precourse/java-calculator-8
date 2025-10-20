@@ -1,5 +1,6 @@
 package calculator.controller;
 
+import calculator.model.Expression;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 
@@ -14,6 +15,7 @@ public class CalculatorController {
 
     public void run() {
         String input = inputAddition();
+        Expression expression = new Expression(input);
     }
 
     private String inputAddition() {
