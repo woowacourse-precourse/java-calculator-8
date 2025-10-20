@@ -3,6 +3,7 @@ package calculator.domain;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class ExpressionParser {
     private static final String DEFAULT_DELIMITERS = ",|:";
@@ -15,7 +16,39 @@ public class ExpressionParser {
             return List.of(BigInteger.ZERO);
         }
 
-        return extractNumbers(input, DEFAULT_DELIMITERS);
+        String delimiters = DEFAULT_DELIMITERS;
+        String expression = input;
+
+        if (expression.startsWith("//")) {
+            int newlineIndex = input.indexOf("\n");
+
+            if (newlineIndex == -1) {
+                throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
+            }
+
+            String customDelimiter = input.substring(2, newlineIndex);
+
+            if (customDelimiter.chars().anyMatch(Character::isDigit)) {
+                throw new IllegalArgumentException("커스텀 구분자에 숫자를 포함할 수 없습니다.");
+            }
+
+            customDelimiter = customDelimiter.chars()
+                    .distinct()
+                    .collect(StringBuilder::new,
+                            StringBuilder::appendCodePoint,
+                            StringBuilder::append)
+                    .toString();
+
+            StringBuilder sb = new StringBuilder(DEFAULT_DELIMITERS);
+            for (char c : customDelimiter.toCharArray()) {
+                sb.append("|").append(Pattern.quote(String.valueOf(c)));
+            }
+
+            delimiters += sb.toString();
+            expression = input.substring(newlineIndex + 1);
+        }
+
+        return extractNumbers(expression, delimiters);
     }
 
     private List<BigInteger> extractNumbers(String expression, String delimiters) {
