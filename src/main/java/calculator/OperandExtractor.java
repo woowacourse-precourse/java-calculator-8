@@ -33,7 +33,7 @@ public class OperandExtractor {
         Pattern pattern = Pattern.compile(operandSequencePattern);
 
         if(!pattern.matcher(operands).matches())
-            throw new IllegalArgumentException("구분자 앞 뒤로 숫자가 있지 않거나 피연산자가 숫자가 아닙니다");
+            throw new IllegalArgumentException("올바른 피연산자 형태가 아닙니다.");
     }
 
     private static List<Integer> splitOperandsAndConvertToInteger(String input) {
