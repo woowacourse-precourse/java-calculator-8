@@ -29,4 +29,11 @@ public class StringCalculatorTest {
 
         assertThat(result_single).isEqualTo(1);
     }
+
+    @Test
+    void 기본_구분자_입력() {
+        int result_default_sep = calculator.add("1,2:3");
+
+        assertThat(result_default_sep).isEqualTo(6);
+    }
 }

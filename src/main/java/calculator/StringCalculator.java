@@ -6,6 +6,18 @@ public class StringCalculator {
             return 0;
         }
 
-        return Integer.parseInt(text);
+        return getSum(text);
+    }
+
+    private int getSum(String text) {
+        int sum = 0;
+        for (String num : getSplit(text)) {
+            sum += Integer.parseInt(num);
+        }
+        return sum;
+    }
+
+    private String[] getSplit(String text) {
+        return text.split("[,:]");
     }
 }
