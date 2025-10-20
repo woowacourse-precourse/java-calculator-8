@@ -9,12 +9,36 @@ public class Seperator {
     private String userInput;
     private String delimiters = ",|:";
     private ArrayList<Integer> operands = new ArrayList<>();
+    private boolean isCustomSeparatorContained = false;
 
     public Seperator(String inputString) {setInputString(inputString);}
 
     private void setInputString(String input) {
         userInput = input;
+        validateInputString();
         separateUserInput();
+        if (isCustomSeparatorContained) {
+          
+        }
+    }
+
+    private void validateInputString() {
+    boolean isFirstCustomSeparator = userInput.contains("//");
+    boolean isLastCustomSeparator = userInput.contains("\\n");
+
+    if (!isFirstCustomSeparator && !isLastCustomSeparator) {
+        return;
+    }
+
+    if (isFirstCustomSeparator != isLastCustomSeparator) {
+        throw new IllegalArgumentException("형식을 지켜 커스텀 구분자를 지정해야 합니다.");
+    }
+
+    if (isFirstCustomSeparator && userInput.indexOf("//") != 0) {
+        throw new IllegalArgumentException("커스텀 구분자를 먼저 지정한 후 숫자를 입력하세요.");
+    }
+
+    isCustomSeparatorContained = true;
     }
 
     private void separateUserInput() {
