@@ -79,7 +79,7 @@ class StringCalculatorTest {
         //when&then
         Assertions.assertThatThrownBy(() -> calculator.calculate(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자 형식이 잘못되었습니다.");
+                .hasMessage("입력 형식이 잘못되었습니다.");
     }
 
     @Test
@@ -124,7 +124,7 @@ class StringCalculatorTest {
         //when&then
         Assertions.assertThatThrownBy(() -> calculator.getSplitIntegerNumbers(input))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("구분자 형식이 잘못되었습니다.");
+                .hasMessage("입력 형식이 잘못되었습니다.");
     }
 
     @Test
