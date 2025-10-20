@@ -17,17 +17,29 @@ public class Tokenizer {
     }
 
     private String removeCustomDelimiterInfo(String expression) {
-        if(expression == null || expression.isEmpty()) {
-            return expression;
-        }
+        if (expression == null || expression.isEmpty()) return expression;
 
-        int startIndex = expression.indexOf(delimiterPrefix);
-        int endIndex = expression.indexOf(delimiterSuffix);
+        String s = expression.replace("\r\n", "\n"); // CRLF → LF
 
-        if(endIndex == -1) {
-            return expression.substring(0, startIndex) + expression.substring(endIndex + delimiterSuffix.length());
+        while (true) {
+            int start = s.indexOf(delimiterPrefix);
+            if (start == -1) break;
+
+            int lfEnd  = s.indexOf("\n",  start + delimiterPrefix.length()); // 실제 개행
+            int litEnd = s.indexOf("\\n", start + delimiterPrefix.length()); // 리터럴 \n
+
+            int end, addLen;
+            if (lfEnd != -1 && (litEnd == -1 || lfEnd < litEnd)) {
+                end = lfEnd;  addLen = 1;  // '\n'
+            } else if (litEnd != -1) {
+                end = litEnd; addLen = 2;  // "\\n"
+            } else {
+                break; // 끝 토큰을 못 찾음 → 더 이상 제거하지 않음
+            }
+
+            s = s.substring(0, start) + s.substring(end + addLen);
         }
-        return expression;
+        return s;
     }
 
     public List<String> tokenize(String expression, List<Character> customDelimiters) {
@@ -37,7 +49,7 @@ public class Tokenizer {
 
         List<String> parts = new ArrayList<>();
 
-        if (defaultDelimiter != null) {
+        if (defaultDelimiter != null && !defaultDelimiter.isEmpty()) {
             for (int i = 0; i < defaultDelimiter.length(); i++) {
                 parts.add(Pattern.quote(String.valueOf(defaultDelimiter.charAt(i))));
             }
