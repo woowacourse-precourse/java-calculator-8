@@ -39,14 +39,9 @@ public class Calculator {
     }
 
     void extractNumbers() {
-        String input = this.input;
-        if (input.startsWith("//")) {
-            int endIndex = input.indexOf("\\n");
-            input = input.substring(endIndex + 2);
-        }
+        String input = removeCustomFormat(this.input);
         List<String> tokens = delimiter.split(input);
         for (String token : tokens) {
-            System.out.println("분리된 수: " + token);
             if (token.isEmpty()) {
                 this.numbers.add(0);
             } else {
@@ -57,6 +52,15 @@ public class Calculator {
         }
     }
 
+    private String removeCustomFormat(String input) {
+        int index = 0;
+        while (index + 2 <= input.length() && input.startsWith("//", index)) {
+            int end = input.indexOf("\\n", index);
+            index = end + 2;
+        }
+        return input.substring(index);
+    }
+
     int calculate() {
         for (int number : numbers) {
             result += number;
@@ -64,5 +68,4 @@ public class Calculator {
         System.out.println("결과 : " + result);
         return this.result;
     }
-
 }
