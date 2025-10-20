@@ -5,6 +5,10 @@ import java.util.Arrays;
 public class DelimiterFinder {
 
     public String getDelimiter(String input){
+        if (input.isEmpty()) {
+            return "";
+        }
+
         char[] inputArr = input.toCharArray();
         String ans = "";
         boolean isValid = true;

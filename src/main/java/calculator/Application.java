@@ -9,7 +9,6 @@ public class Application {
 
         //값 입력받기
         String str = inputHandler.getInputString();
-        inputHandler.isEmpty(str);
         inputHandler.closeScanner();
 
         //구분자 찾기

@@ -26,6 +26,15 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    @DisplayName("빈 문자열이 입력되면 0을 반환한다")
+    void return_zero() {
+        assertSimpleTest(() -> {
+            run("");
+            assertThat(output()).contains("결과 : 0");
+        });
+    }
+
+    @Test
     @DisplayName("커스텀 구분자와 , 또는 :가 함께 사용된 경우 모두 고려하여 분리된다")
     void custom_delimiter_test_1(){
         assertSimpleTest(() -> {

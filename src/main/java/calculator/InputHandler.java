@@ -1,5 +1,6 @@
 package calculator;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class InputHandler {
@@ -7,15 +8,11 @@ public class InputHandler {
 
     public String getInputString(){
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-        return scanner.nextLine();
-    }
-
-    public boolean isEmpty(String str){
-        if(str.isEmpty()){
-            System.out.print("0");
-            return true;
+        try {
+            return scanner.nextLine();
+        } catch(NoSuchElementException e){
+            return "";
         }
-        return false;
     }
 
     public void closeScanner(){
