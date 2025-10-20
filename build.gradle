@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'application'
 }
 
 group = 'camp.nextstep.edu'
@@ -22,4 +23,17 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+application {
+    mainClassName = 'calculator.Application'
+}
+
+tasks.withType(JavaExec) {
+    // 1. 파일 인코딩을 UTF-8로 지정 (이전에 했던 설정)
+    jvmArgs += ["-Dfile.encoding=UTF-8"]
+
+    // 2. 콘솔 출력 인코딩을 UTF-8로 지정 (새로운 추가)
+    // 이 옵션은 Windows 콘솔 환경의 인코딩 충돌을 해결하는 데 매우 효과적입니다.
+    jvmArgs += ["-Dsun.stdout.encoding=UTF-8"]
 }
