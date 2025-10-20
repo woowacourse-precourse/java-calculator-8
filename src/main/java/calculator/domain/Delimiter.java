@@ -14,7 +14,11 @@ public record Delimiter(
         }
     }
 
-    public static Delimiter from(String delimiterValue) {
-        return new Delimiter(delimiterValue);
+    public static Delimiter from(String delimiterStr) {
+        return new Delimiter(delimiterStr);
+    }
+
+    public String pattern() {
+        return delimiter;
     }
 }

@@ -1,5 +1,6 @@
 package calculator.util;
 
+import calculator.domain.Delimiter;
 import calculator.domain.Operand;
 
 import java.util.Arrays;
@@ -12,9 +13,9 @@ public class OperandParser {
 
     public static List<Operand> parseOperands(String expression) {
         String operandPart = DelimiterExtractor.getOperandPart(expression);
-        String delimiterPattern = DelimiterExtractor.extract(expression);
+        Delimiter delimiterPattern = DelimiterExtractor.extract(expression);
 
-        String[] operands = operandPart.split(delimiterPattern);
+        String[] operands = operandPart.split(delimiterPattern.pattern());
 
         return Arrays.stream(operands)
                 .map(OperandParser::validate)
