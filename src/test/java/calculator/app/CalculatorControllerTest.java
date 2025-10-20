@@ -7,7 +7,7 @@ import calculator.support.OutputSpy;
 import calculator.view.KoreanMessageFormatter;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 class CalculatorControllerTest {
 
@@ -40,5 +40,23 @@ class CalculatorControllerTest {
         controller.run();
 
         assertThat(output.lastLine()).isEqualTo("결과 : 6");
+    }
+
+    @Test
+    void parser_error_is_propagated_and_no_result_printed() {
+        var input = new InputStub("1,,2");
+        var output = new OutputSpy();
+        var controller = new CalculatorController(
+                input, output,
+                new StringParser(), new StringAddCalculator(),
+                new KoreanMessageFormatter()
+        );
+
+        assertThatThrownBy(controller::run)
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThat(output.lines())
+                .hasSize(1)
+                .containsExactly("덧셈할 문자열을 입력해 주세요.");
     }
 }
