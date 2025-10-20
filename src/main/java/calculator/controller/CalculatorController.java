@@ -22,7 +22,7 @@ public class CalculatorController {
             int result = calculator.add(input);
             outputView.display(result);
         } catch (IllegalArgumentException e) {
-            System.out.println("잘못된 입력입니다: " + e.getMessage());
+            outputView.displayError(e.getMessage());
         }
     }
 }
