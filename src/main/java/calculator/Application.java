@@ -24,12 +24,13 @@ public class Application {
 
     private static String[] split(String input) {
         // 커스텀 구분자 패턴인지 확인
+        input = input.replace("\\n", "\n");
         if (input.startsWith("//")) {
             int newlineIndex = input.indexOf("\n");
 
             String customDelimiter = input.substring(2, newlineIndex);
-            String numbersPart = input.substring(newlineIndex + 1);
-            return numbersPart.split(customDelimiter);
+            String calculatePart = input.substring(newlineIndex + 1);
+            return calculatePart.split(customDelimiter);
         }
 
         // 기본 구분자(, :)
