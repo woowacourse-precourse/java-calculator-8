@@ -1,14 +1,15 @@
-// src/test/java/calculator/support/InputStub.java
 package calculator.support;
-
 import calculator.port.InputPort;
+import java.util.*;
 
 public final class InputStub implements InputPort {
-    private final String line;
-    public InputStub(String line) {
-        this.line = line;
+    private final Deque<String> q = new ArrayDeque<>();
+
+    public InputStub(String... lines) {
+        Collections.addAll(q, lines);
     }
+
     @Override public String readLine() {
-        return line;
+        return q.removeFirst();
     }
 }
