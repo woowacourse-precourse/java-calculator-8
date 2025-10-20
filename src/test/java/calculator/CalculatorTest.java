@@ -44,4 +44,16 @@ class CalculatorTest {
     void calculate_comma_or_colon_delimiter() {
         assertEquals(6, calculator.calculate("1,2:3"));
     }
+
+    @Test
+    @DisplayName("커스텀 구분자(//;\\n) 지원")
+    void calculate_custom_delimiter() {
+        assertEquals(6, calculator.calculate("//;\n1;2;3"));
+    }
+
+    @Test
+    @DisplayName("커스텀 구분자(//A\\n) 지원")
+    void calculate_custom_delimiter_another() {
+        assertEquals(15, calculator.calculate("//@\n5@10"));
+    }
 }
