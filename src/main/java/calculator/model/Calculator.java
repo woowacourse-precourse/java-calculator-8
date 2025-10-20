@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 public class Calculator {
 
-    public static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.)\\n(.*)");
+    public static final Pattern CUSTOM_PATTERN = Pattern.compile("//(.)\\\\n(.*)");
     public static final Pattern NEGATIVE_NUMBER_PATTERN = Pattern.compile("-\\d+");
 
     public BigInteger calculateSum(String input) {
@@ -39,9 +39,6 @@ public class Calculator {
 
     // 커스텀 구분자를 처리하는 함수
     private String handleCustomDelimiter(String input, StringBuilder delimitersBuilder) {
-        // '\' + 'n'인 문자열을 이스케이프 문자인 '\n'으로 변경
-        input = input.replace("\\n", "\n");
-
         Matcher customPatternMatcher = CUSTOM_PATTERN.matcher(input);
         if (customPatternMatcher.matches()) {
             String customDelimiter = customPatternMatcher.group(1);
