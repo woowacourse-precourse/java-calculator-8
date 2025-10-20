@@ -9,7 +9,7 @@ public class StringParser {
     public static Numbers parse(String text) {
         Matcher matcher = PATTERN.matcher(text);
         if (!matcher.matches()) {
-            System.out.println("오류 발생");
+            throw new IllegalArgumentException("커스텀 구분자 구문이 잘못되었습니다. 올바른 구문은 \"//(커스텀 구분자)\\\\n\"입니다.");
         }
 
         String customDelimiter = matcher.group(1);
