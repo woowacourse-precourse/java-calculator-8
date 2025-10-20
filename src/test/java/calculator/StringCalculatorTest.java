@@ -30,4 +30,17 @@ class StringCalculatorTest {
         // then
         assertThat(result).isEqualTo(1);
     }
+
+    @Test
+    void 쉽표_구분자로_구분하여_합을_반환한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "1,2";
+
+        // when
+        int result = calculator.calculate(input);
+
+        // then
+        assertThat(result).isEqualTo(3);
+    }
 }

@@ -8,6 +8,19 @@ public class StringCalculator {
             return 0;
         }
 
+        if (input.contains(",")) {
+            String[] numbers = input.split(",");
+            return sum(numbers);
+        }
+
         return Integer.parseInt(input);
+    }
+
+    private int sum(String[] numbers) {
+        int total = 0;
+        for (String number : numbers) {
+            total += Integer.parseInt(number);
+        }
+        return total;
     }
 }
