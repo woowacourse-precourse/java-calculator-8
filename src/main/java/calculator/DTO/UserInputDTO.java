@@ -6,4 +6,8 @@ public class UserInputDTO {
     public UserInputDTO(String userInput){
         this.userInput = userInput;
     }
+
+    public String getUserInput() {
+        return userInput;
+    }
 }

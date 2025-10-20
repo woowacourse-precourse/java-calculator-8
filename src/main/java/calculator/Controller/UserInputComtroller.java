@@ -24,4 +24,8 @@ public class UserInputComtroller {
 
         return userInputDTO;
     }
+
+    public void calculateResult(UserInputDTO userInputDTO){
+
+    }
 }
