@@ -55,13 +55,13 @@
 
 ## 기능 목록
 
-1. 기본 덧셈 기능
+1. 기본 덧셈 기능 / ``feat(calculator): bascin stirng sum``
    - `,`또는 `;`구분자로 합산
    - 빈 문자열 또는 null일 때 0 반환
-   - 숫자가 아닌 값일 때 `IllegalArgumentException` 발생
 2. 커스텀 구분자 기능
     - `//`와`₩n` 커스텀 구분자 구현
     - 특수문자 구분자 처리
     - 연속된 구분자 처리
 3. 예외 처리 완성
     - 음수 입력 `IllegalArgumentException` 발생
+    - feat(calculator): bascin stirng sum
