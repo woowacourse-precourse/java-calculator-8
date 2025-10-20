@@ -31,7 +31,7 @@ public class StringCalculator {
         }
 
         parser.validateNumberOfDelimiter(input);    // 구분자가 연속으로 2개 이상인지 확인.
-        parser.validateUsageOfDelimiter(input);
+        parser.validateUsageOfDelimiter(input);     // 올바른 구분자가 입력되었는지 확인.
 
 
         strArr = parser.splitByDelimiters(input, customDelimiter);
