@@ -1,5 +1,6 @@
 package calculator;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -17,7 +18,7 @@ public class Delimiter {
     static Delimiter from(String input) {
         String customDelimiter = parse(input);
         if (customDelimiter == null) {
-            new Delimiter();
+            return new Delimiter();
         }
         return new Delimiter(customDelimiter);
     }
@@ -43,6 +44,34 @@ public class Delimiter {
         }
         Set<String> reservedFormat = new HashSet<>(List.of("//", "\\n"));
         return true;
+    }
+
+    List<String> split(String input) {
+        List<String> result = new ArrayList<>();
+        StringBuilder token = new StringBuilder();
+        List<String> enrollDelimiters = new ArrayList<>(delimiters);
+        enrollDelimiters.sort((a, b) -> Integer.compare(b.length(), a.length()));
+
+        for (int i = 0; i < input.length(); ) {
+            boolean delimiterFlag = false;
+            for (String delimiter : enrollDelimiters) {
+                if (input.startsWith(delimiter, i)) {
+                    result.add(token.toString());
+                    token.setLength(0);
+                    i += delimiter.length();
+                    delimiterFlag = true;
+                    break;
+                }
+            }
+            if (!delimiterFlag) {
+                token.append(input.charAt(i));
+                i++;
+            }
+        }
+        if (!token.isEmpty()) {
+            result.add(token.toString());
+        }
+        return result;
     }
 
     Set<String> getDelimiters() {
