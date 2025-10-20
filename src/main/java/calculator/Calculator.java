@@ -8,5 +8,7 @@ public class Calculator {
         if (input == null || input.isBlank()) {
             return 0;
         }
+
+        ParsedExpression exp = parser.parse(input);
     }
 }
