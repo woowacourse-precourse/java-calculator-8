@@ -11,8 +11,12 @@ public class ConsoleInput {
      */
     public String readLine() {
         String input = Console.readLine();
+
         if (input == null) {
-            return "";
+            throw new IllegalArgumentException("입력값이 null입니다");
+        }
+        if (input.trim().isEmpty() && !input.isEmpty()) {
+            throw new IllegalArgumentException("입력값이 공백만 포함되어 있습니다");
         }
 
         return input;
