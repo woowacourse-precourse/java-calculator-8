@@ -1,1 +1,33 @@
 # java-calculator-precourse
+## 기능 목록
+
+- 계산기 작업 관리자 기능 : CalculatorManager - start()
+- 문자열 입력 멘트 출력 기능 : InputStartWriter - write()
+- 문자열을 입력 받는 기능 : InputReader - read()
+- 문자열을 분해 및 해석 : StringParser - parse()
+- 커스텀 구분자를 추출하는 기능 : CustomDelimiterExtractor - extract()
+  - 커스텀 구분자 인덱스 추출 기능 : DelimiterInfoProvider
+  - 커스텀 구분자 형식 검증 기능 : DelimiterInfo
+  - 커스텀 구분자가 없을 경우 기본 구분자로 결과 생성
+  - 커스텀 구분자가 있다면 구분자 추출 및 검증
+    - 커스텀 구분자 추출 기능 : extractDelimiter()
+    - 숫자 문자열 추출 기능 : extractNumbers()
+  - 결과를 ExtractedResult로 반환
+- 커스텀 구분자 검증 기능 : CustomDelimiterValidator - validate()
+  - 빈문자열인지 확인하는 기능 (`//\n` 이거나 `// \n` 이면 계산 안됨) : isEmpty()
+  - 구분자에 한글 포함여부 확인 기능 : containsKorean()
+  - 구분자가 숫자를 포함하는지 판단하는 기능 : containsNumber()
+  - 구분자인 콜론이나 쉼표와 같은지 확인하는 기능 : isAlreadyRegistered()
+- 커스텀 구분자 인덱스 추출 기능 : DelimiterInfoProvider - provide()
+- 커스텀 구분자 인덱스 정보 : DelimiterInfo
+  - 잘못된 형식인지 판단하는 기능 : isWrongFormat()
+  - 커스텀 구분자가 없는지 판단하는 기능 : doesNotContainDelimiter()
+  - 커스텀 구분자 존재하는지 판단하는 기능 : containsDelimiter()
+- 커스텀 구분자 추출 결과 생성 기능 : ExtractedResult - of()
+- 문자열에서 숫자 추출 기능 : NumberExtractor - extract()
+  - 구분자 목록을 기반으로 정규식 생성 기능 : makeDelimiterRegex()
+  - 정규식 기반 문자열에서 숫자 추출 : splitNumbers()
+- 추출한 문자열이 적합한지 확인하는 기능 : NumberValidator - validate()
+  - 숫자가 음수인지 숫자가 아닌지 확인
+- 문자열의 값을 계산하는 계산기 : Calculator - calculate()
+- 결과를 출력하는 기능 - OutputWriter - write()
