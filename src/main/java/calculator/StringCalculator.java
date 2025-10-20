@@ -33,11 +33,25 @@ public class StringCalculator {
                 throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
 
             String customDelimiter = input.substring(2, delimiterEndIndex);
+
+            validateCustomDelimiter(customDelimiter);
+
             numbers = input.substring(delimiterEndIndex + skipLength);
-            delimiter = "[,:" + Pattern.quote(customDelimiter) + "]";
+            delimiter = Pattern.quote(customDelimiter);
         }
 
-        return numbers.split(delimiter);
+        return numbers.split(delimiter, -1);
+    }
+
+    private void validateCustomDelimiter(String delimiter) {
+        if (delimiter.isEmpty())
+            throw new IllegalArgumentException("구분자가 비어있습니다.");
+
+        if (delimiter.trim().isEmpty())
+            throw new IllegalArgumentException("구분자는 공백만으로 구성될 수 없습니다.");
+
+        if (delimiter.matches(".*\\d.*"))
+            throw new IllegalArgumentException("구분자에 숫자를 사용할 수 없습니다.");
     }
 
     private int sum(String[] numbers) {
