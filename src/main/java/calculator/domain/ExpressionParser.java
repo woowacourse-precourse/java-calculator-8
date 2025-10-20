@@ -48,7 +48,17 @@ public class ExpressionParser {
             expression = input.substring(newlineIndex + 1);
         }
 
+        validateDelimiterOrder(expression, delimiters);
+
         return extractNumbers(expression, delimiters);
+    }
+
+    private void validateDelimiterOrder(String expression, String delimiters) {
+        if (expression.matches("^(" + delimiters + ").*")
+                || expression.matches(".*(" + delimiters + ")$")
+                || expression.matches(".*(" + delimiters + "){2,}.*")) {
+            throw new IllegalArgumentException("구분자와 양수 등장 패턴이 올바르지 않습니다.");
+        }
     }
 
     private List<BigInteger> extractNumbers(String expression, String delimiters) {
