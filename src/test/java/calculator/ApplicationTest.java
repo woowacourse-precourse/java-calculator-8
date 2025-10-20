@@ -134,6 +134,28 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    @DisplayName("14. 입력값에 공백이 포함되어도 정상적으로 합산된다.")
+    void 입력값_공백_포함_정상_처리() {
+        assertSimpleTest(() -> {
+            // 각 숫자 앞뒤에 공백이 섞여 있어도 정상 동작해야 함
+            run(" 1 , 2 : 3 ");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
+    // 4. 혼합 구분자 처리 테스트
+
+    @Test
+    @DisplayName("15. 커스텀 구분자가 지정되면 콜론(:)은 커스텀으로, 쉼표(,)는 기본 구분자로 함께 처리된다.")
+    void 커스텀_구분자_지정_시_기본_구분자_유지() {
+        assertSimpleTest(() -> {
+            // "//:\n1:2,3" → 커스텀(:) + 기본(,) 구분자 혼합 사용
+            run("//:\\n1:2,3");
+            assertThat(output()).contains("결과 : 6");
+        });
+    }
+
     // 메인 실행 진입점
     @Override
     public void runMain() {
