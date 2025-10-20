@@ -17,7 +17,7 @@ public class StringCalculator {
             delimiter = matcher.group(1);
             input = matcher.group(2);
         } else if (input.startsWith("//")) {
-            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식");
+            throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
         }
 
         String[] numbers = input.split(delimiter);
