@@ -8,6 +8,7 @@ public class Number {
     private final BigInteger value;
 
     public Number(BigInteger number) {
+        validate(number);
         this.value = number;
     }
 
@@ -16,6 +17,12 @@ public class Number {
                 .map(BigInteger::new)
                 .map(Number::new)
                 .orElseThrow(() -> new IllegalArgumentException("잘못된 입력 값입니다."));
+    }
+
+    private void validate(final BigInteger number) {
+        if (number.signum() <= 0) {
+            throw new IllegalArgumentException("숫자는 양수여야 합니다.");
+        }
     }
 
     @Override

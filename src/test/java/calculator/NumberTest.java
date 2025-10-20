@@ -20,4 +20,20 @@ class NumberTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("잘못된 입력 값입니다.");
     }
+
+    @Test
+    void 숫자는_0으로_만들_수_없습니다() {
+        // expected
+        assertThatThrownBy(() -> Number.valueOf("0"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자는 양수여야 합니다.");
+    }
+
+    @Test
+    void 숫자는_음수로_만들_수_없습니다() {
+        // expected
+        assertThatThrownBy(() -> Number.valueOf("-1"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자는 양수여야 합니다.");
+    }
 }
