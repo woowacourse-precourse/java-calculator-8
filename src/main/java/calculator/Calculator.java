@@ -14,6 +14,5 @@ public class Calculator {
 
         var res = Calculate.sum(InputParser.converToIntegerList(input));
         printResult(res);
-
     }
 }
