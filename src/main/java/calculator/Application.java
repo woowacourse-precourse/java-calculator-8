@@ -18,23 +18,26 @@ public class Application {
         }
 
         String delimiter = "[,:]";
-        String numbers = input;
+        String numbers = input.replace("\\n", "\n");
 
-        if (input.startsWith("//")) {
-            int newlineIndex = input.indexOf("\\n");
-            if (newlineIndex == -1) {
-                newlineIndex = input.indexOf("\n");
-            }
-            if (newlineIndex != -1) {
-                delimiter += "|" + Pattern.quote(input.substring(2, newlineIndex));
-                numbers = input.substring(newlineIndex + 2); // "\\n" 처리
-            }
+        if (numbers.startsWith("//")) {
+            int newlineIndex = numbers.indexOf('\n');
+            String custom = numbers.substring(2, newlineIndex);
+            delimiter += "|" + Pattern.quote(custom);
+            numbers = numbers.substring(newlineIndex + 1);
         }
 
-        String[] tokens = numbers.split(delimiter);
+        String[] tokens = numbers.split(delimiter, -1);
         int sum = 0;
         for (String token : tokens) {
-            sum += Integer.parseInt(token);
+            if (token.isBlank() || !token.matches("\\d+")) {
+                throw new IllegalArgumentException("잘못된 입력 값입니다.");
+            }
+            int n = Integer.parseInt(token);
+            if (n < 0) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다.");
+            }
+            sum += n;
         }
         return sum;
     }
