@@ -1,7 +1,5 @@
 # java-calculator-precourse
 
-맞아. **README부터** 정리하고 그걸 **첫 커밋 단위**로 잡자. 아래 내용 그대로 `README.md`에 붙여 넣고 커밋해.
-
 ---
 
 # 문자열 덧셈 계산기
