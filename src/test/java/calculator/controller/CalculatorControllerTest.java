@@ -135,6 +135,20 @@ class CalculatorControllerTest {
         assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
     }
 
+    @Test
+    @DisplayName("숫자가 아닌 문자가 포함된 경우 IllegalArgumentException을 발생시킨다")
+    void throwExceptionOnNonNumericCharacter() {
+        // given
+        String input = "1,a,2";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when & then
+        assertThatThrownBy(() -> controller.run())
+                .isExactlyInstanceOf(IllegalArgumentException.class);
+    }
+
     // 테스트를 위한 가짜 IOHandler 구현체
     private static class MockIOHandler implements IOHandler {
         private final String input;
