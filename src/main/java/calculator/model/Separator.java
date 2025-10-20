@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public class Separator {
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String DEFAULT_DELIMITER = ",|;";
+    private static final String DEFAULT_DELIMITER = ",|:";
 
     public List<Integer> separate(String input) {
         // null 또는 빈 문자열 처리
@@ -19,20 +19,9 @@ public class Separator {
 
         // 커스텀 구분자 처리: //delimiter\nnumbers 형식
         if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
-            // \\n (백슬래시+n) 또는 \n (줄바꿈) 모두 처리
-            int delimiterEndIndex = -1;
+            // \\n (백슬래시+n) 찾기
+            int delimiterEndIndex = input.indexOf("\\n");
             
-            // 먼저 실제 줄바꿈 문자 찾기
-            delimiterEndIndex = input.indexOf('\n');
-            
-            // 줄바꿈이 없으면 \\n (백슬래시+n) 찾기
-            if (delimiterEndIndex == -1) {
-                delimiterEndIndex = input.indexOf("\\n");
-                if (delimiterEndIndex != -1) {
-                    delimiterEndIndex += 1; // \\n은 2글자이므로 조정
-                }
-            }
-
             if (delimiterEndIndex != -1) {
                 delimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterEndIndex);
                 
@@ -40,7 +29,7 @@ public class Separator {
                     throw new IllegalArgumentException("커스텀 구분자가 비어있습니다.");
                 }
 
-                numbersStr = input.substring(delimiterEndIndex + 1);
+                numbersStr = input.substring(delimiterEndIndex + 2); // \\n은 2글자
                 delimiter = Pattern.quote(delimiter);
             }
         }
