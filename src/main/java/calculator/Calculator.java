@@ -1,23 +1,17 @@
 package calculator;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Calculator {
-
-    private final List<Integer> operands = new ArrayList<>();
+    private static final String defaultSeparator = "[,;]";
 
     public Calculator(String input) {
-        String[] results = input.split("[,;]");
+        String[] splitInput = input.split(defaultSeparator);
+        this.operands = new Operands(splitInput);
 
-        for (String element : results) {
-            this.operands.add(Integer.parseInt(element));
-        }
     }
 
     public int sum() {
-        return operands.stream()
-                .mapToInt(Integer::intValue)
+        return operands.getOperands().stream()
+                .mapToInt(Operand::getOperand)
                 .sum();
     }
 }
