@@ -1,7 +1,7 @@
 package calculator;
 
-import calculator.service.Calculator;
-import calculator.service.Separator;
+import calculator.model.Calculator;
+import calculator.model.Separator;
 import calculator.view.InputView;
 import calculator.view.OutputView;
 

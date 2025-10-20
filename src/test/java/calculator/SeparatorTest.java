@@ -1,6 +1,7 @@
 package calculator;
 
-import calculator.service.Separator;
+import calculator.model.Separator;
+import calculator.model.Validator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

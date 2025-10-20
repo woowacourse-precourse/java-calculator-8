@@ -1,6 +1,4 @@
-package calculator.service;
-
-import calculator.Validator;
+package calculator.model;
 
 import java.util.ArrayList;
 import java.util.List;
