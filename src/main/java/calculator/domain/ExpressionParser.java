@@ -20,7 +20,7 @@ public class ExpressionParser {
         String expression = input;
 
         if (expression.startsWith("//")) {
-            int newlineIndex = input.indexOf("\n");
+            int newlineIndex = input.indexOf("\\n");
 
             if (newlineIndex == -1) {
                 throw new IllegalArgumentException("커스텀 구분자 형식이 올바르지 않습니다.");
@@ -44,8 +44,8 @@ public class ExpressionParser {
                 sb.append("|").append(Pattern.quote(String.valueOf(c)));
             }
 
-            delimiters += sb.toString();
-            expression = input.substring(newlineIndex + 1);
+            delimiters = sb.toString();
+            expression = input.substring(newlineIndex + 2);
         }
 
         validateDelimiterOrder(expression, delimiters);
