@@ -12,7 +12,7 @@ public class Parser {
         String[] strArr;
 
         for (String s : delimiters){
-            if (s.matches(customDelimiter)){
+            if (s.equals(customDelimiter)){
                 throw new IllegalArgumentException("[Error] 기본 구분자를 커스텀 구분자로 지정했습니다.");
             }
         }
@@ -69,6 +69,14 @@ public class Parser {
 
         return false;
 
+    }
+
+    public void isInputEndsWithDelimiter(String input){
+        for (String s : delimiters){
+            if (input.endsWith(s)){
+                throw new IllegalArgumentException("[Error] 입력값이 구분자로 끝날 수 없습니다.");
+            }
+        }
     }
 
 }

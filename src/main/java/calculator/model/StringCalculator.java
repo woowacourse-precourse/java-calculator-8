@@ -36,6 +36,8 @@ public class StringCalculator {
 
         parser.validateUsageOfDelimiter(input);     // 올바른 구분자가 입력되었는지 확인.
 
+        parser.isInputEndsWithDelimiter(input);
+
         for (String s : strArr){
             if (s.isEmpty()){
                 continue;
