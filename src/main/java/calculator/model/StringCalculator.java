@@ -30,7 +30,7 @@ public class StringCalculator {
             throw new IllegalArgumentException("[Error] 입력이 숫자로 시작하지 않습니다.");
         }
 
-        parser.validateDelimiter(input);
+        parser.validateDelimiter(input);    // 구분자가 연속으로 2개 이상인지 확인.
 
         strArr = parser.splitByDelimiters(input, customDelimiter);
 

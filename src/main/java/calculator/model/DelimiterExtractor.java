@@ -24,6 +24,10 @@ public class DelimiterExtractor {
             customDelimiter = matcher.group(1);
         }
 
+        if ('0' <= customDelimiter.charAt(0) && customDelimiter.charAt(0) <= '9'){
+            throw new IllegalArgumentException("[Error] 구분자는 숫자가 될 수 없습니다.");
+        }
+
         return customDelimiter;
     }
 
