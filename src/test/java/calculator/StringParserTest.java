@@ -1,6 +1,7 @@
 package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,5 +37,17 @@ public class StringParserTest {
         Numbers numbers = StringParser.parse("//?\\n25:50?25");
 
         assertThat(numbers.sum()).isEqualTo(100);
+    }
+
+    @Test
+    @DisplayName("구분자에 없는 구분자를 입력할 경우 예외가 발생한다.")
+    void calculate_withInvalidFormat_throwException() {
+        Calculator calculator = new Calculator();
+
+        assertThatThrownBy(() -> calculator.calculate("1?2:3"))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> calculator.calculate("//;\\n1;2*3"))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
