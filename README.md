@@ -18,6 +18,12 @@
 - 예시 입력: `//;\n1;2;3` → 커스텀 구분자 `;`
 - 만약 문자열 끝까지 `\n`을 찾지 못하면 `IllegalArgumentException` 발생
 
+#### 2.2 입력값 검증
+
+- 입력값이 `null`인 경우 `IllegalArgumentException` 발생
+- 커스텀 구분자가 잘못된 경우(`숫자, ',', ':', '-', '//', '\n' 포함`) `IllegalArgumentException` 발생
+- 구분자와 숫자 외의 문자가 포함된 경우 `IllegalArgumentException` 발생
+
 ### 3. 계산 기능 구현하기
 
 - 등록된 구분자를 기준으로 문자열을 분리하여 숫자로 변환

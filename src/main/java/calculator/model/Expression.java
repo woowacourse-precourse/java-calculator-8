@@ -16,6 +16,8 @@ public class Expression {
             validateCustomDelimiter(customDelimiter);
             delimiters.add(customDelimiter);
         }
+
+        validateExpression();
     }
 
     public List<String> getDelimiters() {
@@ -48,5 +50,31 @@ public class Expression {
                 );
             }
         }
+    }
+
+    private void validateExpression() {
+        String actual = getActualExpression();
+
+        if (actual.isEmpty()) {
+            return;
+        }
+
+        StringBuilder regexBuilder = new StringBuilder("[0-9");
+        for (String delimiter : delimiters) {
+            regexBuilder.append("\\").append(delimiter);
+        }
+        regexBuilder.append("]*");
+
+        if (!actual.matches(regexBuilder.toString())) {
+            throw new IllegalArgumentException("유효하지 않은 문자열이 포함되어 있습니다.");
+        }
+    }
+
+    public String getActualExpression() {
+        if (includesCustomDelimiter()) {
+            int idx = value.indexOf("\\n") + 2;
+            return value.substring(idx);
+        }
+        return value;
     }
 }
