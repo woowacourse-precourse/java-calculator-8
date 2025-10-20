@@ -16,14 +16,14 @@ class CalculatorControllerTest {
         var input = new InputStub("1,2:3");
         var output = new OutputSpy();
         var controller = new CalculatorController(
-                input, output,
-                new StringParser(), new StringAddCalculator(),
-                new KoreanMessageFormatter()
+                input, output, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter()
         );
 
         controller.run();
 
+        assertThat(output.lines()).hasSize(2);
         assertThat(output.lines().get(0)).isEqualTo("덧셈할 문자열을 입력해 주세요.");
+        assertThat(output.lines().get(1)).isEqualTo("결과 : 6");
         assertThat(output.count("덧셈할 문자열을 입력해 주세요.")).isEqualTo(1);
     }
 
@@ -32,9 +32,7 @@ class CalculatorControllerTest {
         var input = new InputStub("1,2:3");
         var output = new OutputSpy();
         var controller = new CalculatorController(
-                input, output,
-                new StringParser(), new StringAddCalculator(),
-                new KoreanMessageFormatter()
+                input, output, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter()
         );
 
         controller.run();
@@ -43,20 +41,33 @@ class CalculatorControllerTest {
     }
 
     @Test
-    void parser_error_is_propagated_and_no_result_printed() {
-        var input = new InputStub("1,,2");
+    void custom_two_line_input_is_assembled_and_printed() {
+        var input = new InputStub("//;", "1;2;3");
         var output = new OutputSpy();
         var controller = new CalculatorController(
-                input, output,
-                new StringParser(), new StringAddCalculator(),
-                new KoreanMessageFormatter()
+                input, output, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter()
+        );
+
+        controller.run();
+
+        assertThat(output.lines()).containsExactly(
+                "덧셈할 문자열을 입력해 주세요.",
+                "결과 : 6"
+        );
+    }
+
+    @Test
+    void parser_throws_then_propagate_and_no_result_output() {
+        var input = new InputStub("BAD");
+        var output = new OutputSpy();
+        var controller = new CalculatorController(
+                input, output, new StringParser(), new StringAddCalculator(), new KoreanMessageFormatter()
         );
 
         assertThatThrownBy(controller::run)
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith("[형식오류]");
 
-        assertThat(output.lines())
-                .hasSize(1)
-                .containsExactly("덧셈할 문자열을 입력해 주세요.");
+        assertThat(output.lines()).containsExactly("덧셈할 문자열을 입력해 주세요.");
     }
 }
