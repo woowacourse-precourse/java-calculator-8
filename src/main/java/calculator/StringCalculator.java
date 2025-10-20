@@ -10,10 +10,24 @@ final class StringCalculator {
 
         String[] tokens;
         if (input.startsWith("//")) {
-            int nl = input.indexOf('\n', 2);
-            if (nl < 0) throw new IllegalArgumentException("잘못된 커스텀 구분자 형식");
-            String delimiter = input.substring(2, nl);
-            String body = input.substring(nl + 1);
+            int nlReal = input.indexOf('\n', 2);
+            int nlLit  = input.indexOf("\\n", 2);
+
+            int splitPos;
+            int markerLen;
+            if (nlReal >= 0 && (nlLit < 0 || nlReal < nlLit)) {
+                splitPos = nlReal;
+                markerLen = 1;
+            } else if (nlLit >= 0) {
+                splitPos = nlLit;
+                markerLen = 2;
+            } else {
+                throw new IllegalArgumentException("잘못된 커스텀 구분자 형식");
+            }
+
+            String delimiter = input.substring(2, splitPos);
+            String body = input.substring(splitPos + markerLen);
+
             tokens = body.split(Pattern.quote(delimiter), -1);
         } else {
             tokens = input.split("[,:]", -1);
@@ -23,7 +37,6 @@ final class StringCalculator {
         for (String raw : tokens) {
             if (!raw.equals(raw.strip())) throw new IllegalArgumentException("공백 금지");
             if (raw.isEmpty()) throw new IllegalArgumentException("빈 토큰");
-
             if (!raw.chars().allMatch(Character::isDigit)) throw new IllegalArgumentException("숫자만");
 
             int n = Integer.parseInt(raw);
