@@ -13,7 +13,7 @@ public class NumberExtractor {
     private static final String REGEX_PREFIX = "(";
     private static final String REGEX_SUFFIX = ")";
 
-    private NumberValidator numberValidator = new NumberValidator();
+    private final NumberValidator numberValidator = new NumberValidator();
 
     public List<Integer> extract(ExtractedResult extractedResult) {
         String numberString = extractedResult.getNumberString();

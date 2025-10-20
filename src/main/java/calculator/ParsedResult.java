@@ -4,7 +4,7 @@ import java.util.List;
 
 public class ParsedResult {
 
-	private List<Integer> numbers;
+	private final List<Integer> numbers;
 
 	public ParsedResult(List<Integer> numbers) {
 		this.numbers = numbers;

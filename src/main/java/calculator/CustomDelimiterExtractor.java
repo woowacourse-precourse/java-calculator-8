@@ -2,8 +2,8 @@ package calculator;
 
 public class CustomDelimiterExtractor {
 
-	private CustomDelimiterValidator customDelimiterValidator = new CustomDelimiterValidator();
-	private DelimiterInfoProvider delimiterInfoProvider = new DelimiterInfoProvider();
+	private final CustomDelimiterValidator customDelimiterValidator = new CustomDelimiterValidator();
+	private final DelimiterInfoProvider delimiterInfoProvider = new DelimiterInfoProvider();
 
 	public ExtractedResult extract(String s) {
 		DelimiterInfo delimiterInfo = delimiterInfoProvider.provide(s);

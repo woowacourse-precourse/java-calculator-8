@@ -3,11 +3,11 @@ package calculator;
 
 public class CalculatorManager {
 
-	private InputStartWriter inputStartWriter = new InputStartWriter();
-	private InputReader inputReader = new InputReader();
-	private StringParser stringParser = new StringParser();
-	private Calculator calculator = new Calculator();
-	private OutputWriter outputWriter = new OutputWriter();
+	private final InputStartWriter inputStartWriter = new InputStartWriter();
+	private final InputReader inputReader = new InputReader();
+	private final StringParser stringParser = new StringParser();
+	private final Calculator calculator = new Calculator();
+	private final OutputWriter outputWriter = new OutputWriter();
 
 	public void start() {
 		inputStartWriter.writeStartComment();
