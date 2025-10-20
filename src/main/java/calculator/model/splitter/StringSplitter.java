@@ -1,8 +1,6 @@
 package calculator.model.splitter;
 
 import calculator.model.delimiter.DelimiterResolver;
-import calculator.model.validation.TokenValidator;
-import calculator.model.validation.NumberValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,9 +22,32 @@ public class StringSplitter {
     private List<Integer> toPositiveIntegers(String[] tokens) {
         List<Integer> out = new ArrayList<>(tokens.length);
         for (String tk : tokens) {
-            String t = TokenValidator.requireNonBlankToken(tk);
-            out.add(NumberValidator.parseStrictPositive(t));
+            String t = requireNonBlankToken(tk);
+            out.add(parseStrictPositive(t));
         }
         return out;
+    }
+
+    private int parseStrictPositive(String token) {
+        try {
+            int v = Integer.parseInt(token);
+            if (v <= 0) {
+                throw new IllegalArgumentException("양수만 허용됩니다: " + v);
+            }
+            return v;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: " + token);
+        }
+    }
+
+    private String requireNonBlankToken(String token) {
+        if (token == null) {
+            throw new IllegalArgumentException("빈 토큰이 포함되어 있습니다.");
+        }
+        String t = token.trim();
+        if (t.isEmpty()) {
+            throw new IllegalArgumentException("빈 토큰이 포함되어 있습니다.");
+        }
+        return t;
     }
 }
