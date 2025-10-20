@@ -12,4 +12,5 @@ public class InputHandler {
 
         return Console.readLine();
     }
+
 }

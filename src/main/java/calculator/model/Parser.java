@@ -6,8 +6,13 @@ public class Parser {
     public String[] splitByDelimiters(String input, String customDelimiter){
         String[] strArr;
 
-        strArr = input.split(",|:|" + customDelimiter);
+        if (!customDelimiter.isEmpty()){
+            strArr = input.split(",|:|" + customDelimiter);
+        } else {
+            strArr = input.split(",|:");
+        }
 
         return strArr;
     }
+
 }

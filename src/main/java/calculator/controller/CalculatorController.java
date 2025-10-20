@@ -6,8 +6,7 @@ import calculator.view.OutputHandler;
 
 public class CalculatorController {
     private final InputHandler inputHandler;
-    private OutputHandler outputHandler;
-    private int result;
+    private final OutputHandler outputHandler;
 
     public CalculatorController(){
         this.inputHandler = new InputHandler();
@@ -20,7 +19,7 @@ public class CalculatorController {
 
         StringCalculator stringCalculator = new StringCalculator(input);
 
-        result = stringCalculator.calculate();
+        int result = stringCalculator.calculate();
 
         outputHandler.printResult(result);
 

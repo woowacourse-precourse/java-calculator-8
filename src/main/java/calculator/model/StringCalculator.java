@@ -1,11 +1,13 @@
 package calculator.model;
 
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
 // 핵심 로직 클래스.
 public class StringCalculator {
     private final DelimiterExtractor extractor = new DelimiterExtractor();
     private final Parser parser = new Parser();
     private String input = "";
-    private int sum = 0;
     private String customDelimiter = "";
 
     public StringCalculator(String input) {
@@ -14,27 +16,32 @@ public class StringCalculator {
 
     public int calculate(){
         String[] strArr;
+        int sum = 0;
 
         if (input != null && !input.isBlank()){
-//            System.out.println("input is not empty.");
 
             if (extractor.hasCustomDelimiter(input)){
-
                 customDelimiter = extractor.getCustomDelimiter(input);
                 input = extractor.stripCustomDelimiterHeader(input);
-
-            } else {
-
-                System.out.println("there isn't any custom delimiter");
-
             }
 
             strArr = parser.splitByDelimiters(input, customDelimiter);
 
             for (String s : strArr){
-                if (!s.isEmpty()){
-                    sum += Integer.parseInt(s);
+                if (s.isEmpty()){
+                    continue;
                 }
+
+                int temp = Integer.parseInt(s);
+
+                try {
+                    validatePositiveNumber(temp);
+                } catch (IllegalArgumentException error){
+                    System.out.println(error.getMessage());
+                    throw error;
+                }
+
+                sum += Integer.parseInt(s);
             }
 
             return sum;
@@ -45,4 +52,11 @@ public class StringCalculator {
 
         return 0;
     }
+
+    public void validatePositiveNumber(int number){
+        if (number <= 0){
+            throw new IllegalArgumentException("[Error] 양수만 입력할 수 있습니다.");
+        }
+    }
+
 }

@@ -34,7 +34,4 @@ public class DelimiterExtractor {
         return input;
     }
 
-    public String getCustomDelimiter(){
-        return customDelimiter;
-    }
 }
