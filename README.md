@@ -66,3 +66,4 @@ int number = Integer.parseInt(number);의 number쪽의  오류발생
 ###리팩토링1
 -문자열덧셈 계산기인데 습관처럼 int형으로 함수를 만들었는데  string으로 바꾸었다
 
+###풀리퀘스트 오류
