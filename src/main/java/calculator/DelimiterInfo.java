@@ -10,6 +10,26 @@ public class DelimiterInfo {
 		this.suffixDelimiterIndex = suffixDelimiterIndex;
 	}
 
+	public boolean isWrongFormat() {
+		if (prefixDelimiterIndex > 0) {
+			return true;
+		}
+
+		if (suffixDelimiterIndex < prefixDelimiterIndex) {
+			return true;
+		}
+
+		return false;
+	}
+
+	public boolean doesNotContainDelimiter() {
+		return prefixDelimiterIndex == -1 && suffixDelimiterIndex == -1;
+	}
+
+	public boolean containsCustomDelimiter() {
+		return prefixDelimiterIndex == 0 && suffixDelimiterIndex > prefixDelimiterIndex;
+	}
+
 	public int getNumberIndex() {
 		return getSuffixDelimiterIndex() + 2;
 	}
