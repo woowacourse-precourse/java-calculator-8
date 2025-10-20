@@ -33,6 +33,10 @@ public class Application {
             return calculatePart.split(customDelimiter);
         }
 
+        if (!input.matches("[0-9,:]*")) {
+            throw new IllegalArgumentException("잘못된 구분자가 포함되어 있습니다.");
+        }
+
         // 기본 구분자(, :)
         return input.split(",|:");
     }
