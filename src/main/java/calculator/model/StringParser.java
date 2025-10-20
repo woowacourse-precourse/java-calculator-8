@@ -1,13 +1,13 @@
 package calculator.model;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class StringParser {
     private static final String DEFAULT_DELIMITER = "[,:]";
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final int CUSTOM_DELIMITER_PREFIX_LENGTH = 2;
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\\\\n";
-    private static final int CUSTOM_DELIMITER_PART_COUNT = 2;
+    private static final Pattern CUSTOM_DELIMITER_PATTERN =
+            Pattern.compile("^//(.*)\\\\n(.*)$");
 
     public String[] parse(String input){
         if(isCustomDelimiter(input)){
@@ -25,12 +25,14 @@ public class StringParser {
     }
 
     private String[] splitByCustomDelimiter(String input) {
-        String[] parts = input.split(CUSTOM_DELIMITER_SUFFIX, CUSTOM_DELIMITER_PART_COUNT);
-        if (parts.length < CUSTOM_DELIMITER_PART_COUNT) {
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
+
+        if (!matcher.matches()) {
             throw new IllegalArgumentException("잘못된 커스텀 구분자 형식입니다.");
         }
-        String delimiter = parts[0].substring(CUSTOM_DELIMITER_PREFIX_LENGTH);
-        String numbers = parts[1];
+        String delimiter = matcher.group(1);
+        String numbers = matcher.group(2);
+
         return numbers.split(Pattern.quote(delimiter));
     }
 }
