@@ -10,6 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static calculator.validate.InputValidate.validateCustomSeparator;
+import static calculator.validate.InputValidate.validateCustomSeparatorIndex;
 
 public class InputParser {
 
@@ -19,6 +20,8 @@ public class InputParser {
 
     public static List<BigInteger> converToIntegerList(String userInput){
         userInput = trimUserInput(userInput);
+
+        validateCustomSeparatorIndex(userInput);
 
         var customSeparator = customSeparatorParser(userInput);
         var extractNumber = customSeparator.isEmpty() ? userInput:extractNumber(userInput);
@@ -46,6 +49,7 @@ public class InputParser {
         if(matcher.matches()){
             customSeparator = matcher.group(1);
         }
+
         return customSeparator;
     }
 
