@@ -2,7 +2,7 @@ package calculator.util;
 
 import java.util.regex.Pattern;
 
-public class DefaultDelimiterConstant {
+public class DelimiterRegexConstant {
 
     public static final String DEFAULT_DELIMITERS = "[,:]";
 
