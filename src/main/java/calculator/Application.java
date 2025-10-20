@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 public class Application {
 
-    private static String DEFAULT_DELIMITERS = ",|:";
+    private static final String DEFAULT_DELIMITERS = ",|:"; // 기본 구분자
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -19,6 +19,7 @@ public class Application {
     }
 
     private static int calculate(String input) {
+        // input 값이 null 이거나 비어있을때 0을 반환
         if (input == null || input.isEmpty()){
             return 0;
         }
@@ -28,14 +29,15 @@ public class Application {
     }
 
     private static String[] Delimiter(String input) {
-
+        // 커스텀 구분자 정규식 처리(어떤 구분자가 들어와도 사용 가능)
         Matcher matcher = Pattern.compile("//(.*)\n(.*)").matcher(input);
         if (matcher.matches()) {
-            String customDel = Pattern.quote(matcher.group(1));
+            String customDel = Pattern.quote(matcher.group(1));// 특수문자 포함 안전 처리
             String numbers = matcher.group(2);
 
             return numbers.split(customDel);
         }
+        // 기본 구분자 처리
         return input.split(DEFAULT_DELIMITERS);
     }
 
@@ -47,5 +49,10 @@ public class Application {
         }
 
         return total;
+    }
+
+    private static int PositiveNumber(String str) {
+        int number = Integer.parseInt(str);
+        return number;
     }
 }
