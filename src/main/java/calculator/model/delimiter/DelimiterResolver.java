@@ -1,6 +1,7 @@
-package calculator.common.delimiter;
+package calculator.model.delimiter;
 
-import calculator.common.validation.ResolverValidator;
+import calculator.model.splitter.SplitPlan;
+import calculator.model.validation.ResolverValidator;
 
 import static calculator.common.constant.DelimiterConstant.CUSTOM_DELIMITER_PREFIX;
 import static calculator.common.constant.DelimiterConstant.CUSTOM_DELIMITER_SEPARATOR;

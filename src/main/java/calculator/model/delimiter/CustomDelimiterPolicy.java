@@ -1,4 +1,4 @@
-package calculator.common.delimiter;
+package calculator.model.delimiter;
 
 import java.util.regex.Pattern;
 

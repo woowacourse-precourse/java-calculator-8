@@ -1,4 +1,4 @@
-package calculator.common.validation;
+package calculator.model.validation;
 
 public final class ResolverValidator {
 

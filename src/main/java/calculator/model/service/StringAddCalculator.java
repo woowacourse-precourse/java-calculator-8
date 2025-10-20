@@ -2,8 +2,8 @@ package calculator.model.service;
 
 import static calculator.common.constant.CalculatorConstant.DEFAULT_VALUE;
 
-import calculator.common.delimiter.StringSplitter;
-import calculator.model.domain.Operands;
+import calculator.model.splitter.StringSplitter;
+import calculator.model.value.Operands;
 
 import java.util.List;
 

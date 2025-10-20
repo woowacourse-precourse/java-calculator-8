@@ -1,9 +1,9 @@
 package calculator.common.config;
 
-import calculator.common.delimiter.DelimiterResolver;
+import calculator.model.delimiter.DelimiterResolver;
 import calculator.controller.CalculatorApplication;
 import calculator.model.service.StringAddCalculator;
-import calculator.common.delimiter.StringSplitter;
+import calculator.model.splitter.StringSplitter;
 import calculator.model.service.ExpressionCalculator;
 import calculator.view.InputView;
 import calculator.view.OutputView;

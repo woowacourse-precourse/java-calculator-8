@@ -1,14 +1,14 @@
 package calculator.view;
 
-import calculator.common.constant.UIMessage;
+import calculator.common.constant.UiMessage;
 
 public class OutputView {
 
     public void printPrompt() {
-        System.out.println(UIMessage.PROMPT);
+        System.out.println(UiMessage.PROMPT);
     }
 
     public void printResult(int result) {
-        System.out.println(UIMessage.RESULT_PREFIX + result);
+        System.out.println(UiMessage.RESULT_PREFIX + result);
     }
 }

@@ -1,7 +1,8 @@
-package calculator.common.delimiter;
+package calculator.model.splitter;
 
-import calculator.common.validation.NumberValidator;
-import calculator.common.validation.TokenValidator;
+import calculator.model.delimiter.DelimiterResolver;
+import calculator.model.validation.TokenValidator;
+import calculator.model.validation.NumberValidator;
 
 import java.util.ArrayList;
 import java.util.List;

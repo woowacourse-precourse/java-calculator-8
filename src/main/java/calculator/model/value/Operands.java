@@ -1,4 +1,4 @@
-package calculator.model.domain;
+package calculator.model.value;
 
 import java.util.Collections;
 import java.util.List;
