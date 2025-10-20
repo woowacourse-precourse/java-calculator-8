@@ -18,8 +18,8 @@ public class Seperator {
 
     private void setInputString(String input) {
         userInput = input;
-        validateInputString();
         setInputString();
+        validateInputString();
       
         if (isCustomSeparatorContained) {
             setCustomSeparator();
@@ -27,6 +27,10 @@ public class Seperator {
         }
 
         separateUserInput();
+    }
+
+    private void setInputString() {
+    userInput = userInput.replace("\n", "\\n");
     }
 
     private void validateInputString() {
@@ -46,10 +50,6 @@ public class Seperator {
     }
 
     isCustomSeparatorContained = true;
-    }
-
-    private void setInputString() {
-    userInput = userInput.replace("\n", "\\n");
     }
 
     private void setCustomSeparator() {
@@ -96,7 +96,7 @@ public class Seperator {
                   try {
                       return Integer.parseInt(token);
                   } catch (NumberFormatException e) {
-                      throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다(커스텀 구분자를 올바르게 입력하세요): \"" + token + "\"");
+                      throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다(커스텀 구분자를 올바르게 입력하세요):" + token);
                   }
               })
               .peek(num -> {
