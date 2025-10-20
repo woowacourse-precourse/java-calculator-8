@@ -2,6 +2,8 @@ package calculator;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.awt.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Application {
 
@@ -26,6 +28,14 @@ public class Application {
     }
 
     private static String[] Delimiter(String input) {
+
+        Matcher matcher = Pattern.compile("//(.*)\n(.*)").matcher(input);
+        if (matcher.matches()) {
+            String customDel = Pattern.quote(matcher.group(1));
+            String numbers = matcher.group(2);
+
+            return numbers.split(customDel);
+        }
         return input.split(DEFAULT_DELIMITERS);
     }
 
