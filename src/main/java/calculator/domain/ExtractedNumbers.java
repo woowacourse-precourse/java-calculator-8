@@ -1,6 +1,7 @@
 package calculator.domain;
 
 import java.util.List;
+import java.util.Objects;
 
 public class ExtractedNumbers {
 
@@ -27,5 +28,16 @@ public class ExtractedNumbers {
         }
 
         return result;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof ExtractedNumbers that)) return false;
+        return Objects.equals(numbers, that.numbers);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
     }
 }
