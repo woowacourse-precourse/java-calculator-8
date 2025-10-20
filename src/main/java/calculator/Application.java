@@ -18,7 +18,7 @@ public class Application {
 
     private static int calculate(String input) {
         if (input == null || input.isEmpty()) {
-            throw new IllegalArgumentException("입력값이 비어 있습니다.");
+            return 0;
         }
 
         String[] numbers = input.split(",|:");
