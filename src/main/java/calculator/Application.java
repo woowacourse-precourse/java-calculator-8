@@ -12,8 +12,7 @@ public class Application {
         String input = Console.readLine();
 
         String customSeparator = "";
-        String expression = "";
-
+        String expression = input;
         if (input.startsWith("//")) {
             Pattern pattern = Pattern.compile("//(.)\\\\n(.*)");
             Matcher matcher = pattern.matcher(input);
@@ -24,21 +23,14 @@ public class Application {
             }
         }
 
-        String[] seprator = { ",", ":", customSeparator };
-        String[] numbers = expression.split(String.join("|", seprator));
-
-        for (String number : numbers) {
-            if (number.isEmpty()) {
-                continue;
-            }
-
-            int value = Integer.parseInt(number.trim());
-
-        }
+        String[] separator = { ",", ":", customSeparator };
+        String[] numbers = expression.split(String.join("|", separator));
 
         int sum = 0;
         for (String number : numbers) {
-            sum += Integer.parseInt(number.trim());
+            if (!number.isEmpty()) {
+                sum += Integer.parseInt(number.trim());
+            }
         }
 
         System.out.println("결과 : " + sum);
