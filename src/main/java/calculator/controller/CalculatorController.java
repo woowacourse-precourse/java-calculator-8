@@ -16,12 +16,8 @@ public class CalculatorController {
     private final Calculator calculator = new Calculator();
 
     public void run() {
-        try {
-            String expression = additionInput.readExpression();
-            List<BigInteger> numbers = parser.parse(expression);
-            output.printResult(calculator.sum(numbers));
-        } catch (IllegalArgumentException e) {
-            output.printError(e.getMessage());
-        }
+        String expression = additionInput.readExpression();
+        List<BigInteger> numbers = parser.parse(expression);
+        output.printResult(calculator.sum(numbers));
     }
 }
