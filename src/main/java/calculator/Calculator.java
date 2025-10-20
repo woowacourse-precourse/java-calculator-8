@@ -7,10 +7,8 @@ public class Calculator {
         int[] numbers = delimiterParser.splitNumbers(inputStr);
 
         int answer = 0;
-        if (numbers != null) {
-            for (int n : numbers) {
-                answer += n;
-            }
+        for (int n : numbers) {
+            answer += n;
         }
 
         return answer;

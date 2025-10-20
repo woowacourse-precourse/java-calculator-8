@@ -33,11 +33,17 @@ public class DelimiterParser {
         int[] result = new int[input.length];
         for (int i = 0; i < input.length; i++) {
             String token = input[i];
+
+            int value;
             if (token == null || token.isEmpty() || !token.matches("^-?\\d+$")) {
-                result[i] = 0;
+                value = 0;
             } else {
-                result[i] = Integer.parseInt(token);
+                value = Integer.parseInt(token);
             }
+            if (value <= 0) {
+                throw new IllegalArgumentException("정수만 입력 가능합니다.");
+            }
+            result[i] = value;
         }
 
         return result;
