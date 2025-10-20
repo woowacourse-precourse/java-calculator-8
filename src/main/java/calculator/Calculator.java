@@ -12,7 +12,7 @@ public class Calculator {
         this.stringParser = stringParser;
     }
 
-    public int calculate(String input) {
+    public double calculate(String input) {
         validator.validateNotNull(input);
 
         if (validator.isEmpty(input)) {
@@ -21,18 +21,18 @@ public class Calculator {
 
         validator.validateCustomDelimiterFormat(input);
 
-        List<Integer> numbers = stringParser.split(input);
+        List<Double> numbers = stringParser.split(input);
 
-        for (int number : numbers) {
+        for (double number : numbers) {
             validator.validatePositive(number);
         }
 
         return sum(numbers);
     }
 
-    private int sum(List<Integer> numbers) {
-        int result = 0;
-        for (int number : numbers) {
+    private double sum(List<Double> numbers) {
+        double result = 0;
+        for (double number : numbers) {
             result += number;
         }
         return result;

@@ -13,7 +13,7 @@ public class Application {
             inputReader.printInputMessage();
             String input = inputReader.readInput();
 
-            int result = calculator.calculate(input);
+            double result = calculator.calculate(input);
 
             outputWriter.printResult(result);
         } catch (IllegalArgumentException e) {

@@ -56,7 +56,7 @@ public class StringParser {
         return regex.toString();
     }
 
-    public List<Integer> split(String input) {
+    public List<Double> split(String input) {
         String customDelimiter = null;
         String targetString = input;
 
@@ -71,15 +71,15 @@ public class StringParser {
         return parseToNumbers(tokens);
     }
 
-    private List<Integer> parseToNumbers(String[] tokens) {
-        List<Integer> numbers = new ArrayList<>();
+    private List<Double> parseToNumbers(String[] tokens) {
+        List<Double> numbers = new ArrayList<>();
 
         for (String token : tokens) {
             if (token.isEmpty()) {
                 continue;
             }
             try {
-                numbers.add(Integer.parseInt(token));
+                numbers.add(Double.parseDouble(token));
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다.");
             }
