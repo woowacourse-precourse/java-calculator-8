@@ -2,7 +2,7 @@ package calculator;
 
 public class StringCalculator {
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
-    private static final String CUSTOM_DELIMITER_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public int add(String text) {
         if (text == null || text.isEmpty()) {

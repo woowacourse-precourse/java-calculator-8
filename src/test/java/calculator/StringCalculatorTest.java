@@ -39,7 +39,7 @@ public class StringCalculatorTest {
 
     @Test
     void 커스텀_구분자_입력() {
-        int result_custom_sep = calculator.add("//;\n1;2;3");
+        int result_custom_sep = calculator.add("//;\\n1;2;3");
 
         assertThat(result_custom_sep).isEqualTo(6);
     }
