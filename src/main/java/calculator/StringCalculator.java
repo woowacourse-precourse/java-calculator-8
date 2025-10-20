@@ -1,89 +1,38 @@
 package calculator;
 
-import calculator.io.ConsoleInputHandler;
-import calculator.io.ConsoleOutputHandler;
+import calculator.io.InputHandler;
+import calculator.io.OutputHandler;
 
 public class StringCalculator {
+    private final InputHandler inputHandler;
+    private final OutputHandler outputHandler;
+
+    public StringCalculator(InputHandler inputHandler, OutputHandler outputHandler){
+        this.inputHandler = inputHandler;
+        this.outputHandler = outputHandler;
+    }
+
 
     public void run() throws IllegalArgumentException {
-        ConsoleOutputHandler consoleOutputHandler = new ConsoleOutputHandler();
-        ConsoleInputHandler consoleInputHandler = new ConsoleInputHandler();
+        outputHandler.showCaculatorStart();
+        String userString = inputHandler.getUserInput();
 
-        consoleOutputHandler.showCaculatorStart();
-        String userString = consoleInputHandler.getUserInput();
-
-        if(userString.isEmpty()){
-            System.out.println("결과 : 0");
+        if (isEmptyString(userString)) {
             return;
         }
 
-        // Validate Case 함수 -> 콤마&콜론 / 커스텀 구분자 / 잘못된 구분자
         Seperator type = extractValidSeperator(userString);
-
-
-        int result = calculateBySeperator(type, userString);
-        System.out.println("결과 : " + result);
+        int result = calculatedBySeperator(type, userString);
+        outputHandler.showCalculatorResult(result);
     }
 
-    // 음수 처리
-    private static int calculateBySeperator(Seperator type, String userString) throws IllegalArgumentException {
-        int sum = 0;
-
-        if(type == Seperator.NORMAL){
-            String[] seperatedStr = userString.split("[,:]");
-            for (String s : seperatedStr) {
-                sum += Integer.parseInt(s);
-            }
-            return sum;
+    private boolean isEmptyString(String userString) {
+        if(userString.isEmpty()){
+            outputHandler.showZeroResult();
+            return true;
         }
-
-
-        if(type == Seperator.CUSTOM){
-            char[] userStringArr = userString.toCharArray();
-
-            // 커스텀 문자 설정 뒤 Target 문자열 구하기
-            int integerStartIndex = 0;
-            for(int i = 2; i < userStringArr.length-1; i++){
-                if(userStringArr[i] == '\\' && userStringArr[i+1] == 'n'){
-                    integerStartIndex = i+2;
-                    break;
-                }
-            }
-
-            int integerLength = userStringArr.length - integerStartIndex;
-            char[] seperatorCharArray = new char[integerLength];
-
-            for (int i = integerStartIndex; i < userStringArr.length; i++) {
-                seperatorCharArray[i - integerStartIndex] = userStringArr[i];
-            }
-
-            String seperatorStringArray = new String(seperatorCharArray);
-
-
-            // 커스텀 문자 속 구분자 문자열 구하기
-            int sepratorLength = integerStartIndex -4;
-            char[] seperatorArray = new char[sepratorLength];
-            for (int i = 0; i < seperatorArray.length; i++) {
-                seperatorArray[i] = userStringArr[i + 2];
-            }
-            String seperator = new String(seperatorArray);
-
-
-            // Target 문자열을 커스텀 구분자로 추출 후 값 반d
-            String[] seperatedStr = seperatorStringArray.split(seperator);
-            for (int j = 0; j < seperatedStr.length; j++) {
-                sum += Integer.parseInt(seperatedStr[j]);
-            }
-            return sum;
-        }
-
-        if(type == Seperator.WRONG_SEPERATOR){
-            throw new IllegalArgumentException();
-        }
-
-        return sum;
+        return false;
     }
-
 
     // 사용자가 입력한 문자열이 어떤 Seprator를 가지고 있는지 확인
     private Seperator extractValidSeperator(String userString) {
@@ -191,6 +140,63 @@ public class StringCalculator {
         }
 
         return true;
+    }
+
+    // 음수 처리
+    private int calculatedBySeperator(Seperator type, String userString) throws IllegalArgumentException {
+        int sum = 0;
+
+        if(type == Seperator.NORMAL){
+            String[] seperatedStr = userString.split("[,:]");
+            for (String s : seperatedStr) {
+                sum += Integer.parseInt(s);
+            }
+            return sum;
+        }
+
+
+        if(type == Seperator.CUSTOM){
+            char[] userStringArr = userString.toCharArray();
+
+            // 커스텀 문자 설정 뒤 Target 문자열 구하기
+            int integerStartIndex = 0;
+            for(int i = 2; i < userStringArr.length-1; i++){
+                if(userStringArr[i] == '\\' && userStringArr[i+1] == 'n'){
+                    integerStartIndex = i+2;
+                    break;
+                }
+            }
+
+            int integerLength = userStringArr.length - integerStartIndex;
+            char[] seperatorCharArray = new char[integerLength];
+
+            for (int i = integerStartIndex; i < userStringArr.length; i++) {
+                seperatorCharArray[i - integerStartIndex] = userStringArr[i];
+            }
+
+            String seperatorStringArray = new String(seperatorCharArray);
+
+            // 커스텀 문자 속 구분자 문자열 구하기
+            int sepratorLength = integerStartIndex -4;
+            char[] seperatorArray = new char[sepratorLength];
+            for (int i = 0; i < seperatorArray.length; i++) {
+                seperatorArray[i] = userStringArr[i + 2];
+            }
+            String seperator = new String(seperatorArray);
+
+            // Target 문자열을 커스텀 구분자로 추출 후 값 반d
+            String[] seperatedStr = seperatorStringArray.split(seperator);
+            for (int j = 0; j < seperatedStr.length; j++) {
+                sum += Integer.parseInt(seperatedStr[j]);
+            }
+            return sum;
+        }
+
+        if(type == Seperator.WRONG_SEPERATOR){
+            throw new IllegalArgumentException();
+        }
+
+        return sum;
     }
 
 }
