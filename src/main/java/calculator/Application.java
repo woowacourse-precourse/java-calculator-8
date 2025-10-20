@@ -23,15 +23,9 @@ public class Application {
         System.out.println("delimiters = " + delimiters);
         System.out.println("tokens = " + Arrays.stream(tokens).toList());
 
-        // 잘못된 값 검증 & 숫자로 변환
-        ArrayList<Integer> numbers = new ArrayList();
+        ArrayList<Integer> numbers = new ArrayList<>();
         for (String token : tokens) {
-            if (token.chars().allMatch(Character::isDigit)) {
-                Integer number = Integer.parseInt(token);
-                numbers.add(number);
-            } else {
-                throw new IllegalArgumentException();
-            }
+            numbers.add(processToken(token));
         }
 
         // 합 계산하기
@@ -43,6 +37,7 @@ public class Application {
         // 결과 출력하기
         System.out.println("결과 : " + sum);
     }
+
 
     private static String getCustomDelimiter(Matcher matcher) {
         String customDelimiter = matcher.group(1);
@@ -62,5 +57,12 @@ public class Application {
         if (customDelimiter.chars().anyMatch(Character::isDigit)) {
             throw new IllegalArgumentException();
         }
+    }
+
+    private static Integer processToken(String token) {
+        if (!token.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException();
+        }
+        return Integer.parseInt(token);
     }
 }
