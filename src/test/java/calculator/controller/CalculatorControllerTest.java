@@ -102,7 +102,21 @@ class CalculatorControllerTest {
 
         // when & then
         assertThatThrownBy(() -> controller.run())
-                .isInstanceOf(IllegalArgumentException.class);
+                .isExactlyInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("기본 구분자 외의 문자가 포함된 경우 예외를 발생시킨다")
+    void throwExceptionOnInvalidCharacter() {
+        // given
+        String input = "1;2;3";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when & then
+        assertThatThrownBy(() -> controller.run())
+                .isExactlyInstanceOf(IllegalArgumentException.class);
     }
 
     // 테스트를 위한 가짜 IOHandler 구현체
