@@ -30,9 +30,23 @@ public class Calculator {
     private int sum(String[] numbers) {
         int totalSum = 0;
         for (String numberStr : numbers) {
-            // 예외처리 추가 예정
-            totalSum += Integer.parseInt(numberStr);
+            totalSum += parseAndValidate(numberStr);
         }
         return totalSum;
+    }
+
+    // 4단계: 예외처리 분리
+    private int parseAndValidate(String numberStr) {
+        int number;
+        try {
+            number = Integer.parseInt(numberStr);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 숫자 이외의 값이 포함되었습니다.");
+        }
+
+        if (number < 0) {
+            throw new IllegalArgumentException("[ERROR] 음수는 입력할 수 없습니다.");
+        }
+        return number;
     }
 }

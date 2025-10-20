@@ -56,4 +56,20 @@ class CalculatorTest {
     void calculate_custom_delimiter_another() {
         assertEquals(15, calculator.calculate("//@\n5@10"));
     }
+
+    @Test
+    @DisplayName("숫자 이외의 값 입력 시 예외 발생")
+    void calculate_invalid_char_input() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.calculate("1,a,2");
+        });
+    }
+
+    @Test
+    @DisplayName("음수 입력 시 예외 발생")
+    void calculate_negative_number_input() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.calculate("1,-2,3");
+        });
+    }
 }
