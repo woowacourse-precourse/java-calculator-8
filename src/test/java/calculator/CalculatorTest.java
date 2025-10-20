@@ -1,4 +1,4 @@
-package calculator.modelTest; // SeparatorTest와 동일한 패키지로 가정
+package calculator; // SeparatorTest와 동일한 패키지로 가정
 
 import calculator.model.Calculator;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,4 +1,4 @@
-package calculator.viewTest;
+package calculator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
