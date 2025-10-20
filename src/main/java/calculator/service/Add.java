@@ -14,13 +14,17 @@ public class Add {
         if (s.isEmpty()) {
             return 0;
         }
-        List<String> tokens = splitByDefault(s);
+        Parsed parsed = parseDelimiter(s);
+        List<String> tokens = split(parsed.body,parsed.pattern);
         List<Integer> nums = toIntegers(tokens);
 
         return sum(nums); //
     }
-    private List<String> splitByDefault(String s) {
-        String[] parts = DEFAULT.split(s, -1);
+    private List<String> split(String body, Pattern p) {
+        if (body.isEmpty()) {
+            return List.of();
+        }
+        String[] parts = p.split(body, -1);
         return Arrays.asList(parts);
     }
     // 상수 변환
@@ -37,6 +41,36 @@ public class Add {
             result += n;
         }
         return result;
+    }
+
+    private Parsed parseDelimiter(String s) {
+        if (!s.startsWith("//")) {
+            return new Parsed(s, DEFAULT);
+        }
+        int nl = s.indexOf('\n');
+        if (nl >= 0) {
+            String header = s.substring(2, nl);
+            Pattern p = Pattern.compile(Pattern.quote(header));
+            String body = s.substring(nl + 1);
+            return new Parsed(body, p);
+        }
+        int end = s.indexOf("\\n");
+        if (end >= 0) {
+            String header = s.substring(2, end);
+            Pattern p = Pattern.compile(Pattern.quote(header));
+            String body = s.substring(end + 2);
+            return new Parsed(body, p);
+        }
+        throw new IllegalArgumentException("커스텀 구분자 형식 오류");
+    }
+
+    private static final class Parsed {
+        final String body;
+        final Pattern pattern;
+        Parsed(String body, Pattern pattern) {
+            this.body = body;
+            this.pattern = pattern;
+        }
     }
 }
 
