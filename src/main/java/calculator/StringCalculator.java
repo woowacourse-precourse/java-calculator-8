@@ -16,13 +16,16 @@ public class StringCalculator {
         String numbersString = input;
 
         if (input.startsWith("//")) {
-            // "\\n"을 실제 개행으로 교체
             String processed = input.replace("\\n", "\n");
             Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(processed);
             if (matcher.find()) {
                 delimiter = Pattern.quote(matcher.group(1));
                 numbersString = matcher.group(2);
             }
+        }
+
+        if (numbersString.isEmpty()) {
+            return 0;
         }
 
         String[] tokens = split(numbersString, delimiter);
