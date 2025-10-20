@@ -47,7 +47,7 @@ public class Parser {
         for (int i=0; i<input.length(); i++){
             char current = input.charAt(i);
 
-            if (!isDelimiter(current) && (current <= '0' || current > '9') && current != '-'){
+            if (!isDelimiter(current) && (current < '1' || current > '9') && current != '-'){
                 throw new IllegalArgumentException("[Error] 숫자와 구분자 외의 다른 문자를 입력했습니다.");
             }
         }
@@ -57,7 +57,7 @@ public class Parser {
     // 해당 문자가 구분자인지 판별하는 함수.
     private boolean isDelimiter(char c){
 
-        if (c == ',' || c == '|'){
+        if (c == ',' || c == ':'){
             return true;
         }
 
