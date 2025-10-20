@@ -18,7 +18,7 @@ public class RegexPatternMatcher implements PatternMatcher {
         Matcher matcher = pattern.matcher(expression);
 
         int count = 0;
-        if (matcher.find()) {
+        while (matcher.find()) {
             count++;
         }
         return count;
