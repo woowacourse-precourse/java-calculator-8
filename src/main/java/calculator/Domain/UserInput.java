@@ -6,7 +6,7 @@ import java.util.List;
 
 public class UserInput {
     private static String userInput;
-    private static List<String> delimiters = Arrays.asList(",",":");   //기본 구분자 삽입
+    private static List<String> delimiters = new ArrayList<>(Arrays.asList(",",":"));   //기본 구분자 삽입
 
     public String getUserInput() {
         return userInput;
