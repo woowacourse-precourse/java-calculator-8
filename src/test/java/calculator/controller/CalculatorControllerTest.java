@@ -58,6 +58,22 @@ class CalculatorControllerTest {
         assertThat(mockIOHandler.getPrintedResult()).isEqualTo(0);
     }
 
+    @Test
+    @DisplayName("쉼표와 콜론을 모두 구분자로 사용 가능")
+    void supportColonDelimiter() {
+        // given
+        String input = "1,2:3";
+        MockIOHandler mockIOHandler = new MockIOHandler(input);
+        Calculator calculator = new StringCalculator();
+        CalculatorController controller = new CalculatorController(mockIOHandler, calculator);
+
+        // when
+        controller.run();
+
+        // then
+        assertThat(mockIOHandler.getPrintedResult()).isEqualTo(6);
+    }
+
     // 테스트를 위한 가짜 IOHandler 구현체
     private static class MockIOHandler implements IOHandler {
         private final String input;

@@ -11,19 +11,19 @@ import java.util.Arrays;
  * @since 2025.10.20
  */
 public class StringCalculator implements Calculator {
-    private static final String DEFAULT_DELIMITER = ",";
+    private static final String DEFAULT_DELIMITERS = ",|:";
 
     /**
      * {@inheritDoc}
      * <p>
-     * 현재는 기본 구분자인 쉼표(,)로만 분리하여 합을 계산합니다.
+     * 쉼표(,) 또는 콜론(:)을 구분자로 사용하여 분리한 숫자들의 합을 계산합니다.
      */
     @Override
     public int calculate(String text) {
         if (text == null || text.isEmpty()) {
             return 0;
         }
-        return sum(text.split(DEFAULT_DELIMITER));
+        return sum(text.split(DEFAULT_DELIMITERS));
     }
 
     /**
