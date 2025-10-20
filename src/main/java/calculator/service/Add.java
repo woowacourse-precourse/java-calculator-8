@@ -14,15 +14,29 @@ public class Add {
         if (s.isEmpty()) {
             return 0;
         }
-        List<String> tokens = splitByDefault(s); //
-        return 0; //
+        List<String> tokens = splitByDefault(s);
+        List<Integer> nums = toIntegers(tokens);
+
+        return sum(nums); //
     }
     private List<String> splitByDefault(String s) {
         String[] parts = DEFAULT.split(s, -1);
-        for(String st : parts){
-            System.out.println(st);
-        }
         return Arrays.asList(parts);
+    }
+    // 상수 변환
+    private List<Integer> toIntegers(List<String> tokens) {
+        return tokens.stream()
+            .map(String::trim)
+            .filter(t -> !t.isEmpty())
+            .map(Integer::parseInt)
+            .toList();
+    }
+    private int sum(List<Integer> nums) {
+        int result = 0;
+        for (int n : nums) {
+            result += n;
+        }
+        return result;
     }
 }
 
