@@ -12,14 +12,11 @@ public class Application {
 
         // 계산 요청
         StringCalculator calculator = new StringCalculator();
-        try {
-            int result = calculator.add(input);
-            // 계산 결과 출력
-            System.out.println("결과 : " + result);
-        } catch (IllegalArgumentException e) {
-            // 예외를 발생시키면 메시지 출력 후 프로그램 종료
-            System.out.println(e.getMessage());
-        }
+
+        // 예외를 발생시키고 종료하기 위해 try-catch를 제거하고 직접 호출
+        int result = calculator.add(input);
+
+        System.out.println("결과 : " + result);
 
 
     }
