@@ -42,8 +42,8 @@ public class StringCalculator {
     }
 
     private void validatePositive(int number) {
-        if (number < 0) {
-            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        if (number <= 0) {
+            throw new IllegalArgumentException("양수만 입력할 수 있습니다.");
         }
     }
 }

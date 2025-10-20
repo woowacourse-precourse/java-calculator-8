@@ -77,7 +77,18 @@ class StringCalculatorTest {
         StringCalculator calculator = new StringCalculator();
         String input = "-1,2,3";
 
-        // when then
+        // when & then
+        assertThatThrownBy(() -> calculator.calculate(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 숫자_0을_입력하면_예외가_발생한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "0,1,2";
+
+        // when & then
         assertThatThrownBy(() -> calculator.calculate(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
