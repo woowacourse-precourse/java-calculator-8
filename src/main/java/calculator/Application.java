@@ -1,20 +1,27 @@
 package calculator;
 
-import config.CalculateConfig;
-import io.ConsoleInputHandler;
-import io.ConsoleOutputHandler;
+import calculator.controller.CalculatorController;
+import calculator.domain.DelimiterParser;
+import calculator.domain.NumberValidator;
+import calculator.domain.SplitNumbers;
+import calculator.service.DigitSum;
+import calculator.service.StringCalculator;
+import calculator.view.InputView;
+import calculator.view.OutputView;
 
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        DigitSum digitSum = new StringCalculator();
+        DelimiterParser delimiterParser = new DelimiterParser();
+        NumberValidator numberValidator = new NumberValidator();
+        SplitNumbers splitNumbers = new SplitNumbers();
+        DigitSum stringCalculator = new StringCalculator(delimiterParser, numberValidator, splitNumbers);
 
-        CalculateConfig calculateConfig = new CalculateConfig(
-                new ConsoleInputHandler(digitSum),
-                new ConsoleOutputHandler()
-        );
+        InputView input = new InputView();
+        OutputView output = new OutputView();
 
-        Calculator calculator = new Calculator(calculateConfig);
-        calculator.run();
+        CalculatorController controller = new CalculatorController(input, output, stringCalculator);
+
+        controller.run();
     }
 }

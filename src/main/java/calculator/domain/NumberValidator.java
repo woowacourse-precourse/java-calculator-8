@@ -1,4 +1,4 @@
-package calculator.parser;
+package calculator.domain;
 
 public class NumberValidator {
 
