@@ -17,4 +17,18 @@ class StringCalculatorTest {
         // then
         assertEquals(0, sum);
     }
+
+    @Test
+    void 쉼표_구분자_합산_세개() {
+        // given
+        String input = "1,2,3";
+
+        // when
+        int sum = StringCalculator.add(input);
+
+        // then
+        assertEquals(6, sum);
+    }
+
+
 }
