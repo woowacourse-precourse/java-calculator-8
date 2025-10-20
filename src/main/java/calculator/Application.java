@@ -4,25 +4,31 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
         String input = Console.readLine();
 
-        if (input.isBlank()) {
-            System.out.println(0);
-            return;
-        }
+        if (isBlank(input)) return;
 
         if (input.contains("//") && input.contains("\\n")) {
-            // custom delimeter
-            char c = input.charAt(2);
-            String string = Character.toString(c);
-            String s1 = "[" + string + "]";
+            char delimeter = input.charAt(2);
+            String charTostring = Character.toString(delimeter);
             String substring = input.substring(5);
-            System.out.println("결과 : " + splitInput(substring.split(s1)));
+            printResult(splitInput(substring.split("[" + charTostring + "]")));
             return;
         }
 
-        System.out.println(splitInput(input.split(",|:|;")));
+        printResult(splitInput(input.split(",|:|;")));
+    }
+
+    private static void printResult(int splitResult) {
+        System.out.println("결과 : " + splitResult);
+    }
+
+    private static boolean isBlank(String input) {
+        if (input.isBlank()) {
+            printResult(0);
+            return true;
+        }
+        return false;
     }
 
     private static void findNegative(int i) {
