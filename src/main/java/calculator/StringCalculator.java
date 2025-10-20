@@ -13,6 +13,15 @@ public class StringCalculator {
             return 0;
         }
         List<String> splitInputs = new ArrayList<>(List.of(input));
+        if(isCustomDelimiterFormat(input)){
+            String customDelimiter = getCustomDelimiter(input);
+            input = changeInputStringList(input);
+            if(input.isBlank()){
+                return 0;
+            }
+            splitInputs = new ArrayList<>(List.of(input));
+            splitInputs = getSplitNumbers(splitInputs, customDelimiter);
+        }
 
         splitInputs = getSplitNumbers(splitInputs, ":");
         splitInputs = getSplitNumbers(splitInputs, ",");
@@ -22,6 +31,39 @@ public class StringCalculator {
 
         int result = addNumbers(splitIntegerNumbers);
         return result;
+    }
+
+    /*
+    * 커스텀 구분자 유무 체크
+    * */
+    public boolean isCustomDelimiterFormat(String input){
+        if(input.startsWith("//")){
+            if(!input.contains("\\n")){
+                throw new IllegalArgumentException("구분자가 닫히지 않았습니다.");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /*
+    * custom문자열 추출 함수
+    * */
+    public String getCustomDelimiter(String input){
+        int endIndex = input.indexOf("\\n");
+        String customDelimiter = input.substring(2,endIndex);
+        if(customDelimiter.isEmpty()){
+            throw new IllegalArgumentException("커스텀 구분자가 비어있습니다.");
+        }
+        return customDelimiter;
+    }
+
+    /*
+    * 커스텀 문자열 이후 문자열 추출 함수
+    * */
+    public String changeInputStringList(String input){
+        int endDelimiterIndex = input.indexOf("\\n");
+        return input.substring(endDelimiterIndex + 2);
     }
 
     /* 결과값(List 형태의 숫자배열)을 합산하는 함수*/
@@ -41,7 +83,7 @@ public class StringCalculator {
                 int i = Integer.parseInt(input);
                 integerNumbers.add(i);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("구분자 형식이 잘못되었습니다.");
+                throw new IllegalArgumentException("입력 형식이 잘못되었습니다.");
             }
         }
         return integerNumbers;
