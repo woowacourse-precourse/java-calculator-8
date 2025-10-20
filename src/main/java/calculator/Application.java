@@ -1,7 +1,10 @@
 package calculator;
 
+import calculator.adapter.console.ConsoleController;
+import calculator.app.StringAddService;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        new ConsoleController(new StringAddService()).run();
     }
 }
