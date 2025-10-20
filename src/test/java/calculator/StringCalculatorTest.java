@@ -1,6 +1,7 @@
 package calculator;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,5 +43,19 @@ public class StringCalculatorTest {
         int result_custom_sep = calculator.add("//;\\n1;2;3");
 
         assertThat(result_custom_sep).isEqualTo(6);
+    }
+
+    @Test
+    void 음수_문자_입력() {
+        assertThatThrownBy(() -> calculator.add("-1,2,3"))
+                // IllegalArgumentException.class 타입의 예외
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 숫자가_아닌_문자_입력() {
+        assertThatThrownBy(() -> calculator.add("a,2,3"))
+                // IllegalArgumentException.class 타입의 예외
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

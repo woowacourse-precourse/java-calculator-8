@@ -15,7 +15,7 @@ public class StringCalculator {
     private int getSum(String text) {
         int sum = 0;
         for (String num : getSplit(text)) {
-            sum += Integer.parseInt(num);
+            sum += validateAndParseNumber(num);
         }
         return sum;
     }
@@ -34,5 +34,24 @@ public class StringCalculator {
         int prefixIdx = text.indexOf(CUSTOM_DELIMITER_PREFIX) + CUSTOM_DELIMITER_PREFIX.length();
         int suffixIdx = text.indexOf(CUSTOM_DELIMITER_SUFFIX);
         return text.substring(prefixIdx, suffixIdx);
+    }
+
+    private int validateAndParseNumber(String num) {
+        if (num.isEmpty()) {
+            return 0;
+        }
+
+        try {
+            int number = Integer.parseInt(num);
+
+            if (number < 0) {
+                throw new IllegalArgumentException("입력 문자열에 음수가 포함되었습니다.");
+            }
+
+            return number;
+
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력 문자열에 문자가 포함되었습니다.");
+        }
     }
 }
