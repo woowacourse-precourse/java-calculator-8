@@ -10,6 +10,9 @@ public final class PositiveNumber {
         
         String trimmed = input.trim();
         if (!trimmed.matches("\\d+")) {
+            if (trimmed.matches("-\\d+")) {
+                throw new IllegalArgumentException("음수는 허용되지 않습니다: " + trimmed);
+            }
             throw new IllegalArgumentException("유효하지 않은 입력입니다.");
         }
         
