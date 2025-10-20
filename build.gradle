@@ -20,6 +20,12 @@ dependencies {
     implementation 'com.github.woowacourse-projects:mission-utils:1.2.0'
 }
 
+// UTF-8 인코딩 설정 추가
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 test {
     useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
 }
