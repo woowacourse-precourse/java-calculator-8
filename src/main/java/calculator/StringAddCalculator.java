@@ -32,14 +32,21 @@ public class StringAddCalculator {
      * "//[구분자]\n" 형식이 있으면 커스텀 구분자를 사용한다.
      */
     private static String[] split(String input) {
-        Matcher matcher = Pattern.compile("//(.)\n(.*)").matcher(input);
+        // 테스트 환경(run 메서드로 전달된 문자열)은 \\n으로 들어옴
+        // 실제 사용자 입력(Console.readLine())은 \n으로 들어옴
+        String normalized = input.replace("\\n", "\n");
+
+        Matcher matcher = Pattern.compile("//(.)\n(.*)").matcher(normalized);
         if (matcher.matches()) {
             String customDelimiter = matcher.group(1);
             String target = matcher.group(2);
-            return target.split(customDelimiter);
+            return target.split(Pattern.quote(customDelimiter));
         }
-        return input.split(DEFAULT_DELIMITERS);
+        return normalized.split(",|:");
     }
+
+
+
 
     /**
      * 분리된 숫자 문자열을 정수로 변환하여 합산한다.
