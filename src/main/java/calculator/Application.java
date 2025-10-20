@@ -3,10 +3,11 @@ package calculator;
 public class Application {
     public static void main(String[] args) {
         Validator validator = new Validator();
-        Calculator calculator = new Calculator(validator);
+        Calculator calculator = new Calculator();
+        StringProcessor stringProcessor = new StringProcessor(validator, calculator);
         Input input = new Input();
         Output output = new Output();
 
-        output.print(calculator.calculate(input.readInput()));
+        output.print(stringProcessor.process(input.readInput()));
     }
 }
