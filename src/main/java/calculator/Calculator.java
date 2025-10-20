@@ -7,9 +7,14 @@ public class Calculator {
             return 0;
         }
 
-        // TODO: 구분자 처리 로직 추가 예정
+        String[] numbers = input.split("[,:]");
+        int sum = 0;
 
-        return Integer.parseInt(input);
+        for (String number : numbers) {
+            sum += Integer.parseInt(number);
+        }
+
+        return sum;
     }
 
 }
