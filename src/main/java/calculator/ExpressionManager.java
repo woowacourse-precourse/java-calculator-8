@@ -10,15 +10,17 @@ public class ExpressionManager {
     private static final String CUSTOM_DELIMITER_COMMAND_POSTFIX = "\\n";
 
     public static Numbers parseUserInputToNumbers(String userInput) {
-        if (userInput.isBlank()) {
-            return Numbers.of(List.of());
-        }
         Delimiter delimiter = DelimiterParser.inputToDelimiter(userInput);
 
         String expression = userInput;
         if (delimiter.hasCustomDelimiter()) {
             expression = extractExpression(userInput, delimiter);
         }
+
+        if (expression.isEmpty()) {
+            return Numbers.of(List.of());
+        }
+
         validateExpression(expression, delimiter);
 
         return parseExpressionToNumbers(expression, delimiter.getDelimiters());
