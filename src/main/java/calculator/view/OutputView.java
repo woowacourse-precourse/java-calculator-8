@@ -1,0 +1,12 @@
+package calculator.view;
+
+/**
+ * 결과 메시지를 출력하는 역할을 한다.
+ */
+public class OutputView {
+    private static final String OUTPUT_PROMPT = "결과 : ";
+
+    public static void printResult(int result) {
+        System.out.println(OUTPUT_PROMPT + result);
+    }
+}
