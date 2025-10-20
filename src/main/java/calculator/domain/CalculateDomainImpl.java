@@ -1,7 +1,9 @@
 package calculator.domain;
 
-import calculator.exception.InvalidInputException;
+import calculator.exception.IllegalArgumentException;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,7 +17,7 @@ public class CalculateDomainImpl implements CalculateDomain {
      *
      * @param text 구분자와 숫자 문자열
      * @return 숫자의 총합
-     * @throws InvalidInputException 입력 형식이 잘못되거나 음수가 포함된 경우
+     * @throws IllegalArgumentException 입력 형식이 잘못되거나 음수가 포함된 경우
      */
     @Override
     public int calculate(String text) {
@@ -23,38 +25,46 @@ public class CalculateDomainImpl implements CalculateDomain {
             return 0;
         }
 
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(text);
+        String normalized = text.replace("\\n", "\n");
+
         String[] tokens;
+        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(normalized);
 
         if (matcher.matches()) {
             String custom = matcher.group(1);
             String body = matcher.group(2);
-            tokens = body.split(Pattern.quote(custom));
+
+            if (custom.length() != 1) {
+                throw new IllegalArgumentException("커스텀 구분자는 단일 문자여야 합니다: " + custom);
+            }
+            if (body.isEmpty()) {
+                throw new IllegalArgumentException("숫자 목록이 비어 있습니다");
+            }
+
+            tokens = body.split(Pattern.quote(custom), -1);
         } else {
-            tokens = DEFAULT_SPLIT.split(text);
+            tokens = DEFAULT_SPLIT.split(normalized, -1);
         }
 
-        int sum = 0;
-        for (String token : tokens) {
-            if (token.isEmpty()) {
-                // 우아한테크코스 테스트는 "1,2," 같은 경우를 허용함
-                continue;
-            }
-
-            int number;
-            try {
-                number = Integer.parseInt(token);
-            } catch (NumberFormatException e) {
-                throw new InvalidInputException("숫자가 아닌 값이 포함되어 있습니다: " + token);
-            }
-
-            if (number < 0) {
-                throw new InvalidInputException("음수는 허용되지 않습니다: " + number);
-            }
-
-            sum += number;
+        int[] numbers;
+        try {
+            numbers = Arrays.stream(tokens)
+                    .map(String::trim)
+                    .mapToInt(Integer::parseInt)
+                    .toArray();
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력 문자열에 숫자가 아닌 값이 포함되어 있습니다", e);
         }
 
-        return sum;
+        List<Integer> nonPositives = Arrays.stream(numbers)
+                .filter(n -> n < 0)
+                .boxed()
+                .toList();
+
+        if (!nonPositives.isEmpty()) {
+            throw new IllegalArgumentException("양수만 허용됩니다: " + nonPositives);
+        }
+
+        return Arrays.stream(numbers).sum();
     }
 }
