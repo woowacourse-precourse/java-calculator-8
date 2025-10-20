@@ -55,5 +55,29 @@ class StringCalculatorTest {
         assertEquals(6, sum);
     }
 
+    @Test
+    void 커스텀_구분자_세미콜론_합산() {
+        // given
+        String input = "//;\n1;2;3";
+
+        // when
+        int sum = StringCalculator.add(input);
+
+        // then
+        assertEquals(6, sum);
+    }
+
+    @Test
+    void 커스텀_구분자_단일값() {
+        // given
+        String input = "//;\n1";
+
+        // when
+        int sum = StringCalculator.add(input);
+
+        // then
+        assertEquals(1, sum);
+    }
+
 
 }
