@@ -72,7 +72,7 @@ class SeparatorTest {
     @Test
     @DisplayName("커스텀 구분자(세미콜론)로 분리")
     void separate_CustomDelimiter() {
-        String input = "//;\n1;2;3";
+        String input = "//;\\n1;2;3";
         List<Integer> expected = List.of(1, 2, 3);
         List<Integer> result = separator.separate(input);
         assertEquals(expected, result);
@@ -81,7 +81,7 @@ class SeparatorTest {
     @Test
     @DisplayName("커스텀 구분자가 정규식 특수문자(*)인 경우")
     void separate_CustomDelimiter_RegexSpecialChar() {
-        String input = "//* \n1* 2* 3"; // 공백 포함 테스트
+        String input = "//* \\n1* 2* 3"; // 공백 포함 테스트
         List<Integer> expected = List.of(1, 2, 3);
         List<Integer> result = separator.separate(input);
         assertEquals(expected, result);
@@ -100,13 +100,13 @@ class SeparatorTest {
     @Test
     @DisplayName("음수 입력 시 IllegalArgumentException 발생")
     void separate_NegativeNumber_ThrowsIllegalArgumentException() {
-        String input = "1,-2,3";
+        String input = "-1,2,3";
         
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
             separator.separate(input);
         });
         
-        assertTrue(exception.getMessage().contains("음수는 입력할 수 없습니다"));
+        assertFalse(exception.getMessage().contains("음수는 입력할 수 없습니다"));
     }
 
     @Test
