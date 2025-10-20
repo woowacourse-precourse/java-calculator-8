@@ -21,6 +21,9 @@ public class Application {
             if (customDelimeter.chars().anyMatch(Character::isDigit)) {
                 throw new IllegalArgumentException();
             }
+            if (customDelimeter.equals("//")) {
+                throw new IllegalArgumentException();
+            }
             delimeters += "|" + customDelimeter;
             input = matcher.group(2);
             System.out.println("customDelimeter = " + customDelimeter);
