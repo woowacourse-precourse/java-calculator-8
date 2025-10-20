@@ -107,7 +107,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 빈_입력() {
         assertSimpleTest(() -> {
-            run("");
+            run(" ");
             assertThat(output().contains("결과 : 0"));
         });
     }

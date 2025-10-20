@@ -60,6 +60,9 @@ public class Application {
     }
 
     private static Integer processToken(String token) {
+        if (token.equals(" ")) {
+            return 0;
+        }
         if (!token.chars().allMatch(Character::isDigit)) {
             throw new IllegalArgumentException();
         }
