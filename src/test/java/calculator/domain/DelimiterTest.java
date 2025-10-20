@@ -85,4 +85,16 @@ class DelimiterTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("구분자가 연속으로 나올 수 없습니다.");
     }
+
+    @ValueSource(strings = {",,", "::", ",:", "//;\\n;;", "//;\\n,;", "//;\\n:;"})
+    @ParameterizedTest(name = "입력: {0}")
+    void 예외_구분자만_있는_경우(final String input) {
+        // given
+        final Delimiter delimiter = new Delimiter(input);
+
+        // when & then
+        assertThatThrownBy(delimiter::parseNumbers)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("계산 할 대상을 찾을 수 없습니다.");
+    }
 }

@@ -58,6 +58,10 @@ public class Delimiter {
     }
 
     private void validateNumbers(final String[] numbers) {
+        if (numbers.length == 0) {
+            throw new IllegalArgumentException("계산 할 대상을 찾을 수 없습니다.");
+        }
+
         for (final String number : numbers) {
             if (number.isEmpty()) {
                 throw new IllegalArgumentException("구분자가 연속으로 나올 수 없습니다.");
