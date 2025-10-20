@@ -5,62 +5,72 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Separator {
-    private static final String DEFAULT_REGEX = "[,:]";
-    private static final String CUSTOM_PREFIX = "//";
-    private static final String CUSTOM_SUFFIX = "\n";
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String DEFAULT_DELIMITER = ",|;";
 
     public List<Integer> separate(String input) {
-        // 빈 문자열 또는 null 예외 처리
+        // null 또는 빈 문자열 처리
         if (input == null || input.isEmpty()) {
-            return List.of(); // 빈 리스트 반환
+            return List.of();
         }
-        
-        String numbersPart = input;
-        String separator = DEFAULT_REGEX;
 
-        // 커스텀 구분자 확인 및 분리
-        if (input.startsWith(CUSTOM_PREFIX) && input.contains(CUSTOM_SUFFIX)) {
-            int newlineIndex = input.indexOf(CUSTOM_SUFFIX);
+        String delimiter = DEFAULT_DELIMITER;
+        String numbersStr = input;
+
+        // 커스텀 구분자 처리: //delimiter\nnumbers 형식
+        if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
+            // \\n (백슬래시+n) 또는 \n (줄바꿈) 모두 처리
+            int delimiterEndIndex = -1;
             
-            // "//"와 "\n" 사이에 구분자가 있는지 확인
-            if (newlineIndex > CUSTOM_PREFIX.length()) {
-                String customDelimiter = input.substring(CUSTOM_PREFIX.length(), newlineIndex);
-                
-                // 구분자가 정규표현식 특수문자일 경우를 대비해 Pattern.quote 사용
-                separator = Pattern.quote(customDelimiter);
-                
-                // 숫자 부분만 추출
-                numbersPart = input.substring(newlineIndex + 1);
-            }
-        }
-
-        // 구분자를 기준으로 문자열 분리
-        String[] numberStrings = numbersPart.split(separator);
-
-        // 숫자 변환, 유효성 검증 및 List에 저장
-        // "1,,2" 같은 경우 split하면 ["1", "", "2"]가 되므로, 빈 문자열은 무시해야 함
-        List<Integer> numberList = new ArrayList<>();
-        for (String numStr : numberStrings) {
-            String trimmedStr = numStr.trim();
-            if (trimmedStr.isEmpty()) {
-                continue; // 빈 문자열은 무시
-            }
-
-            try {
-                int number = Integer.parseInt(trimmedStr);
-                
-                // 음수 예외 처리
-                if (number < 0) {
-                    throw new IllegalArgumentException("음수는 입력할 수 없습니다: " + number);
+            // 먼저 실제 줄바꿈 문자 찾기
+            delimiterEndIndex = input.indexOf('\n');
+            
+            // 줄바꿈이 없으면 \\n (백슬래시+n) 찾기
+            if (delimiterEndIndex == -1) {
+                delimiterEndIndex = input.indexOf("\\n");
+                if (delimiterEndIndex != -1) {
+                    delimiterEndIndex += 1; // \\n은 2글자이므로 조정
                 }
-                numberList.add(number);
+            }
+
+            if (delimiterEndIndex != -1) {
+                delimiter = input.substring(CUSTOM_DELIMITER_PREFIX.length(), delimiterEndIndex);
                 
-            } catch (NumberFormatException e) {
-                // 숫자가 아닌 값 예외 처리
-                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + trimmedStr + "'", e);
+                if (delimiter.isEmpty()) {
+                    throw new IllegalArgumentException("커스텀 구분자가 비어있습니다.");
+                }
+
+                numbersStr = input.substring(delimiterEndIndex + 1);
+                delimiter = Pattern.quote(delimiter);
             }
         }
 
-        return numberList;
+        // 구분자로 분리
+        String[] parts = numbersStr.split(delimiter);
+        
+        // 숫자로 변환 및 검증
+        List<Integer> numbers = new ArrayList<>();
+        for (String part : parts) {
+            String trimmed = part.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            
+            try {
+                int num = Integer.parseInt(trimmed);
+                validatePositive(num);
+                numbers.add(num);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("숫자가 아닌 값이 포함되어 있습니다: '" + trimmed + "'", e);
+            }
+        }
+
+        return numbers;
+    }
+
+    private void validatePositive(int num) {
+        if (num < 0) {
+            throw new IllegalArgumentException("음수는 허용되지 않습니다: " + num);
+        }
     }
 }
