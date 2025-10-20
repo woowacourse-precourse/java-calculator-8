@@ -6,11 +6,7 @@ import calculator.port.InputPort;
 import calculator.port.OutputPort;
 import calculator.view.MessageFormatter;
 
-import java.util.regex.Pattern;
-
 public final class CalculatorController {
-    private static final Pattern HEADER_ONLY = Pattern.compile("^//.$");
-
     private final InputPort input;
     private final OutputPort output;
     private final StringParser parser;
@@ -30,14 +26,12 @@ public final class CalculatorController {
     public void run() {
         output.writeLine(view.promptForExpression());
 
-        final String first = input.readLine();
-        String raw = first;
-        if (first != null && HEADER_ONLY.matcher(first).matches()) {
-            final String body = input.readLine();
-            raw = first + "\n" + (body == null ? "" : body);
-        }
+        final String line = input.readLine();
+        if (line == null) return;
 
-        final int sum = calculator.sum(parser.parse(raw));
+        final String normalized = line.replace("\\n", "\n");
+
+        final int sum = calculator.sum(parser.parse(normalized));
         output.writeLine(view.formatResult(sum));
     }
 }
