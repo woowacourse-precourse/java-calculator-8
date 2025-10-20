@@ -6,7 +6,6 @@ public class OutputView {
     private static final String OUTPUT_FORMAT = "%s : %d";
 
     private OutputView() {
-
     }
 
     public static void printResult(long result) {
