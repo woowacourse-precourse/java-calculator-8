@@ -45,4 +45,24 @@ public class strCalculator {
         }
         return integrated.split(",", -1);
     }
+
+    // 기능3 - 합산
+    public static int sumNumbers(String[] tokens) {
+        // 빈 배열이면 0
+        if (tokens.length == 0) {
+            return 0;
+        }
+        int total = 0;
+        for (int i = 0; i < tokens.length; i++) {
+            String token = tokens[i];
+            // 빈 항목이면 예외 처리
+            if (token.isEmpty()) {
+                throw new IllegalArgumentException();
+            }
+            // 숫자 변환
+            int num = Integer.parseInt(token);
+            total += num;
+        }
+        return total;
+    }
 }
