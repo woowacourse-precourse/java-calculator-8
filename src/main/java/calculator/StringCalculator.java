@@ -28,4 +28,16 @@ public final class StringCalculator {
         }
         return total;
     }
+
+    private static int parsePositiveInteger(String token) {
+        try {
+            int n = Integer.parseInt(token);
+            if (n <= 0) {
+                throw new IllegalArgumentException("양수만 입력 가능합니다: " + token);
+            }
+            return n;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("올바른 숫자 형식이 아닙니다: " + token);
+        }
+    }
 }
