@@ -52,7 +52,7 @@ public class Add {
         if (nl >= 0) {
             String header = s.substring(2, nl);
             char d = isVaildDelimeter(header);
-            Pattern p = Pattern.compile(Pattern.quote(header));
+            Pattern p = Pattern.compile(Pattern.quote(String.valueOf(d)));
             String body = s.substring(nl + 1);
             return new Parsed(body, p);
         }
@@ -60,7 +60,7 @@ public class Add {
         if (end >= 0) {
             String header = s.substring(2, end);
             char d = isVaildDelimeter(header);
-            Pattern p = Pattern.compile(Pattern.quote(header));
+            Pattern p = Pattern.compile(String.valueOf(d));
             String body = s.substring(end + 2);
             return new Parsed(body, p);
         }
@@ -87,9 +87,7 @@ public class Add {
         if (Character.isWhitespace(d)) {
             throw new IllegalArgumentException("구분자는 공백일 수 없습니다.");
         }
-        if (d == '-') {
-            throw new IllegalArgumentException("구분자는 '-'일 수 없습니다.");
-        }
+
         return d;
     }
     private String isEmpty(String token) {
@@ -105,6 +103,10 @@ public class Add {
     private String isNumber(String token) {
         for (int i = 0; i < token.length(); i++) {
             char ch = token.charAt(i);
+            if (i == 0 && ch == '-') {
+                continue;
+            }
+
             if (ch < '0' || ch > '9') {
                 throw new IllegalArgumentException("숫자가 아닌 값이 포함되었습니다: " + token);
             }
