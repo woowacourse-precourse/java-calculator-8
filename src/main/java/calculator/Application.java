@@ -10,5 +10,14 @@ public class Application {
     }
     public static void main(String[] args) {
         System.out.println("덧셈할 문자열을 입력해 주세요.");
-    }
-}
+        dbg("프로그램 시작");
+
+        String input;
+        try {
+            dbg("첫 줄 입력 시도");
+            input = Console.readLine();
+            dbg("첫 줄 입력 성공: \"" + show(input) + "\"");
+        } catch (NoSuchElementException e) {
+            dbg("첫 줄 입력 실패 → 빈 문자열");
+            input = "";
+        }
