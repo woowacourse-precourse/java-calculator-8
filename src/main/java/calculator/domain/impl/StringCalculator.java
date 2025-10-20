@@ -39,7 +39,8 @@ public class StringCalculator implements Calculator {
         if (m.find()) {
             String customDelimiter = m.group(1);
             String numbersText = m.group(2);
-            return numbersText.split(Pattern.quote(customDelimiter));
+            String effectiveDelimiters = Pattern.quote(customDelimiter) + "|" + DEFAULT_DELIMITERS;
+            return numbersText.split(effectiveDelimiters);
         }
         if (!VALID_DEFAULT_INPUT_PATTERN.matcher(text).matches()) {
             throw new IllegalArgumentException("기본 구분자(쉼표, 콜론)와 숫자 외의 문자는 사용할 수 없습니다. 커스텀 구분자를 사용해 주세요.");
