@@ -33,7 +33,7 @@ public class DelimiterFinder {
                 StringBuffer sb = new StringBuffer();
 
                 while(true){
-                    if(k > inputArr.length || k+1 > inputArr.length){
+                    if(k >= inputArr.length){
                         isValid = false;
                         break;
                     }
@@ -43,7 +43,7 @@ public class DelimiterFinder {
                     k++;
                 }
 
-                if(sb.isEmpty() || !(inputArr[k] == '\\' && inputArr[k+1] == 'n'))
+                if(sb.isEmpty() || k >= inputArr.length || !(inputArr[k] == '\\' && inputArr[k+1] == 'n'))
                     isValid = false;
 
                 ans = sb.toString();

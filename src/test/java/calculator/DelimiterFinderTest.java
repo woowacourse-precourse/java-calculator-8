@@ -100,4 +100,17 @@ class DelimiterFinderTest {
 
     }
 
+    @Test
+    @DisplayName("커스텀 문자를 지정한 후 '\n'가 발견되지 않으면 예외를 던진다")
+    void fail_without_new_line(){
+        //given
+        String delimiter = "//^^^^123";
+
+        //when & then
+        assertThatThrownBy(() -> delimiterFinder.getDelimiter(delimiter))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("유효하지 않은 입력입니다.");
+
+    }
+
 }
