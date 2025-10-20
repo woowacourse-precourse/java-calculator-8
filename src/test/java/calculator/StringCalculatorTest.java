@@ -1,0 +1,20 @@
+package calculator;
+
+import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
+
+class StringCalculatorTest {
+
+    @Test
+    void 빈_문자열을_입력하면_0을_반환한다() {
+        // given
+        StringCalculator calculator = new StringCalculator();
+        String input = "";
+
+        // when
+        int result = calculator.calculate(input);
+
+        // then
+        assertThat(result).isEqualTo(0);
+    }
+}
