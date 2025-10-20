@@ -21,6 +21,13 @@ public class Application {
             throw new IllegalArgumentException("입력값이 비어 있습니다.");
         }
 
-        return 0;
+        String[] numbers = input.split(",|:");
+        int sum = 0;
+
+        for (String number : numbers) {
+            sum += Integer.parseInt(number); // 예외처리는 3단계에서 처리
+        }
+
+        return sum;
     }
 }
