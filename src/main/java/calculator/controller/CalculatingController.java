@@ -1,42 +1,48 @@
 package calculator.controller;
 
+import calculator.service.SeparatingServices;
 import calculator.view.InputView;
 import calculator.view.OutputView;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.List;
 
 public class CalculatingController {
     private final InputView inputView;
     private final OutputView outputView;
-    private static final Pattern CUSTOM_DELIMITER_PATTERN = Pattern.compile("//(.*?)\\\\n(.*)");
+    private final SeparatingServices separatingServices;
 
-    public CalculatingController(InputView inputView, OutputView outputView) {
+    public CalculatingController(InputView inputView, OutputView outputView, SeparatingServices separatingServices) {
         this.inputView = inputView;
         this.outputView = outputView;
+        this.separatingServices = separatingServices;
     }
 
     public void run() {
         String input = inputView.inputValue();
-        String delimiterRegex = ",|:";
+        List<String> numbers = separatingServices.separateNumbers(input);
+        outputView.printResult(sum(numbers));
+    }
 
-        Matcher matcher = CUSTOM_DELIMITER_PATTERN.matcher(input);
-        if (matcher.find()) {
-            String customDelimiter = matcher.group(1);
-            input = matcher.group(2);
+    private Long sum(List<String> numbers) {
+        validateNumbers(numbers);
 
-            delimiterRegex += "|" + Pattern.quote(customDelimiter);
+        if (numbers.size() < 2) {
+            return 0L;
         }
 
-        String[] tokens = input.split(delimiterRegex);
-        long sum = 0L;
+        return numbers.stream()
+                .map(Long::parseLong)
+                .mapToLong(i -> i)
+                .sum();
+    }
 
-        if (tokens.length > 1) {
-            for (String token : tokens) {
-                sum += Long.parseLong(token);
+    private void validateNumbers(List<String> values) {
+        try {
+            for (String s : values) {
+                Long.parseLong(s);
             }
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException();
         }
-
-        outputView.printResult(sum);
     }
 }
 
