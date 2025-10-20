@@ -20,7 +20,7 @@ public class Calculator {
     private int sum(String[] numbers) {
         int total = 0;
         for (String number : numbers) {
-            int validatedNumber = numberValidator.parseAndValidate(number);
+            int validatedNumber = numberValidator.parseAndValidate(number.trim());
             total += validatedNumber;
         }
         return total;
