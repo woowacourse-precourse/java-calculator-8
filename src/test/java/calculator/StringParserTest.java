@@ -42,12 +42,11 @@ public class StringParserTest {
     @Test
     @DisplayName("구분자에 없는 구분자를 입력할 경우 예외가 발생한다.")
     void calculate_withInvalidFormat_throwException() {
-        Calculator calculator = new Calculator();
-
-        assertThatThrownBy(() -> calculator.calculate("1?2:3"))
+        assertThatThrownBy(() -> StringParser.parse("1?2:3"))
                 .isInstanceOf(IllegalArgumentException.class);
 
-        assertThatThrownBy(() -> calculator.calculate("//;\\n1;2*3"))
+        assertThatThrownBy(() -> StringParser.parse("//;\\n1;2*3"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
 }
