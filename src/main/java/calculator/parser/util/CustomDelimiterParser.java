@@ -43,7 +43,7 @@ public class CustomDelimiterParser {
 
         char ch = token.charAt(0);
 
-        if(!Character.isLetterOrDigit(ch)) {
+        if(Character.isLetterOrDigit(ch)) {
             ExceptionUtils.throwIllegalArgumentException(
                     Character.isDigit(ch) ? DIGIT_NOT_ALLOWD : INVALID_CHARACTER
             );
