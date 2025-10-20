@@ -13,4 +13,17 @@ class StringCalculatorTest {
         assertEquals(0, cal.add(null)); // null을 넣었을 때 0이 나오는지 확인
         assertEquals(0, cal.add(""));   // 빈 문자열("")을 넣었을 때 0이 나오는지 확인
     }
+
+    @Test
+    @DisplayName("쉼표(,) 또는 콜론(:) 구분자로 분리한 각 숫자의 합을 반환한다.")
+    void add_with_comma_or_colon_delimiters() {
+        StringCalculator cal = new StringCalculator();
+
+        // "1,2"를 입력하면 3을 반환
+        assertEquals(3, cal.add("1,2"));
+
+        // "1,2:3"를 입력하면 6을 반환
+        assertEquals(6, cal.add("1,2:3"));
+    }
+
 }
