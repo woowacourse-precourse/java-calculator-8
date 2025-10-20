@@ -4,6 +4,7 @@ import java.util.regex.Pattern;
 
 public final class CustomDelimiterPolicy implements DelimiterPolicy {
 
+    private static final int KEEP_EMPTY_TOKENS = -1;
     private final Pattern pattern;
 
     public CustomDelimiterPolicy(String delimiter) {
@@ -12,6 +13,6 @@ public final class CustomDelimiterPolicy implements DelimiterPolicy {
 
     @Override
     public String[] split(String numbers) {
-        return pattern.split(numbers, -1);
+        return pattern.split(numbers, KEEP_EMPTY_TOKENS);
     }
 }

@@ -7,6 +7,8 @@ import java.util.List;
 
 public class StringSplitter {
 
+    private static final int POSITIVE_MIN = 1;
+
     private final DelimiterResolver delimiterResolver;
 
     public StringSplitter(DelimiterResolver delimiterResolver) {
@@ -31,7 +33,7 @@ public class StringSplitter {
     private int parseStrictPositive(String token) {
         try {
             int number = Integer.parseInt(token);
-            if (number <= 0) {
+            if (number < POSITIVE_MIN) {
                 throw new IllegalArgumentException("양수만 허용됩니다: " + number);
             }
             return number;

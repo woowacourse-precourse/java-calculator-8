@@ -7,6 +7,9 @@ import static calculator.common.constant.DelimiterConstant.CUSTOM_DELIMITER_SEPA
 
 public class DelimiterResolver {
 
+    private static final int SINGLE_DELIMITER_LENGTH = 1;
+    private static final int NOT_FOUND = -1;
+
     public SplitPlan resolve(String input) {
         if (input.startsWith(CUSTOM_DELIMITER_PREFIX)) {
             int headerNewlineIndex = input.indexOf(
@@ -27,7 +30,7 @@ public class DelimiterResolver {
     }
 
     public static void requireFoundSeparator(int separatorIndex) {
-        if (separatorIndex < 0) {
+        if (separatorIndex == NOT_FOUND) {
             throw new IllegalArgumentException("잘못된 구분자 형식입니다.");
         }
     }
@@ -36,7 +39,7 @@ public class DelimiterResolver {
         if (customDelimiter == null || customDelimiter.isEmpty()) {
             throw new IllegalArgumentException("커스텀 구분자가 비어 있습니다.");
         }
-        if (customDelimiter.length() != 1) {
+        if (customDelimiter.length() != SINGLE_DELIMITER_LENGTH) {
             throw new IllegalArgumentException("커스텀 구분자는 1글자여야 합니다.");
         }
     }
