@@ -23,8 +23,11 @@ public class Calculator {
             numbersStr = matcher.group(2);
         }
 
+        return sumNumbers(numbersStr.split(delimiters));
+    }
+
+    private static int sumNumbers(String[] numbers) {
         int result = 0;
-        String[] numbers = numbersStr.split(delimiters);
         for (String numStr : numbers) {
             result += Integer.parseInt(numStr);
         }
