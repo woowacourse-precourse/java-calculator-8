@@ -3,7 +3,6 @@ package calculator.domain;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import static calculator.utils.ErrorMessage.EMPTY_CUSTOM_DELIMITER;
 import static calculator.utils.ErrorMessage.INVALID_CUSTOM_DELIMITER_SYNTAX;
