@@ -43,7 +43,7 @@ public class Extractor {
 
     private String[] tokenizeExpression(String expression) {
         String delimiter;
-        if (customDelimiter==null) {
+        if (customDelimiter == null) {
             delimiter = String.join("|", STANDARD_DELIMITERS);
         } else {
             delimiter = customDelimiter;
@@ -51,7 +51,7 @@ public class Extractor {
         return expression.split(delimiter);
     }
 
-    private int convertToNumber(String token){
+    private int convertToNumber(String token) {
         if (token.isEmpty()) return 0;
 
         int number = isNumber(token);

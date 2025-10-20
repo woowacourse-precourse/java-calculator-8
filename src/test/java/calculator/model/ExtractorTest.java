@@ -13,7 +13,7 @@ public class ExtractorTest {
     @BeforeEach
     void setUp() {
         softly = new SoftAssertions();
-        extractor= new Extractor();
+        extractor = new Extractor();
     }
 
     @Test
@@ -33,7 +33,7 @@ public class ExtractorTest {
     public void 기본_구분자들로_잘_나누어진다() {
         //Given
         String expression = "1,2:3";
-        List<Integer> expectedNumbers = List.of(1,2,3);
+        List<Integer> expectedNumbers = List.of(1, 2, 3);
 
         //When
         List<Integer> actualNumbers = extractor.extractNumbers(expression);
@@ -46,7 +46,7 @@ public class ExtractorTest {
     public void 커스텀구분자로_잘_나누어진다() {
         //Given
         String expression = "//!\\n1!2!6";
-        List<Integer> expectedNumbers = List.of(1,2,6);
+        List<Integer> expectedNumbers = List.of(1, 2, 6);
 
         //When
         List<Integer> actualNumbers = extractor.extractNumbers(expression);
@@ -59,7 +59,7 @@ public class ExtractorTest {
     public void 숫자와_구분자_사이에_공백이_있어도_잘_나누어진다() {
         //Given
         String expression = "1,2  ,3, 4";
-        List<Integer> expectedNumbers = List.of(1,2,3,4);
+        List<Integer> expectedNumbers = List.of(1, 2, 3, 4);
 
         //When
         List<Integer> actualNumbers = extractor.extractNumbers(expression);

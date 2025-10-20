@@ -13,7 +13,7 @@ public class Controller {
     private static Calculator calculator = new Calculator();
     private static OutputView outputView = new OutputView();
 
-    public void run(){
+    public void run() {
         String expression = inputView.inputExpression();
         List<Integer> numbers = extractor.extractNumbers(expression);
         int result = calculator.add(numbers);
