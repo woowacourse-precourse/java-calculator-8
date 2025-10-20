@@ -29,6 +29,9 @@ public class CustomSeparatorHandler {
     private static void validateCustomSeparator(String customSeparator) {
         if (customSeparator.length() > 1)
             throw new IllegalArgumentException("커스텀 구분자는 하나의 문자여야 합니다.");
+
+        if (customSeparator.equals("-"))
+            throw new IllegalArgumentException("-는 커스텀 구분자가 될 수 없습니다");
     }
 
     public static String removeCustomSeparatorPattern(String input, String customSeparator) {
