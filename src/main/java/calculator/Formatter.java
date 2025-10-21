@@ -6,9 +6,9 @@ import java.util.Set;
 public class Formatter {
     private static final Formatter INSTANCE = new Formatter();
 
-    public Formatted separateText(String originalText, Set<Character> defaultSeparators) {
+    public Formatted separateText(String originalText) {
         StringBuilder resultBuilder = new StringBuilder();
-        Set<Character> separators = new HashSet<>(defaultSeparators);
+        Set<Character> separators = new HashSet<>();
 
         String expression = originalText;
         while (!expression.isEmpty()) {
