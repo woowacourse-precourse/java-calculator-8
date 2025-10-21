@@ -3,6 +3,7 @@ package calculator.controller;
 import calculator.service.CalculatorService;
 import calculator.service.InputService;
 import calculator.view.CalculatorView;
+import java.util.List;
 
 public class CalculatorController {
 
@@ -19,6 +20,8 @@ public class CalculatorController {
 
     public void run() {
         String input = calculatorView.getInput();
-        calculatorView.printResult(calculatorService.sumOfNumbers(inputService.getNumbers(input)));
+        List<Integer> numbers = inputService.getNumbers(input);
+        int result = calculatorService.sumOfNumbers(numbers);
+        calculatorView.printResult(result);
     }
 }
