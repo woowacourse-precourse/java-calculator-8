@@ -1,12 +1,13 @@
 package calculator;
 
-import java.util.Arrays;
+
+import java.util.List;
 
 public class Mapper {
     private static final Mapper INSTANCE = new Mapper();
 
-    public int[] map(String[] texts) {
-        return Arrays.stream(texts)
+    public List<Integer> map(List<String> texts) {
+        return texts.stream()
                 .mapToInt(text -> {
                     final int i;
                     try {
@@ -19,8 +20,7 @@ public class Mapper {
                         throw new IllegalArgumentException("입력은 반드시 양수여야 합니다. 입력: " + i);
                     }
                     return i;
-                })
-                .toArray();
+                }).boxed().toList();
     }
 
     public static Mapper getInstance() {
