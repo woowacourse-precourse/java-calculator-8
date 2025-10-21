@@ -8,7 +8,6 @@ public class StringCalculator {
     public int add(String input) {
         if (input == null)
             return 0;
-
         String s = input.trim();
         if (s.isEmpty())
             return 0; // 공백이 있어도 0
@@ -51,14 +50,13 @@ public class StringCalculator {
             if (t.isEmpty()) {
                 throw new IllegalArgumentException("빈 숫자가 존재합니다.");
             }
-            // if (t.isEmpty()) {
-            // continue; // 빈 문자열은 무시
-            // }
-            ensureDigits(t);
+            // ensureDigits(t);
+
             int n = Integer.parseInt(t);
-            if (n <= 0) {
+            if (t.charAt(0) == '-' || t.charAt(0) == '0') {
                 throw new IllegalArgumentException("0 또는 음수는 입력할 수 없습니다: " + t); // 양수만 허용
             }
+
             sum += n;
         }
         return sum;
@@ -67,6 +65,7 @@ public class StringCalculator {
     private void ensureDigits(String t) {
         for (int i = 0; i < t.length(); i++) {
             char c = t.charAt(i);
+
             if (c < '0' || c > '9') {
                 throw new IllegalArgumentException("숫자가 아닌 문자가 포함되어 있습니다: " + t);
             }
