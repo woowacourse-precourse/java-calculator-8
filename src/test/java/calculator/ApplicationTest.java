@@ -24,6 +24,24 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 커스텀_구분자를_구분하는_문자열이_잘못된_경우_예외가_발생한다() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("/;\n1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 음수가_입력되면_그에_맞는_예외_메시지가_출력되어야_한다() {
+        String expectedErrorMessage = "음수값은 허용되지 않습니다.";
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("-1,2,3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage(expectedErrorMessage)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
